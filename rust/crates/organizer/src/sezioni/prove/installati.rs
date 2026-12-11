@@ -1,0 +1,210 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+//! Collaudi della sezione Programmi installati, con la finestra vera. Nessun comando vero:
+//! winget, apt, dpkg, pkexec e la finestra nera sono finti (innesti `processo.*`).
+
+use std::sync::{Arc, Mutex};
+
+use organizer_core::processo::{ConsoleFinto, EseguiFinto, Opzioni, TrovaFinto, Uscita};
+use organizer_core::prova::Prova;
+
+use super::*;
+use crate::banco::{self, aspetta, premi};
+
+type Visti = Arc<Mutex<Vec<Vec<String>>>>;
+
+fn console(p: &Prova) -> Visti {
+    let visti: Visti = Arc::new(Mutex::new(Vec::new()));
+    let v = visti.clone();
+    p.innesta(
+        "processo.console",
+        Arc::new(move |c: &[String]| {
+            v.lock().unwrap().push(c.to_vec());
+            Ok(())
+        }) as ConsoleFinto,
+    );
+    visti
+}
+
+fn comandi(p: &Prova, risposta: fn(&[String]) -> (i32, String)) -> Visti {
+    let visti: Visti = Arc::new(Mutex::new(Vec::new()));
+    let v = visti.clone();
+    p.innesta(
+        "processo.esegui",
+        Arc::new(move |c: &[String], _: &Opzioni| {
+            v.lock().unwrap().push(c.to_vec());
+            let (codice, out) = risposta(c);
+            Ok(Uscita { codice: Some(codice), out, err: String::new() })
+        }) as EseguiFinto,
+    );
+    visti
+}
+
+/// Una tabella di winget allineata come la scrive lui.
+fn tabella(righe: &[[&str; 5]]) -> String {
+    let riga = |r: [&str; 5]| format!("{:<20}{:<20}{:<10}{:<12}{}", r[0], r[1], r[2], r[3], r[4]).trim_end().to_string();
+    let mut s = riga(["Nome", "ID", "Versione", "Disponibile", "Origine"]) + "\n" + &"-".repeat(70) + "\n";
+    for r in righe {
+        s.push_str(&riga(*r));
+        s.push('\n');
+    }
+    s
+}
+
+fn winget_finto(c: &[String]) -> (i32, String) {
+    match c.get(1).map(String::as_str) {
+        Some("list") => (
+            0,
+            tabella(&[
+                ["Git", "Git.Git", "2.40", "2.41", "winget"],
+                ["7-Zip", "7zip.7zip", "26.03", "26.06", "winget"],
+                ["VLC", "VideoLAN.VLC", "3.0.21", "", "winget"],
+            ]),
+        ),
+        Some("upgrade") => (
+            0,
+            tabella(&[["Git", "Git.Git", "2.40", "2.41", "winget"], ["7-Zip", "7zip.7zip", "26.03", "26.06", "winget"]]),
+        ),
+        _ => (0, String::new()),
+    }
+}
+
+/// La finestra sulla sezione, con la famiglia scelta, e l'elenco gia' letto.
+fn apri(fam: Option<&'static str>) -> banco::Finestra {
+    let mut h = banco::apri("Installati");
+    aspetta(&mut h); // la lettura partita da sola all'apertura
+    if banco::messaggio(&mut h).is_some() {
+        banco::ok(&mut h); // il suo errore (programma che manca)
+    }
+    *banco::sezione::<Installati>(&mut h) = Installati::con(fam);
+    if fam.is_some() {
+        premi(&mut h, &t("Controlla aggiornamenti"));
+        aspetta(&mut h);
+    }
+    h
+}
+
+#[test]
+fn winget_elenco_filtro_e_aggiornamenti_in_un_clic() {
+    let p = Prova::nuova();
+    let nere = console(&p);
+    let _ = comandi(&p, winget_finto);
+    let mut h = apri(Some("winget"));
+    assert_eq!(banco::stato(&mut h).trim_end(), tf("{0} programmi installati, {1} da aggiornare.", &[&3, &2]));
+    let s = banco::sezione::<Installati>(&mut h);
+    let righe: Vec<(&str, &str, bool)> =
+        s.tab.righe.iter().map(|r| (r.valori[0].as_str(), r.valori[3].as_str(), r.bloccato)).collect();
+    // prima quelli da aggiornare; VLC e' aggiornato: non si spunta
+    assert_eq!(righe, [("7-Zip", "26.06", false), ("Git", "2.41", false), ("VLC", "", true)]);
+    assert_eq!(s.tab.spuntati(), 0);
+    // niente di spuntato
+    premi(&mut h, &t("Aggiorna gli spuntati"));
+    assert!(banco::messaggio(&mut h).unwrap().contains(&t("Niente di spuntato.")));
+    banco::ok(&mut h);
+    // la spunta resta anche filtrando
+    banco::sezione::<Installati>(&mut h).tab.inverti(1);
+    banco::sezione::<Installati>(&mut h).campi.metti_testo("cerca", "GIT");
+    h.run_ok();
+    let s = banco::sezione::<Installati>(&mut h);
+    assert_eq!(s.tab.len(), 1);
+    assert_eq!(s.tab.spuntati(), 1);
+    s.campi.metti_testo("cerca", "");
+    s.campi.metti_spunta("solo_nuovi", true);
+    h.run_ok();
+    let s = banco::sezione::<Installati>(&mut h);
+    assert_eq!(s.tab.len(), 2);
+    assert_eq!(s.tab.spuntati(), 1);
+    premi(&mut h, &t("Aggiorna gli spuntati"));
+    assert_eq!(banco::messaggio(&mut h).unwrap(), tf("Aggiornare {0} programmi?", &[&1]));
+    banco::si(&mut h);
+    premi(&mut h, &t("Aggiorna tutto"));
+    assert_eq!(banco::messaggio(&mut h).unwrap(), tf("Aggiornare {0} programmi?", &[&2]));
+    banco::si(&mut h);
+    let nere = nere.lock().unwrap();
+    assert_eq!(nere.len(), 2);
+    assert!(nere[0][2].starts_with("winget upgrade --id Git.Git --exact"));
+    assert!(!nere[0][2].contains("7zip"));
+    assert!(nere[1][2].starts_with("winget upgrade --all --silent"));
+    assert_eq!(banco::stato(&mut h).trim_end(), t("Aggiornamento avviato nella finestra nera."));
+}
+
+fn apt_finto(c: &[String]) -> (i32, String) {
+    match c.first().map(String::as_str) {
+        Some("apt-mark") => (0, "vlc\ngit\n".into()),
+        Some("dpkg-query") => (0, "ii \tvlc\t3.0.16-1\nii \tgit\t2.39\n".into()),
+        Some("apt") => (0, "vlc/stable 3.0.20-1 amd64 [upgradable from: 3.0.16-1]\n".into()),
+        // pkexec: la password non data
+        Some("pkexec") => (126, String::new()),
+        _ => (0, String::new()),
+    }
+}
+
+#[test]
+fn apt_aggiorna_tutto_con_pkexec_e_password_non_data() {
+    let p = Prova::nuova();
+    p.innesta("pacchetti_linux.root", false);
+    p.innesta("processo.trova", Arc::new(|n: &str| (n == "pkexec").then(|| "/usr/bin/pkexec".into())) as TrovaFinto);
+    let visti = comandi(&p, apt_finto);
+    let mut h = apri(Some("apt"));
+    assert_eq!(banco::sezione::<Installati>(&mut h).tab.len(), 2);
+    premi(&mut h, &t("Aggiorna tutto"));
+    banco::si(&mut h);
+    aspetta(&mut h); // aggiornamento
+    assert!(banco::messaggio(&mut h).unwrap().contains(&t("Password non data: niente aggiornato.")));
+    banco::ok(&mut h);
+    aspetta(&mut h); // l'elenco riletto
+    let visti = visti.lock().unwrap();
+    let pk = visti.iter().find(|c| c[0] == "pkexec").unwrap();
+    assert!(pk[3].contains("apt-get upgrade -y"));
+}
+
+#[test]
+fn apt_senza_pkexec_non_parte() {
+    let p = Prova::nuova();
+    p.innesta("pacchetti_linux.root", false);
+    p.innesta("processo.trova", Arc::new(|_: &str| None) as TrovaFinto);
+    let visti = comandi(&p, apt_finto);
+    let mut h = apri(Some("apt"));
+    premi(&mut h, &t("Aggiorna tutto"));
+    assert!(
+        banco::messaggio(&mut h)
+            .unwrap()
+            .contains(&t("Manca pkexec (pacchetto polkit / pkexec): serve per i permessi."))
+    );
+    banco::ok(&mut h);
+    assert!(!visti.lock().unwrap().iter().any(|c| c[0] == "pkexec"));
+}
+
+#[test]
+fn niente_da_aggiornare_e_sistema_non_supportato() {
+    let p = Prova::nuova();
+    let _ = comandi(&p, |c| match c.get(1).map(String::as_str) {
+        Some("list") => (0, tabella(&[["VLC", "VideoLAN.VLC", "3.0.21", "", "winget"]])),
+        _ => (0, String::new()),
+    });
+    let mut h = apri(Some("winget"));
+    premi(&mut h, &t("Aggiorna tutto"));
+    assert!(banco::messaggio(&mut h).unwrap().contains(&t("Nessun aggiornamento disponibile.")));
+    banco::ok(&mut h);
+    *banco::sezione::<Installati>(&mut h) = Installati::con(None);
+    premi(&mut h, &t("Controlla aggiornamenti"));
+    let atteso =
+        if ambiente::mac() { t("Serve Homebrew (brew.sh).") } else { t("Sistema non supportato: servono apt o pacman.") };
+    assert_eq!(banco::stato(&mut h).trim_end(), atteso);
+    premi(&mut h, &t("Aggiorna tutto"));
+    assert!(banco::messaggio(&mut h).unwrap().contains(&t("Sistema non supportato.")));
+    banco::ok(&mut h);
+}
+
+#[test]
+fn winget_che_manca_e_un_errore_detto() {
+    let p = Prova::nuova();
+    p.innesta(
+        "processo.esegui",
+        Arc::new(|_: &[String], _: &Opzioni| Err(std::io::Error::from(std::io::ErrorKind::NotFound))) as EseguiFinto,
+    );
+    let mut h = apri(Some("winget"));
+    assert!(banco::messaggio(&mut h).is_some());
+    banco::ok(&mut h);
+    assert!(banco::sezione::<Installati>(&mut h).tab.is_empty());
+}

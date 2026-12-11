@@ -1,0 +1,115 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+//! L'elenco delle sezioni della finestra, nell'ordine delle schede di Python
+//! (`for cls in (programmi, SchedaRinomina, ...)` in `App.__init__`).
+//!
+//! Per aggiungere una sezione vera: scrivi il suo tipo (che implementa `scheda::Scheda`) in un
+//! file di questa cartella e mettilo in [`tutte`] al posto del suo segnaposto (vedi SEZIONI.md).
+
+pub mod analisi;
+pub mod archivi;
+pub mod confronto;
+pub mod duplicati;
+pub mod immagini;
+pub mod impostazioni;
+pub mod impronte;
+pub mod installati;
+pub mod integrita;
+pub mod media;
+pub mod nomi;
+pub mod osserva;
+pub mod pdf;
+pub mod pianifica;
+pub mod programmi;
+pub mod pulizia;
+pub mod registro;
+pub mod rinomina;
+pub mod segnaposto;
+pub mod spazio;
+pub mod sposta;
+pub mod tag;
+
+#[cfg(any(test, feature = "diagnostica"))]
+pub mod prova;
+
+use organizer_core::ambiente;
+
+use crate::scheda::Scheda;
+use segnaposto::Segnaposto;
+
+/// (titolo, nome per i salvataggi) delle sezioni di Python, nell'ordine delle schede.
+/// «Programmi» su Windows e' `SchedaProgrammi`, altrove `SchedaProgrammiLinux`.
+pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
+    let programmi = if ambiente::windows() { "Programmi" } else { "ProgrammiLinux" };
+    vec![
+        ("Programmi", programmi),
+        ("Programmi installati", "Installati"),
+        ("Rinomina", "Rinomina"),
+        ("Duplicati", "Duplicati"),
+        ("Sposta e smista", "Sposta"),
+        ("Pulizia", "Pulizia"),
+        ("Integrità", "Integrita"),
+        ("Impronte", "Impronte"),
+        ("Archivi", "Archivi"),
+        ("Nomi problematici", "Nomi"),
+        ("PDF e fumetti", "Pdf"),
+        ("Media", "Media"),
+        ("Tag", "Tag"),
+        ("Immagini", "Immagini"),
+        ("Analisi", "Analisi"),
+        ("Confronto", "Confronto"),
+        ("Spazio", "Spazio"),
+        ("Osserva", "Osserva"),
+        ("Pianifica", "Pianifica"),
+        ("Registro", "Registro"),
+        ("Impostazioni", "Impostazioni"),
+    ]
+}
+
+/// La sezione scritta in Rust con questo nome di salvataggio, se c'e' gia'.
+fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
+    Some(match sezione {
+        "Analisi" => Box::new(analisi::Analisi::default()),
+        "Confronto" => Box::new(confronto::Confronto::default()),
+        "Spazio" => Box::new(spazio::Spazio::default()),
+        "Osserva" => Box::new(osserva::Osserva::default()),
+        "Pianifica" => Box::new(pianifica::Pianifica::default()),
+        "Registro" => Box::new(registro::Registro::default()),
+        "Impostazioni" => Box::new(impostazioni::Impostazioni::default()),
+        "Programmi" => Box::new(programmi::Programmi::winget()),
+        "ProgrammiLinux" => Box::new(programmi::Programmi::linux()),
+        "Installati" => Box::new(installati::Installati::default()),
+        "Integrita" => Box::new(integrita::Integrita::default()),
+        "Impronte" => Box::new(impronte::Impronte::default()),
+        "Archivi" => Box::new(archivi::Archivi::default()),
+        "Sposta" => Box::new(sposta::Sposta::default()),
+        "Pulizia" => Box::new(pulizia::Pulizia::default()),
+        "Immagini" => Box::new(immagini::Immagini::default()),
+        "Nomi" => Box::new(nomi::Nomi::default()),
+        "Rinomina" => Box::new(rinomina::Rinomina::default()),
+        "Duplicati" => Box::new(duplicati::Duplicati::default()),
+        "Pdf" => Box::new(pdf::Pdf::default()),
+        "Media" => Box::new(media::Media::default()),
+        "Tag" => Box::new(tag::TagSezione::default()),
+        _ => return None,
+    })
+}
+
+/// Tutte le sezioni della finestra. Per ora quelle non ancora scritte in Rust sono segnaposto
+/// (titolo e posto nel menu, niente dentro).
+pub fn tutte() -> Vec<Box<dyn Scheda>> {
+    let schede: Vec<Box<dyn Scheda>> = elenco_python()
+        .into_iter()
+        .map(|(titolo, sezione)| vera(sezione).unwrap_or_else(|| Box::new(Segnaposto::new(titolo, sezione))))
+        .collect();
+    // prove vere: la sezione di prova si vede solo se chiesta (ORGANIZER_PROVA=1)
+    #[cfg(feature = "diagnostica")]
+    let schede = {
+        let mut schede = schede;
+        if ambiente::variabile_piena("ORGANIZER_PROVA").is_some() {
+            schede.push(Box::new(prova::Prova::default()));
+        }
+        schede
+    };
+    schede
+}

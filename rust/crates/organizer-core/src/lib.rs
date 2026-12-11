@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+//! Organizer, il nucleo: le stesse funzioni dei moduli Python di `strumenti/core`, con le stesse
+//! regole (anteprima prima di tutto, cancellare = Cestino, mai sovrascrivere, tutto annullabile
+//! dal Registro, collegamenti mai seguiti, nomi «storti» mai toccati).
+//!
+//! Un modulo = un feature di Cargo con lo stesso nome (vedi Cargo.toml); `tutto` li accende tutti.
+#![cfg_attr(test, allow(clippy::unwrap_used, clippy::expect_used, clippy::panic))]
+
+pub mod ambiente;
+pub mod base;
+pub mod lingua;
+pub mod processo;
+#[cfg(any(test, feature = "prova"))]
+pub mod prova;
+
+pub use base::{Avanzamento, Errore, Esito, Ferma};
+pub use lingua::{t, tf, tn};
+
+/// La versione del programma («0.11.0»).
+pub const VERSIONE: &str = env!("CARGO_PKG_VERSION");
+
+// --- fondamenta ---
+#[cfg(feature = "esporta")]
+pub mod esporta;
+#[cfg(feature = "impostazioni")]
+pub mod impostazioni;
+#[cfg(feature = "rete")]
+pub mod rete;
+#[cfg(feature = "sicuro")]
+pub mod ripristino;
+#[cfg(feature = "sicuro")]
+pub mod sicuro;
+#[cfg(feature = "versione")]
+pub mod versione;
+
+// --- programmi installati e aggiornamenti ---
+#[cfg(feature = "aggiorna")]
+pub mod aggiorna;
+#[cfg(feature = "menu_esplora")]
+pub mod menu_esplora;
+#[cfg(feature = "pacchetti_linux")]
+pub mod pacchetti_linux;
+
+// --- strumenti per i file ---
+#[cfg(feature = "analisi")]
+pub mod analisi;
+#[cfg(feature = "archivi")]
+pub mod archivi;
+#[cfg(feature = "confronto")]
+pub mod confronto;
+#[cfg(feature = "copertina")]
+pub mod copertina;
+#[cfg(feature = "documenti")]
+pub mod documenti;
+#[cfg(feature = "duplicati")]
+pub mod duplicati;
+#[cfg(feature = "duplicati")]
+pub mod ebook;
+#[cfg(feature = "duplicati")]
+pub mod foto;
+#[cfg(feature = "x_immagini")]
+pub mod exif;
+#[cfg(feature = "immagini")]
+pub mod immagini;
+#[cfg(feature = "impronte")]
+pub mod impronte;
+#[cfg(feature = "integrita")]
+pub mod integrita;
+#[cfg(feature = "media")]
+pub mod media;
+#[cfg(feature = "nomi")]
+pub mod nomi;
+#[cfg(feature = "online")]
+pub mod online;
+#[cfg(feature = "osserva")]
+pub mod osserva;
+#[cfg(feature = "pdf_cbz")]
+pub mod pdf_cbz;
+#[cfg(feature = "pulizia")]
+pub mod pulizia;
+#[cfg(feature = "raccolte")]
+pub mod raccolte;
+#[cfg(feature = "rinomina")]
+pub mod rinomina;
+#[cfg(feature = "spazio")]
+pub mod spazio;
+#[cfg(feature = "sposta")]
+pub mod sposta;
+#[cfg(feature = "tag")]
+pub mod tag;
+#[cfg(feature = "tmdb")]
+pub mod tmdb;
+
+// --- riga di comando e lavori pianificati ---
+#[cfg(feature = "cli")]
+pub mod cli;
+#[cfg(feature = "pianifica")]
+pub mod pianifica;

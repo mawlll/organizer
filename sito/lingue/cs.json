@@ -1,0 +1,368 @@
+{
+ "pagina": {
+  "titolo": "Organizer: aplikace a soubory v pořádku",
+  "descr": "Organizer najednou nainstaluje aplikace, které používáte, a uklidí vaše soubory: hromadné přejmenování, duplikáty, třídění, úklid, PDF a komiksy. Jediný soubor, nic k instalaci.",
+  "nav": [
+   "Funkce",
+   "Bezpečnost",
+   "Stažení"
+  ],
+  "tema": "Přepnout na tmavý motiv",
+  "h1": "Vaše aplikace nainstalované najednou a soubory <em>konečně v pořádku</em>",
+  "intro": "Organizer nainstaluje aplikace, které pořád používáte, najednou a v jednom okně shromáždí nástroje na přejmenování, hledání duplikátů, třídění a úklid složek.",
+  "scarica": "Stáhnout Organizer {v}",
+  "nota": "Windows 10 a 11, 64bitové · {p} · jediný soubor, bez instalace",
+  "fin_titolo": "Přejmenovat",
+  "fin_schede": [
+   "Programy",
+   "Přejmenovat",
+   "Duplikáty"
+  ],
+  "col": [
+   "Současný název",
+   "Nový název"
+  ],
+  "fin_piede": "Náhled: 6 souborů, 6 k přejmenování",
+  "fin_bottone": "Přejmenovat zaškrtnuté",
+  "fin_alt": "Náhled přejmenování: šest fotografií s různými názvy se stane Vacanze 2026 001, 002, 003",
+  "f_h2": "Pro každou práci jedna sekce",
+  "f_sotto": "Každá sekce nejdřív ukáže, co udělá. Provede se jen to, co necháte zaškrtnuté.",
+  "prog": [
+   "Aplikace",
+   "Napište jednou seznam aplikací; na každém novém PC je nainstaluje všechny (winget ve Windows, apt nebo pacman v Linuxu, Homebrew na Macu), potichu, a přeskočí ty, které už tam jsou. Seznam zůstane vedle exe a poslouží pro každý další PC. Později hledá aktualizace a aktualizuje ty, které zaškrtnete."
+  ],
+  "schede": [
+   [
+    "Hromadné přejmenování",
+    "Najít a nahradit (i regulárními výrazy), číslování, velikost písmen, diakritika, předpony. Názvy z data pořízení fotografie, ze značek písní, z autora a názvu v souborech epub a PDF."
+   ],
+   [
+    "Duplikáty",
+    "Soubory shodné bajt po bajtu, kopie jako <span class=\"file\">file (1).pdf</span> nebo <span class=\"file\">file_compressed.pdf</span>, shodné složky na dvou discích, tatáž kniha v různých formátech. Kterou kopii ponechat, rozhodujete vy."
+   ],
+   [
+    "Přesun a třídění",
+    "Shromáždí všechna PDF (nebo epub, nebo archivy) rozeseté po podsložkách, roztřídí do složek od A do Z, podle typu souboru nebo podle data pořízení fotografie."
+   ],
+   [
+    "Úklid",
+    "Ponechá jen určité typy souborů, odstraní ty z určitého období, smaže prázdné složky."
+   ],
+   [
+    "Integrita",
+    "Najde poškozená nebo useknutá PDF, EPUB, komiksy, knihy pro Kindle a obrázky dřív, než je budete potřebovat. O tom, co půjde do Koše, rozhodujete vy."
+   ],
+   [
+    "Kontrolní součty",
+    "Uloží kontrolní součet SHA-256 každého souboru a později najde ty, které disk potichu poškodil."
+   ],
+   [
+    "Archivy",
+    "Hromadně rozbalí zip, tar, 7z a rar, každý do vlastní složky, nebo zabalí každou složku do zipu. Archiv se nejdřív zkontroluje; nic nepřistane mimo cílovou složku."
+   ],
+   [
+    "Problematické názvy",
+    "Příliš dlouhé cesty, názvy končící tečkou nebo mezerou, znaky, které Windows nepřijímá, prázdné soubory: najde je a opraví."
+   ],
+   [
+    "Porovnání a místo",
+    "Porovná dvě složky (jen tady, jen tam, rozdílné), zkopíruje, co chybí, nebo upraví druhou, aby se rovnala první. Mapa z dlaždic ukazuje, co zaplňuje disk."
+   ],
+   [
+    "Sledování a plánování",
+    "Nové soubory ve složce roztřídí samo, nebo jen upozorní. Denní kontroly, vždy jen náhled. Všechno lze vrátit z Protokolu."
+   ],
+   [
+    "PDF a komiksy",
+    "Zmenší PDF pomocí Ghostscriptu a výsledek ponechá, jen pokud je opravdu menší. Složky s obrázky změní na komiksy <span class=\"file\">.cbz</span>."
+   ],
+   [
+    "Média",
+    "Filmy, seriály, hudba, audioknihy, knihy, komiksy, manga a fotografie: uspořádání složek pro mediální server, podrobnosti a obálky z otevřených zdrojů, chybějící položky a přeskočená čísla."
+   ],
+   [
+    "Tagy",
+    "Tagy a obálky souborů mp3, m4a, flac, ogg a opus, metadata PDF a EPUB, hromadně: stejné hodnoty, z názvu souboru nebo číslováním. Zpět z Protokolu."
+   ],
+   [
+    "Obrázky",
+    "Změna formátu (JPG, PNG, WebP, čte HEIC), zmenšení rozměrů, odstranění polohy GPS nebo všech skrytých údajů. Odstranění údajů z JPG ho znovu nekomprimuje."
+   ],
+   [
+    "Analýza",
+    "Kolik místa zabírá každý typ souboru ve složce a které soubory jsou největší, s exportem do CSV."
+   ],
+   [
+    "Protokol",
+    "Každé přejmenování, přesun a změna tagů se zaznamená. Jedno kliknutí a soubory jsou zpět, jak byly."
+   ],
+   [
+    "Nastavení a jazyky",
+    "27 jazyků. Pojmenované předvolby pro každou sekci, profily, poslední hodnoty se pamatují. Složku přetáhnete do okna nebo ji otevřete z nabídky pravého tlačítka."
+   ]
+  ],
+  "s_h2": "Vymyšleno, aby se nic neztratilo",
+  "s_sotto": "Práce s tisíci soubory najednou je pohodlná, dokud se něco nepokazí. Proto na každé kartě platí čtyři pravidla.",
+  "regole": [
+   [
+    "Nejdřív náhled",
+    "Uvidíte každý soubor, jeho nový název a kam se přesune, dřív než se čehokoli dotkneme."
+   ],
+   [
+    "Jen do Koše",
+    "Nic se nemaže natrvalo: co odstraníte, čeká v systémovém Koši."
+   ],
+   [
+    "Nikdy nepřepisovat",
+    "Je-li název obsazený, soubor se přejmenuje na <span class=\"file\">name (2).pdf</span>. Žádný soubor nikdy nenahradí jiný."
+   ],
+   [
+    "Všechno jde vrátit",
+    "Přejmenování a přesuny lze vrátit z karty Protokol."
+   ]
+  ],
+  "v_h2": "Skutečné okno",
+  "v_sotto": "Takto vypadá Organizer ve Windows, ve světlém a tmavém motivu. Obrázek ukazuje italské rozhraní.",
+  "v_alt": "Okno Organizeru na kartě Rinomina s osmi fotografiemi v náhledu",
+  "sezioni": "Sekce stránky",
+  "d_h2": "Stažení",
+  "d_sotto": "Jediný soubor: stáhnete ho a otevřete, klidně i z USB flash disku.",
+  "d_inst": "S instalací (nabídka Start, odebrání v aplikacích Windows, bez práv správce):",
+  "d_col": [
+   "Verze",
+   "Datum",
+   "Soubor",
+   "Velikost",
+   "SHA-256"
+  ],
+  "d_attuale": "aktuální",
+  "l_h3": "Linux",
+  "l_sotto": "Stejné okno na Ubuntu, Debianu a Archu. Karta Programy instaluje přes apt nebo pacman.",
+  "l_col": [
+   "Soubor",
+   "Pro",
+   "Velikost",
+   "SHA-256"
+  ],
+  "l_per": {
+   "appimage": "AppImage: téměř každá distribuce, i starší",
+   "deb": "Ubuntu, Debian, Mint",
+   "arch": "Arch, Manjaro, EndeavourOS",
+   "bin": "jediný soubor, novější distribuce"
+  },
+  "l_cmd_t": "Instalace z terminálu, ve složce staženého souboru:",
+  "l_req": "AppImage je jediný soubor, který běží téměř na každé 64bitové distribuci, i starší: stačí mu glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 nebo novější). Balíčky vyžadují glibc 2.35 (Ubuntu 22.04, Debian 12, Arch nebo novější) a přidají Organizer do nabídky aplikací.",
+  "req": "Vyžaduje Windows 10 (verze 1809 nebo novější) nebo Windows 11, 64bitové. Rozhraní je ve 27 jazycích, jazyk se vybírá v Nastavení. Zmenšování PDF používá Ghostscript, který se instaluje zvlášť: <code>winget install ArtifexSoftware.GhostScript</code>.",
+  "avv_t": "Při prvním spuštění může Windows zobrazit „Systém Windows ochránil váš počítač“.",
+  "avv": "Stává se to u nových programů bez digitálního podpisu. Zkontrolujte, že otisk SHA-256 staženého souboru odpovídá tomu výše (v PowerShellu: <code>Get-FileHash .\\{f}</code>), potom zvolte „Další informace“ a „Přesto spustit“.",
+  "u_h2": "Jak ho používat",
+  "u_sotto": "Nastavení čerstvě nainstalovaného počítače:",
+  "passi": [
+   "Otevřete <span class=\"file\">{f}</span> a přejděte na kartu <strong>Programy</strong>.",
+   "Stiskněte <strong>Otevřít seznam</strong> a napište aplikace, které chcete. Id každé najdete příkazem <code>winget search name</code>.",
+   "Stiskněte <strong>Zkouška (neinstaluje)</strong>, abyste viděli, co udělá, potom <strong>Nainstalovat zaškrtnuté</strong>. Windows požádá o práva správce jen jednou."
+  ],
+  "u_dopo": "Úklid souborů: vyberte kartu a složku, stiskněte <strong>Náhled</strong>, odškrtněte vše, čeho se nemá nikdo dotknout, a spusťte.",
+  "n_h2": "Novinky",
+  "piede": "Organizer {v} · open source (GPL-3.0) · vytvořeno s Claude od Anthropic",
+  "os_h2": "Open source",
+  "os_nav": "Open source",
+  "os_p": [
+   "Organizer je svobodný software pod licencí <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: používejte, studujte, upravujte a sdílejte ho za stejných podmínek. Zdrojový kód bude zveřejněn na GitHubu.",
+   "Vznikl s pomocí <strong>Claude</strong>, AI modelu společnosti Anthropic.",
+   "Data karty Média: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Tento produkt využívá API služby TMDB, ale není jí schválen ani certifikován."
+  ],
+  "l_vecchia": "Linux je zatím ve verzi {v}: karta Média dorazí později.",
+  "nota_linux": "64bitový Linux · {p} · AppImage, jediný soubor",
+  "nota_mac": "macOS 12 nebo novější · Apple Silicon a Intel",
+  "anche": "Také pro",
+  "m_sotto": "Stejné okno na Macu. Karta Programy instaluje přes Homebrew.",
+  "m_per": {
+   "arm": "Macy s čipem Apple (M1 a novější)",
+   "intel": "Macy s procesorem Intel"
+  },
+  "m_req": "Vyžaduje macOS 12 Monterey nebo novější. Otevřete soubor .dmg a přetáhněte Organizer do složky Aplikace.",
+  "m_avv_t": "Při prvním spuštění může macOS hlásit, že nemůže ověřit vývojáře.",
+  "m_avv": "Stává se to u aplikací, které Apple nepodepsal. Zkontrolujte, že otisk SHA-256 odpovídá tomu výše (v Terminálu: <code>shasum -a 256 {f}</code>), pak otevřete Nastavení systému, Soukromí a zabezpečení, a zvolte „Přesto otevřít“."
+ },
+ "novita": {
+  "0.11.0": [
+   "Organizer byl celý přepsán v jazyce Rust: stejné funkce, stejné okno, menší soubory (instalátor pro Windows z 27 na 10 MB, AppImage z 50 na 13 MB).",
+   "Nastavení, předvolby, profily a záznam operací z předchozí verze zůstávají platné: není potřeba nic dělat znovu.",
+   "Linux: jeden program pro všechny distribuce s glibc 2.28 nebo novější (Debian 10, Ubuntu 20.04, AlmaLinux 8 a novější), vyzkoušený na jedenácti systémech.",
+   "Příkazový řádek: „organizer --version“ ukáže nainstalovanou verzi."
+  ],
+  "0.10.0": [
+   "27 jazyků: rozhraní se řídí jazykem systému, nebo tím, který vyberete v Nastavení.",
+   "Linux: AppImage, jediný soubor, který běží i na starších distribucích. Windows: kromě jediného souboru je k dispozici instalátor, který nevyžaduje práva správce.",
+   "Zrcadlo: v Porovnání upraví druhou složku, aby se rovnala první. Zkopíruje chybějící, aktualizuje odlišné (stará verze jde do Koše) a jen když to zaškrtnete, odstraní, co v první není.",
+   "Archivy: hromadně rozbalí zip, tar, 7z a rar, každý do složky se svým názvem, nebo zabalí každou složku do zipu. Archiv se nejdřív zkontroluje; žádný soubor nemůže skončit mimo cílovou složku.",
+   "Obrázky: změna formátu (JPG, PNG, WebP, čte HEIC), zmenšení delší strany, odstranění polohy GPS nebo všech skrytých údajů. Odstranění údajů z JPG ho znovu nekomprimuje.",
+   "Problematické názvy: najde příliš dlouhé cesty, názvy končící tečkou nebo mezerou, znaky a názvy, které Windows nepřijímá, prázdné soubory a porušené odkazy, a opraví je.",
+   "Kontrolní součty: uloží kontrolní součet SHA-256 každého souboru ve složce a později najde ty, které disk poškodil.",
+   "Aplikace: hledá aktualizace a aktualizuje jen ty, které zaškrtnete. Fotografie: třídění do složek Rok/Měsíc podle data pořízení.",
+   "Uložená nastavení: pojmenované předvolby pro každou sekci, profily s hodnotami všech sekcí, poslední hodnoty se při ukončení pamatují.",
+   "Pohodlí: přetažení složky do pole, „Otevřít v Organizeru“ v nabídce pravého tlačítka na složce, „Exportovat CSV“ v každém seznamu, upozornění na novou verzi (v Nastavení lze vypnout).",
+   "Nový vzhled: boční nabídka rozdělená na sekce, zaoblená tlačítka, světlý a tmavý motiv. Nabídka se posouvá kolečkem myši a ovládá se z klávesnice (šipky, Enter).",
+   "Bezpečněji: názvů končících tečkou nebo mezerou (vytvořených Linuxem nebo síťovými disky) se nikdy nedotkne, protože by je Windows zaměnily se souborem bez tečky. Aplikace řekne, kolik jich přeskočila.",
+   "Integrita: soubor zamčený jiným programem nebo bez práva ke čtení se už nehlásí jako poškozený.",
+   "Tagy: pole lze vyplnit po načtení složky; soubory mp3 s ID3 v2.3 zůstanou v2.3; aktualizují se i metadata XMP v PDF.",
+   "Opraveno: sledovaná složka, která pořád dokola přejmenovávala tentýž soubor, přesun souborů jen pro čtení mezi disky, obnova správné verze z Koše, % v názvech složek při zmenšování PDF, velikost písmen při porovnání složek na Linuxu, výstup příkazového řádku přesměrovaný do souboru."
+  ],
+  "0.9.0": [
+   "Příkazový řádek: stejné funkce bez okna (duplikáty, integrita, úklid, přesun, analýza, porovnání, místo, sledování, protokol, zpět). Bez --applica ukáže jen náhled; --json pro skripty.",
+   "Karta Integrita: najde poškozené nebo useknuté PDF, EPUB, CBZ/ZIP, MOBI/AZW a obrázky. Standardně rychlá kontrola, na požádání hluboká. Nic není zaškrtnuté: rozhodujete vy.",
+   "Duplikáty, nové režimy: tatáž kniha v různých formátech (ponechá preferovaný, jen je-li neporušený), duplikáty druhé složky, které už jsou v první (první se nikdy nedotkne), podobné fotografie s náhledem vedle sebe (ponechá největší).",
+   "Nové karty: Porovnat složky (jen tady, jen tam, rozdílné, zkopírovat chybějící bez přepisování), Místo (mapa z dlaždic složek a největších souborů), Sledovat (nové soubory ve složce přesune samo, nebo jen upozorní) a Naplánovat (denní kontroly, jen náhled).",
+   "Protokol: soubory poslané do Koše lze vrátit tam, kde byly, všechny nebo jen některé.",
+   "Opraveno: úklid prázdných složek odmítal větve prázdných složek vnořených v jiných prázdných složkách."
+  ],
+  "0.5.3": [
+   "Duplikáty podle názvu: vyberete, zda ponechat originál (výchozí), nebo verzi x_compressed. Dřív vyhrával vždy nejmenší soubor."
+  ],
+  "0.5.2": [
+   "Odkazy na složky (junctions a symlinky) se nikdy nesledují: soubor už nevypadá jako vlastní duplikát a úklid nikdy neopustí vybranou složku.",
+   "Hledání duplikátů: postup v MB i u velkých souborů, Stop funguje i uprostřed souboru. Podle názvu je ponechaný soubor vždy shodná kopie, nikdy jiný.",
+   "Změníte-li možnosti po náhledu, Provést vás požádá o jeho zopakování. Zastavená úloha to řekne.",
+   "Přehlednější okno: viditelné posuvníky, okraje a tlačítka, střídavé pruhy skupin, zarovnané velikosti, Koš červeně."
+  ],
+  "0.5.1": [
+   "Disky bez Koše (síť, USB flash disky, karty): nic se nesmaže a program to oznámí, místo aby riskoval trvalé smazání.",
+   "Přesuny mezi disky: nejdřív dočasná kopie, originál se odstraní, až je kopie úplná. Žádné poloviční soubory.",
+   "Linux aktualizován: online data a obálky, kontrola knihovny a karta Tagy nově na Debianu, Ubuntu a Archu."
+  ],
+  "0.5.0": [
+   "Vložené obálky v mp3, flac, ogg, opus, m4a a m4b: přidat, nahradit, odstranit.",
+   "Metadata PDF a EPUB ve stejné kartě Tagy. Celý originál se zachová a zpět jej obnoví bajt po bajtu.",
+   "Každý soubor se upravuje na kopii a nahradí se, jen když zpětné přečtení odpovídá.",
+   "Opraveno: skladatel u souborů m4a a m4b."
+  ],
+  "0.4.0": [
+   "Karta zvukových tagů: název, interpret, album, rok, skladba, disk, žánr, skladatel a komentář hromadně u mp3, m4a, m4b, flac, ogg, opus, wv, mpc, tta.",
+   "Tři způsoby: stejná pole u všech souborů, pole načtená z názvu souboru, číslování skladeb. Nejdřív náhled, potom zápis.",
+   "Každý soubor se po uložení znovu přečte a každá změna se zapíše do Protokolu: zpět funguje, dokud se tagy znovu nezměnily."
+  ],
+  "0.3.0": [
+   "Karta Média: filmy, seriály, hudba, audioknihy, knihy, komiksy a manga, fotografie. Úklid složek, kontrola chybějících položek, technické informace.",
+   "Podrobnosti a obálky z TMDB (s vaším klíčem), MusicBrainz, Open Library a AniList.",
+   "Organizer je open source pod licencí GPL-3.0, vytvořený s Claude."
+  ],
+  "0.2.1": [
+   "Bezpečnější duplikáty podle názvu: „Dune (1984)“ a „Dune (2021)“ nejsou kopie, kopie s jiným obsahem zůstávají nezaškrtnuté.",
+   "Shodné složky se porovnávají i podle obsahu a každý soubor se těsně před Košem znovu zkontroluje.",
+   "Zpět funguje pro záměny a řetězce přejmenování; co zůstalo, lze zkusit znovu.",
+   "Zmenšené PDF se ponechá, jen je-li čitelné a má stejný počet stránek; žádný soubor se nikdy nepřepíše.",
+   "Instalátor: skutečné návratové kódy a žádné zastavení kvůli hlášením wingetu."
+  ],
+  "0.2.0": [
+   "Světlý a tmavý motiv v okně s paletou webu; při prvním spuštění se řídí motivem Windows.",
+   "Zvýrazněná tlačítka akcí, čitelnější tabulky, tmavé záhlaví okna v tmavém motivu."
+  ],
+  "0.1.0": [
+   "První verze: instalátor aplikací a sedm karet pro soubory v jediném exe."
+  ]
+ },
+ "legale": {
+  "privacy_titolo": "Soukromí a cookies",
+  "note_titolo": "Právní upozornění",
+  "avviso_piede": "Svobodný software poskytovaný „tak, jak je“, bez záruky. Nemá žádnou souvislost se společností Microsoft, distribucemi Linuxu ani uvedenými zdroji dat; ochranné známky patří jejich majitelům.",
+  "aggiornato": "Naposledy aktualizováno",
+  "fa_fede": "Tato stránka je překlad: liší-li se od italského textu, má přednost <a href=\"/privacy.html\">italská verze</a>.",
+  "privacy": [
+   [
+    "Správce údajů",
+    [
+     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Tyto informace jsou poskytovány podle článků 13 a 14 nařízení (EU) 2016/679 (GDPR) a italského legislativního dekretu 196/2003 ve znění dekretu 101/2018."
+    ]
+   ],
+   [
+    "Co web shromažďuje",
+    [
+     "Web tvoří statické stránky: žádné účty, formuláře, zpravodaje, reklama, statistiky návštěvnosti ani profilování. Nenačítá nic z jiných webů.",
+     [
+      "Přístupový protokol serveru: <strong>vypnutý</strong>.",
+      "Chybový protokol serveru: může zaznamenat IP adresu a požadavek, když něco selže nebo se překročí limit požadavků. Rotuje v celkovém rozsahu 15 MB a používá se jen pro bezpečnost a provoz. Právní základ: oprávněný zájem (čl. 6 odst. 1 písm. f)).",
+      "Pokud nám napíšete, zpracujeme vaši adresu a zprávu, abychom odpověděli, a uchováme je nejdéle 12 měsíců po uzavření požadavku (čl. 6 odst. 1 písm. f))."
+     ]
+    ]
+   ],
+   [
+    "Síťový poskytovatel",
+    [
+     "Provoz prochází sítí společnosti Cloudflare, Inc., která zpracovává IP adresu a technické údaje požadavku jako zpracovatel, aby stránky doručila a chránila, a může nastavit cookies nezbytně nutné pro bezpečnost. Údaje mohou být zpracovávány ve Spojených státech na základě rámce EU–USA pro ochranu osobních údajů (Data Privacy Framework) a standardních smluvních doložek. Informace: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+    ]
+   ],
+   [
+    "Cookies a úložiště prohlížeče",
+    [
+     "Web nenastavuje žádné vlastní cookies. Když přepnete motiv, prohlížeč si volbu zapamatuje v místním úložišti (<code>organizer-tema</code>, hodnota „chiaro“ nebo „scuro“): zůstává ve vašem zařízení, nikomu se neodesílá a lze ji smazat v nastavení prohlížeče.",
+     "Jde o technický nástroj, o který jste požádali, takže souhlas není nutný (čl. 122 dekretu 196/2003 a pokyny italského úřadu k cookies z 10. června 2021); proto tu není žádná lišta."
+    ]
+   ],
+   [
+    "Program Organizer",
+    [
+     "Program pracuje na vašem počítači: žádný účet, žádná telemetrie, správci se nic neodesílá. Protokoly pro vrácení změn a nastavení (včetně vašeho klíče TMDB) zůstávají ve vaší uživatelské složce. K internetu se připojuje jen v těchto případech:",
+     [
+      "oznámení nové verze: nejvýše jednou denně program načte z tohoto webu malý soubor (<code>versione.json</code>), aby zjistil, zda vyšla novější verze. Neodesílá žádné údaje ani identifikátory: web dostane jen IP adresu a číslo verze programu, jako při jakékoli návštěvě, za podmínek uvedených výše. Lze vypnout v Nastavení programu; nic nestahuje ani neinstaluje;",
+      "sekce Aplikace: winget (Microsoft) nebo apt/pacman stahují aplikace, které jste vybrali, a hledají aktualizace, když o to požádáte;",
+      "sekce Média, podrobnosti a obálky, když o ně požádáte: hledaný název a autor se spolu s vaší IP adresou dostanou k TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) nebo AniList, každý podle vlastních zásad ochrany soukromí; některé sídlí mimo Evropskou unii."
+     ]
+    ]
+   ],
+   [
+    "Vaše práva",
+    [
+     "Můžete požádat o přístup, opravu, výmaz, omezení zpracování, přenositelnost a vznést námitku proti zpracování (články 15–22 GDPR) napsáním na kontakt výše. Můžete podat stížnost u <a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">italského úřadu pro ochranu osobních údajů</a> nebo u úřadu ve své zemi. Neprobíhá žádné automatizované rozhodování ani profilování.",
+     "Technické údaje jsou nutné k doručení stránek. Web není určen dětem do 14 let a vědomě o nich neshromažďuje údaje."
+    ]
+   ]
+  ],
+  "note": [
+   [
+    "Kdo web provozuje",
+    [
+     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Osobní, bezplatný, nekomerční projekt: žádný prodej, předplatné, reklama ani dary."
+    ]
+   ],
+   [
+    "Licence softwaru",
+    [
+     "Organizer je svobodný software: GNU General Public License, verze 3 nebo novější (<a href=\"/download/LICENSE.txt\">plné znění</a>). Přibalené knihovny mají své vlastní licence: mutagen (GPL-2.0-or-later), pypdf a send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Zdrojový kód bude zveřejněn na GitHubu; do té doby si ho lze vyžádat na kontaktu výše.",
+     "Program vznikl s pomocí Claude, AI modelu společnosti Anthropic, pod vedením majitele."
+    ]
+   ],
+   [
+    "Bez záruky a odpovědnost",
+    [
+     "Software je poskytován „tak, jak je“, bez výslovných či předpokládaných záruk, včetně vhodnosti pro určitý účel (oddíly 15 a 16 GPL-3.0). Přejmenovává, přesouvá, přepisuje archivy a instaluje programy: <strong>důležité soubory si nejdřív zálohujte</strong> a zkontrolujte náhled.",
+     "V rozsahu povoleném zákonem majitel neodpovídá za ztrátu údajů ani za škody vzniklé používáním. Úmysl, hrubá nedbalost (čl. 1229 italského občanského zákoníku) a závazná práva spotřebitelů zůstávají nedotčeny."
+    ]
+   ],
+   [
+    "Obsah, autorská práva a ochranné známky",
+    [
+     "Program používejte jen na souborech, které smíte vlastnit a spravovat. Organizer nestahuje filmy, hudbu, knihy ani komiksy a neobchází žádnou ochranu. Obálky, obsahy a stažená data patří svým majitelům a podléhají podmínkám jednotlivých zdrojů.",
+     "Tento produkt využívá API služby TMDB, ale není jí schválen ani certifikován.",
+     "Windows a Microsoft Store jsou ochranné známky společnosti Microsoft; ostatní názvy a značky patří jejich majitelům. Nenaznačuje se žádná spřízněnost ani schválení."
+    ]
+   ],
+   [
+    "Stahování a bezpečnost",
+    [
+     "Spustitelné soubory nejsou digitálně podepsané: porovnejte otisk SHA-256 zveřejněný u každého souboru. Zranitelnost nahlaste na kontakt výše s uvedením verze, postupu a dopadu a nezveřejňujte podrobnosti před opravou.",
+     "Jako nekomerční svobodný software není produktem uvedeným na trh ve smyslu nařízení (EU) 2024/2847 (akt o kybernetické odolnosti)."
+    ]
+   ],
+   [
+    "Přístupnost, odkazy, rozhodné právo",
+    [
+     "Web funguje s klávesnicí, splňuje kontrast AA a zastaví animace, když systém žádá omezený pohyb; o problémech nám dejte vědět.",
+     "Neneseme odpovědnost za externí weby, na které odkazujeme. Platí italské právo; spotřebitelé si ponechávají soudy místa svého bydliště."
+    ]
+   ]
+  ]
+ }
+}

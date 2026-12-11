@@ -1,0 +1,368 @@
+{
+ "pagina": {
+  "titolo": "Organizer: aplicações e ficheiros em ordem",
+  "descr": "O Organizer instala de uma só vez as aplicações que usa e arruma os seus ficheiros: mudança de nome em lote, duplicados, ordenação, limpeza, PDF e banda desenhada. Um único ficheiro, nada para instalar.",
+  "nav": [
+   "Funcionalidades",
+   "Segurança",
+   "Transferência"
+  ],
+  "tema": "Mudar para o tema escuro",
+  "h1": "As suas aplicações instaladas de uma só vez, e os seus ficheiros <em>finalmente em ordem</em>",
+  "intro": "O Organizer instala de uma vez as aplicações que usa sempre e reúne numa só janela as ferramentas para mudar nomes, encontrar duplicados, ordenar e limpar as suas pastas.",
+  "scarica": "Transferir o Organizer {v}",
+  "nota": "Windows 10 e 11, 64 bits · {p} · um único ficheiro, sem instalação",
+  "fin_titolo": "Mudar o nome",
+  "fin_schede": [
+   "Programas",
+   "Mudar o nome",
+   "Duplicados"
+  ],
+  "col": [
+   "Nome atual",
+   "Nome novo"
+  ],
+  "fin_piede": "Pré-visualização: 6 ficheiros, 6 a renomear",
+  "fin_bottone": "Mudar o nome dos assinalados",
+  "fin_alt": "Pré-visualização da mudança de nome: seis fotografias com nomes diferentes passam a Vacanze 2026 001, 002, 003",
+  "f_h2": "Uma secção para cada tarefa",
+  "f_sotto": "Cada secção mostra primeiro o que vai fazer. Só é feito o que deixar assinalado.",
+  "prog": [
+   "Aplicações",
+   "Escreva uma vez a sua lista de aplicações; em cada PC novo, ela instala-as todas (winget no Windows, apt ou pacman no Linux, Homebrew num Mac), em silêncio, saltando as que já lá estão. A lista fica ao lado do exe e serve para todos os PC seguintes. Depois procura atualizações e atualiza as que assinalar."
+  ],
+  "schede": [
+   [
+    "Mudança de nome em massa",
+    "Localizar e substituir (também com expressões regulares), numeração, maiúsculas e minúsculas, acentos, prefixos. Nomes tirados da data em que uma fotografia foi tirada, das etiquetas de uma música, do autor e do título de epubs e PDF."
+   ],
+   [
+    "Duplicados",
+    "Ficheiros idênticos byte a byte, cópias como <span class=\"file\">file (1).pdf</span> ou <span class=\"file\">file_compressed.pdf</span>, pastas idênticas em duas unidades, o mesmo livro em formatos diferentes. Você escolhe que cópia manter."
+   ],
+   [
+    "Mover e ordenar",
+    "Reúna todos os PDF (ou epub, ou arquivos) espalhados por subpastas, ordene-os em pastas de A a Z, por tipo de ficheiro ou pela data em que uma fotografia foi tirada."
+   ],
+   [
+    "Limpeza",
+    "Manter só certos tipos de ficheiro, remover os de um determinado período, apagar as pastas que ficaram vazias."
+   ],
+   [
+    "Integridade",
+    "Encontra PDF, EPUB, banda desenhada, livros Kindle e imagens danificados ou truncados antes de precisar deles. Você decide o que vai para a Reciclagem."
+   ],
+   [
+    "Somas de verificação",
+    "Guarda a soma de verificação SHA-256 de cada ficheiro e depois encontra os que o disco danificou em silêncio."
+   ],
+   [
+    "Arquivos",
+    "Extrai em massa zip, tar, 7z e rar, cada um na sua própria pasta, ou empacota cada pasta num zip. O arquivo é verificado primeiro; nada fica fora da pasta de destino."
+   ],
+   [
+    "Nomes problemáticos",
+    "Caminhos demasiado longos, nomes que acabam em ponto ou espaço, carateres que o Windows não aceita, ficheiros vazios: encontra-os e corrige-os."
+   ],
+   [
+    "Comparar e espaço",
+    "Compare duas pastas (só aqui, só ali, diferentes), copie o que falta ou deixe a segunda igual à primeira. Mapa de mosaicos do que enche o disco."
+   ],
+   [
+    "Observar e agendar",
+    "Ordena sozinho os ficheiros novos de uma pasta, ou apenas avisa. Verificações diárias, sempre só com pré-visualização. Tudo se pode anular a partir do Histórico."
+   ],
+   [
+    "PDF e banda desenhada",
+    "Comprime PDF com o Ghostscript e só mantém o resultado se for mesmo mais pequeno. Transforma pastas de imagens em banda desenhada <span class=\"file\">.cbz</span>."
+   ],
+   [
+    "Multimédia",
+    "Filmes, séries, música, audiolivros, livros, banda desenhada, manga e fotografias: estrutura de pastas para servidores multimédia, detalhes e capas de fontes abertas, elementos em falta e números saltados."
+   ],
+   [
+    "Etiquetas",
+    "Etiquetas e capas de mp3, m4a, flac, ogg e opus, metadados de PDF e EPUB, em massa: os mesmos valores, a partir do nome do ficheiro ou por numeração. Anular a partir do Histórico."
+   ],
+   [
+    "Imagens",
+    "Mude o formato (JPG, PNG, WebP, lê HEIC), reduza o tamanho, remova a localização GPS ou todos os dados ocultos. Remover dados de um JPG não o volta a comprimir."
+   ],
+   [
+    "Análise",
+    "Quanto espaço ocupa cada tipo de ficheiro numa pasta e quais são os maiores ficheiros, exportável para CSV."
+   ],
+   [
+    "Histórico",
+    "Cada mudança de nome, movimento e alteração de etiquetas fica registada. Um clique e os ficheiros voltam a estar como estavam."
+   ],
+   [
+    "Definições e idiomas",
+    "27 idiomas. Predefinições com nome para cada secção, perfis, últimos valores memorizados. Arraste uma pasta para a janela ou abra-a a partir do menu de contexto."
+   ]
+  ],
+  "s_h2": "Feito para não perder nada",
+  "s_sotto": "Trabalhar com milhares de ficheiros de uma vez é cómodo até algo correr mal. Por isso aplicam-se quatro regras em cada separador.",
+  "regole": [
+   [
+    "Primeiro a pré-visualização",
+    "Veja cada ficheiro, o seu nome novo e para onde vai, antes de tocar em qualquer coisa."
+   ],
+   [
+    "Só a Reciclagem",
+    "Nada é apagado de forma definitiva: o que remover fica à espera na Reciclagem do sistema (Lixo num Mac)."
+   ],
+   [
+    "Nunca substituir",
+    "Se um nome estiver ocupado, o ficheiro passa a <span class=\"file\">name (2).pdf</span>. Nenhum ficheiro substitui outro."
+   ],
+   [
+    "Tudo se pode anular",
+    "As mudanças de nome e os movimentos podem ser revertidos no separador Histórico."
+   ]
+  ],
+  "v_h2": "A janela real",
+  "v_sotto": "Este é o Organizer no Windows, em tema claro e escuro. A imagem mostra a interface em italiano.",
+  "v_alt": "A janela do Organizer no separador Mudar o nome com oito fotografias na pré-visualização",
+  "sezioni": "Secções da página",
+  "d_h2": "Transferência",
+  "d_sotto": "Um único ficheiro: transfira-o e abra-o, até a partir de uma pen USB.",
+  "d_inst": "Com instalação (menu Iniciar, remove-se nas aplicações do Windows, sem permissões de administrador):",
+  "d_col": [
+   "Versão",
+   "Data",
+   "Ficheiro",
+   "Tamanho",
+   "SHA-256"
+  ],
+  "d_attuale": "atual",
+  "l_h3": "Linux",
+  "l_sotto": "A mesma janela no Ubuntu, Debian e Arch. O separador Programas instala com apt ou pacman.",
+  "l_col": [
+   "Ficheiro",
+   "Para",
+   "Tamanho",
+   "SHA-256"
+  ],
+  "l_per": {
+   "appimage": "AppImage: quase todas as distribuições, mesmo antigas",
+   "deb": "Ubuntu, Debian, Mint",
+   "arch": "Arch, Manjaro, EndeavourOS",
+   "bin": "ficheiro único, distribuições recentes"
+  },
+  "l_cmd_t": "Instalação a partir do terminal, na pasta do ficheiro transferido:",
+  "l_req": "A AppImage é um único ficheiro que funciona em quase todas as distribuições de 64 bits, mesmo nas antigas: basta-lhe a glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 ou posteriores). Os pacotes requerem a glibc 2.35 (Ubuntu 22.04, Debian 12, Arch ou posteriores) e adicionam o Organizer ao menu de aplicações.",
+  "req": "Requer Windows 10 (versão 1809 ou posterior) ou Windows 11, de 64 bits. A interface está disponível em 27 idiomas, à escolha nas Definições. A compressão de PDF usa o Ghostscript, instalado à parte: <code>winget install ArtifexSoftware.GhostScript</code>.",
+  "avv_t": "No primeiro arranque, o Windows pode dizer «O Windows protegeu o seu computador».",
+  "avv": "Isto acontece com programas novos que não têm assinatura digital. Verifique que a impressão digital SHA-256 do ficheiro transferido coincide com a indicada acima (no PowerShell: <code>Get-FileHash .\\{f}</code>) e escolha «Mais informações» e «Executar mesmo assim».",
+  "u_h2": "Como se usa",
+  "u_sotto": "Para configurar um PC acabado de instalar:",
+  "passi": [
+   "Abra <span class=\"file\">{f}</span> e vá ao separador <strong>Programas</strong>.",
+   "Carregue em <strong>Abrir lista</strong> e escreva as aplicações que quer. O id de cada uma encontra-se com <code>winget search nome</code>.",
+   "Carregue em <strong>Teste</strong> para ver o que vai fazer e depois em <strong>Instalar os assinalados</strong>. O Windows pede direitos de administrador uma vez."
+  ],
+  "u_dopo": "Para arrumar ficheiros: escolha o separador e a pasta, carregue em <strong>Pré-visualização</strong>, desassinale o que não quer tocar e execute.",
+  "n_h2": "Novidades",
+  "piede": "Organizer {v} · código aberto (GPL-3.0) · feito com o Claude da Anthropic",
+  "os_h2": "Código aberto",
+  "os_nav": "Código aberto",
+  "os_p": [
+   "O Organizer é software livre sob a licença <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: use-o, estude-o, altere-o e partilhe-o nos mesmos termos. O código-fonte será publicado no GitHub.",
+   "Foi escrito com o <strong>Claude</strong>, o modelo de IA da Anthropic.",
+   "Dados do separador Multimédia: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Este produto usa a API do TMDB, mas não é apoiado nem certificado pelo TMDB."
+  ],
+  "l_vecchia": "O Linux está atualmente na versão {v}: o separador Multimédia seguirá.",
+  "nota_linux": "Linux de 64 bits · {p} · AppImage, um único ficheiro",
+  "nota_mac": "macOS 12 ou posterior · Apple Silicon e Intel",
+  "anche": "Também para",
+  "m_sotto": "A mesma janela num Mac. O separador Programas instala com o Homebrew.",
+  "m_per": {
+   "arm": "Mac com chip da Apple (M1 e posteriores)",
+   "intel": "Mac com processador Intel"
+  },
+  "m_req": "Requer o macOS 12 Monterey ou posterior. Abra o ficheiro .dmg e arraste o Organizer para a pasta Aplicações.",
+  "m_avv_t": "Na primeira abertura, o macOS pode dizer que não consegue verificar o programador.",
+  "m_avv": "Isto acontece com aplicações não assinadas pela Apple. Verifique que a impressão digital SHA-256 coincide com a indicada acima (no Terminal: <code>shasum -a 256 {f}</code>), depois abra Definições do Sistema, Privacidade e segurança, e escolha «Abrir na mesma»."
+ },
+ "novita": {
+  "0.11.0": [
+   "O Organizer foi totalmente reescrito em Rust: as mesmas funções, a mesma janela, ficheiros mais leves (instalador para Windows de 27 para 10 MB, AppImage de 50 para 13 MB).",
+   "As definições, as predefinições, os perfis e o registo de operações da versão anterior continuam válidos: não há nada a refazer.",
+   "Linux: um só programa para todas as distribuições com glibc 2.28 ou mais recente (Debian 10, Ubuntu 20.04, AlmaLinux 8 e posteriores), testado em onze sistemas.",
+   "Linha de comandos: «organizer --version» mostra a versão instalada."
+  ],
+  "0.10.0": [
+   "27 idiomas: a interface segue o idioma do sistema, ou o escolhido nas Definições.",
+   "Linux: AppImage, um único ficheiro que funciona também em distribuições mais antigas. Windows: além do ficheiro único há um instalador, que não precisa de permissões de administrador.",
+   "Espelho: em Comparar, deixa a segunda pasta igual à primeira. Copia o que falta, atualiza o que difere (a versão antiga vai para a Reciclagem) e, só se o assinalar, remove o que a primeira pasta não tem.",
+   "Arquivos: extrai em massa zip, tar, 7z e rar, cada um numa pasta com o seu nome, ou empacota cada pasta num zip. O arquivo é verificado primeiro; nenhum ficheiro pode ficar fora da pasta de destino.",
+   "Imagens: mudança de formato (JPG, PNG, WebP, lê HEIC), redução do lado maior, remoção da localização GPS ou de todos os dados ocultos. Remover dados de um JPG não o volta a comprimir.",
+   "Nomes problemáticos: encontra caminhos demasiado longos, nomes que acabam em ponto ou espaço, carateres e nomes que o Windows não aceita, ficheiros vazios e ligações quebradas, e corrige-os.",
+   "Somas de verificação: guarda a soma SHA-256 de cada ficheiro de uma pasta e depois encontra os que o disco danificou.",
+   "Aplicações: procura atualizações e atualiza só as que assinalar. Fotografias: ordenação em pastas Ano/Mês pela data em que foram tiradas.",
+   "Definições guardadas: predefinições com nome para cada secção, perfis com os valores de todas as secções, últimos valores memorizados ao sair.",
+   "Comodidades: arrastar uma pasta para um campo, «Abrir com o Organizer» no menu de contexto das pastas, «Exportar CSV» em todas as listas, um aviso quando sai uma versão nova (pode ser desativado nas Definições).",
+   "Aspeto novo: menu lateral dividido em secções, botões arredondados, tema claro e escuro. O menu desloca-se com a roda do rato e funciona com o teclado (setas, Enter).",
+   "Mais seguro: os nomes que acabam em ponto ou espaço (criados pelo Linux ou por partilhas de rede) nunca são tocados, porque o Windows os confundiria com o ficheiro sem o ponto. A aplicação diz quantos saltou.",
+   "Integridade: um ficheiro bloqueado por outro programa ou sem permissão de leitura deixa de ser marcado como danificado.",
+   "Etiquetas: os campos podem ser preenchidos depois de ler a pasta; os mp3 em ID3 v2.3 continuam em v2.3; os metadados XMP dos PDF também são atualizados.",
+   "Corrigido: pasta observada a renomear o mesmo ficheiro vezes sem conta, movimento de ficheiros só de leitura entre unidades, restauro da versão certa a partir da Reciclagem, % em nomes de pastas ao comprimir PDF, maiúsculas e minúsculas na comparação de pastas no Linux, saída da linha de comandos redirecionada para um ficheiro."
+  ],
+  "0.9.0": [
+   "Linha de comandos: as mesmas funções sem a janela (duplicados, integridade, limpeza, mover, análise, comparar, espaço, observar, histórico, anular). Sem --applica só mostra a pré-visualização; --json para scripts.",
+   "Separador Integridade: encontra PDF, EPUB, CBZ/ZIP, MOBI/AZW e imagens danificados ou truncados. Verificação rápida por predefinição, verificação a fundo a pedido. Nada vem assinalado: você decide.",
+   "Duplicados, modos novos: o mesmo livro em formatos diferentes (mantém o preferido, só se estiver intacto), duplicados da segunda pasta já existentes na primeira (a primeira nunca é tocada), fotografias semelhantes com pré-visualização lado a lado (mantém a maior).",
+   "Separadores novos: Comparar pastas (só aqui, só ali, diferentes, copiar o que falta sem substituir), Espaço (mapa de mosaicos de pastas e dos maiores ficheiros), Observar (move sozinho os ficheiros novos de uma pasta, ou apenas avisa) e Agendar (verificações diárias, só pré-visualização).",
+   "Histórico: os ficheiros enviados para a Reciclagem podem ser repostos onde estavam, todos ou só alguns.",
+   "Corrigido: a limpeza de pastas vazias recusava ramos de pastas vazias aninhadas dentro de outras pastas vazias."
+  ],
+  "0.5.3": [
+   "Duplicados por nome: escolha se mantém o original (predefinição) ou a versão x_compressed. Antes, ganhava sempre o ficheiro mais pequeno."
+  ],
+  "0.5.2": [
+   "As ligações de pastas (junções e ligações simbólicas) nunca são seguidas: um ficheiro deixa de parecer duplicado de si próprio e a limpeza nunca sai da pasta escolhida.",
+   "Pesquisa de duplicados: progresso em MB também nos ficheiros grandes, Parar funciona mesmo a meio de um ficheiro. Por nome, o ficheiro mantido é sempre uma cópia idêntica, nunca um diferente.",
+   "Se alterar opções depois da pré-visualização, Executar pede para a refazer. Uma tarefa parada di-lo.",
+   "Janela mais fácil de ler: barras de deslocação, limites e botões visíveis, faixas alternadas por grupo, tamanhos alinhados, Reciclagem a vermelho."
+  ],
+  "0.5.1": [
+   "Unidades sem Reciclagem (rede, pens USB, cartões): nada é apagado e é avisado, em vez de arriscar um apagamento definitivo.",
+   "Movimentos entre unidades: primeiro cópia temporária, o original só é removido quando a cópia está completa. Sem ficheiros a meio.",
+   "Linux atualizado: dados e capas em linha, verificação da biblioteca e separador Etiquetas agora no Debian, Ubuntu e Arch."
+  ],
+  "0.5.0": [
+   "Capas incorporadas em mp3, flac, ogg, opus, m4a e m4b: adicionar, substituir, remover.",
+   "Metadados de PDF e EPUB no mesmo separador Etiquetas. O original é mantido por inteiro e anular restaura-o byte a byte.",
+   "Cada ficheiro é editado numa cópia e só substituído se a leitura de confirmação coincidir.",
+   "Corrigido: compositor em ficheiros m4a e m4b."
+  ],
+  "0.4.0": [
+   "Separador de etiquetas de áudio: título, artista, álbum, ano, faixa, disco, género, compositor e comentário em massa em mp3, m4a, m4b, flac, ogg, opus, wv, mpc, tta.",
+   "Três modos: os mesmos campos em cada ficheiro, campos lidos do nome do ficheiro, numeração de faixas. Primeiro a pré-visualização, depois a escrita.",
+   "Cada ficheiro é relido depois de guardado e cada alteração entra no Histórico: anular funciona enquanto as etiquetas não tiverem sido alteradas entretanto."
+  ],
+  "0.3.0": [
+   "Separador Multimédia: filmes, séries, música, audiolivros, livros, banda desenhada e manga, fotografias. Arrumação de pastas, verificação de elementos em falta, informação técnica.",
+   "Detalhes e capas do TMDB (com a sua própria chave), MusicBrainz, Open Library e AniList.",
+   "O Organizer é de código aberto sob a licença GPL-3.0, escrito com o Claude."
+  ],
+  "0.2.1": [
+   "Duplicados por nome mais seguros: «Dune (1984)» e «Dune (2021)» não são cópias, as cópias com conteúdo diferente ficam por assinalar.",
+   "Pastas idênticas comparadas também pelo conteúdo, e cada ficheiro reverificado mesmo antes da Reciclagem.",
+   "Anular funciona em trocas e cadeias de mudanças de nome; o que ficar para trás pode ser tentado de novo.",
+   "O PDF comprimido só é mantido se for legível e tiver o mesmo número de páginas; nenhum ficheiro é alguma vez substituído.",
+   "Instalador: códigos de saída reais e sem paragem nas mensagens do winget."
+  ],
+  "0.2.0": [
+   "Tema claro e escuro na janela, com a paleta do site; segue o tema do Windows no primeiro arranque.",
+   "Botões de ação realçados, tabelas mais legíveis, barra de título escura no tema escuro."
+  ],
+  "0.1.0": [
+   "Primeira versão: o instalador de aplicações e os sete separadores de ficheiros num único exe."
+  ]
+ },
+ "legale": {
+  "privacy_titolo": "Privacidade e cookies",
+  "note_titolo": "Aviso legal",
+  "avviso_piede": "Software livre fornecido «no estado em que se encontra», sem garantia. Sem ligação à Microsoft, às distribuições Linux nem às fontes de dados mencionadas; as marcas pertencem aos respetivos proprietários.",
+  "aggiornato": "Última atualização",
+  "fa_fede": "Esta página é uma tradução: se diferir do texto italiano, prevalece a <a href=\"/privacy.html\">versão italiana</a>.",
+  "privacy": [
+   [
+    "Responsável pelo tratamento",
+    [
+     "[[TITOLARE]]. Contacto: [[CONTATTO]].",
+     "Esta informação é prestada nos termos dos artigos 13.º e 14.º do Regulamento (UE) 2016/679 (RGPD) e do Decreto Legislativo italiano 196/2003, alterado pelo Decreto 101/2018."
+    ]
+   ],
+   [
+    "O que o site recolhe",
+    [
+     "O site é feito de páginas estáticas: sem contas, formulários, boletins informativos, publicidade, estatísticas de visitas nem definição de perfis. Não carrega nada de outros sites.",
+     [
+      "Registo de acessos do servidor: <strong>desativado</strong>.",
+      "Registo de erros do servidor: pode registar o endereço IP e o pedido quando algo falha ou um limite de pedidos é excedido. Rota dentro de 15 MB no total e é usado só para segurança e funcionamento. Base jurídica: interesse legítimo (art. 6.º, n.º 1, alínea f).",
+      "Se nos escrever, tratamos o seu endereço e a sua mensagem para responder, e conservamo-los no máximo 12 meses após o encerramento do pedido (art. 6.º, n.º 1, alínea f)."
+     ]
+    ]
+   ],
+   [
+    "Fornecedor de rede",
+    [
+     "O tráfego passa pela rede da Cloudflare, Inc., que trata o endereço IP e os dados técnicos do pedido como subcontratante para entregar e proteger as páginas, e pode colocar cookies estritamente necessários para a segurança. Os dados podem ser tratados nos Estados Unidos ao abrigo do Quadro de Proteção de Dados UE-EUA e de cláusulas contratuais-tipo. Informação: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+    ]
+   ],
+   [
+    "Cookies e armazenamento do navegador",
+    [
+     "O site não coloca cookies próprios. Se mudar de tema, o seu navegador memoriza a escolha no armazenamento local (<code>organizer-tema</code>, valor «chiaro» ou «scuro»): fica no seu dispositivo, não é enviada a ninguém e pode ser apagada nas definições do navegador.",
+     "É uma ferramenta técnica que pediu, por isso não é necessário consentimento (art. 122.º do Decreto 196/2003 e orientações da autoridade italiana sobre cookies de 10 de junho de 2021); por isso não há faixa."
+    ]
+   ],
+   [
+    "O programa Organizer",
+    [
+     "O programa funciona no seu computador: sem conta, sem telemetria, nada é enviado ao responsável. Os registos para anular e as definições (incluindo a sua chave do TMDB) ficam na sua pasta de utilizador. Só se liga à internet nestes casos:",
+     [
+      "aviso de versão nova: no máximo uma vez por dia o programa lê um pequeno ficheiro deste site (<code>versione.json</code>) para saber se saiu uma versão mais recente. Não envia dados nem identificadores: o site recebe apenas o endereço IP e o número de versão do programa, como em qualquer visita, nos termos escritos acima. Pode ser desativado nas Definições do programa; não transfere nem instala nada;",
+      "secção Programas: o winget (Microsoft) ou apt/pacman transferem as aplicações que escolheu e procuram atualizações, quando o pede;",
+      "secção Multimédia, detalhes e capas, quando o pede: o título e o autor pesquisados, com o seu endereço IP, chegam ao TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) ou AniList, cada um segundo o seu próprio aviso de privacidade; alguns ficam fora da União Europeia."
+     ]
+    ]
+   ],
+   [
+    "Os seus direitos",
+    [
+     "Pode pedir o acesso, a retificação, o apagamento, a limitação, a portabilidade e opor-se ao tratamento (artigos 15.º a 22.º do RGPD) escrevendo para o contacto acima. Pode apresentar reclamação à <a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">autoridade italiana de proteção de dados</a> ou à autoridade do seu país. Não há decisões automatizadas nem definição de perfis.",
+     "Os dados técnicos são necessários para receber as páginas. O site não se destina a crianças com menos de 14 anos e não recolhe conscientemente os seus dados."
+    ]
+   ]
+  ],
+  "note": [
+   [
+    "Quem gere o site",
+    [
+     "[[TITOLARE]]. Contacto: [[CONTATTO]].",
+     "Um projeto pessoal, gratuito e sem fins comerciais: sem vendas, subscrições, publicidade nem donativos."
+    ]
+   ],
+   [
+    "Licença do software",
+    [
+     "O Organizer é software livre: Licença Pública Geral GNU, versão 3 ou posterior (<a href=\"/download/LICENSE.txt\">texto completo</a>). As bibliotecas incluídas mantêm as suas próprias licenças: mutagen (GPL-2.0-or-later), pypdf e send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). O código-fonte será publicado no GitHub; até lá pode ser pedido ao contacto acima.",
+     "O programa foi escrito com o Claude, o modelo de IA da Anthropic, sob a direção do titular."
+    ]
+   ],
+   [
+    "Sem garantia e responsabilidade",
+    [
+     "O software é fornecido «no estado em que se encontra», sem garantias expressas ou implícitas, incluindo a adequação a um fim específico (secções 15 e 16 da GPL-3.0). Muda nomes, move, reescreve arquivos e instala programas: <strong>faça antes uma cópia de segurança dos ficheiros importantes</strong> e verifique a pré-visualização.",
+     "Na medida permitida por lei, o titular não responde por perda de dados nem por danos decorrentes da utilização. O dolo, a negligência grave (art. 1229.º do Código Civil italiano) e os direitos imperativos dos consumidores não são afetados."
+    ]
+   ],
+   [
+    "Conteúdos, direitos de autor e marcas",
+    [
+     "Use o programa apenas em ficheiros que tenha o direito de possuir e gerir. O Organizer não transfere filmes, música, livros nem banda desenhada e não contorna nenhuma proteção. As capas, sinopses e dados transferidos pertencem aos respetivos proprietários e estão sujeitos aos termos de cada fonte.",
+     "Este produto usa a API do TMDB, mas não é apoiado nem certificado pelo TMDB.",
+     "Windows e Microsoft Store são marcas da Microsoft; os outros nomes e marcas pertencem aos respetivos proprietários. Não se sugere qualquer ligação nem aprovação."
+    ]
+   ],
+   [
+    "Transferências e segurança",
+    [
+     "Os executáveis não estão assinados digitalmente: compare a impressão digital SHA-256 publicada junto a cada ficheiro. Para comunicar uma vulnerabilidade, escreva para o contacto acima com a versão, os passos e o impacto, e não publique pormenores antes de haver uma correção.",
+     "Sendo software livre sem fins comerciais, não é um produto colocado no mercado na aceção do Regulamento (UE) 2024/2847 (Regulamento de Ciber-Resiliência)."
+    ]
+   ],
+   [
+    "Acessibilidade, ligações, lei aplicável",
+    [
+     "O site funciona com o teclado, cumpre o contraste AA e pára as animações quando o sistema pede movimento reduzido; diga-nos se encontrar problemas.",
+     "Não somos responsáveis pelos sites externos para os quais remetemos. Aplica-se a lei italiana; os consumidores mantêm os tribunais do seu local de residência."
+    ]
+   ]
+  ]
+ }
+}

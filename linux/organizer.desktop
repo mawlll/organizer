@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Organizer
+GenericName=File tools
+GenericName[it]=Strumenti per i file
+Comment=Bulk rename, duplicates, sort, cleanup, PDF and comics, app installer
+Comment[it]=Rinomina in blocco, duplicati, smista, pulizia, PDF e fumetti, installa programmi
+Exec=organizer
+Icon=organizer
+Terminal=false
+Categories=Utility;FileTools;
+Keywords=rename;duplicates;pdf;cbz;
+StartupWMClass=Organizer

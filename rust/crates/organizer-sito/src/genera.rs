@@ -1,0 +1,1161 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+//! Genera pubblico/index.html (italiano) e pubblico/<codice>/index.html (le altre lingue) da un solo
+//! modello (sito/genera.py e sito/legale.py).
+//! Italiano e inglese sono scritti in `testi.json` (dentro il programma); le altre lingue stanno in
+//! lingue/<codice>.json (traduzioni dell'inglese, vedi `lingue_sito`) e si usano solo se passano il
+//! controllo. Scrive anche pubblico/versione.json, che il programma legge per l'avviso di versione nuova.
+//! Versione nuova: aggiungere una voce in cima a «versioni» di `testi.json` (peso e SHA-256 letti dal
+//! .sha256 in pubblico/download), poi: organizer-sito && docker compose up -d --build
+//!
+//! I testi legali (informativa privacy e cookie, note legali) non sono un parere legale: se il sito
+//! diventa commerciale vanno rifatti. Compilare «titolare» e «contatto» prima di mettere il sito in rete.
+
+use std::collections::HashMap;
+use std::fs;
+use std::io::Write as _;
+use std::path::{Path, PathBuf};
+
+use serde::Deserialize;
+use serde_json::{Map, Value, json};
+
+use crate::lingue_sito::{self, LINGUE, PUNTO_DECIMALE, SEGNA_CONTATTO, SEGNA_TITOLARE};
+
+pub const SITO: &str = "https://organizer.multiutility.space";
+
+/// I testi scritti nel programma: italiano, inglese, versioni, dati legali.
+const TESTI: &str = include_str!("testi.json");
+
+const RIGHE: &[(&str, &str)] = &[
+    ("IMG_20260712_101530.JPG", "Vacanze 2026 001.jpg"),
+    ("IMG_20260712_114402.JPG", "Vacanze 2026 002.jpg"),
+    ("DSC_0042 copia.jpg", "Vacanze 2026 003.jpg"),
+    ("foto mare (1).jpg", "Vacanze 2026 004.jpg"),
+    ("Foto_Mare.jpeg", "Vacanze 2026 005.jpeg"),
+    ("WhatsApp Image 2026-07-15.jpeg", "Vacanze 2026 006.jpeg"),
+];
+
+const LUNA: &str = concat!(
+    r#"<svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" "#,
+    r#"stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 "#,
+    r#"8.5 8.5 0 1 0 20.5 14.5z"/></svg>"#
+);
+const SOLE: &str = concat!(
+    r#"<svg class="sole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" "#,
+    r#"stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 "#,
+    r#"1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>"#
+);
+
+// ---------------------------------------------------------------------------------------------
+// Testi
+// ---------------------------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct PerMac {
+    pub arm: String,
+    pub intel: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct PerLinux {
+    pub appimage: String,
+    pub deb: String,
+    pub arch: String,
+    pub bin: String,
+}
+
+/// I testi della pagina principale di una lingua (genera.T senza le chiavi tecniche).
+#[derive(Debug, Clone, Deserialize)]
+pub struct Pagina {
+    pub titolo: String,
+    pub descr: String,
+    pub nav: (String, String, String),
+    pub tema: String,
+    pub h1: String,
+    pub intro: String,
+    pub scarica: String,
+    pub nota: String,
+    pub nota_linux: String,
+    pub nota_mac: String,
+    pub anche: String,
+    pub fin_titolo: String,
+    pub fin_schede: (String, String, String),
+    pub col: (String, String),
+    pub fin_piede: String,
+    pub fin_bottone: String,
+    pub fin_alt: String,
+    pub f_h2: String,
+    pub f_sotto: String,
+    pub prog: (String, String),
+    pub schede: Vec<(String, String)>,
+    pub s_h2: String,
+    pub s_sotto: String,
+    pub regole: Vec<(String, String)>,
+    pub v_h2: String,
+    pub v_sotto: String,
+    pub v_alt: String,
+    pub sezioni: String,
+    pub d_h2: String,
+    pub d_sotto: String,
+    pub d_col: Vec<String>,
+    pub d_attuale: String,
+    pub l_h3: String,
+    pub l_sotto: String,
+    pub l_col: Vec<String>,
+    pub m_sotto: String,
+    pub m_per: PerMac,
+    pub m_req: String,
+    pub m_avv_t: String,
+    pub m_avv: String,
+    pub d_inst: String,
+    pub l_per: PerLinux,
+    pub l_cmd_t: String,
+    pub l_req: String,
+    pub req: String,
+    pub avv_t: String,
+    pub avv: String,
+    pub u_h2: String,
+    pub u_sotto: String,
+    pub passi: Vec<String>,
+    pub u_dopo: String,
+    pub n_h2: String,
+    pub piede: String,
+    pub os_h2: String,
+    pub os_nav: String,
+    pub os_p: Vec<String>,
+    pub l_vecchia: String,
+}
+
+/// Un pezzo di una sezione legale: un paragrafo o un elenco puntato.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(untagged)]
+pub enum Parte {
+    Testo(String),
+    Elenco(Vec<String>),
+}
+
+/// [(titolo, [paragrafi o liste])]
+pub type Sezioni = Vec<(String, Vec<Parte>)>;
+
+/// I testi legali di una lingua (legale.NOMI, AVVISO_PIEDE, ETICHETTA_AGGIORNATO, FA_FEDE, PRIVACY, NOTE).
+#[derive(Debug, Clone)]
+pub struct Legale {
+    pub privacy_file: String,
+    pub privacy_titolo: String,
+    pub note_file: String,
+    pub note_titolo: String,
+    pub avviso_piede: String,
+    pub aggiornato: String,
+    /// la data dell'ultimo aggiornamento come la scrive la lingua (le tradotte: ISO)
+    pub quando: String,
+    pub fa_fede: String,
+    pub privacy: Sezioni,
+    pub note: Sezioni,
+}
+
+impl Legale {
+    /// (file, titolo) della pagina legale `quale` («privacy» o «note»).
+    pub fn nome(&self, quale: Quale) -> (&str, &str) {
+        match quale {
+            Quale::Privacy => (&self.privacy_file, &self.privacy_titolo),
+            Quale::Note => (&self.note_file, &self.note_titolo),
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Quale {
+    Privacy,
+    Note,
+}
+
+pub const QUALI: [Quale; 2] = [Quale::Privacy, Quale::Note];
+
+/// Una lingua del sito pronta per le pagine.
+#[derive(Debug, Clone)]
+pub struct Lingua {
+    pub codice: String,
+    /// la cartella nel sito («» per l'italiano, «en/» ...)
+    pub dir: String,
+    pub casa: String,
+    pub punto_decimale: bool,
+    pub pagina: Pagina,
+    /// {versione: [righe]}
+    pub novita: HashMap<String, Vec<String>>,
+    pub legale: Legale,
+}
+
+impl Lingua {
+    /// peso_fmt: «61,4 MB» o «61.4 MB».
+    pub fn peso(&self, mb: f64) -> String {
+        let n = format!("{mb:.1}");
+        if self.punto_decimale { format!("{n} MB") } else { format!("{} MB", n.replace('.', ",")) }
+    }
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct Versione {
+    pub versione: String,
+    pub data: String,
+    pub it: Vec<String>,
+    pub en: Vec<String>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+struct LegaleScritto {
+    privacy_file: String,
+    note_file: String,
+    data_aggiornamento: String,
+    privacy_titolo: String,
+    note_titolo: String,
+    avviso_piede: String,
+    aggiornato: String,
+    fa_fede: String,
+    privacy: Value,
+    note: Value,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+struct LinguaScritta {
+    pagina: Value,
+    legale: LegaleScritto,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+struct Testi {
+    titolare: String,
+    contatto: String,
+    aggiornato_iso: String,
+    mesi: HashMap<String, Vec<String>>,
+    versioni: Vec<Versione>,
+    lingue: LingueScritte,
+}
+
+/// it ed en
+#[derive(Debug, Clone, Deserialize)]
+struct LingueScritte {
+    it: LinguaScritta,
+    en: LinguaScritta,
+}
+
+fn da_valore<T: for<'de> Deserialize<'de>>(v: &Value, cosa: &str) -> Result<T, String> {
+    serde_json::from_value(v.clone()).map_err(|e| format!("{cosa}: {e}"))
+}
+
+// ---------------------------------------------------------------------------------------------
+// Il sito: lingue caricate (genera.T, NOVITA, SALTATE) e cartella dei file da scaricare
+// ---------------------------------------------------------------------------------------------
+
+pub struct Sito {
+    testi: Testi,
+    /// le lingue usate, nell'ordine di genera.T (it, en, poi quelle tradotte nell'ordine di LINGUE)
+    pub lingue: Vec<Lingua>,
+    /// {codice: motivo} delle lingue senza file o con un file sbagliato
+    pub saltate: Vec<(String, String)>,
+    /// pubblico/download: pesi e impronte dei file
+    pub download: PathBuf,
+}
+
+/// Errore del generatore: un messaggio (file mancante, impronta illeggibile).
+pub type Esito<T> = Result<T, String>;
+
+impl Sito {
+    /// Carica italiano e inglese dal programma e aggiunge le lingue tradotte di `cartella_lingue`:
+    /// solo i file presenti e senza errori (carica_lingue).
+    pub fn carica(cartella_lingue: &Path, download: &Path) -> Esito<Sito> {
+        let testi: Testi = serde_json::from_str(TESTI).map_err(|e| format!("testi.json: {e}"))?;
+        let mut sito = Sito { testi, lingue: Vec::new(), saltate: Vec::new(), download: download.to_path_buf() };
+        for codice in ["it", "en"] {
+            let l = sito.lingua_scritta(codice)?;
+            sito.lingue.push(l);
+        }
+        let rif = sito.raccogli("en");
+        for (codice, _) in LINGUE {
+            if sito.lingue.iter().any(|l| l.codice == *codice) {
+                continue;
+            }
+            let d = match lingue_sito::leggi(cartella_lingue, codice) {
+                Ok(Some(d)) => d,
+                // file rovinato: la lingua salta, il sito si genera
+                Err(e) => {
+                    sito.saltate.push((codice.to_string(), format!("lingue/{codice}.json non si legge ({})", e.0)));
+                    continue;
+                }
+                Ok(None) => {
+                    sito.saltate.push((codice.to_string(), format!("manca lingue/{codice}.json")));
+                    continue;
+                }
+            };
+            let errori = lingue_sito::controlla(&rif, &d);
+            if let Some(primo) = errori.first() {
+                sito.saltate.push((codice.to_string(), format!("{} errori, il primo: {primo}", errori.len())));
+                continue;
+            }
+            match sito.lingua_tradotta(codice, &d) {
+                Ok(l) => sito.lingue.push(l),
+                Err(e) => sito.saltate.push((codice.to_string(), e)),
+            }
+        }
+        Ok(sito)
+    }
+
+    pub fn versioni(&self) -> &[Versione] {
+        &self.testi.versioni
+    }
+
+    pub fn titolare(&self) -> &str {
+        &self.testi.titolare
+    }
+
+    pub fn lingua(&self, codice: &str) -> Option<&Lingua> {
+        self.lingue.iter().find(|l| l.codice == codice)
+    }
+
+    fn scritta(&self, codice: &str) -> Option<&LinguaScritta> {
+        match codice {
+            "it" => Some(&self.testi.lingue.it),
+            "en" => Some(&self.testi.lingue.en),
+            _ => None,
+        }
+    }
+
+    /// I segnaposto del titolare e del contatto diventano i dati veri.
+    fn titolare_in(&self, v: &Value) -> Value {
+        match v {
+            Value::String(s) => Value::String(
+                s.replace(SEGNA_TITOLARE, &self.testi.titolare).replace(SEGNA_CONTATTO, &self.testi.contatto),
+            ),
+            Value::Array(a) => Value::Array(a.iter().map(|x| self.titolare_in(x)).collect()),
+            altro => altro.clone(),
+        }
+    }
+
+    fn lingua_scritta(&self, codice: &str) -> Esito<Lingua> {
+        let s = self.scritta(codice).ok_or_else(|| format!("{codice}: lingua non scritta nel programma"))?;
+        let g = &s.legale;
+        let novita = self
+            .testi
+            .versioni
+            .iter()
+            .map(|v| (v.versione.clone(), if codice == "it" { v.it.clone() } else { v.en.clone() }))
+            .collect();
+        Ok(Lingua {
+            codice: codice.to_string(),
+            dir: if codice == "it" { String::new() } else { format!("{codice}/") },
+            casa: if codice == "it" { "/".to_string() } else { format!("/{codice}/") },
+            punto_decimale: codice != "it",
+            pagina: da_valore(&s.pagina, codice)?,
+            novita,
+            legale: Legale {
+                privacy_file: g.privacy_file.clone(),
+                privacy_titolo: g.privacy_titolo.clone(),
+                note_file: g.note_file.clone(),
+                note_titolo: g.note_titolo.clone(),
+                avviso_piede: g.avviso_piede.clone(),
+                aggiornato: g.aggiornato.clone(),
+                quando: g.data_aggiornamento.clone(),
+                fa_fede: g.fa_fede.clone(),
+                privacy: da_valore(&self.titolare_in(&g.privacy), codice)?,
+                note: da_valore(&self.titolare_in(&g.note), codice)?,
+            },
+        })
+    }
+
+    fn lingua_tradotta(&self, codice: &str, d: &Value) -> Esito<Lingua> {
+        let vuoto = Value::Null;
+        let g = d.get("legale").unwrap_or(&vuoto);
+        let testo = |k: &str| g.get(k).and_then(Value::as_str).unwrap_or("").to_string();
+        Ok(Lingua {
+            codice: codice.to_string(),
+            dir: format!("{codice}/"),
+            casa: format!("/{codice}/"),
+            punto_decimale: PUNTO_DECIMALE.contains(&codice),
+            pagina: da_valore(d.get("pagina").unwrap_or(&vuoto), codice)?,
+            novita: da_valore(d.get("novita").unwrap_or(&vuoto), codice)?,
+            legale: Legale {
+                privacy_file: "privacy.html".to_string(),
+                privacy_titolo: testo("privacy_titolo"),
+                note_file: "legal.html".to_string(),
+                note_titolo: testo("note_titolo"),
+                avviso_piede: testo("avviso_piede"),
+                aggiornato: testo("aggiornato"),
+                quando: self.testi.aggiornato_iso.clone(),
+                fa_fede: testo("fa_fede"),
+                privacy: da_valore(&self.titolare_in(g.get("privacy").unwrap_or(&vuoto)), codice)?,
+                note: da_valore(&self.titolare_in(g.get("note").unwrap_or(&vuoto)), codice)?,
+            },
+        })
+    }
+
+    /// Tutti i testi di una lingua scritta nel programma (it, en), nella forma dei file
+    /// (lingue_sito.raccogli). `fa_fede` e' sempre quello inglese: e' il testo da tradurre.
+    pub fn raccogli(&self, codice: &str) -> Value {
+        let Some(s) = self.scritta(codice) else {
+            return Value::Null;
+        };
+        let novita: Map<String, Value> = self
+            .testi
+            .versioni
+            .iter()
+            .map(|v| (v.versione.clone(), json!(if codice == "it" { &v.it } else { &v.en })))
+            .collect();
+        let g = &s.legale;
+        json!({
+            "pagina": s.pagina,
+            "novita": novita,
+            "legale": {
+                "privacy_titolo": g.privacy_titolo,
+                "note_titolo": g.note_titolo,
+                "avviso_piede": g.avviso_piede,
+                "aggiornato": g.aggiornato,
+                "fa_fede": self.testi.lingue.en.legale.fa_fede,
+                "privacy": g.privacy,
+                "note": g.note,
+            },
+        })
+    }
+
+    // ---- file da scaricare ----
+
+    fn file(&self, nome: &str) -> PathBuf {
+        self.download.join(nome)
+    }
+
+    /// (nome, MB, sha) dell'exe di Windows della versione: il file deve esserci.
+    pub fn dati_file(&self, v: &str) -> Esito<(String, f64, String)> {
+        let nome = format!("Organizer-{v}.exe");
+        let sha = leggi_sha(&self.file(&format!("{nome}.sha256")))?;
+        let mb = megabyte(&self.file(&nome))?;
+        Ok((nome, mb, sha))
+    }
+
+    /// (tipo, nome, MB, sha) dei file presenti fra quelli dati.
+    fn presenti(&self, voci: &[(&'static str, String)]) -> Esito<Vec<(&'static str, String, f64, String)>> {
+        let mut out = Vec::new();
+        for (tipo, nome) in voci {
+            if self.file(nome).exists() {
+                let sha = leggi_sha(&self.file(&format!("{nome}.sha256")))?;
+                out.push((*tipo, nome.clone(), megabyte(&self.file(nome))?, sha));
+            }
+        }
+        Ok(out)
+    }
+
+    /// (tipo, nome, MB, sha) dei file Linux della versione, solo quelli presenti in download/.
+    pub fn file_linux(&self, v: &str) -> Esito<Vec<(&'static str, String, f64, String)>> {
+        self.presenti(&[
+            ("appimage", format!("Organizer-{v}-x86_64.AppImage")),
+            ("deb", format!("organizer_{v}_amd64.deb")),
+            ("arch", format!("organizer-{v}-1-x86_64.pkg.tar.zst")),
+            ("bin", format!("Organizer-{v}-linux-x86_64")),
+        ])
+    }
+
+    /// (tipo, nome, MB, sha) dei .dmg della versione, solo quelli presenti in download/.
+    pub fn file_mac(&self, v: &str) -> Esito<Vec<(&'static str, String, f64, String)>> {
+        self.presenti(&[
+            ("arm", format!("Organizer-{v}-macos-arm64.dmg")),
+            ("intel", format!("Organizer-{v}-macos-x86_64.dmg")),
+        ])
+    }
+
+    fn versione_attuale(&self) -> Esito<&str> {
+        self.testi.versioni.first().map(|v| v.versione.as_str()).ok_or_else(|| "nessuna versione".to_string())
+    }
+
+    // ---- pezzi di pagina ----
+
+    /// Riga dell'installatore di Windows, se c'e' il file della versione.
+    fn blocco_setup(&self, l: &Lingua, v: &str) -> Esito<String> {
+        let nome = format!("Organizer-{v}-setup.exe");
+        let f = self.file(&nome);
+        if !f.exists() {
+            return Ok(String::new());
+        }
+        let sha = leggi_sha(&self.file(&format!("{nome}.sha256")))?;
+        Ok(format!(
+            "      <p class=\"requisiti\">{} <a href=\"/download/{nome}\" download><span class=\"file\">{nome}</span></a> · {} · SHA-256 <span class=\"impronta\">{sha}</span></p>\n",
+            l.pagina.d_inst,
+            l.peso(megabyte(&f)?)
+        ))
+    }
+
+    fn blocco_mac(&self, l: &Lingua, v: &str) -> Esito<String> {
+        let fm = self.file_mac(v)?;
+        let Some(primo) = fm.first() else {
+            return Ok(String::new());
+        };
+        let t = &l.pagina;
+        let righe: String = fm
+            .iter()
+            .map(|(tipo, n, mb, sha)| {
+                let per = if *tipo == "arm" { &t.m_per.arm } else { &t.m_per.intel };
+                format!(
+                    "            <tr><td><a href=\"/download/{n}\" download><span class=\"file\">{n}</span></a></td><td>{per}</td><td>{}</td><td class=\"impronta\">{sha}</td></tr>\n",
+                    l.peso(*mb)
+                )
+            })
+            .collect();
+        let intestazione: String = t.l_col.iter().map(|c| format!("<th>{c}</th>")).collect();
+        let m_sotto = &t.m_sotto;
+        let m_req = &t.m_req;
+        let m_avv_t = &t.m_avv_t;
+        let m_avv = formatta(&t.m_avv, &[("f", &primo.1)]);
+        Ok(format!(
+            r#"      <h3 class="linux" id="macos">macOS</h3>
+      <p class="sotto">{m_sotto}</p>
+      <div class="scarica">
+        <table class="versioni">
+          <thead>
+            <tr>{intestazione}</tr>
+          </thead>
+          <tbody>
+{righe}          </tbody>
+        </table>
+      </div>
+      <p class="requisiti">{m_req}</p>
+      <div class="avviso">
+        <strong>{m_avv_t}</strong>
+        {m_avv}
+      </div>
+"#
+        ))
+    }
+
+    /// Pulsante di download: Windows senza JavaScript; anima.js lo gira sul file del sistema di chi
+    /// visita (Linux: AppImage; Mac: la sezione macOS, perche' i .dmg sono due). Sotto, gli altri sistemi.
+    fn azioni(&self, l: &Lingua, v: &str, f: &str, peso: &str) -> Esito<String> {
+        let t = &l.pagina;
+        let fl = self.file_linux(v)?;
+        let fm = self.file_mac(v)?;
+        let mut dati = String::new();
+        let mut note =
+            vec![format!("<span class=\"nota\" data-os=\"win\">{}</span>", formatta(&t.nota, &[("p", peso)]))];
+        let mut altri: Vec<&str> = Vec::new();
+        if let Some((_, n, mb, _)) = fl.iter().find(|(tipo, ..)| *tipo == "appimage") {
+            dati.push_str(&format!(" data-linux=\"/download/{n}\""));
+            note.push(format!(
+                "<span class=\"nota\" data-os=\"linux\" hidden>{}</span>",
+                formatta(&t.nota_linux, &[("p", &l.peso(*mb))])
+            ));
+            altri.push("<a href=\"#linux\">Linux</a>");
+        }
+        if !fm.is_empty() {
+            dati.push_str(" data-mac=\"#macos\"");
+            note.push(format!("<span class=\"nota\" data-os=\"mac\" hidden>{}</span>", t.nota_mac));
+            altri.push("<a href=\"#macos\">macOS</a>");
+        }
+        if !altri.is_empty() {
+            note.push(format!("<span class=\"nota anche\">{} {}</span>", t.anche, altri.join(" · ")));
+        }
+        let righe: Vec<String> = note.iter().map(|x| format!("          {x}")).collect();
+        Ok(format!(
+            "<a class=\"bottone\" href=\"/download/{f}\" download{dati}>{}</a>\n{}",
+            formatta(&t.scarica, &[("v", v)]),
+            righe.join("\n")
+        ))
+    }
+
+    fn blocco_linux(&self, l: &Lingua, v: &str) -> Esito<String> {
+        // l'ultima versione che ha i file Linux: Windows puo' essere piu' avanti
+        let mut trovata = None;
+        for x in &self.testi.versioni {
+            let fl = self.file_linux(&x.versione)?;
+            if !fl.is_empty() {
+                trovata = Some((x.versione.as_str(), fl));
+                break;
+            }
+        }
+        let Some((vl, fl)) = trovata else {
+            return Ok(String::new());
+        };
+        let t = &l.pagina;
+        let vecchia = if vl != v {
+            format!("      <p class=\"requisiti\">{}</p>\n", formatta(&t.l_vecchia, &[("v", vl)]))
+        } else {
+            String::new()
+        };
+        let righe: String = fl
+            .iter()
+            .map(|(tipo, n, mb, sha)| {
+                let per = match *tipo {
+                    "appimage" => &t.l_per.appimage,
+                    "deb" => &t.l_per.deb,
+                    "arch" => &t.l_per.arch,
+                    _ => &t.l_per.bin,
+                };
+                format!(
+                    "            <tr><td><a href=\"/download/{n}\" download><span class=\"file\">{n}</span></a></td><td>{per}</td><td>{}</td><td class=\"impronta\">{sha}</td></tr>\n",
+                    l.peso(*mb)
+                )
+            })
+            .collect();
+        let nome = |quale: &str| fl.iter().find(|(tipo, ..)| *tipo == quale).map(|(_, n, ..)| n.as_str());
+        let mut cmd = Vec::new();
+        if let Some(n) = nome("appimage") {
+            cmd.push(format!("chmod +x {n} &amp;&amp; ./{n}"));
+        }
+        if let Some(n) = nome("deb") {
+            cmd.push(format!("sudo apt install ./{n}"));
+        }
+        if let Some(n) = nome("arch") {
+            cmd.push(format!("sudo pacman -U {n}"));
+        }
+        if let Some(n) = nome("bin") {
+            cmd.push(format!("chmod +x {n} &amp;&amp; ./{n}"));
+        }
+        let comandi: String = cmd.iter().map(|c| format!("        <li><code>{c}</code></li>\n")).collect();
+        let intestazione: String = t.l_col.iter().map(|c| format!("<th>{c}</th>")).collect();
+        let l_h3 = &t.l_h3;
+        let l_sotto = &t.l_sotto;
+        let l_cmd_t = &t.l_cmd_t;
+        let l_req = &t.l_req;
+        Ok(format!(
+            r#"      <h3 class="linux" id="linux">{l_h3}</h3>
+      <p class="sotto">{l_sotto}</p>
+{vecchia}      <div class="scarica">
+        <table class="versioni">
+          <thead>
+            <tr>{intestazione}</tr>
+          </thead>
+          <tbody>
+{righe}          </tbody>
+        </table>
+      </div>
+      <p class="requisiti">{l_cmd_t}</p>
+      <ul class="comandi">
+{comandi}      </ul>
+      <p class="requisiti">{l_req}</p>
+"#
+        ))
+    }
+
+    /// La data di una versione: per esteso in italiano e inglese, ISO nelle lingue tradotte.
+    pub fn data(&self, iso: &str, lingua: &str) -> String {
+        let Some(mesi) = self.testi.mesi.get(lingua) else {
+            return iso.to_string();
+        };
+        let parti: Vec<&str> = iso.split('-').collect();
+        let [a, m, g] = parti.as_slice() else {
+            return iso.to_string();
+        };
+        let (Ok(m), Ok(g)) = (m.parse::<usize>(), g.parse::<u32>()) else {
+            return iso.to_string();
+        };
+        match m.checked_sub(1).and_then(|i| mesi.get(i)) {
+            Some(mese) => format!("{g} {mese} {a}"),
+            None => iso.to_string(),
+        }
+    }
+
+    /// Menu delle lingue senza JavaScript (<details>). `quale`: la pagina legale, senno' la pagina principale.
+    pub fn menu_lingue(&self, lingua: &Lingua, quale: Option<Quale>) -> String {
+        let mut voci = Vec::new();
+        for c in &self.lingue {
+            let (nome, attr) = lingue_sito::lingua(&c.codice).unwrap_or(("", ""));
+            let file = quale.map_or("", |q| c.legale.nome(q).0);
+            let href = format!("/{}{file}", c.dir);
+            let qui = if c.codice == lingua.codice { " aria-current=\"page\"" } else { "" };
+            voci.push(format!(
+                "          <li><a href=\"{href}\" hreflang=\"{attr}\" lang=\"{attr}\"{qui}>{nome}</a></li>"
+            ));
+        }
+        let (nome, attr) = lingue_sito::lingua(&lingua.codice).unwrap_or(("", ""));
+        format!(
+            "<details class=\"lingue\">\n        <summary lang=\"{attr}\">{nome}</summary>\n        <ul>\n{}\n        </ul>\n      </details>",
+            voci.join("\n")
+        )
+    }
+
+    fn piede(&self, l: &Lingua, v: &str) -> String {
+        let base = format!("/{}", l.dir);
+        let legali: Vec<String> =
+            QUALI.iter().map(|q| l.legale.nome(*q)).map(|(f, n)| format!("<a href=\"{base}{f}\">{n}</a>")).collect();
+        [
+            "<footer>".to_string(),
+            format!("  <div class=\"giro\">{}", formatta(&l.pagina.piede, &[("v", v)])),
+            format!("    <p>{}</p>", l.legale.avviso_piede),
+            format!("    <p>{}</p>", legali.join(" · ")),
+            "  </div>".to_string(),
+            "</footer>".to_string(),
+        ]
+        .join("\n")
+    }
+
+    /// La pagina legale `quale` di una lingua.
+    pub fn pagina_legale(&self, l: &Lingua, quale: Quale) -> Esito<String> {
+        let t = &l.pagina;
+        let (_, titolo) = l.legale.nome(quale);
+        let mut corpo = Vec::new();
+        let sezioni = if quale == Quale::Privacy { &l.legale.privacy } else { &l.legale.note };
+        for (h, parti) in sezioni {
+            corpo.push(format!("      <h2>{h}</h2>"));
+            for p in parti {
+                corpo.push(match p {
+                    Parte::Elenco(x) => {
+                        format!("      <ul>{}</ul>", x.iter().map(|x| format!("<li>{x}</li>")).collect::<String>())
+                    }
+                    Parte::Testo(p) => format!("      <p>{p}</p>"),
+                });
+            }
+        }
+        let agg = &l.legale.aggiornato;
+        let quando = &l.legale.quando;
+        // la pagina tradotta rimanda alla stessa pagina in italiano, non sempre alla privacy
+        let file_it = match quale {
+            Quale::Privacy => &self.testi.lingue.it.legale.privacy_file,
+            Quale::Note => &self.testi.lingue.it.legale.note_file,
+        };
+        let fede = l.legale.fa_fede.replace("\"/privacy.html\"", &format!("\"/{file_it}\""));
+        let fede = if fede.is_empty() { String::new() } else { format!("\n      <p class=\"requisiti\">{fede}</p>") };
+        let lang = lingue_sito::lingua(&l.codice).map_or("", |x| x.1);
+        let titolo_esc = escape(titolo);
+        let casa = &l.casa;
+        let menu = self.menu_lingue(l, Some(quale));
+        let tema = escape(&t.tema);
+        let corpo = corpo.join("\n");
+        let piede = self.piede(l, self.versione_attuale()?);
+        Ok(format!(
+            r#"<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titolo_esc} · Organizer</title>
+<link rel="stylesheet" href="/stile.css">
+<script src="/anima.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+</head>
+<body>
+
+<header>
+  <div class="giro">
+    <a class="marchio" href="{casa}"><img src="/icona.png" alt="" width="24" height="24">Organizer</a>
+    <nav>
+      {menu}
+      <button class="tema" type="button" hidden aria-label="{tema}" title="{tema}">{LUNA}{SOLE}</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="giro legale">
+      <h1>{titolo}</h1>
+      <p class="requisiti">{agg} {quando}</p>{fede}
+{corpo}
+  </article>
+</main>
+
+{piede}
+</body>
+</html>
+"#
+        ))
+    }
+
+    /// La pagina principale di una lingua.
+    pub fn pagina(&self, l: &Lingua) -> Esito<String> {
+        let t = &l.pagina;
+        let v = self.versione_attuale()?;
+        let (f, mb, _) = self.dati_file(v)?;
+        let peso = l.peso(mb);
+        let righe = RIGHE
+            .iter()
+            .map(|(a, b)| {
+                format!(
+                    "              <tr><td><span class=\"spunta\"></span></td><td><span class=\"file\">{}</span></td><td><span class=\"file nuovo\">{}</span></td></tr>",
+                    escape(a),
+                    escape(b)
+                )
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        let schede = t
+            .schede
+            .iter()
+            .map(|(h, p)| {
+                format!("        <div class=\"scheda\">\n          <h3>{h}</h3>\n          <p>{p}</p>\n        </div>")
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        let regole = t
+            .regole
+            .iter()
+            .map(|(h, p)| format!("        <li><strong>{h}</strong><span>{p}</span></li>"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let mut versioni = Vec::new();
+        for (i, ver) in self.testi.versioni.iter().enumerate() {
+            // sul sito si scarica solo l'ultima versione (owner 11/12/2026): le vecchie, tolte da
+            // download/, spariscono dalla tabella; le loro novita' restano sotto
+            if i > 0 && !self.file(&format!("Organizer-{}.exe", ver.versione)).exists() {
+                continue;
+            }
+            let (fn_, mbv, sha) = self.dati_file(&ver.versione)?;
+            let segno = if i == 0 { format!("<span class=\"attuale\">{}</span>", t.d_attuale) } else { String::new() };
+            versioni.push(format!(
+                "            <tr><td><strong>{}</strong>{segno}</td><td>{}</td><td><a href=\"/download/{fn_}\" download><span class=\"file\">{fn_}</span></a></td><td>{}</td><td class=\"impronta\">{sha}</td></tr>",
+                ver.versione,
+                self.data(&ver.data, &l.codice),
+                l.peso(mbv)
+            ));
+        }
+        let versioni = versioni.join("\n");
+        let mut novita = Vec::new();
+        for ver in &self.testi.versioni {
+            let righe = l.novita.get(&ver.versione).map(Vec::as_slice).unwrap_or(&[]);
+            let voci: Vec<String> = righe.iter().map(|x| format!("        <li>{}</li>", escape(x))).collect();
+            novita.push(format!(
+                "      <h3>{} · {}</h3>\n      <ul>\n{}\n      </ul>",
+                ver.versione,
+                self.data(&ver.data, &l.codice),
+                voci.join("\n")
+            ));
+        }
+        let novita = novita.join("\n");
+        let passi = t
+            .passi
+            .iter()
+            .map(|p| format!("        <li>{}</li>", formatta(p, &[("f", &f)])))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let (n1, n2, n3) = (&t.nav.0, &t.nav.1, &t.nav.2);
+        let alternate = self
+            .lingue
+            .iter()
+            .map(|c| {
+                let attr = lingue_sito::lingua(&c.codice).map_or("", |x| x.1);
+                format!("<link rel=\"alternate\" hreflang=\"{attr}\" href=\"{SITO}/{}\">", c.dir)
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        let lang = lingue_sito::lingua(&l.codice).map_or("", |x| x.1);
+        let titolo = escape(&t.titolo);
+        let descr = escape(&t.descr);
+        let casa = &l.casa;
+        let menu = self.menu_lingue(l, None);
+        let tema = escape(&t.tema);
+        let sezioni = escape(&t.sezioni);
+        let v_h2 = &t.v_h2;
+        let u_h2 = &t.u_h2;
+        let n_h2 = &t.n_h2;
+        let os_nav = &t.os_nav;
+        let h1 = &t.h1;
+        let intro = &t.intro;
+        let azioni = self.azioni(l, v, &f, &peso)?;
+        let fin_alt = escape(&t.fin_alt);
+        let fin_titolo = &t.fin_titolo;
+        let (fs0, fs1, fs2) = (&t.fin_schede.0, &t.fin_schede.1, &t.fin_schede.2);
+        let (c0, c1) = (&t.col.0, &t.col.1);
+        let fin_piede = &t.fin_piede;
+        let fin_bottone = &t.fin_bottone;
+        let f_h2 = &t.f_h2;
+        let f_sotto = &t.f_sotto;
+        let (p0, p1) = (&t.prog.0, &t.prog.1);
+        let s_h2 = &t.s_h2;
+        let s_sotto = &t.s_sotto;
+        let v_sotto = &t.v_sotto;
+        let v_alt = escape(&t.v_alt);
+        let d_h2 = &t.d_h2;
+        let d_sotto = &t.d_sotto;
+        let d_col: String = t.d_col.iter().map(|c| format!("<th>{c}</th>")).collect();
+        let setup = self.blocco_setup(l, v)?;
+        let req = &t.req;
+        let avv_t = &t.avv_t;
+        let avv = formatta(&t.avv, &[("f", &f)]);
+        let linux = self.blocco_linux(l, v)?;
+        let mac = self.blocco_mac(l, v)?;
+        let u_sotto = &t.u_sotto;
+        let u_dopo = &t.u_dopo;
+        let os_h2 = &t.os_h2;
+        let os_p: String = t.os_p.iter().map(|x| format!("<p class=\"sotto\">{x}</p>")).collect();
+        let piede = self.piede(l, v);
+        Ok(format!(
+            r##"<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titolo}</title>
+<meta name="description" content="{descr}">
+<meta name="theme-color" content="#f4f6f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1114" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/stile.css">
+<script src="/anima.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{alternate}
+<link rel="alternate" hreflang="x-default" href="{SITO}/">
+</head>
+<body>
+
+<header>
+  <div class="giro">
+    <a class="marchio" href="{casa}"><img src="/icona.png" alt="" width="24" height="24">Organizer</a>
+    <nav>
+      {menu}
+      <button class="tema" type="button" hidden aria-label="{tema}" title="{tema}">{LUNA}{SOLE}</button>
+    </nav>
+  </div>
+  <nav class="sezioni" aria-label="{sezioni}">
+    <div class="giro">
+      <a href="#funzioni">{n1}</a>
+      <a href="#sicurezza">{n2}</a>
+      <a href="#finestra">{v_h2}</a>
+      <a href="#download">{n3}</a>
+      <a href="#uso">{u_h2}</a>
+      <a href="#novita">{n_h2}</a>
+      <a href="#opensource">{os_nav}</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="giro">
+    <div class="apertura">
+      <div>
+        <h1>{h1}</h1>
+        <p>{intro}</p>
+        <div class="azioni">
+          {azioni}
+        </div>
+      </div>
+      <div class="anteprima" role="img" aria-label="{fin_alt}">
+        <div class="finestra">
+          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer {v} · {fin_titolo}
+            <span class="schede-finte"><span>{fs0}</span><span class="attiva">{fs1}</span><span>{fs2}</span></span>
+          </div>
+          <table>
+            <thead><tr><th></th><th>{c0}</th><th>{c1}</th></tr></thead>
+            <tbody>
+{righe}
+            </tbody>
+          </table>
+          <div class="piede-finestra"><span>{fin_piede}</span><span class="finto-bottone">{fin_bottone}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="funzioni">
+    <div class="giro">
+      <h2>{f_h2}</h2>
+      <p class="sotto">{f_sotto}</p>
+      <div class="schede">
+        <div class="scheda larga">
+          <div>
+            <h3>{p0}</h3>
+            <p>{p1}</p>
+          </div>
+<pre class="codice">{{ <span class="chiave">"programmi"</span>: [
+  {{ <span class="chiave">"id"</span>: <span class="valore">"7zip.7zip"</span> }},
+  {{ <span class="chiave">"id"</span>: <span class="valore">"VideoLAN.VLC"</span> }},
+  {{ <span class="chiave">"id"</span>: <span class="valore">"Mozilla.Firefox"</span> }}
+] }}</pre>
+        </div>
+{schede}
+      </div>
+    </div>
+  </section>
+
+  <section id="sicurezza">
+    <div class="giro">
+      <h2>{s_h2}</h2>
+      <p class="sotto">{s_sotto}</p>
+      <ul class="regole">
+{regole}
+      </ul>
+    </div>
+  </section>
+
+  <section id="finestra">
+    <div class="giro">
+      <h2>{v_h2}</h2>
+      <p class="sotto">{v_sotto}</p>
+      <div class="vera">
+        <img class="solo-chiaro" src="/img/rinomina-chiaro.png" width="1180" height="620" alt="{v_alt}" loading="lazy">
+        <img class="solo-scuro" src="/img/rinomina-scuro.png" width="1180" height="620" alt="{v_alt}" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="giro">
+      <h2>{d_h2}</h2>
+      <p class="sotto">{d_sotto}</p>
+      <div class="scarica">
+        <table class="versioni">
+          <thead>
+            <tr>{d_col}</tr>
+          </thead>
+          <tbody>
+{versioni}
+          </tbody>
+        </table>
+      </div>
+{setup}      <p class="requisiti">{req}</p>
+      <div class="avviso">
+        <strong>{avv_t}</strong>
+        {avv}
+      </div>
+{linux}{mac}    </div>
+  </section>
+
+  <section id="uso">
+    <div class="giro">
+      <h2>{u_h2}</h2>
+      <p class="sotto">{u_sotto}</p>
+      <ol class="passi">
+{passi}
+      </ol>
+      <p class="sotto dopo">{u_dopo}</p>
+    </div>
+  </section>
+
+  <section id="novita" class="novita">
+    <div class="giro">
+      <h2>{n_h2}</h2>
+{novita}
+    </div>
+  </section>
+  <section id="opensource" class="novita">
+    <div class="giro">
+      <h2>{os_h2}</h2>
+      {os_p}
+    </div>
+  </section>
+
+</main>
+
+{piede}
+
+</body>
+</html>
+"##
+        ))
+    }
+
+    /// Quello che il programma legge per l'avviso: l'ultima versione e le impronte dei file da scaricare.
+    pub fn versione_json(&self) -> Esito<String> {
+        let v = self.versione_attuale()?;
+        let mut sha = Map::new();
+        sha.insert("windows".into(), Value::String(self.dati_file(v)?.2));
+        for (tipo, _, _, s) in self.file_linux(v)? {
+            if tipo == "bin" {
+                sha.insert("linux".into(), Value::String(s));
+            }
+        }
+        for (tipo, _, _, s) in self.file_mac(v)? {
+            let chiave = if tipo == "arm" { "mac-arm64" } else { "mac-x86_64" };
+            sha.insert(chiave.into(), Value::String(s));
+        }
+        let dati = json!({"versione": v, "sha256": sha});
+        // json.dumps(indent=1) con ensure_ascii: le impronte sono gia' ASCII (lette come tali)
+        let testo = lingue_sito::json_python(&dati);
+        Ok(testo.chars().map(|c| if c.is_ascii() { c.to_string() } else { format!("\\u{:04x}", c as u32) }).collect())
+    }
+
+    /// Scrive versione.json, e per ogni lingua index.html e le due pagine legali, sotto `uscita`.
+    /// `scritto(percorso)` e' chiamato dopo ogni file. Ritorna l'elenco dei file scritti.
+    pub fn genera(&self, uscita: &Path, scritto: &mut dyn FnMut(&Path)) -> Esito<Vec<PathBuf>> {
+        let mut fatti = Vec::new();
+        fs::create_dir_all(uscita).map_err(|e| format!("{}: {e}", uscita.display()))?;
+        let mut metti = |p: PathBuf, testo: &str, fatti: &mut Vec<PathBuf>| -> Esito<()> {
+            scrivi_file(&p, testo.as_bytes()).map_err(|e| format!("{}: {e}", p.display()))?;
+            scritto(&p);
+            fatti.push(p);
+            Ok(())
+        };
+        metti(uscita.join("versione.json"), &self.versione_json()?, &mut fatti)?;
+        for l in &self.lingue {
+            let cartella =
+                if l.dir.is_empty() { uscita.to_path_buf() } else { uscita.join(l.dir.trim_end_matches('/')) };
+            fs::create_dir_all(&cartella).map_err(|e| format!("{}: {e}", cartella.display()))?;
+            metti(cartella.join("index.html"), &self.pagina(l)?, &mut fatti)?;
+            for q in QUALI {
+                metti(cartella.join(l.legale.nome(q).0), &self.pagina_legale(l, q)?, &mut fatti)?;
+            }
+        }
+        Ok(fatti)
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Attrezzi
+// ---------------------------------------------------------------------------------------------
+
+/// `html.escape(s)` di Python (anche le virgolette).
+pub fn escape(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        match c {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '\'' => out.push_str("&#x27;"),
+            _ => out.push(c),
+        }
+    }
+    out
+}
+
+/// `testo.format(nome=valore, ...)` per i segnaposto «{x}» dei testi (gli unici ammessi dal controllo).
+pub fn formatta(testo: &str, valori: &[(&str, &str)]) -> String {
+    let mut out = String::with_capacity(testo.len());
+    let mut resto = testo;
+    while let Some(i) = resto.find('{') {
+        out.push_str(resto.get(..i).unwrap_or(""));
+        let dopo = resto.get(i..).unwrap_or("");
+        let chiave = dopo.get(1..).and_then(|r| r.find('}').map(|j| r.get(..j).unwrap_or("")));
+        match chiave.and_then(|k| valori.iter().find(|(n, _)| *n == k).map(|(_, v)| (k, *v))) {
+            Some((k, v)) => {
+                out.push_str(v);
+                resto = dopo.get(k.len() + 2..).unwrap_or("");
+            }
+            None => {
+                out.push('{');
+                resto = dopo.get(1..).unwrap_or("");
+            }
+        }
+    }
+    out.push_str(resto);
+    out
+}
+
+/// La prima parola del file .sha256 (letto come ASCII).
+fn leggi_sha(f: &Path) -> Esito<String> {
+    let byte = fs::read(f).map_err(|e| format!("{}: {e}", f.display()))?;
+    if !byte.is_ascii() {
+        return Err(format!("{}: non e' testo ASCII", f.display()));
+    }
+    let testo = String::from_utf8_lossy(&byte);
+    testo
+        .split(lingue_sito::spazio_py)
+        .find(|p| !p.is_empty())
+        .map(str::to_string)
+        .ok_or_else(|| format!("{}: impronta vuota", f.display()))
+}
+
+fn megabyte(f: &Path) -> Esito<f64> {
+    let m = fs::metadata(f).map_err(|e| format!("{}: {e}", f.display()))?;
+    Ok(m.len() as f64 / 1_048_576.0)
+}
+
+/// Scrive un file NOSTRO del sito (pagine, versione.json, cataloghi da tradurre): file temporaneo
+/// accanto e sostituzione, cosi' chi legge non vede mai una pagina a meta'.
+pub fn scrivi_file(p: &Path, dati: &[u8]) -> std::io::Result<()> {
+    let nome = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let tmp = p.with_file_name(format!(".{nome}.{}.tmp", std::process::id()));
+    let esito = (|| {
+        let mut f = fs::OpenOptions::new().write(true).create_new(true).open(&tmp)?;
+        f.write_all(dati)?;
+        f.sync_all()?;
+        drop(f);
+        fs::rename(&tmp, p)
+    })();
+    if esito.is_err() {
+        let _ = fs::remove_file(&tmp);
+    }
+    esito
+}

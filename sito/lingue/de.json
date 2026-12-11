@@ -1,0 +1,368 @@
+{
+ "pagina": {
+  "titolo": "Organizer: Programme und Dateien in Ordnung",
+  "descr": "Organizer installiert deine Programme in einem Rutsch und räumt deine Dateien auf: Massenumbenennung, Duplikate, Sortieren, Aufräumen, PDFs und Comics. Eine einzige Datei, keine Installation.",
+  "nav": [
+   "Funktionen",
+   "Sicherheit",
+   "Download"
+  ],
+  "tema": "Zum dunklen Design wechseln",
+  "h1": "Deine Programme in einem Rutsch installiert, und deine Dateien <em>endlich in Ordnung</em>",
+  "intro": "Organizer installiert die Programme, die du immer brauchst, in einem Rutsch und vereint in einem Fenster die Werkzeuge zum Umbenennen, Finden von Duplikaten, Sortieren und Aufräumen deiner Ordner.",
+  "scarica": "Organizer {v} herunterladen",
+  "nota": "Windows 10 und 11, 64 Bit · {p} · eine einzige Datei, keine Installation",
+  "fin_titolo": "Umbenennen",
+  "fin_schede": [
+   "Programme",
+   "Umbenennen",
+   "Duplikate"
+  ],
+  "col": [
+   "Aktueller Name",
+   "Neuer Name"
+  ],
+  "fin_piede": "Vorschau: 6 Dateien, 6 umzubenennen",
+  "fin_bottone": "Markierte umbenennen",
+  "fin_alt": "Umbenennungsvorschau: sechs Fotos mit verschiedenen Namen werden zu Vacanze 2026 001, 002, 003",
+  "f_h2": "Ein Bereich für jede Aufgabe",
+  "f_sotto": "Jeder Bereich zeigt zuerst, was er tun wird. Nur was markiert bleibt, wird ausgeführt.",
+  "prog": [
+   "Programme",
+   "Schreib deine Programmliste einmal; auf jedem neuen PC installiert sie alle (winget unter Windows, apt oder pacman unter Linux, Homebrew auf dem Mac), still im Hintergrund und ohne die schon vorhandenen. Die Liste bleibt neben der exe und dient für jeden weiteren PC. Später sucht sie nach Updates und aktualisiert die, die du ankreuzt."
+  ],
+  "schede": [
+   [
+    "Umbenennen in Massen",
+    "Suchen und Ersetzen (auch mit regulären Ausdrücken), Nummerierung, Groß- und Kleinschreibung, Akzente, Präfixe. Namen aus dem Aufnahmedatum eines Fotos, aus Song-Tags, aus Autor und Titel von epubs und PDFs."
+   ],
+   [
+    "Duplikate",
+    "Byte-identische Dateien, Kopien wie <span class=\"file\">file (1).pdf</span> oder <span class=\"file\">file_compressed.pdf</span>, identische Ordner auf zwei Laufwerken, dasselbe Buch in verschiedenen Formaten. Du entscheidest, welche Kopie bleibt."
+   ],
+   [
+    "Verschieben und sortieren",
+    "Sammle alle PDFs (oder epubs oder Archive) aus den Unterordnern ein, sortiere sie in Ordner von A bis Z, nach Dateityp oder nach dem Aufnahmedatum eines Fotos."
+   ],
+   [
+    "Bereinigung",
+    "Nur bestimmte Dateitypen behalten, die aus einem bestimmten Zeitraum entfernen, leer gebliebene Ordner löschen."
+   ],
+   [
+    "Integrität",
+    "Findet defekte oder abgeschnittene PDFs, EPUBs, Comics, Kindle-Bücher und Bilder, bevor du sie brauchst. Du entscheidest, was in den Papierkorb kommt."
+   ],
+   [
+    "Prüfsummen",
+    "Speichert die SHA-256-Prüfsumme jeder Datei und findet später die, die der Datenträger unbemerkt beschädigt hat."
+   ],
+   [
+    "Archive",
+    "Entpackt zip, tar, 7z und rar in Massen, jedes in einen eigenen Ordner, oder packt jeden Ordner in eine zip. Das Archiv wird zuerst geprüft; nichts landet außerhalb des Zielordners."
+   ],
+   [
+    "Problematische Namen",
+    "Zu lange Pfade, Namen, die mit einem Punkt oder Leerzeichen enden, Zeichen, die Windows nicht akzeptiert, leere Dateien: Es findet und behebt sie."
+   ],
+   [
+    "Vergleichen und Speicherplatz",
+    "Vergleiche zwei Ordner (nur hier, nur dort, unterschiedlich), kopiere, was fehlt, oder mache den zweiten gleich dem ersten. Kachelkarte dessen, was den Datenträger füllt."
+   ],
+   [
+    "Beobachten und planen",
+    "Sortiert neue Dateien eines Ordners selbstständig oder meldet sie nur. Tägliche Prüfungen, immer nur als Vorschau. Alles lässt sich im Verlauf rückgängig machen."
+   ],
+   [
+    "PDF und Comics",
+    "Komprimiert PDFs mit Ghostscript und behält das Ergebnis nur, wenn es wirklich kleiner ist. Verwandelt Ordner voller Bilder in <span class=\"file\">.cbz</span>-Comics."
+   ],
+   [
+    "Medien",
+    "Filme, Serien, Musik, Hörbücher, Bücher, Comics, Manga und Fotos: Ordnerstruktur für Medienserver, Details und Cover aus offenen Quellen, fehlende Teile und übersprungene Nummern."
+   ],
+   [
+    "Tags",
+    "Tags und Cover von mp3, m4a, flac, ogg und opus, Metadaten von PDF und EPUB, in Massen: gleiche Werte, aus dem Dateinamen oder per Nummerierung. Rückgängig machen im Verlauf."
+   ],
+   [
+    "Bilder",
+    "Format ändern (JPG, PNG, WebP, liest HEIC), Größe verkleinern, GPS-Standort oder alle versteckten Daten entfernen. Das Entfernen von Daten aus einem JPG komprimiert es nicht neu."
+   ],
+   [
+    "Analyse",
+    "Wie viel Platz jeder Dateityp in einem Ordner belegt und welche Dateien am größten sind, exportierbar als CSV."
+   ],
+   [
+    "Verlauf",
+    "Jedes Umbenennen, Verschieben und jede Tag-Änderung wird aufgezeichnet. Ein Klick, und die Dateien sind wieder wie vorher."
+   ],
+   [
+    "Einstellungen und Sprachen",
+    "27 Sprachen. Benannte Voreinstellungen für jeden Bereich, Profile, letzte Werte werden gemerkt. Ziehe einen Ordner auf das Fenster oder öffne ihn über das Kontextmenü."
+   ]
+  ],
+  "s_h2": "So gebaut, dass nichts verloren geht",
+  "s_sotto": "Tausende Dateien auf einmal zu bearbeiten ist praktisch, bis etwas schiefgeht. Deshalb gelten auf jedem Reiter vier Regeln.",
+  "regole": [
+   [
+    "Erst die Vorschau",
+    "Sieh jede Datei, ihren neuen Namen und ihr Ziel, bevor irgendetwas angefasst wird."
+   ],
+   [
+    "Nur der Papierkorb",
+    "Nichts wird endgültig gelöscht: Was du entfernst, wartet im Papierkorb des Systems."
+   ],
+   [
+    "Nie überschreiben",
+    "Ist ein Name vergeben, wird die Datei zu <span class=\"file\">name (2).pdf</span>. Keine Datei ersetzt je eine andere."
+   ],
+   [
+    "Alles lässt sich rückgängig machen",
+    "Umbenennungen und Verschiebungen können im Reiter Verlauf zurückgenommen werden."
+   ]
+  ],
+  "v_h2": "Das echte Fenster",
+  "v_sotto": "So sieht Organizer unter Windows aus, im hellen und dunklen Design. Das Bild zeigt die italienische Oberfläche.",
+  "v_alt": "Das Organizer-Fenster im Reiter Umbenennen mit acht Fotos in der Vorschau",
+  "sezioni": "Abschnitte der Seite",
+  "d_h2": "Download",
+  "d_sotto": "Eine Datei: herunterladen und öffnen, auch von einem USB-Stick.",
+  "d_inst": "Mit Installation (Startmenü, Deinstallation über die Windows-Apps, ohne Administratorrechte):",
+  "d_col": [
+   "Version",
+   "Datum",
+   "Datei",
+   "Größe",
+   "SHA-256"
+  ],
+  "d_attuale": "aktuell",
+  "l_h3": "Linux",
+  "l_sotto": "Dasselbe Fenster unter Ubuntu, Debian und Arch. Der Reiter Programme installiert mit apt oder pacman.",
+  "l_col": [
+   "Datei",
+   "Für",
+   "Größe",
+   "SHA-256"
+  ],
+  "l_per": {
+   "appimage": "AppImage: fast jede Distribution, auch ältere",
+   "deb": "Ubuntu, Debian, Mint",
+   "arch": "Arch, Manjaro, EndeavourOS",
+   "bin": "einzelne Datei, aktuelle Distributionen"
+  },
+  "l_cmd_t": "Installation im Terminal, im Ordner der heruntergeladenen Datei:",
+  "l_req": "Das AppImage ist eine einzelne Datei, die auf fast jeder 64-Bit-Distribution läuft, auch auf älteren: Es braucht nur glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 oder neuer). Die Pakete benötigen glibc 2.35 (Ubuntu 22.04, Debian 12, Arch oder neuer) und fügen Organizer dem Anwendungsmenü hinzu.",
+  "req": "Benötigt Windows 10 (Version 1809 oder neuer) oder Windows 11, 64 Bit. Die Oberfläche gibt es in 27 Sprachen, wählbar in den Einstellungen. Die PDF-Komprimierung nutzt Ghostscript, das separat installiert wird: <code>winget install ArtifexSoftware.GhostScript</code>.",
+  "avv_t": "Beim ersten Start meldet Windows eventuell „Der Computer wurde durch Windows geschützt“.",
+  "avv": "Das passiert bei neuen Programmen ohne digitale Signatur. Prüfe, ob der SHA-256-Fingerabdruck der heruntergeladenen Datei mit dem oben genannten übereinstimmt (in PowerShell: <code>Get-FileHash .\\{f}</code>), und wähle dann „Weitere Informationen“ und „Trotzdem ausführen“.",
+  "u_h2": "So wird es benutzt",
+  "u_sotto": "So richtest du einen frisch installierten PC ein:",
+  "passi": [
+   "Öffne <span class=\"file\">{f}</span> und gehe zum Reiter <strong>Programme</strong>.",
+   "Klicke auf <strong>Liste öffnen</strong> und schreibe die gewünschten Programme auf. Die ID jedes Programms findest du mit <code>winget search name</code>.",
+   "Klicke auf <strong>Test</strong>, um zu sehen, was passieren wird, dann auf <strong>Markierte installieren</strong>. Windows fragt einmal nach Administratorrechten."
+  ],
+  "u_dopo": "Zum Aufräumen von Dateien: Reiter und Ordner wählen, auf <strong>Vorschau</strong> klicken, abwählen, was nicht angefasst werden soll, dann ausführen.",
+  "n_h2": "Neuigkeiten",
+  "piede": "Organizer {v} · Open Source (GPL-3.0) · mit Claude von Anthropic entwickelt",
+  "os_h2": "Open Source",
+  "os_nav": "Open Source",
+  "os_p": [
+   "Organizer ist freie Software unter der Lizenz <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: nutzen, untersuchen, ändern und weitergeben unter denselben Bedingungen. Der Quellcode wird auf GitHub veröffentlicht.",
+   "Geschrieben wurde es mit <strong>Claude</strong>, dem KI-Modell von Anthropic.",
+   "Daten des Reiters Medien: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Dieses Produkt verwendet die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert."
+  ],
+  "l_vecchia": "Linux steht derzeit bei Version {v}: der Reiter Medien folgt.",
+  "nota_linux": "Linux 64 Bit · {p} · AppImage, eine einzige Datei",
+  "nota_mac": "macOS 12 oder neuer · Apple Silicon und Intel",
+  "anche": "Auch für",
+  "m_sotto": "Dasselbe Fenster auf einem Mac. Der Tab Programme installiert mit Homebrew.",
+  "m_per": {
+   "arm": "Macs mit Apple-Chip (M1 und neuer)",
+   "intel": "Macs mit Intel-Prozessor"
+  },
+  "m_req": "Erfordert macOS 12 Monterey oder neuer. Öffne die .dmg-Datei und zieh Organizer in den Ordner Programme.",
+  "m_avv_t": "Beim ersten Start meldet macOS eventuell, dass der Entwickler nicht überprüft werden kann.",
+  "m_avv": "Das passiert bei Apps, die nicht von Apple signiert sind. Prüfe, ob der SHA-256-Fingerabdruck mit dem oben genannten übereinstimmt (im Terminal: <code>shasum -a 256 {f}</code>), öffne dann Systemeinstellungen, Datenschutz &amp; Sicherheit, und wähle „Dennoch öffnen“."
+ },
+ "novita": {
+  "0.11.0": [
+   "Organizer wurde komplett in Rust neu geschrieben: dieselben Funktionen, dasselbe Fenster, kleinere Dateien (Installationsprogramm für Windows von 27 auf 10 MB, AppImage von 50 auf 13 MB).",
+   "Einstellungen, Voreinstellungen, Profile und das Protokoll der Vorgänge aus der vorherigen Version bleiben gültig: Es gibt nichts neu zu machen.",
+   "Linux: ein einziges Programm für alle Distributionen mit glibc 2.28 oder neuer (Debian 10, Ubuntu 20.04, AlmaLinux 8 und später), getestet auf elf Systemen.",
+   "Befehlszeile: „organizer --version“ zeigt die installierte Version."
+  ],
+  "0.10.0": [
+   "27 Sprachen: Die Oberfläche folgt der Systemsprache oder der in den Einstellungen gewählten.",
+   "Linux: AppImage, eine einzelne Datei, die auch auf älteren Distributionen läuft. Windows: Neben der einzelnen Datei gibt es ein Installationsprogramm, das keine Administratorrechte braucht.",
+   "Spiegel: Macht unter Vergleichen den zweiten Ordner gleich dem ersten. Es kopiert, was fehlt, aktualisiert, was abweicht (die alte Version kommt in den Papierkorb) und entfernt, nur wenn du es markierst, was der erste Ordner nicht hat.",
+   "Archive: Entpackt zip, tar, 7z und rar in Massen, jedes in einen Ordner mit eigenem Namen, oder packt jeden Ordner in eine zip. Das Archiv wird zuerst geprüft; keine Datei kann außerhalb des Zielordners landen.",
+   "Bilder: Format ändern (JPG, PNG, WebP, liest HEIC), lange Seite verkleinern, GPS-Standort oder alle versteckten Daten entfernen. Das Entfernen von Daten aus einem JPG komprimiert es nicht neu.",
+   "Problematische Namen: Findet zu lange Pfade, Namen, die mit einem Punkt oder Leerzeichen enden, Zeichen und Namen, die Windows nicht akzeptiert, leere Dateien und defekte Verknüpfungen und behebt sie.",
+   "Prüfsummen: Speichert die SHA-256-Prüfsumme jeder Datei eines Ordners und findet später die, die der Datenträger beschädigt hat.",
+   "Programme: Sucht nach Updates und aktualisiert nur die, die du markierst. Fotos: Sortieren in Ordner Jahr/Monat nach dem Aufnahmedatum.",
+   "Gespeicherte Einstellungen: benannte Voreinstellungen für jeden Bereich, Profile mit den Werten aller Bereiche, letzte Werte werden beim Beenden gemerkt.",
+   "Praktisch: Ordner auf ein Feld ziehen, „Mit Organizer öffnen“ im Kontextmenü von Ordnern, „CSV exportieren“ in jeder Liste, ein Hinweis, wenn eine neue Version erscheint (in den Einstellungen abschaltbar).",
+   "Neues Aussehen: Seitenmenü in Bereiche gegliedert, abgerundete Schaltflächen, helles und dunkles Design. Das Menü lässt sich mit dem Mausrad scrollen und per Tastatur bedienen (Pfeile, Eingabe).",
+   "Sicherer: Namen, die mit einem Punkt oder Leerzeichen enden (von Linux oder Netzwerkfreigaben erzeugt), werden nie angefasst, weil Windows sie mit der Datei ohne den Punkt verwechseln würde. Die App sagt dir, wie viele sie übersprungen hat.",
+   "Integrität: Eine von einem anderen Programm gesperrte Datei oder eine ohne Leserecht wird nicht mehr als defekt markiert.",
+   "Tags: Felder können nach dem Einlesen des Ordners ausgefüllt werden; mp3-Dateien mit ID3 v2.3 bleiben v2.3; auch die XMP-Metadaten von PDFs werden aktualisiert.",
+   "Behoben: überwachter Ordner, der dieselbe Datei immer wieder umbenannte, Verschieben schreibgeschützter Dateien zwischen Laufwerken, Wiederherstellen der richtigen Version aus dem Papierkorb, % in Ordnernamen beim Komprimieren von PDFs, Groß- und Kleinschreibung beim Ordnervergleich unter Linux, in eine Datei umgeleitete Ausgabe der Befehlszeile."
+  ],
+  "0.9.0": [
+   "Befehlszeile: dieselben Funktionen ohne Fenster (Duplikate, Integrität, Bereinigung, Verschieben, Analyse, Vergleich, Speicherplatz, Beobachten, Verlauf, Rückgängig). Ohne --applica zeigt sie nur die Vorschau; --json für Skripte.",
+   "Reiter Integrität: Findet defekte oder abgeschnittene PDF, EPUB, CBZ/ZIP, MOBI/AZW und Bilder. Standardmäßig Schnellprüfung, auf Wunsch gründliche Prüfung. Nichts ist markiert: Du entscheidest.",
+   "Duplikate, neue Modi: dasselbe Buch in verschiedenen Formaten (behält das bevorzugte, nur wenn es intakt ist), Duplikate des zweiten Ordners, die schon im ersten sind (der erste wird nie angefasst), ähnliche Fotos mit Vorschau nebeneinander (behält das größte).",
+   "Neue Reiter: Ordner vergleichen (nur hier, nur dort, unterschiedlich, Fehlendes kopieren ohne Überschreiben), Speicherplatz (Kachelkarte der Ordner und größten Dateien), Beobachten (verschiebt neue Dateien eines Ordners selbstständig oder meldet sie nur) und Planen (tägliche Prüfungen, nur Vorschau).",
+   "Verlauf: In den Papierkorb gelegte Dateien können dorthin zurückgelegt werden, wo sie waren, alle oder nur einige.",
+   "Behoben: Die Bereinigung leerer Ordner lehnte Zweige leerer Ordner ab, die in anderen leeren Ordnern verschachtelt waren."
+  ],
+  "0.5.3": [
+   "Duplikate nach Namen: Du wählst, ob das Original (Standard) oder die Version x_compressed behalten wird. Vorher gewann immer die kleinste Datei."
+  ],
+  "0.5.2": [
+   "Ordnerverknüpfungen (Junctions und Symlinks) werden nie verfolgt: Eine Datei sieht nicht mehr wie ihr eigenes Duplikat aus, und die Bereinigung verlässt nie den gewählten Ordner.",
+   "Duplikatsuche: Fortschritt in MB auch bei großen Dateien, Anhalten funktioniert auch mitten in einer Datei. Nach Namen ist die behaltene Datei immer eine identische Kopie, nie eine andere.",
+   "Wenn du nach der Vorschau Optionen änderst, bittet Ausführen darum, sie neu zu erstellen. Ein angehaltener Auftrag sagt das.",
+   "Besser lesbares Fenster: sichtbare Bildlaufleisten, Rahmen und Schaltflächen, abwechselnde Gruppenstreifen, ausgerichtete Größen, Papierkorb in Rot."
+  ],
+  "0.5.1": [
+   "Laufwerke ohne Papierkorb (Netzwerk, USB-Sticks, Karten): Nichts wird gelöscht, und du wirst informiert, statt ein endgültiges Löschen zu riskieren.",
+   "Verschieben zwischen Laufwerken: zuerst temporäre Kopie, das Original wird erst entfernt, wenn die Kopie vollständig ist. Keine halben Dateien.",
+   "Linux aktualisiert: Online-Daten und Cover, Bibliotheksprüfung und der Reiter Tags jetzt unter Debian, Ubuntu und Arch."
+  ],
+  "0.5.0": [
+   "Eingebettete Cover in mp3, flac, ogg, opus, m4a und m4b: hinzufügen, ersetzen, entfernen.",
+   "PDF- und EPUB-Metadaten im selben Reiter Tags. Das gesamte Original bleibt erhalten, und Rückgängig stellt es Byte für Byte wieder her.",
+   "Jede Datei wird an einer Kopie bearbeitet und nur ersetzt, wenn das Zurücklesen übereinstimmt.",
+   "Behoben: Komponist bei m4a- und m4b-Dateien."
+  ],
+  "0.4.0": [
+   "Reiter Audio-Tags: Titel, Interpret, Album, Jahr, Titelnummer, Disc, Genre, Komponist und Kommentar in Massen für mp3, m4a, m4b, flac, ogg, opus, wv, mpc, tta.",
+   "Drei Wege: gleiche Felder für jede Datei, Felder aus dem Dateinamen gelesen, Titelnummerierung. Erst die Vorschau, dann das Schreiben.",
+   "Jede Datei wird nach dem Speichern erneut gelesen, und jede Änderung kommt in den Verlauf: Rückgängig funktioniert, solange die Tags seitdem nicht geändert wurden."
+  ],
+  "0.3.0": [
+   "Reiter Medien: Filme, Serien, Musik, Hörbücher, Bücher, Comics und Manga, Fotos. Ordner aufräumen, Prüfung auf fehlende Teile, technische Infos.",
+   "Details und Cover von TMDB (mit deinem eigenen Schlüssel), MusicBrainz, Open Library und AniList.",
+   "Organizer ist Open Source unter der Lizenz GPL-3.0, geschrieben mit Claude."
+  ],
+  "0.2.1": [
+   "Sicherere Duplikate nach Namen: „Dune (1984)“ und „Dune (2021)“ sind keine Kopien, Kopien mit anderem Inhalt bleiben unmarkiert.",
+   "Identische Ordner werden auch nach Inhalt verglichen, und jede Datei wird direkt vor dem Papierkorb noch einmal geprüft.",
+   "Rückgängig funktioniert bei Vertauschungen und Umbenennungsketten; was übrig bleibt, kann erneut versucht werden.",
+   "Komprimiertes PDF wird nur behalten, wenn es lesbar ist und dieselbe Seitenzahl hat; keine Datei wird je überschrieben.",
+   "Installer: echte Exit-Codes und kein Abbruch bei winget-Meldungen."
+  ],
+  "0.2.0": [
+   "Helles und dunkles Design im Fenster, mit der Palette der Website; folgt beim ersten Start dem Windows-Design.",
+   "Hervorgehobene Aktionsschaltflächen, besser lesbare Tabellen, dunkle Titelleiste im dunklen Design."
+  ],
+  "0.1.0": [
+   "Erste Version: der Programm-Installer und die sieben Dateireiter in einer einzigen exe."
+  ]
+ },
+ "legale": {
+  "privacy_titolo": "Datenschutz und Cookies",
+  "note_titolo": "Impressum",
+  "avviso_piede": "Freie Software, bereitgestellt „wie besehen“, ohne Gewähr. Keine Verbindung zu Microsoft, Linux-Distributionen oder den genannten Datenquellen; Marken gehören ihren Inhabern.",
+  "aggiornato": "Zuletzt aktualisiert",
+  "fa_fede": "Diese Seite ist eine Übersetzung: Weicht sie vom italienischen Text ab, gilt die <a href=\"/privacy.html\">italienische Fassung</a>.",
+  "privacy": [
+   [
+    "Verantwortlicher",
+    [
+     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Diese Information erfolgt nach den Artikeln 13 und 14 der Verordnung (EU) 2016/679 (DSGVO) und dem italienischen Gesetzesdekret 196/2003 in der durch das Dekret 101/2018 geänderten Fassung."
+    ]
+   ],
+   [
+    "Was die Website erhebt",
+    [
+     "Die Website besteht aus statischen Seiten: keine Konten, Formulare, Newsletter, Werbung, Besucherstatistiken oder Profilbildung. Sie lädt nichts von anderen Websites nach.",
+     [
+      "Zugriffsprotokoll des Servers: <strong>deaktiviert</strong>.",
+      "Fehlerprotokoll des Servers: Es kann die IP-Adresse und die Anfrage aufzeichnen, wenn etwas fehlschlägt oder ein Ratenlimit überschritten wird. Es rotiert innerhalb von insgesamt 15 MB und dient nur der Sicherheit und dem Betrieb. Rechtsgrundlage: berechtigtes Interesse (Art. 6 Abs. 1 Buchst. f).",
+      "Wenn du uns schreibst, verarbeiten wir deine Adresse und Nachricht, um zu antworten, und bewahren sie nicht länger als 12 Monate nach Abschluss der Anfrage auf (Art. 6 Abs. 1 Buchst. f)."
+     ]
+    ]
+   ],
+   [
+    "Netzwerkanbieter",
+    [
+     "Der Datenverkehr läuft über das Netzwerk von Cloudflare, Inc., das die IP-Adresse und technische Anfragedaten als Auftragsverarbeiter verarbeitet, um die Seiten auszuliefern und zu schützen, und das für die Sicherheit unbedingt erforderliche Cookies setzen kann. Die Daten können in den Vereinigten Staaten auf Grundlage des EU-US-Datenschutzrahmens und von Standardvertragsklauseln verarbeitet werden. Datenschutzhinweis: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+    ]
+   ],
+   [
+    "Cookies und Browser-Speicher",
+    [
+     "Die Website setzt keine eigenen Cookies. Wenn du das Design wechselst, merkt sich dein Browser die Wahl im lokalen Speicher (<code>organizer-tema</code>, Wert „chiaro“ oder „scuro“): Sie bleibt auf deinem Gerät, wird an niemanden gesendet und kann in den Browsereinstellungen gelöscht werden.",
+     "Es ist ein technisches Werkzeug, das du angefordert hast, daher ist keine Einwilligung nötig (Art. 122 des Dekrets 196/2003 und die Cookie-Leitlinien der italienischen Aufsichtsbehörde vom 10. Juni 2021); deshalb gibt es kein Banner."
+    ]
+   ],
+   [
+    "Das Programm Organizer",
+    [
+     "Das Programm arbeitet auf deinem Computer: kein Konto, keine Telemetrie, nichts wird an den Verantwortlichen gesendet. Protokolle zum Rückgängigmachen und Einstellungen (auch dein TMDB-Schlüssel) bleiben in deinem Benutzerordner. Es verbindet sich nur in diesen Fällen mit dem Internet:",
+     [
+      "Hinweis auf eine neue Version: höchstens einmal am Tag liest das Programm eine kleine Datei dieser Website (<code>versione.json</code>), um zu erfahren, ob eine neuere Version erschienen ist. Es sendet keine Daten und keine Kennungen: Die Website erhält nur die IP-Adresse und die Versionsnummer des Programms, wie bei jedem Besuch, zu den oben beschriebenen Bedingungen. Der Hinweis lässt sich in den Einstellungen des Programms abschalten; es lädt nichts herunter und installiert nichts;",
+      "Bereich Programme: winget (Microsoft) oder apt/pacman laden die von dir gewählten Programme herunter und suchen nach Updates, wenn du es verlangst;",
+      "Bereich Medien, Details und Cover, wenn du es verlangst: Der gesuchte Titel und Autor erreichen mit deiner IP-Adresse TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) oder AniList, jeweils nach deren eigenen Datenschutzhinweisen; einige liegen außerhalb der Europäischen Union."
+     ]
+    ]
+   ],
+   [
+    "Deine Rechte",
+    [
+     "Du kannst Auskunft, Berichtigung, Löschung, Einschränkung, Übertragbarkeit verlangen und der Verarbeitung widersprechen (Artikel 15 bis 22 DSGVO), indem du an den oben genannten Kontakt schreibst. Du kannst dich bei der <a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">italienischen Datenschutzbehörde</a> oder der Behörde deines Landes beschweren. Es gibt keine automatisierte Entscheidungsfindung und kein Profiling.",
+     "Technische Daten sind notwendig, um die Seiten zu erhalten. Die Website richtet sich nicht an Kinder unter 14 Jahren und erhebt wissentlich keine Daten von ihnen."
+    ]
+   ]
+  ],
+  "note": [
+   [
+    "Wer die Website betreibt",
+    [
+     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Ein privates, kostenloses, nicht kommerzielles Projekt: kein Verkauf, keine Abonnements, keine Werbung, keine Spenden."
+    ]
+   ],
+   [
+    "Softwarelizenz",
+    [
+     "Organizer ist freie Software: GNU General Public License, Version 3 oder neuer (<a href=\"/download/LICENSE.txt\">Volltext</a>). Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen: mutagen (GPL-2.0-or-later), pypdf und send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Der Quellcode wird auf GitHub veröffentlicht; bis dahin kann er über den oben genannten Kontakt angefordert werden.",
+     "Das Programm wurde mit Claude, dem KI-Modell von Anthropic, unter Anleitung des Inhabers geschrieben."
+    ]
+   ],
+   [
+    "Keine Gewährleistung und Haftung",
+    [
+     "Die Software wird „wie besehen“ bereitgestellt, ohne ausdrückliche oder stillschweigende Gewährleistung, einschließlich der Eignung für einen bestimmten Zweck (Abschnitte 15 und 16 der GPL-3.0). Sie benennt um, verschiebt, schreibt Archive neu und installiert Programme: <strong>Sichere wichtige Dateien vorher</strong> und prüfe die Vorschau.",
+     "Soweit gesetzlich zulässig, haftet der Inhaber nicht für Datenverlust oder Schäden aus der Nutzung. Vorsatz, grobe Fahrlässigkeit (Art. 1229 des italienischen Zivilgesetzbuchs) und zwingende Verbraucherrechte bleiben unberührt."
+    ]
+   ],
+   [
+    "Inhalte, Urheberrecht und Marken",
+    [
+     "Nutze das Programm nur für Dateien, die du besitzen und verwalten darfst. Organizer lädt keine Filme, Musik, Bücher oder Comics herunter und umgeht keinen Schutz. Heruntergeladene Cover, Handlungen und Daten gehören ihren Inhabern und unterliegen den Bedingungen der jeweiligen Quelle.",
+     "Dieses Produkt verwendet die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert.",
+     "Windows und Microsoft Store sind Marken von Microsoft; andere Namen und Marken gehören ihren Inhabern. Eine Verbindung oder Billigung wird nicht impliziert."
+    ]
+   ],
+   [
+    "Downloads und Sicherheit",
+    [
+     "Die ausführbaren Dateien sind nicht digital signiert: Vergleiche den neben jeder Datei veröffentlichten SHA-256-Fingerabdruck. Um eine Sicherheitslücke zu melden, schreibe an den oben genannten Kontakt mit Version, Schritten und Auswirkung und veröffentliche keine Einzelheiten vor einer Korrektur.",
+     "Als nicht kommerzielle freie Software ist sie kein im Sinne der Verordnung (EU) 2024/2847 (Cyberresilienzgesetz) in Verkehr gebrachtes Produkt."
+    ]
+   ],
+   [
+    "Barrierefreiheit, Links, anwendbares Recht",
+    [
+     "Die Website funktioniert mit der Tastatur, erfüllt den AA-Kontrast und stoppt Animationen, wenn das System reduzierte Bewegung verlangt; melde uns Probleme.",
+     "Wir sind nicht verantwortlich für externe Websites, auf die wir verlinken. Es gilt italienisches Recht; Verbraucher behalten die Gerichte an ihrem Wohnort."
+    ]
+   ]
+  ]
+ }
+}

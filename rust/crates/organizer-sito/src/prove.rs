@@ -1,0 +1,331 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+//! Collaudi del generatore del sito: quelli di strumenti/tests/test_lingue.py (TestSito e il
+//! confronto delle lingue di TestCataloghi), con gli stessi nomi, piu' quelli dei pezzi di Rust.
+
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use organizer_core::prova::Prova;
+use serde_json::Value;
+
+use crate::genera::{QUALI, Quale, Sito, escape, formatta};
+use crate::lingue_sito::{self, LINGUE, controlla};
+
+/// sito/lingue del progetto (solo lettura): None se la cartella non c'e' (come skipUnless di Python).
+fn lingue_vere() -> Option<PathBuf> {
+    let p = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../sito/lingue");
+    p.is_dir().then_some(p)
+}
+
+/// Una cartella download finta: exe di ogni versione, e in piu' i file dati (nome, byte).
+fn download_finto(p: &Prova, extra: &[(&str, u64)]) -> PathBuf {
+    let d = p.t.join("download");
+    fs::create_dir_all(&d).unwrap();
+    let sito = Sito::carica(&p.t.join("nessuna"), &d).unwrap();
+    let mut tutti: Vec<(String, u64)> =
+        sito.versioni().iter().map(|v| (format!("Organizer-{}.exe", v.versione), 64_424_509)).collect();
+    tutti.extend(extra.iter().map(|(n, b)| (n.to_string(), *b)));
+    for (i, (nome, byte)) in tutti.iter().enumerate() {
+        let f = fs::File::create(d.join(nome)).unwrap();
+        f.set_len(*byte).unwrap();
+        fs::write(d.join(format!("{nome}.sha256")), format!("{:064x}  {nome}\n", i + 1)).unwrap();
+    }
+    d
+}
+
+fn carica_vero(p: &Prova, extra: &[(&str, u64)]) -> Option<Sito> {
+    let lingue = lingue_vere()?;
+    let d = download_finto(p, extra);
+    Some(Sito::carica(&lingue, &d).unwrap())
+}
+
+// tests/test_lingue.py::TestCataloghi
+#[test]
+fn test_stesse_lingue_nel_programma_e_nel_sito() {
+    let programma: Vec<&str> = organizer_core::lingua::LINGUE.iter().map(|(c, _)| *c).collect();
+    let sito: Vec<&str> = LINGUE.iter().map(|(c, _)| *c).collect();
+    assert_eq!(programma, sito);
+}
+
+// tests/test_lingue.py::TestSito
+#[test]
+fn test_tutte_le_lingue_caricate() {
+    let p = Prova::nuova();
+    let Some(sito) = carica_vero(&p, &[]) else { return };
+    assert_eq!(sito.saltate, Vec::<(String, String)>::new());
+    let caricate: Vec<&str> = sito.lingue.iter().map(|l| l.codice.as_str()).collect();
+    let tutte: Vec<&str> = LINGUE.iter().map(|(c, _)| *c).collect();
+    assert_eq!(caricate, tutte);
+}
+
+#[test]
+fn test_file_di_lingua_rovinato_salta_la_lingua() {
+    let p = Prova::nuova();
+    let cartella = p.t.join("lingue");
+    fs::create_dir_all(&cartella).unwrap();
+    let fr = cartella.join("fr.json");
+    fs::write(&fr, b"\xef\xbb\xbf{\"pagina\": {}}").unwrap();
+    assert_eq!(lingue_sito::leggi(&cartella, "fr").unwrap(), Some(serde_json::json!({"pagina": {}}))); // il BOM non disturba
+    fs::write(&fr, "{ non json").unwrap();
+    assert!(lingue_sito::leggi(&cartella, "fr").is_err());
+    fs::write(&fr, b"{\"pagina\": \"\xff\"}").unwrap();
+    assert!(lingue_sito::leggi(&cartella, "fr").is_err());
+    // nel generatore la lingua salta, il sito si genera
+    let d = download_finto(&p, &[]);
+    let sito = Sito::carica(&cartella, &d).unwrap();
+    let motivo = sito.saltate.iter().find(|(c, _)| c == "fr").map(|(_, m)| m.clone()).unwrap();
+    assert_eq!(motivo, "lingue/fr.json non si legge (UnicodeDecodeError)");
+    assert!(sito.lingua("fr").is_none());
+    assert_eq!(sito.saltate.iter().find(|(c, _)| c == "de").unwrap().1, "manca lingue/de.json");
+    fs::write(&fr, "{ non json").unwrap();
+    let sito = Sito::carica(&cartella, &d).unwrap();
+    assert_eq!(
+        sito.saltate.first().unwrap(),
+        &("fr".to_string(), "lingue/fr.json non si legge (JSONDecodeError)".to_string())
+    );
+    let uscita = p.t.join("pubblico");
+    sito.genera(&uscita, &mut |_| {}).unwrap();
+    assert!(uscita.join("index.html").is_file());
+    assert!(uscita.join("en").join("legal.html").is_file());
+    assert!(!uscita.join("fr").exists());
+}
+
+#[test]
+fn test_controllo_del_sito_vede_gli_errori() {
+    let p = Prova::nuova();
+    let sito = Sito::carica(&p.t.join("nessuna"), &p.t).unwrap();
+    let rif = sito.raccogli("en");
+    assert_eq!(controlla(&rif, &rif.clone()), Vec::<String>::new());
+    let rotto = |cambia: &dyn Fn(&mut Value)| {
+        let mut d = rif.clone();
+        cambia(&mut d);
+        !controlla(&rif, &d).is_empty()
+    };
+    let p_ = rif["pagina"].clone();
+    let testo = |k: &str| p_[k].as_str().unwrap().to_string();
+    let metti = |k: &'static str, v: String| move |d: &mut Value| d["pagina"][k] = Value::String(v.clone());
+    assert!(rotto(&|d| {
+        d["pagina"].as_object_mut().unwrap().shift_remove("h1");
+    }));
+    assert!(rotto(&|d| {
+        d["pagina"]["schede"].as_array_mut().unwrap().pop();
+    }));
+    assert!(rotto(&metti("h1", String::new())));
+    assert!(rotto(&metti("h1", testo("h1").replace("<em>", "<b>"))));
+    assert!(rotto(&metti("h1", testo("h1") + "<script>x</script>")));
+    assert!(rotto(&metti("titolo", "a < b".into())));
+    // stessi tag, ordine rovesciato: «</em>x<em>»
+    let storto = testo("h1").replace("</em>", "\x00").replace("<em>", "</em>").replace('\x00', "<em>");
+    assert_ne!(storto, testo("h1"));
+    assert!(rotto(&metti("h1", storto)));
+    assert!(rotto(&metti("titolo", "a & b".into())));
+    assert!(rotto(&metti("scarica", testo("scarica").replace("{v}", "{x}"))));
+    assert!(rotto(&metti("scarica", testo("scarica") + " {")));
+    assert!(rotto(&metti("titolo", testo("titolo") + "\u{202e}")));
+    assert!(rotto(&metti("titolo", testo("titolo") + "\nx")));
+    assert!(rotto(&|d| {
+        let f = d["legale"]["fa_fede"].as_str().unwrap().replace("/privacy.html", "https://altrove.example/");
+        d["legale"]["fa_fede"] = Value::String(f);
+    }));
+    assert!(rotto(&|d| d["legale"]["privacy"][0][1][0] = Value::String("senza segnaposto".into())));
+}
+
+#[test]
+fn test_pagine_di_ogni_lingua() {
+    let p = Prova::nuova();
+    let Some(sito) = carica_vero(&p, &[]) else { return };
+    for (codice, (nome, attr)) in LINGUE {
+        let l = sito.lingua(codice).unwrap();
+        let pg = sito.pagina(l).unwrap();
+        assert!(pg.contains(&format!("<html lang=\"{attr}\">")), "{codice}");
+        assert_eq!(pg.matches("rel=\"alternate\" hreflang=").count(), 28); // 27 lingue + x-default
+        assert_eq!(pg.matches("<li><a href=\"/").count(), 27); // il menu delle lingue
+        assert!(pg.contains(&format!("aria-current=\"page\">{nome}</a>")));
+        for resto in ["{v}", "{p}", "{f}", "[[", "None"] {
+            assert!(!pg.contains(resto), "{codice}: {resto}");
+        }
+        for quale in QUALI {
+            let pl = sito.pagina_legale(l, quale).unwrap();
+            assert!(!pl.contains("[["));
+            assert!(pl.contains(sito.titolare()));
+            assert_eq!(pl.matches("<li><a href=\"/").count(), 27);
+            if *codice != "it" {
+                // la traduzione rimanda alla stessa pagina in italiano
+                let file_it = sito.lingua("it").unwrap().legale.nome(quale).0;
+                assert!(pl.contains(&format!("href=\"/{file_it}\"")), "{codice}");
+            }
+        }
+    }
+    let letto: Value = serde_json::from_str(&sito.versione_json().unwrap()).unwrap();
+    assert_eq!(letto["versione"], sito.versioni()[0].versione.as_str());
+    assert!(letto["sha256"].get("windows").is_some());
+}
+
+// ---- Rust: parita' del sito generato ----
+
+#[test]
+fn sito_generato_con_tutti_i_sistemi() {
+    let p = Prova::nuova();
+    let attuale = Sito::carica(&p.t.join("nessuna"), &p.t.join("vuota")).unwrap().versioni()[0].versione.clone();
+    let v = attuale.as_str();
+    let extra = [
+        (format!("Organizer-{v}-setup.exe"), 26_893_857),
+        (format!("Organizer-{v}-x86_64.AppImage"), 50_366_968),
+        (format!("organizer_{v}_amd64.deb"), 1_048_576),
+        (format!("Organizer-{v}-linux-x86_64"), 28_242_528),
+        (format!("Organizer-{v}-macos-arm64.dmg"), 30_000_000),
+        (format!("Organizer-{v}-macos-x86_64.dmg"), 31_000_000),
+    ];
+    let extra: Vec<(&str, u64)> = extra.iter().map(|(n, b)| (n.as_str(), *b)).collect();
+    let Some(sito) = carica_vero(&p, &extra) else { return };
+    let uscita = p.t.join("pubblico");
+    let mut scritti = Vec::new();
+    let fatti = sito.genera(&uscita, &mut |f| scritti.push(f.to_path_buf())).unwrap();
+    assert_eq!(fatti.len(), 1 + 27 * 3);
+    assert_eq!(scritti, fatti);
+    for (codice, _) in LINGUE {
+        let dir = if *codice == "it" { uscita.clone() } else { uscita.join(codice) };
+        let pg = fs::read_to_string(dir.join("index.html")).unwrap();
+        // pulsante: Windows, e per anima.js Linux (AppImage) e Mac
+        assert!(pg.contains(&format!("<a class=\"bottone\" href=\"/download/Organizer-{v}.exe\" download data-linux=\"/download/Organizer-{v}-x86_64.AppImage\" data-mac=\"#macos\">")), "{codice}");
+        assert!(pg.contains("data-os=\"win\""));
+        assert!(pg.contains("data-os=\"linux\" hidden"));
+        assert!(pg.contains("data-os=\"mac\" hidden"));
+        assert!(pg.contains("id=\"linux\"") && pg.contains("id=\"macos\""));
+        assert!(pg.contains(&format!("sudo apt install ./organizer_{v}_amd64.deb")));
+        assert!(pg.contains(&format!("Organizer-{v}-setup.exe")));
+        // link fra lingue: ogni altra lingua, e dalla pagina legale la stessa pagina legale
+        for (altro, _) in LINGUE {
+            let dir_altro = if *altro == "it" { String::new() } else { format!("{altro}/") };
+            assert!(pg.contains(&format!("href=\"https://organizer.multiutility.space/{dir_altro}\"")));
+            assert!(pg.contains(&format!("<li><a href=\"/{dir_altro}\"")));
+        }
+        let l = sito.lingua(codice).unwrap();
+        for q in QUALI {
+            assert!(dir.join(l.legale.nome(q).0).is_file());
+        }
+    }
+    let vj: Value = serde_json::from_str(&fs::read_to_string(uscita.join("versione.json")).unwrap()).unwrap();
+    let chiavi: Vec<&String> = vj["sha256"].as_object().unwrap().keys().collect();
+    assert_eq!(chiavi, ["windows", "linux", "mac-arm64", "mac-x86_64"]);
+    assert_eq!(vj["versione"], v);
+}
+
+#[test]
+fn linux_vecchio_e_niente_mac() {
+    let p = Prova::nuova();
+    let Some(sito) = carica_vero(&p, &[("Organizer-0.9.0-linux-x86_64", 19_819_344)]) else { return };
+    let l = sito.lingua("it").unwrap();
+    let pg = sito.pagina(l).unwrap();
+    assert!(pg.contains("Per Linux è disponibile la versione 0.9.0: la scheda Media arriverà in seguito."));
+    assert!(!pg.contains("data-linux") && !pg.contains("id=\"macos\"") && !pg.contains("nota anche"));
+    assert!(pg.contains("<span class=\"nota\" data-os=\"win\">Windows 10 e 11 a 64 bit · 61,4 MB ·"));
+    let vj = sito.versione_json().unwrap();
+    assert_eq!(
+        vj,
+        format!(
+            "{{\n \"versione\": \"{}\",\n \"sha256\": {{\n  \"windows\": \"{:064x}\"\n }}\n}}\n",
+            sito.versioni()[0].versione,
+            1
+        )
+    );
+}
+
+/// Solo l'ultima versione in download/: la tabella ha una riga sola, le novita' restano tutte.
+#[test]
+fn solo_l_ultima_versione_scaricabile() {
+    let p = Prova::nuova();
+    let d = p.t.join("download");
+    fs::create_dir_all(&d).unwrap();
+    let vuoto = Sito::carica(&p.t.join("nessuna"), &d).unwrap();
+    let v = vuoto.versioni()[0].versione.clone();
+    let vecchia = vuoto.versioni()[1].versione.clone();
+    let nome = format!("Organizer-{v}.exe");
+    fs::File::create(d.join(&nome)).unwrap().set_len(1_048_576).unwrap();
+    fs::write(d.join(format!("{nome}.sha256")), format!("{:064x}  {nome}\n", 7)).unwrap();
+    let Some(lingue) = lingue_vere() else { return };
+    let sito = Sito::carica(&lingue, &d).unwrap();
+    for (codice, _) in LINGUE {
+        let pg = sito.pagina(sito.lingua(codice).unwrap()).unwrap();
+        assert!(pg.contains(&format!("href=\"/download/{nome}\" download><span class=\"file\">{nome}</span>")), "{codice}");
+        assert!(!pg.contains(&format!("Organizer-{vecchia}.exe")), "{codice}: versione vecchia ancora scaricabile");
+        assert!(pg.contains(&format!("<h3>{vecchia} · ")), "{codice}: le novita' della versione vecchia restano");
+    }
+}
+
+#[test]
+fn manca_l_exe_e_un_errore() {
+    let p = Prova::nuova();
+    let sito = Sito::carica(&p.t.join("nessuna"), &p.t.join("vuota")).unwrap();
+    let l = sito.lingua("en").unwrap();
+    assert!(sito.pagina(l).is_err());
+    assert!(sito.versione_json().is_err());
+    assert!(sito.genera(&p.t.join("out"), &mut |_| {}).is_err());
+}
+
+#[test]
+fn esporta_uguale_ai_file_del_progetto() {
+    let p = Prova::nuova();
+    let Some(vere) = lingue_vere() else { return };
+    let sito = Sito::carica(&p.t.join("nessuna"), &p.t).unwrap();
+    for l in ["it", "en"] {
+        let atteso = fs::read_to_string(vere.join(format!("_{l}.json"))).unwrap();
+        assert_eq!(lingue_sito::json_python(&sito.raccogli(l)), atteso, "{l}");
+    }
+}
+
+#[test]
+fn pezzi_di_python() {
+    assert_eq!(escape("a&b<c>\"d'"), "a&amp;b&lt;c&gt;&quot;d&#x27;");
+    assert_eq!(formatta("x {v} y {p} {z} {", &[("v", "1"), ("p", "{v}")]), "x 1 y {v} {z} {");
+    let p = Prova::nuova();
+    let sito = Sito::carica(&p.t.join("nessuna"), &p.t).unwrap();
+    let it = sito.lingua("it").unwrap();
+    let en = sito.lingua("en").unwrap();
+    // f"{mb:.1f}": arrotondamento del valore binario esatto, pari sui casi a meta'
+    assert_eq!(it.peso(0.25), "0,2 MB");
+    assert_eq!(en.peso(0.75), "0.8 MB");
+    assert_eq!(en.peso(34.17), "34.2 MB");
+    assert_eq!(sito.data("2026-12-03", "it"), "3 dicembre 2026");
+    assert_eq!(sito.data("2026-12-03", "en"), "3 December 2026");
+    assert_eq!(sito.data("2026-12-03", "fr"), "2026-12-03");
+    assert_eq!(it.legale.nome(Quale::Note), ("note-legali.html", "Note legali"));
+    assert_eq!(en.legale.nome(Quale::Note), ("legal.html", "Legal notice"));
+}
+
+#[test]
+fn controllo_come_le_regex_di_python() {
+    let rif = serde_json::json!({"a": "Scarica {v} [[TITOLARE]] <em>x</em> &amp; &lt;"});
+    let ok = |t: &str| controlla(&rif, &serde_json::json!({"a": t}));
+    assert!(ok("Télécharger {v} [[TITOLARE]] <em>x</em> et &lt;").is_empty());
+    assert_eq!(ok(" Scarica {v} [[TITOLARE]] <em>x</em> &lt;"), [".a: spazi in testa o in coda"]);
+    assert_eq!(ok("Scarica\u{1c}"), [".a: spazi in testa o in coda"]);
+    assert_eq!(ok("x [[TITOLARE]] <em>x</em> &lt;"), [".a: segnaposto diversi (['[[TITOLARE]]', '{v}'])"]);
+    assert_eq!(ok("{v} [[TITOLARE]] <em>x</em> &lt; &gt;"), [".a: «&» o entità diverse dal riferimento"]);
+    assert_eq!(ok("{v} [[TITOLARE]] <em>x</em> &lt; & b"), [".a: «&» o entità diverse dal riferimento"]);
+    assert_eq!(ok("{v} [[TITOLARE]] <em>x</em> &lt; {{"), [".a: graffe fuori da un segnaposto"]);
+    assert_eq!(ok("{v} [[TITOLARE]] <em>x</em> &lt; >"), [".a: «<» o «>» fuori da un tag"]);
+    assert_eq!(ok("{v} [[TITOLARE]] </em>x<em> &lt;"), [".a: tag HTML chiusi nell'ordine sbagliato"]);
+    assert_eq!(controlla(&rif, &serde_json::json!({"a": 3})), [".a: non è un testo"]);
+    assert_eq!(controlla(&rif, &serde_json::json!({"b": "x"})), [": chiavi diverse dal riferimento"]);
+    let l = serde_json::json!({"a": ["x", "<br>y<img src=\"a\"/>"]});
+    assert!(controlla(&l, &serde_json::json!({"a": ["z", "<img src=\"a\"/>w<br>"]})).is_empty());
+    assert_eq!(controlla(&l, &serde_json::json!({"a": ["z"]})), [".a: elenco di lunghezza diversa dal riferimento"]);
+}
+
+#[test]
+fn argomenti() {
+    use crate::leggi_argomenti;
+    let a = |v: &[&str]| leggi_argomenti(&v.iter().map(|s| s.to_string()).collect::<Vec<_>>());
+    let o = a(&["--sorgente", "s", "--uscita", "u", "--rilascio", "r"]).unwrap();
+    assert_eq!(
+        (o.comando.as_str(), o.sorgente, o.uscita, o.rilascio),
+        ("genera", "s".into(), Some("u".into()), Some("r".into()))
+    );
+    assert_eq!(a(&["controlla", "fr", "de"]).unwrap().codici, ["fr", "de"]);
+    assert_eq!(a(&["esporta"]).unwrap().comando, "esporta");
+    assert!(a(&["--boh"]).is_err());
+    assert!(a(&["--uscita"]).is_err());
+    assert!(a(&["genera", "fr"]).is_err());
+}

@@ -1,0 +1,37 @@
+# Organizer (Rust) per macOS: .dmg per Apple Silicon e per Intel, compilati su Mac veri di GitHub.
+# Parte solo a mano (Actions > macOS Rust > Run workflow). Ogni .dmg passa prima i collaudi due volte
+# e una prova dell'app (rust/mac/crea_dmg.sh); poi resta da scaricare fra gli artefatti dell'esecuzione.
+name: macOS Rust
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dmg:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rust 1.100.1
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
+      - name: Collaudi, app e .dmg
+        run: sh rust/mac/crea_dmg.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: organizer-rust-${{ matrix.runner }}
+          path: |
+            rilascio/*.dmg
+            rilascio/*.dmg.sha256
+          if-no-files-found: error
+          retention-days: 14

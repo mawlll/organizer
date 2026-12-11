@@ -1,0 +1,368 @@
+{
+ "pagina": {
+  "titolo": "Organizer: lietotnes un faili kārtībā",
+  "descr": "Organizer vienā piegājienā instalē jūsu izmantotās lietotnes un sakārto failus: masveida pārdēvēšana, dublikāti, kārtošana, tīrīšana, PDF un komiksi. Viens fails, nekas nav jāinstalē.",
+  "nav": [
+   "Iespējas",
+   "Drošība",
+   "Lejupielāde"
+  ],
+  "tema": "Pārslēgt uz tumšo motīvu",
+  "h1": "Jūsu lietotnes instalētas vienā piegājienā, un faili <em>beidzot kārtībā</em>",
+  "intro": "Organizer vienā piegājienā instalē lietotnes, ko izmantojat vienmēr, un vienā logā apvieno rīkus, ar kuriem pārdēvēt, atrast dublikātus, kārtot un tīrīt mapes.",
+  "scarica": "Lejupielādēt Organizer {v}",
+  "nota": "Windows 10 un 11, 64 bitu · {p} · viens fails, bez instalēšanas",
+  "fin_titolo": "Pārdēvēt",
+  "fin_schede": [
+   "Programmas",
+   "Pārdēvēt",
+   "Dublikāti"
+  ],
+  "col": [
+   "Pašreizējais nosaukums",
+   "Jaunais nosaukums"
+  ],
+  "fin_piede": "Priekšskatījums: 6 faili, 6 pārdēvējami",
+  "fin_bottone": "Pārdēvēt atzīmētos",
+  "fin_alt": "Pārdēvēšanas priekšskatījums: sešas fotogrāfijas ar dažādiem nosaukumiem kļūst par Vacanze 2026 001, 002, 003",
+  "f_h2": "Katram darbam sava sadaļa",
+  "f_sotto": "Katra sadaļa vispirms parāda, ko darīs. Tiek izdarīts tikai tas, ko atstājat atzīmētu.",
+  "prog": [
+   "Lietotnes",
+   "Uzrakstiet lietotņu sarakstu vienreiz; katrā jaunā datorā tas tās visas instalē (Windows – winget, Linux – apt vai pacman, Mac – Homebrew), klusi, izlaižot jau esošās. Saraksts paliek blakus exe un der katram nākamajam datoram. Vēlāk tas meklē atjauninājumus un atjaunina tās, kuras atzīmējat."
+  ],
+  "schede": [
+   [
+    "Masveida pārdēvēšana",
+    "Meklēšana un aizstāšana (arī ar regulārām izteiksmēm), numerācija, burtu reģistrs, diakritiskās zīmes, priekšvārdi. Nosaukumi pēc fotogrāfijas uzņemšanas datuma, pēc dziesmu tagiem, pēc epub un PDF autora un nosaukuma."
+   ],
+   [
+    "Dublikāti",
+    "Baitu ziņā identiski faili, kopijas kā <span class=\"file\">file (1).pdf</span> vai <span class=\"file\">file_compressed.pdf</span>, identiskas mapes divos diskos, viena un tā pati grāmata dažādos formātos. Jūs izvēlaties, kuru kopiju paturēt."
+   ],
+   [
+    "Pārvietošana un kārtošana",
+    "Savāc visus PDF (vai epub, vai arhīvus), kas izmētāti pa apakšmapēm, sakārto mapēs no A līdz Z, pēc faila veida vai pēc fotogrāfijas uzņemšanas datuma."
+   ],
+   [
+    "Tīrīšana",
+    "Paturiet tikai noteiktu veidu failus, noņemiet konkrēta laika posma failus, izdzēsiet tukšas palikušās mapes."
+   ],
+   [
+    "Integritāte",
+    "Atrod bojātus vai nepilnus PDF, EPUB, komiksus, Kindle grāmatas un attēlus, pirms tie jums ir vajadzīgi. Jūs izlemjat, kas nonāk atkritnē."
+   ],
+   [
+    "Kontrolsummas",
+    "Saglabā katra faila SHA-256 kontrolsummu un vēlāk atrod failus, ko disks klusi sabojājis."
+   ],
+   [
+    "Arhīvi",
+    "Masveidā izpako zip, tar, 7z un rar, katru savā mapē, vai iesaiņo katru mapi zip arhīvā. Arhīvs vispirms tiek pārbaudīts; nekas nenonāk ārpus mērķa mapes."
+   ],
+   [
+    "Problemātiski nosaukumi",
+    "Pārāk gari ceļi, nosaukumi, kas beidzas ar punktu vai atstarpi, rakstzīmes, ko Windows nepieņem, tukši faili: atrod un izlabo tos."
+   ],
+   [
+    "Salīdzinājums un vieta",
+    "Salīdziniet divas mapes (tikai šeit, tikai tur, atšķirīgi), nokopējiet trūkstošo vai padariet otro tādu pašu kā pirmā. Flīžu karte ar to, kas aizpilda disku."
+   ],
+   [
+    "Vērošana un plānošana",
+    "Pati kārto mapes jaunos failus vai tikai paziņo par tiem. Ikdienas pārbaudes, vienmēr tikai priekšskatījums. Visu var atsaukt no žurnāla."
+   ],
+   [
+    "PDF un komiksi",
+    "Saspiež PDF ar Ghostscript un patur rezultātu tikai tad, ja tas patiešām ir mazāks. Pārvērš attēlu mapes par <span class=\"file\">.cbz</span> komiksiem."
+   ],
+   [
+    "Mediji",
+    "Filmas, seriāli, mūzika, audiogrāmatas, grāmatas, komiksi, manga un fotogrāfijas: multivides servera mapju struktūra, informācija un vāki no atvērtiem avotiem, trūkstošie elementi un izlaisti numuri."
+   ],
+   [
+    "Tagi",
+    "mp3, m4a, flac, ogg un opus tagi un vāki, PDF un EPUB metadati masveidā: vienādas vērtības, no faila nosaukuma vai ar numerāciju. Atsaukšana no žurnāla."
+   ],
+   [
+    "Attēli",
+    "Mainiet formātu (JPG, PNG, WebP, lasa HEIC), samaziniet izmēru, noņemiet GPS atrašanās vietu vai visus slēptos datus. Datu noņemšana no JPG to nesaspiež atkārtoti."
+   ],
+   [
+    "Analīze",
+    "Cik vietas mapē aizņem katrs failu veids un kuri faili ir lielākie; eksportējams uz CSV."
+   ],
+   [
+    "Žurnāls",
+    "Katra pārdēvēšana, pārvietošana un tagu maiņa tiek ierakstīta. Ar vienu klikšķi faili atgriežas tādi, kādi bija."
+   ],
+   [
+    "Iestatījumi un valodas",
+    "27 valodas. Nosaukti sagatavotie iestatījumi katrai sadaļai, profili, atceras pēdējās vērtības. Velciet mapi uz logu vai atveriet to no labā klikšķa izvēlnes."
+   ]
+  ],
+  "s_h2": "Veidots tā, lai nekas nepazustu",
+  "s_sotto": "Strādāt ar tūkstošiem failu reizē ir ērti, līdz kaut kas noiet greizi. Tāpēc katrā cilnē darbojas četri noteikumi.",
+  "regole": [
+   [
+    "Vispirms priekšskatījums",
+    "Redziet katru failu, tā jauno nosaukumu un kur tas nonāks, pirms kaut kas tiek aizskarts."
+   ],
+   [
+    "Tikai atkritne",
+    "Nekas netiek neatgriezeniski dzēsts: viss, ko noņemat, gaida sistēmas atkritnē."
+   ],
+   [
+    "Nekad nepārrakstīt",
+    "Ja nosaukums ir aizņemts, fails kļūst par <span class=\"file\">name (2).pdf</span>. Neviens fails nekad neaizstāj citu."
+   ],
+   [
+    "Visu var atsaukt",
+    "Pārdēvēšanu un pārvietošanu var atsaukt no cilnes Žurnāls."
+   ]
+  ],
+  "v_h2": "Īstais logs",
+  "v_sotto": "Tāds ir Organizer sistēmā Windows, gaišajā un tumšajā motīvā. Attēlā redzama itāļu valodas saskarne.",
+  "v_alt": "Organizer logs cilnē Pārdēvēt ar astoņām fotogrāfijām priekšskatījumā",
+  "sezioni": "Lapas sadaļas",
+  "d_h2": "Lejupielāde",
+  "d_sotto": "Viens fails: lejupielādējiet un atveriet to, pat no USB zibatmiņas.",
+  "d_inst": "Ar instalēšanu (izvēlne Sākt, noņemams Windows lietotņu sarakstā, bez administratora tiesībām):",
+  "d_col": [
+   "Versija",
+   "Datums",
+   "Fails",
+   "Izmērs",
+   "SHA-256"
+  ],
+  "d_attuale": "pašreizējā",
+  "l_h3": "Linux",
+  "l_sotto": "Tas pats logs Ubuntu, Debian un Arch. Cilne Programmas instalē ar apt vai pacman.",
+  "l_col": [
+   "Fails",
+   "Paredzēts",
+   "Izmērs",
+   "SHA-256"
+  ],
+  "l_per": {
+   "appimage": "AppImage: gandrīz jebkuram izplatījumam, arī vecākam",
+   "deb": "Ubuntu, Debian, Mint",
+   "arch": "Arch, Manjaro, EndeavourOS",
+   "bin": "viens fails, jaunākiem izplatījumiem"
+  },
+  "l_cmd_t": "Instalēšana no termināļa, lejupielādētā faila mapē:",
+  "l_req": "AppImage ir viens fails, kas darbojas gandrīz jebkurā 64 bitu izplatījumā, arī vecākā: tam pietiek ar glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 vai jaunāks). Pakotnēm nepieciešams glibc 2.35 (Ubuntu 22.04, Debian 12, Arch vai jaunāks), un tās pievieno Organizer lietotņu izvēlnei.",
+  "req": "Nepieciešams Windows 10 (1809. versija vai jaunāka) vai Windows 11, 64 bitu. Saskarne pieejama 27 valodās, valodu izvēlas Iestatījumos. PDF saspiešanai izmanto Ghostscript, kas jāinstalē atsevišķi: <code>winget install ArtifexSoftware.GhostScript</code>.",
+  "avv_t": "Pirmajā palaišanas reizē Windows var parādīt paziņojumu „Windows aizsargāja datoru”.",
+  "avv": "Tā notiek ar jaunām programmām bez digitālā paraksta. Pārbaudiet, vai lejupielādētā faila SHA-256 pirkstu nospiedums sakrīt ar augstāk norādīto (PowerShell: <code>Get-FileHash .\\{f}</code>), pēc tam izvēlieties „Papildinformācija” un „Tāpat palaist”.",
+  "u_h2": "Kā to lietot",
+  "u_sotto": "Tikko instalēta datora sagatavošanai:",
+  "passi": [
+   "Atveriet <span class=\"file\">{f}</span> un dodieties uz cilni <strong>Programmas</strong>.",
+   "Nospiediet <strong>Atvērt sarakstu</strong> un ierakstiet vajadzīgās lietotnes. Katras id var atrast ar <code>winget search nosaukums</code>.",
+   "Nospiediet <strong>Tests</strong>, lai redzētu, ko tiks darīts, pēc tam <strong>Instalēt atzīmētos</strong>. Windows vienu reizi pieprasa administratora tiesības."
+  ],
+  "u_dopo": "Failu sakārtošanai: izvēlieties cilni un mapi, nospiediet <strong>Priekšskatījums</strong>, noņemiet atzīmi visam, ko nevēlaties aizskart, un tad izpildiet.",
+  "n_h2": "Kas jauns",
+  "piede": "Organizer {v} · atvērtā koda (GPL-3.0) · izveidots ar Claude no Anthropic",
+  "os_h2": "Atvērtais kods",
+  "os_nav": "Atvērtais kods",
+  "os_p": [
+   "Organizer ir brīvā programmatūra ar <a href=\"/download/LICENSE.txt\">GPL-3.0</a> licenci: lietojiet, pētiet, mainiet un daliet to ar tiem pašiem noteikumiem. Pirmkods tiks publicēts vietnē GitHub.",
+   "To uzrakstīja ar <strong>Claude</strong>, Anthropic mākslīgā intelekta modeli.",
+   "Cilnes Mediji dati: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Šis produkts izmanto TMDB API, taču TMDB to neapstiprina un nesertificē."
+  ],
+  "l_vecchia": "Linux pašlaik ir versijā {v}: cilne Mediji sekos.",
+  "nota_linux": "64 bitu Linux · {p} · AppImage, viens fails",
+  "nota_mac": "macOS 12 vai jaunāka · Apple Silicon un Intel",
+  "anche": "Arī",
+  "m_sotto": "Tas pats logs Mac datorā. Cilne Programmas instalē ar Homebrew.",
+  "m_per": {
+   "arm": "Mac ar Apple mikroshēmu (M1 un jaunāki)",
+   "intel": "Mac ar Intel procesoru"
+  },
+  "m_req": "Nepieciešama macOS 12 Monterey vai jaunāka. Atveriet .dmg failu un ievelciet Organizer mapē Lietotnes.",
+  "m_avv_t": "Pirmajā palaišanas reizē macOS var paziņot, ka nevar pārbaudīt izstrādātāju.",
+  "m_avv": "Tā notiek ar lietotnēm, kuras nav parakstījis Apple. Pārbaudiet, vai SHA-256 pirkstu nospiedums sakrīt ar augstāk norādīto (Terminālī: <code>shasum -a 256 {f}</code>), tad atveriet Sistēmas iestatījumi, Privātums un drošība, un izvēlieties „Tomēr atvērt”."
+ },
+ "novita": {
+  "0.11.0": [
+   "Organizer ir pilnībā pārrakstīts Rust valodā: tās pašas funkcijas, tas pats logs, mazāki faili (Windows instalētājs no 27 uz 10 MB, AppImage no 50 uz 13 MB).",
+   "Iepriekšējās versijas iestatījumi, priekšiestatījumi, profili un darbību žurnāls paliek spēkā: nekas nav jādara no jauna.",
+   "Linux: viena programma visām distribūcijām ar glibc 2.28 vai jaunāku (Debian 10, Ubuntu 20.04, AlmaLinux 8 un jaunākas), pārbaudīta vienpadsmit sistēmās.",
+   "Komandrinda: “organizer --version” parāda instalēto versiju."
+  ],
+  "0.10.0": [
+   "27 valodas: saskarne seko sistēmas valodai vai Iestatījumos izvēlētajai.",
+   "Linux: AppImage, viens fails, kas darbojas arī vecākos izplatījumos. Windows: papildus vienam failam ir arī instalētājs, kam nav vajadzīgas administratora tiesības.",
+   "Spogulis: sadaļā Salīdzināt padara otro mapi tādu pašu kā pirmā. Nokopē trūkstošo, atjaunina atšķirīgo (vecā versija nonāk atkritnē) un tikai tad, ja to atzīmējat, noņem to, kā nav pirmajā mapē.",
+   "Arhīvi: masveidā izpako zip, tar, 7z un rar, katru mapē ar savu nosaukumu, vai iesaiņo katru mapi zip arhīvā. Arhīvs vispirms tiek pārbaudīts; neviens fails nevar nonākt ārpus mērķa mapes.",
+   "Attēli: formāta maiņa (JPG, PNG, WebP, lasa HEIC), garākās malas samazināšana, GPS atrašanās vietas vai visu slēpto datu noņemšana. Datu noņemšana no JPG to nesaspiež atkārtoti.",
+   "Problemātiski nosaukumi: atrod pārāk garus ceļus, nosaukumus, kas beidzas ar punktu vai atstarpi, rakstzīmes un nosaukumus, ko Windows nepieņem, tukšus failus un bojātas saites, un tos izlabo.",
+   "Kontrolsummas: saglabā katra mapes faila SHA-256 kontrolsummu un vēlāk atrod failus, ko disks ir sabojājis.",
+   "Programmas: meklē atjauninājumus un atjaunina tikai atzīmētās. Fotogrāfijas: kārtošana mapēs Gads/Mēnesis pēc uzņemšanas datuma.",
+   "Saglabātie iestatījumi: nosaukti sagatavotie iestatījumi katrai sadaļai, profili ar visu sadaļu vērtībām, pēdējās vērtības tiek atcerētas, aizverot programmu.",
+   "Ērtāk: mapes vilkšana uz lauku, „Atvērt ar Organizer” mapes labā klikšķa izvēlnē, „Eksportēt CSV” katrā sarakstā, paziņojums par jaunu versiju (var izslēgt Iestatījumos).",
+   "Jauns izskats: sānjoslas izvēlne sadalīta sadaļās, noapaļotas pogas, gaišais un tumšais motīvs. Izvēlni var ritināt ar peles ritenīti un lietot ar tastatūru (bultiņas, Enter).",
+   "Drošāk: nosaukumi, kas beidzas ar punktu vai atstarpi (tos izveido Linux vai tīkla koplietojumi), netiek aizskarti, jo Windows tos sajauktu ar failu bez punkta. Lietotne pasaka, cik izlaista.",
+   "Integritāte: fails, ko bloķējusi cita programma vai kam nav lasīšanas atļaujas, vairs netiek atzīmēts kā bojāts.",
+   "Tagi: laukus var aizpildīt pēc mapes nolasīšanas; ID3 v2.3 mp3 faili paliek v2.3; tiek atjaunināti arī PDF XMP metadati.",
+   "Labots: novērotā mape atkārtoti pārdēvēja vienu un to pašu failu, tikai lasāmu failu pārvietošana starp diskiem, pareizās versijas atjaunošana no atkritnes, % mapju nosaukumos PDF saspiešanas laikā, burtu reģistrs mapju salīdzināšanā sistēmā Linux, komandrindas izvade, kas pāradresēta uz failu."
+  ],
+  "0.9.0": [
+   "Komandrinda: tās pašas funkcijas bez loga (dublikāti, integritāte, tīrīšana, pārvietošana, analīze, salīdzināšana, vieta, vērošana, žurnāls, atsaukšana). Bez --applica tikai rāda priekšskatījumu; --json skriptiem.",
+   "Cilne Integritāte: atrod bojātus vai nepilnus PDF, EPUB, CBZ/ZIP, MOBI/AZW un attēlus. Pēc noklusējuma ātra pārbaude, pēc pieprasījuma dziļa. Nekas nav atzīmēts: jūs izlemjat.",
+   "Dublikāti, jauni režīmi: viena un tā pati grāmata dažādos formātos (patur vēlamo, tikai ja tā ir vesela), otrās mapes dublikāti, kas jau ir pirmajā (pirmā netiek aizskarta), līdzīgas fotogrāfijas ar blakus priekšskatījumu (patur lielāko).",
+   "Jaunas cilnes: Mapju salīdzināšana (tikai šeit, tikai tur, atšķirīgi, trūkstošā kopēšana bez pārrakstīšanas), Vieta (mapju un lielāko failu flīžu karte), Vērošana (pati pārvieto jaunos mapes failus vai tikai paziņo) un Plānošana (ikdienas pārbaudes, tikai priekšskatījums).",
+   "Žurnāls: uz atkritni nosūtītos failus var atgriezt, kur tie bija, visus vai tikai dažus.",
+   "Labots: tukšo mapju tīrīšana atteicās no tukšu mapju zariem citu tukšu mapju iekšpusē."
+  ],
+  "0.5.3": [
+   "Dublikāti pēc nosaukuma: izvēlieties, vai paturēt oriģinālu (noklusējums) vai x_compressed versiju. Agrāk vienmēr uzvarēja mazākais fails."
+  ],
+  "0.5.2": [
+   "Mapju saites (savienojumi un simboliskās saites) netiek sekotas nekad: fails vairs neizskatās pēc paša dublikāta, un tīrīšana nekad neiziet no izvēlētās mapes.",
+   "Dublikātu meklēšana: progress MB arī lieliem failiem, Apturēt darbojas pat faila vidū. Pēc nosaukuma paturētais fails vienmēr ir identiska kopija, nekad atšķirīgs.",
+   "Ja pēc priekšskatījuma mainat opcijas, Izpildīt lūdz to atkārtot. Apturēts darbs to pasaka.",
+   "Vieglāk lasāms logs: redzamas ritjoslas, apmales un pogas, mainīgas grupu joslas, līdzināti izmēri, Atkritne sarkanā krāsā."
+  ],
+  "0.5.1": [
+   "Diski bez atkritnes (tīkls, USB zibatmiņas, kartes): nekas netiek dzēsts, un jūs par to informē, nevis riskējat ar neatgriezenisku dzēšanu.",
+   "Pārvietošana starp diskiem: vispirms pagaidu kopija, oriģināls tiek noņemts tikai tad, kad kopija ir pilnīga. Nekādu nepilnu failu.",
+   "Linux atjaunināts: tiešsaistes dati un vāki, bibliotēkas pārbaude un cilne Tagi tagad sistēmās Debian, Ubuntu un Arch."
+  ],
+  "0.5.0": [
+   "Iegultie vāki mp3, flac, ogg, opus, m4a un m4b: pievienot, aizstāt, noņemt.",
+   "PDF un EPUB metadati tajā pašā cilnē Tagi. Viss oriģināls tiek saglabāts, un atsaukšana to atjauno baitu pa baitam.",
+   "Katrs fails tiek labots kopijā un aizstāts tikai tad, ja atpakaļlasītais sakrīt.",
+   "Labots: komponists m4a un m4b failos."
+  ],
+  "0.4.0": [
+   "Audio tagu cilne: nosaukums, izpildītājs, albums, gads, ieraksts, disks, žanrs, komponists un komentārs masveidā mp3, m4a, m4b, flac, ogg, opus, wv, mpc, tta failiem.",
+   "Trīs veidi: vienādi lauki visiem failiem, lauki no faila nosaukuma, ierakstu numerācija. Vispirms priekšskatījums, pēc tam ierakstīšana.",
+   "Katrs fails pēc saglabāšanas tiek nolasīts vēlreiz, un katra izmaiņa nonāk žurnālā: atsaukšana darbojas, kamēr tagi nav mainīti."
+  ],
+  "0.3.0": [
+   "Cilne Mediji: filmas, seriāli, mūzika, audiogrāmatas, grāmatas, komiksi un manga, fotogrāfijas. Mapju sakārtošana, trūkstošo elementu pārbaude, tehniskā informācija.",
+   "Informācija un vāki no TMDB (ar jūsu atslēgu), MusicBrainz, Open Library un AniList.",
+   "Organizer ir atvērtā koda programma ar GPL-3.0 licenci, uzrakstīta ar Claude."
+  ],
+  "0.2.1": [
+   "Drošāki dublikāti pēc nosaukuma: „Dune (1984)” un „Dune (2021)” nav kopijas, kopijas ar atšķirīgu saturu paliek neatzīmētas.",
+   "Identiskas mapes tiek salīdzinātas arī pēc satura, un katrs fails tiek pārbaudīts vēlreiz tieši pirms atkritnes.",
+   "Atsaukšana darbojas apmaiņām un pārdēvēšanas ķēdēm; palikušo var mēģināt vēlreiz.",
+   "Saspiests PDF tiek paturēts tikai tad, ja tas ir lasāms ar to pašu lapu skaitu; neviens fails netiek pārrakstīts.",
+   "Instalētājs: īsti izejas kodi un nav apstāšanās pie winget ziņojumiem."
+  ],
+  "0.2.0": [
+   "Gaišais un tumšais motīvs logā ar vietnes paleti; pirmajā palaišanā seko Windows motīvam.",
+   "Izcelta darbību pogas, lasāmākas tabulas, tumša virsraksta josla tumšajā motīvā."
+  ],
+  "0.1.0": [
+   "Pirmā versija: lietotņu instalētājs un septiņas failu cilnes vienā exe."
+  ]
+ },
+ "legale": {
+  "privacy_titolo": "Privātums un sīkdatnes",
+  "note_titolo": "Juridiskā informācija",
+  "avviso_piede": "Brīvā programmatūra, kas tiek sniegta „tāda, kāda tā ir”, bez garantijas. Nav saistīta ar Microsoft, Linux izplatījumiem vai minētajiem datu avotiem; preču zīmes pieder to īpašniekiem.",
+  "aggiornato": "Pēdējo reizi atjaunināts",
+  "fa_fede": "Šī lapa ir tulkojums: ja tā atšķiras no itāļu teksta, noteicošā ir <a href=\"/privacy.html\">itāļu versija</a>.",
+  "privacy": [
+   [
+    "Pārzinis",
+    [
+     "[[TITOLARE]]. Kontakti: [[CONTATTO]].",
+     "Šis paziņojums tiek sniegts saskaņā ar Regulas (ES) 2016/679 (Vispārīgā datu aizsardzības regula, VDAR) 13. un 14. pantu un Itālijas 2003. gada Likumdošanas dekrētu Nr. 196, kas grozīts ar 2018. gada Dekrētu Nr. 101."
+    ]
+   ],
+   [
+    "Ko vietne vāc",
+    [
+     "Vietne sastāv no statiskām lapām: nav kontu, veidlapu, jaunumu vēstuļu, reklāmas, apmeklējumu statistikas vai profilēšanas. Tā neielādē neko no citām vietnēm.",
+     [
+      "Servera piekļuves žurnāls: <strong>izslēgts</strong>.",
+      "Servera kļūdu žurnāls: tajā var tikt ierakstīta IP adrese un pieprasījums, kad kaut kas neizdodas vai tiek pārsniegts pieprasījumu ierobežojums. Tas rotē, kopā nepārsniedzot 15 MB, un tiek izmantots tikai drošībai un darbībai. Tiesiskais pamats: leģitīmās intereses (6. panta 1. punkta f) apakšpunkts).",
+      "Ja mums rakstāt, mēs apstrādājam jūsu adresi un ziņojumu, lai atbildētu, un glabājam tos ne ilgāk kā 12 mēnešus pēc pieprasījuma slēgšanas (6. panta 1. punkta f) apakšpunkts)."
+     ]
+    ]
+   ],
+   [
+    "Tīkla pakalpojumu sniedzējs",
+    [
+     "Datplūsma iet caur uzņēmuma Cloudflare, Inc. tīklu, kas kā apstrādātājs apstrādā IP adresi un pieprasījuma tehniskos datus, lai piegādātu un aizsargātu lapas, un var iestatīt drošībai stingri nepieciešamas sīkdatnes. Dati var tikt apstrādāti Amerikas Savienotajās Valstīs saskaņā ar ES un ASV datu privātuma satvaru un standarta līguma klauzulām. Paziņojums: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+    ]
+   ],
+   [
+    "Sīkdatnes un pārlūka krātuve",
+    [
+     "Vietne neiestata savas sīkdatnes. Ja pārslēdzat motīvu, pārlūks izvēli atceras lokālajā krātuvē (<code>organizer-tema</code>, vērtība „chiaro” vai „scuro”): tā paliek jūsu ierīcē, netiek nosūtīta nevienam un to var izdzēst pārlūka iestatījumos.",
+     "Tas ir tehnisks rīks, ko jūs pats pieprasījāt, tāpēc piekrišana nav nepieciešama (Dekrēta Nr. 196/2003 122. pants un Itālijas uzraudzības iestādes 2021. gada 10. jūnija vadlīnijas par sīkdatnēm); tāpēc nav reklāmkara."
+    ]
+   ],
+   [
+    "Programma Organizer",
+    [
+     "Programma darbojas jūsu datorā: nav konta, nav telemetrijas, pārzinim netiek nosūtīts nekas. Atsaukšanas žurnāli un iestatījumi (arī jūsu TMDB atslēga) paliek jūsu lietotāja mapē. Uz internetu tā savienojas tikai šādos gadījumos:",
+     [
+      "paziņojums par jaunu versiju: ne biežāk kā reizi dienā programma nolasa nelielu failu no šīs vietnes (<code>versione.json</code>), lai uzzinātu, vai ir iznākusi jaunāka versija. Tā nenosūta nekādus datus un identifikatorus: vietne saņem tikai IP adresi un programmas versijas numuru, tāpat kā pie jebkura apmeklējuma, augstāk rakstītajos noteikumos. To var izslēgt programmas Iestatījumos; tā neko nelejupielādē un neinstalē;",
+      "sadaļa Programmas: winget (Microsoft) vai apt/pacman lejupielādē jūsu izvēlētās lietotnes un meklē atjauninājumus, kad to pieprasāt;",
+      "sadaļa Mediji, informācija un vāki, kad to pieprasāt: meklētais nosaukums un autors kopā ar jūsu IP adresi nonāk pie TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) vai AniList, katram ar savu privātuma paziņojumu; daži atrodas ārpus Eiropas Savienības."
+     ]
+    ]
+   ],
+   [
+    "Jūsu tiesības",
+    [
+     "Jūs varat pieprasīt piekļuvi datiem, to labošanu, dzēšanu, apstrādes ierobežošanu, pārnesamību un iebilst pret apstrādi (VDAR 15.–22. pants), rakstot uz iepriekš norādīto kontaktu. Jūs varat iesniegt sūdzību <a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">Itālijas Datu aizsardzības iestādei</a> vai savas valsts iestādei. Automatizēta lēmumu pieņemšana un profilēšana netiek veikta.",
+     "Tehniskie dati ir nepieciešami, lai saņemtu lapas. Vietne nav paredzēta bērniem, kas jaunāki par 14 gadiem, un apzināti nevāc viņu datus."
+    ]
+   ]
+  ],
+  "note": [
+   [
+    "Kas uztur vietni",
+    [
+     "[[TITOLARE]]. Kontakti: [[CONTATTO]].",
+     "Personīgs, bezmaksas, nekomerciāls projekts: nav pārdošanas, abonementu, reklāmas vai ziedojumu."
+    ]
+   ],
+   [
+    "Programmatūras licence",
+    [
+     "Organizer ir brīvā programmatūra: GNU Vispārējā publiskā licence, 3. versija vai jaunāka (<a href=\"/download/LICENSE.txt\">pilns teksts</a>). Iekļautās bibliotēkas saglabā savas licences: mutagen (GPL-2.0-or-later), pypdf un send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Pirmkods tiks publicēts vietnē GitHub; līdz tam to var pieprasīt iepriekš norādītajā kontaktā.",
+     "Programma tika uzrakstīta ar Claude, Anthropic mākslīgā intelekta modeli, īpašnieka vadībā."
+    ]
+   ],
+   [
+    "Garantijas trūkums un atbildība",
+    [
+     "Programmatūra tiek sniegta „tāda, kāda tā ir”, bez tiešām vai netiešām garantijām, tostarp piemērotības konkrētam mērķim (GPL-3.0 15. un 16. sadaļa). Tā pārdēvē, pārvieto, pārraksta arhīvus un instalē programmas: <strong>vispirms izveidojiet svarīgo failu rezerves kopiju</strong> un pārbaudiet priekšskatījumu.",
+     "Likumā pieļautajā apmērā īpašnieks neatbild par datu zudumu vai zaudējumiem, kas rodas lietošanas rezultātā. Tīšs nodoms, rupja neuzmanība (Itālijas Civilkodeksa 1229. pants) un obligātās patērētāju tiesības netiek skartas."
+    ]
+   ],
+   [
+    "Saturs, autortiesības un preču zīmes",
+    [
+     "Lietojiet programmu tikai ar failiem, kurus jums ir tiesības glabāt un pārvaldīt. Organizer nelejupielādē filmas, mūziku, grāmatas vai komiksus un neapiet nekādu aizsardzību. Lejupielādētie vāki, sižeti un dati pieder to īpašniekiem, un uz tiem attiecas katra avota noteikumi.",
+     "Šis produkts izmanto TMDB API, taču TMDB to neapstiprina un nesertificē.",
+     "Windows un Microsoft Store ir Microsoft preču zīmes; citi nosaukumi un zīmes pieder to īpašniekiem. Nekāda saistība vai apstiprinājums netiek norādīts."
+    ]
+   ],
+   [
+    "Lejupielādes un drošība",
+    [
+     "Izpildāmie faili nav digitāli parakstīti: salīdziniet SHA-256 pirkstu nospiedumu, kas publicēts blakus katram failam. Lai ziņotu par ievainojamību, rakstiet uz iepriekš norādīto kontaktu, norādot versiju, soļus un ietekmi, un nepublicējiet detaļas pirms labojuma.",
+     "Kā nekomerciāla brīvā programmatūra tā nav produkts, kas tiek laists tirgū saskaņā ar Regulu (ES) 2024/2847 (Kiberizturības akts)."
+    ]
+   ],
+   [
+    "Pieejamība, saites, piemērojamie tiesību akti",
+    [
+     "Vietne darbojas ar tastatūru, atbilst AA kontrastam un aptur animācijas, kad sistēma lūdz samazinātu kustību; pastāstiet mums par problēmām.",
+     "Mēs neatbildam par ārējām vietnēm, uz kurām veidojam saites. Piemērojami Itālijas tiesību akti; patērētājiem saglabājas tiesības vērsties savas dzīvesvietas tiesās."
+    ]
+   ]
+  ]
+ }
+}

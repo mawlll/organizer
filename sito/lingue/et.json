@@ -1,0 +1,368 @@
+{
+ "pagina": {
+  "titolo": "Organizer: rakendused ja failid korras",
+  "descr": "Organizer paigaldab sinu kasutatavad rakendused korraga ja korrastab su failid: hulgi ümbernimetamine, duplikaadid, sortimine, puhastus, PDF-id ja koomiksid. Üks fail, midagi pole vaja paigaldada.",
+  "nav": [
+   "Funktsioonid",
+   "Turvalisus",
+   "Allalaadimine"
+  ],
+  "tema": "Lülitu tumedale teemale",
+  "h1": "Sinu rakendused korraga paigaldatud ja failid <em>lõpuks korras</em>",
+  "intro": "Organizer paigaldab rakendused, mida alati kasutad, ühe korraga ning toob ühte aknasse tööriistad failide ümbernimetamiseks, duplikaatide leidmiseks, sorteerimiseks ja puhastamiseks.",
+  "scarica": "Laadi alla Organizer {v}",
+  "nota": "Windows 10 ja 11, 64-bitine · {p} · üks fail, paigaldamist pole vaja",
+  "fin_titolo": "Nimeta ümber",
+  "fin_schede": [
+   "Programmid",
+   "Nimeta ümber",
+   "Duplikaadid"
+  ],
+  "col": [
+   "Praegune nimi",
+   "Uus nimi"
+  ],
+  "fin_piede": "Eelvaade: 6 faili, 6 nimetatakse ümber",
+  "fin_bottone": "Nimeta märgitud ümber",
+  "fin_alt": "Ümbernimetamise eelvaade: kuus erinevate nimedega fotot saavad nimeks Vacanze 2026 001, 002, 003",
+  "f_h2": "Igale tööle oma jaotis",
+  "f_sotto": "Iga jaotis näitab kõigepealt, mida ta teeb. Tehakse ainult see, mille märgituks jätad.",
+  "prog": [
+   "Rakendused",
+   "Kirjuta rakenduste loend üks kord; igas uues arvutis paigaldab see need kõik (Windowsis winget, Linuxis apt või pacman, Macis Homebrew), vaikselt, jättes juba olemasolevad vahele. Loend jääb exe kõrvale ja sobib igale järgmisele arvutile. Hiljem otsib see uuendusi ja uuendab need, mille märgid."
+  ],
+  "schede": [
+   [
+    "Hulgi ümbernimetamine",
+    "Otsimine ja asendamine (ka regulaaravaldistega), nummerdamine, suur- ja väiketäht, diakriitikud, eesliited. Nimed foto tegemise kuupäeva, lugude siltide, epubide ja PDF-ide autori ja pealkirja järgi."
+   ],
+   [
+    "Duplikaadid",
+    "Baidi baidilt identsed failid, koopiad nagu <span class=\"file\">file (1).pdf</span> või <span class=\"file\">file_compressed.pdf</span>, identsed kaustad kahel kettal, sama raamat eri vormingutes. Sina valid, millise koopia jätad."
+   ],
+   [
+    "Teisalda ja sorteeri",
+    "Kogu kõik alamkaustades laiali olevad PDF-id (või epubid, või arhiivid) kokku, sorteeri kaustadesse A-st Z-ni, failitüübi või foto tegemise kuupäeva järgi."
+   ],
+   [
+    "Puhastus",
+    "Jäta alles ainult teatud failitüübid, eemalda kindla perioodi failid, kustuta tühjaks jäänud kaustad."
+   ],
+   [
+    "Terviklikkus",
+    "Leiab katkised või poolikud PDF-id, EPUBid, koomiksid, Kindle'i raamatud ja pildid enne, kui neid vaja läheb. Sina otsustad, mis läheb prügikasti."
+   ],
+   [
+    "Kontrollsummad",
+    "Salvestab iga faili SHA-256 kontrollsumma ja leiab hiljem failid, mida ketas on märkamatult kahjustanud."
+   ],
+   [
+    "Arhiivid",
+    "Pakib hulgi lahti zip-, tar-, 7z- ja rar-failid, igaüks oma kausta, või pakib iga kausta zipiks. Arhiivi kontrollitakse enne; midagi ei satu sihtkausta väljapoole."
+   ],
+   [
+    "Probleemsed nimed",
+    "Liiga pikad teed, punkti või tühikuga lõppevad nimed, märgid, mida Windows ei aktsepteeri, tühjad failid: leiab ja parandab need."
+   ],
+   [
+    "Võrdlus ja ruum",
+    "Võrdle kahte kausta (ainult siin, ainult seal, erinevad), kopeeri puuduv või tee teine esimesega samasuguseks. Ruudukaart sellest, mis ketast täidab."
+   ],
+   [
+    "Jälgimine ja ajastamine",
+    "Sorteerib kausta uued failid ise või annab lihtsalt teada. Igapäevased kontrollid, alati ainult eelvaade. Kõik saab logist tagasi võtta."
+   ],
+   [
+    "PDF-id ja koomiksid",
+    "Pakib PDF-e Ghostscriptiga ja jätab tulemuse alles ainult siis, kui see on tõesti väiksem. Muudab piltide kaustad <span class=\"file\">.cbz</span> koomiksiteks."
+   ],
+   [
+    "Meedia",
+    "Filmid, telesaated, muusika, audioraamatud, raamatud, koomiksid, manga ja fotod: meediaserveri kaustastruktuur, andmed ja kaanepildid avatud allikatest, puuduvad osad ja vahele jäänud numbrid."
+   ],
+   [
+    "Sildid",
+    "mp3, m4a, flac, ogg ja opus siltide ja kaanepiltide ning PDF-i ja EPUBi metaandmete hulgimuutmine: samad väärtused, faili nimest või nummerdamisega. Tagasivõtmine logist."
+   ],
+   [
+    "Pildid",
+    "Muuda vormingut (JPG, PNG, WebP, loeb HEICi), vähenda suurust, eemalda GPS-asukoht või kõik peidetud andmed. Andmete eemaldamine JPG-st ei paki seda uuesti kokku."
+   ],
+   [
+    "Analüüs",
+    "Kui palju ruumi iga failitüüp kaustas võtab ja millised failid on suurimad, eksporditav CSV-sse."
+   ],
+   [
+    "Logi",
+    "Iga ümbernimetamine, teisaldamine ja sildimuudatus salvestatakse. Ühe klõpsuga on failid tagasi nagu enne."
+   ],
+   [
+    "Seaded ja keeled",
+    "27 keelt. Nimega eelseaded igale jaotisele, profiilid, viimased väärtused jäävad meelde. Lohista kaust aknasse või ava see hiire parema klõpsu menüüst."
+   ]
+  ],
+  "s_h2": "Tehtud nii, et sa midagi ei kaota",
+  "s_sotto": "Tuhandete failidega korraga töötamine on mugav seni, kuni midagi untsu läheb. Seepärast kehtib igal vahekaardil neli reeglit.",
+  "regole": [
+   [
+    "Kõigepealt eelvaade",
+    "Näed iga faili, selle uut nime ja kuhu see läheb, enne kui midagi puudutatakse."
+   ],
+   [
+    "Ainult prügikast",
+    "Midagi ei kustutata päriselt: kõik, mille eemaldad, ootab süsteemi prügikastis."
+   ],
+   [
+    "Ei kirjuta kunagi üle",
+    "Kui nimi on võetud, saab failist <span class=\"file\">name (2).pdf</span>. Ükski fail ei asenda teist."
+   ],
+   [
+    "Kõik saab tagasi võtta",
+    "Ümbernimetamisi ja teisaldamisi saab tagasi võtta vahekaardilt Logi."
+   ]
+  ],
+  "v_h2": "Päris aken",
+  "v_sotto": "Selline on Organizer Windowsis, heleda ja tumeda teemaga. Pildil on itaaliakeelne liides.",
+  "v_alt": "Organizeri aken vahekaardil Nimeta ümber, eelvaates kaheksa fotot",
+  "sezioni": "Lehe jaotised",
+  "d_h2": "Allalaadimine",
+  "d_sotto": "Üks fail: lae alla ja ava, ka USB-pulgalt.",
+  "d_inst": "Paigaldusega (Start-menüü, eemaldatav Windowsi rakenduste alt, administraatoriõigusi pole vaja):",
+  "d_col": [
+   "Versioon",
+   "Kuupäev",
+   "Fail",
+   "Suurus",
+   "SHA-256"
+  ],
+  "d_attuale": "praegune",
+  "l_h3": "Linux",
+  "l_sotto": "Sama aken Ubuntus, Debianis ja Archis. Vahekaart Programmid paigaldab apt-i või pacmaniga.",
+  "l_col": [
+   "Fail",
+   "Mille jaoks",
+   "Suurus",
+   "SHA-256"
+  ],
+  "l_per": {
+   "appimage": "AppImage: peaaegu iga distributsioon, ka vanem",
+   "deb": "Ubuntu, Debian, Mint",
+   "arch": "Arch, Manjaro, EndeavourOS",
+   "bin": "üks fail, uuemad distributsioonid"
+  },
+  "l_cmd_t": "Paigaldamine terminalist, allalaaditud faili kaustas:",
+  "l_req": "AppImage on üks fail, mis töötab peaaegu igas 64-bitises distributsioonis, ka vanemas: sellele piisab glibc 2.28-st (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 või hilisem). Paketid vajavad glibc 2.35 (Ubuntu 22.04, Debian 12, Arch või hilisem) ja lisavad Organizeri rakenduste menüüsse.",
+  "req": "Vajab Windows 10 (versioon 1809 või uuem) või Windows 11, 64-bitine. Liides on 27 keeles, keele saab valida Seadetes. PDF-ide pakkimine kasutab Ghostscripti, mis tuleb eraldi paigaldada: <code>winget install ArtifexSoftware.GhostScript</code>.",
+  "avv_t": "Esimesel käivitamisel võib Windows öelda „Windows kaitses teie arvutit”.",
+  "avv": "Nii juhtub uute programmidega, millel pole digiallkirja. Kontrolli, et allalaaditud faili SHA-256 sõrmejälg ühtib ülal oleva omaga (PowerShellis: <code>Get-FileHash .\\{f}</code>), seejärel vali „Rohkem teavet” ja „Käivita ikkagi”.",
+  "u_h2": "Kuidas kasutada",
+  "u_sotto": "Äsja paigaldatud arvuti seadistamiseks:",
+  "passi": [
+   "Ava <span class=\"file\">{f}</span> ja mine vahekaardile <strong>Programmid</strong>.",
+   "Vajuta <strong>Ava loend</strong> ja kirjuta soovitud rakendused. Igaühe id leiad käsuga <code>winget search nimi</code>.",
+   "Vajuta <strong>Proov</strong>, et näha, mida ta teeb, seejärel <strong>Paigalda märgitud</strong>. Windows küsib administraatoriõigusi ainult ühe korra."
+  ],
+  "u_dopo": "Failide korrastamiseks: vali vahekaart ja kaust, vajuta <strong>Eelvaade</strong>, võta märge maha kõigelt, mida ei taha puutuda, ja käivita.",
+  "n_h2": "Mis on uut",
+  "piede": "Organizer {v} · avatud lähtekood (GPL-3.0) · tehtud Claude'iga, Anthropicu mudeliga",
+  "os_h2": "Avatud lähtekood",
+  "os_nav": "Avatud lähtekood",
+  "os_p": [
+   "Organizer on vaba tarkvara <a href=\"/download/LICENSE.txt\">GPL-3.0</a> litsentsi all: kasuta, uuri, muuda ja jaga seda samadel tingimustel. Lähtekood avaldatakse GitHubis.",
+   "See kirjutati <strong>Claude'iga</strong>, Anthropicu tehisintellekti mudeliga.",
+   "Vahekaardi Meedia andmed: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. See toode kasutab TMDB API-t, kuid TMDB ei toeta ega sertifitseeri seda."
+  ],
+  "l_vecchia": "Linux on praegu versioonis {v}: vahekaart Meedia järgneb.",
+  "nota_linux": "64-bitine Linux · {p} · AppImage, üks fail",
+  "nota_mac": "macOS 12 või uuem · Apple Silicon ja Intel",
+  "anche": "Ka",
+  "m_sotto": "Sama aken Macis. Vahekaart Programmid paigaldab Homebrew'ga.",
+  "m_per": {
+   "arm": "Apple'i kiibiga Macid (M1 ja uuemad)",
+   "intel": "Inteli protsessoriga Macid"
+  },
+  "m_req": "Vajab macOS 12 Montereyt või uuemat. Ava .dmg-fail ja lohista Organizer kausta Rakendused.",
+  "m_avv_t": "Esimesel käivitamisel võib macOS öelda, et ei saa arendajat kontrollida.",
+  "m_avv": "Nii juhtub rakendustega, mida Apple pole allkirjastanud. Kontrolli, et SHA-256 sõrmejälg ühtib ülal olevaga (Terminalis: <code>shasum -a 256 {f}</code>), seejärel ava Süsteemiseaded, Privaatsus ja turvalisus, ja vali „Ava ikkagi”."
+ },
+ "novita": {
+  "0.11.0": [
+   "Organizer on täielikult ümber kirjutatud Rustis: samad funktsioonid, sama aken, väiksemad failid (Windowsi paigaldaja 27 MB asemel 10 MB, AppImage 50 MB asemel 13 MB).",
+   "Eelmise versiooni seaded, eelseadistused, profiilid ja toimingute logi jäävad kehtima: midagi ei pea uuesti tegema.",
+   "Linux: üks programm kõigile distributsioonidele, kus on glibc 2.28 või uuem (Debian 10, Ubuntu 20.04, AlmaLinux 8 ja hilisemad), proovitud üheteistkümnel süsteemil.",
+   "Käsurida: „organizer --version“ näitab paigaldatud versiooni."
+  ],
+  "0.10.0": [
+   "27 keelt: liides järgib süsteemi keelt või Seadetes valitud keelt.",
+   "Linux: AppImage, üks fail, mis töötab ka vanemates distributsioonides. Windows: ühe faili kõrval on ka paigaldaja, mis ei vaja administraatoriõigusi.",
+   "Peegel: vahekaardil Võrdle teeb teise kausta esimesega samasuguseks. Kopeerib puuduva, uuendab erineva (vana versioon läheb prügikasti) ja eemaldab selle, mida esimeses kaustas pole, ainult siis, kui selle märgid.",
+   "Arhiivid: pakib hulgi lahti zip-, tar-, 7z- ja rar-failid, igaüks oma nimega kausta, või pakib iga kausta zipiks. Arhiivi kontrollitakse enne; ükski fail ei saa sattuda sihtkausta väljapoole.",
+   "Pildid: vormingu muutmine (JPG, PNG, WebP, loeb HEICi), pikema külje vähendamine, GPS-asukoha või kõigi peidetud andmete eemaldamine. Andmete eemaldamine JPG-st ei paki seda uuesti kokku.",
+   "Probleemsed nimed: leiab liiga pikad teed, punkti või tühikuga lõppevad nimed, märgid ja nimed, mida Windows ei aktsepteeri, tühjad failid ja katkised lingid, ning parandab need.",
+   "Kontrollsummad: salvestab iga kausta faili SHA-256 kontrollsumma ja leiab hiljem failid, mida ketas on kahjustanud.",
+   "Rakendused: otsib uuendusi ja uuendab ainult need, mille märgid. Fotod: sorteerimine kaustadesse Aasta/Kuu tegemise kuupäeva järgi.",
+   "Salvestatud seaded: nimega eelseaded igale jaotisele, profiilid kõigi jaotiste väärtustega, viimased väärtused jäävad väljumisel meelde.",
+   "Mugavust: lohista kaust väljale, „Ava Organizeriga” kausta paremklõpsumenüüs, „Ekspordi CSV” igas loendis, teade uue versiooni ilmumisest (saab Seadetes välja lülitada).",
+   "Uus ilme: jaotisteks jagatud külgmenüü, ümarad nupud, hele ja tume teema. Menüüd saab kerida hiirerattaga ja kasutada klaviatuuriga (nooled, Enter).",
+   "Turvalisem: punkti või tühikuga lõppevaid nimesid (loovad Linux või võrgujagamised) ei puututa kunagi, sest Windows aetaks need segi punktita failiga. Rakendus ütleb, mitu jäi vahele.",
+   "Terviklikkus: faili, mille on lukustanud mõni muu programm või millel pole lugemisõigust, ei märgita enam katkiseks.",
+   "Sildid: väljad saab täita pärast kausta lugemist; ID3 v2.3 mp3-failid jäävad v2.3-ks; uuendatakse ka PDF-i XMP-metaandmeid.",
+   "Parandatud: jälgitav kaust nimetas sama faili ikka ja jälle ümber, kirjutuskaitstud failide teisaldamine ketaste vahel, õige versiooni taastamine prügikastist, % kaustanimedes PDF-ide pakkimisel, suur- ja väiketäht kaustade võrdlemisel Linuxis, faili suunatud käsurea väljund."
+  ],
+  "0.9.0": [
+   "Käsurida: samad funktsioonid ilma aknata (duplikaadid, terviklikkus, puhastus, teisaldamine, analüüs, võrdlus, ruum, jälgimine, logi, tagasivõtmine). Ilma --applica näitab ainult eelvaadet; --json skriptide jaoks.",
+   "Vahekaart Terviklikkus: leiab katkised või poolikud PDF-id, EPUBid, CBZ/ZIP, MOBI/AZW ja pildid. Vaikimisi kiire kontroll, soovi korral põhjalik. Midagi pole märgitud: sina otsustad.",
+   "Duplikaadid, uued režiimid: sama raamat eri vormingutes (jätab eelistatud, ainult kui see on terve), teise kausta duplikaadid, mis on juba esimeses (esimest ei puututa), sarnased fotod kõrvuti eelvaatega (jätab suurima).",
+   "Uued vahekaardid: Kaustade võrdlus (ainult siin, ainult seal, erinevad, puuduva kopeerimine ilma ülekirjutamiseta), Ruum (kaustade ja suurimate failide ruudukaart), Jälgimine (liigutab kausta uued failid ise või annab lihtsalt teada) ja Ajastamine (igapäevased kontrollid, ainult eelvaade).",
+   "Logi: prügikasti saadetud faile saab panna tagasi sinna, kus nad olid, kõiki või ainult mõnda.",
+   "Parandatud: tühjade kaustade puhastus keeldus teiste tühjade kaustade sees olevatest tühjade kaustade okstest."
+  ],
+  "0.5.3": [
+   "Duplikaadid nime järgi: vali, kas jätta alles originaal (vaikimisi) või x_compressed versioon. Varem võitis alati väikseim fail."
+  ],
+  "0.5.2": [
+   "Kaustalinke (ühenduspunkte ja sümbollinke) ei järgita kunagi: fail ei paista enam iseenda duplikaadina ja puhastus ei lahku kunagi valitud kaustast.",
+   "Duplikaatide otsing: edenemine MB-des ka suurte failide puhul, Peata töötab ka faili keskel. Nime järgi on alles jäetav fail alati identne koopia, mitte erinev.",
+   "Kui muudad pärast eelvaadet suvandeid, palub Käivita see uuesti teha. Peatatud töö ütleb seda.",
+   "Hõlpsamini loetav aken: nähtavad kerimisribad, ääred ja nupud, vahelduvad grupiribad, joondatud suurused, Prügikast punasena."
+  ],
+  "0.5.1": [
+   "Kettad ilma prügikastita (võrk, USB-pulgad, kaardid): midagi ei kustutata ja sulle antakse teada, selle asemel et riskida lõpliku kustutamisega.",
+   "Teisaldamine ketaste vahel: kõigepealt ajutine koopia, originaal eemaldatakse alles siis, kui koopia on täielik. Pooleliolevaid faile pole.",
+   "Linux uuendatud: võrguandmed ja kaanepildid, kogu kontroll ja vahekaart Sildid nüüd Debianis, Ubuntus ja Archis."
+  ],
+  "0.5.0": [
+   "Manustatud kaanepildid mp3, flac, ogg, opus, m4a ja m4b failides: lisa, asenda, eemalda.",
+   "PDF-i ja EPUBi metaandmed samal vahekaardil Sildid. Kogu originaal säilitatakse ja tagasivõtmine taastab selle baidi baidilt.",
+   "Iga faili muudetakse koopial ja asendatakse ainult siis, kui tagasi loetu ühtib.",
+   "Parandatud: helilooja m4a ja m4b failidel."
+  ],
+  "0.4.0": [
+   "Heesiltide vahekaart: pealkiri, esitaja, album, aasta, lugu, ketas, žanr, helilooja ja kommentaar hulgi mp3, m4a, m4b, flac, ogg, opus, wv, mpc, tta failidel.",
+   "Kolm viisi: samad väljad igal failil, failinimest loetud väljad, lugude nummerdamine. Kõigepealt eelvaade, siis kirjutamine.",
+   "Iga fail loetakse pärast salvestamist uuesti ja iga muudatus läheb logisse: tagasivõtmine töötab seni, kuni silte pole vahepeal muudetud."
+  ],
+  "0.3.0": [
+   "Vahekaart Meedia: filmid, telesaated, muusika, audioraamatud, raamatud, koomiksid ja manga, fotod. Kaustade korrastamine, puuduvate osade kontroll, tehniline info.",
+   "Andmed ja kaanepildid TMDB-st (sinu enda võtmega), MusicBrainzist, Open Libraryst ja AniListist.",
+   "Organizer on avatud lähtekoodiga GPL-3.0 litsentsi all, kirjutatud Claude'iga."
+  ],
+  "0.2.1": [
+   "Turvalisemad duplikaadid nime järgi: „Dune (1984)” ja „Dune (2021)” ei ole koopiad, erineva sisuga koopiad jäävad märkimata.",
+   "Identseid kaustu võrreldakse ka sisu järgi ja iga faili kontrollitakse uuesti vahetult enne prügikasti.",
+   "Tagasivõtmine töötab vahetuste ja ümbernimetamisahelate puhul; mahajäänut saab uuesti proovida.",
+   "Pakitud PDF jäetakse alles ainult siis, kui see on loetav ja lehti on sama palju; ühtegi faili ei kirjutata kunagi üle.",
+   "Paigaldaja: päris väljumiskoodid ja winget'i teadete peale ei peatuta."
+  ],
+  "0.2.0": [
+   "Hele ja tume teema aknas, saidi paletiga; esimesel käivitamisel järgib Windowsi teemat.",
+   "Esiletõstetud tegevusnupud, loetavamad tabelid, tume tiitliriba tumedas teemas."
+  ],
+  "0.1.0": [
+   "Esimene versioon: rakenduste paigaldaja ja seitse failivahekaarti ühes exes."
+  ]
+ },
+ "legale": {
+  "privacy_titolo": "Privaatsus ja küpsised",
+  "note_titolo": "Õiguslik teave",
+  "avviso_piede": "Vaba tarkvara, mida pakutakse „sellisena, nagu see on”, ilma garantiita. Pole seotud Microsofti, Linuxi distributsioonide ega nimetatud andmeallikatega; kaubamärgid kuuluvad nende omanikele.",
+  "aggiornato": "Viimati uuendatud",
+  "fa_fede": "See leht on tõlge: kui see erineb itaaliakeelsest tekstist, on ülimuslik <a href=\"/privacy.html\">itaaliakeelne versioon</a>.",
+  "privacy": [
+   [
+    "Vastutav töötleja",
+    [
+     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "See teave esitatakse määruse (EL) 2016/679 (isikuandmete kaitse üldmäärus, GDPR) artiklite 13 ja 14 ning Itaalia 2003. aasta seadusandliku dekreedi nr 196 alusel, mida on muudetud 2018. aasta dekreediga nr 101."
+    ]
+   ],
+   [
+    "Mida sait kogub",
+    [
+     "Sait koosneb staatilistest lehtedest: kontosid, vorme, uudiskirju, reklaami, külastusstatistikat ega profileerimist pole. See ei laadi midagi teistelt saitidelt.",
+     [
+      "Serveri juurdepääsulogi: <strong>välja lülitatud</strong>.",
+      "Serveri vealogi: sinna võidakse salvestada IP-aadress ja päring, kui midagi ebaõnnestub või päringute piirmäär ületatakse. See roteerub kokku 15 MB piires ja seda kasutatakse ainult turvalisuse ja toimimise jaoks. Õiguslik alus: õigustatud huvi (artikli 6 lõike 1 punkt f).",
+      "Kui sa meile kirjutad, töötleme sinu aadressi ja sõnumit vastamiseks ning säilitame neid kuni 12 kuud pärast päringu sulgemist (artikli 6 lõike 1 punkt f)."
+     ]
+    ]
+   ],
+   [
+    "Võrguteenuse pakkuja",
+    [
+     "Liiklus läheb läbi Cloudflare, Inc. võrgu, mis töötleb IP-aadressi ja päringu tehnilisi andmeid volitatud töötlejana lehtede edastamiseks ja kaitsmiseks ning võib määrata turvalisuse jaoks hädavajalikke küpsiseid. Andmeid võidakse töödelda Ameerika Ühendriikides ELi ja USA andmekaitseraamistiku ning standardsete lepingutingimuste alusel. Teave: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+    ]
+   ],
+   [
+    "Küpsised ja brauseri salvestusruum",
+    [
+     "Sait ei sea oma küpsiseid. Kui vahetad teemat, jätab sinu brauser valiku meelde kohalikku salvestusruumi (<code>organizer-tema</code>, väärtus „chiaro” või „scuro”): see jääb sinu seadmesse, seda ei saadeta kellelegi ja selle saab brauseri seadetest kustutada.",
+     "See on tehniline vahend, mida sa ise palusid, seega nõusolekut pole vaja (dekreedi 196/2003 artikkel 122 ja Itaalia järelevalveasutuse 10. juuni 2021. aasta küpsiseid käsitlevad juhised); seepärast bännerit ei ole."
+    ]
+   ],
+   [
+    "Programm Organizer",
+    [
+     "Programm töötab sinu arvutis: kontot pole, telemeetriat pole, vastutavale töötlejale ei saadeta midagi. Tagasivõtmise logid ja seaded (sealhulgas sinu TMDB võti) jäävad sinu kasutajakausta. Internetiga ühendub see ainult neil juhtudel:",
+     [
+      "teade uuest versioonist: kõige rohkem kord päevas loeb programm sellelt saidilt väikese faili (<code>versione.json</code>), et teada saada, kas uuem versioon on ilmunud. See ei saada andmeid ega identifikaatoreid: sait saab ainult IP-aadressi ja programmi versiooninumbri, nagu iga külastuse puhul, ülal kirjutatud tingimustel. Selle saab programmi Seadetes välja lülitada; see ei laadi alla ega paigalda midagi;",
+      "jaotis Programmid: winget (Microsoft) või apt/pacman laadivad alla sinu valitud rakendused ja otsivad uuendusi, kui seda palud;",
+      "jaotis Meedia, andmed ja kaanepildid, kui seda palud: otsitud pealkiri ja autor koos sinu IP-aadressiga jõuavad TMDB, MusicBrainzi, Cover Art Archive'i (Internet Archive), Open Library (Internet Archive) või AniListi, igaühel oma privaatsusteave; mõned asuvad väljaspool Euroopa Liitu."
+     ]
+    ]
+   ],
+   [
+    "Sinu õigused",
+    [
+     "Sa võid taotleda juurdepääsu, parandamist, kustutamist, piiramist, ülekandmist ja esitada töötlemisele vastuväiteid (GDPR artiklid 15–22), kirjutades ülaltoodud kontaktile. Sa võid esitada kaebuse <a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">Itaalia andmekaitseasutusele</a> või oma riigi asutusele. Automatiseeritud otsuseid ega profileerimist ei tehta.",
+     "Tehnilised andmed on lehtede kättesaamiseks vajalikud. Sait ei ole suunatud alla 14-aastastele lastele ega kogu teadlikult nende andmeid."
+    ]
+   ]
+  ],
+  "note": [
+   [
+    "Kes saiti haldab",
+    [
+     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Isiklik, tasuta, mittekaubanduslik projekt: müüki, tellimusi, reklaami ega annetusi pole."
+    ]
+   ],
+   [
+    "Tarkvara litsents",
+    [
+     "Organizer on vaba tarkvara: GNU üldine avalik litsents, versioon 3 või hilisem (<a href=\"/download/LICENSE.txt\">täistekst</a>). Kaasatud teekidel säilivad oma litsentsid: mutagen (GPL-2.0-or-later), pypdf ja send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Lähtekood avaldatakse GitHubis; seni saab seda küsida ülaltoodud kontaktilt.",
+     "Programm kirjutati Claude'iga, Anthropicu tehisintellekti mudeliga, omaniku juhtimisel."
+    ]
+   ],
+   [
+    "Garantii puudumine ja vastutus",
+    [
+     "Tarkvara pakutakse „sellisena, nagu see on”, ilma otseste või kaudsete garantiideta, sealhulgas sobivuse kohta konkreetseks otstarbeks (GPL-3.0 jaotised 15 ja 16). See nimetab ümber, teisaldab, kirjutab ümber arhiive ja paigaldab programme: <strong>tee olulistest failidest enne varukoopia</strong> ja kontrolli eelvaadet.",
+     "Seadusega lubatud ulatuses omanik ei vastuta andmete kadumise ega kasutamisest tuleneva kahju eest. Tahtlus, raske hooletus (Itaalia tsiviilkoodeksi artikkel 1229) ja tarbija kohustuslikud õigused jäävad puutumata."
+    ]
+   ],
+   [
+    "Sisu, autoriõigus ja kaubamärgid",
+    [
+     "Kasuta programmi ainult failidega, mida sul on õigus omada ja hallata. Organizer ei laadi alla filme, muusikat, raamatuid ega koomikseid ega möödu ühestki kaitsest. Allalaaditud kaanepildid, süžeed ja andmed kuuluvad nende omanikele ning neile kehtivad iga allika tingimused.",
+     "See toode kasutab TMDB API-t, kuid TMDB ei toeta ega sertifitseeri seda.",
+     "Windows ja Microsoft Store on Microsofti kaubamärgid; muud nimed ja märgid kuuluvad nende omanikele. Seotust ega heakskiitu ei vihjata."
+    ]
+   ],
+   [
+    "Allalaadimised ja turvalisus",
+    [
+     "Käivitusfailid ei ole digitaalselt allkirjastatud: võrdle iga faili kõrval avaldatud SHA-256 sõrmejälge. Haavatavusest teatamiseks kirjuta ülaltoodud kontaktile koos versiooni, sammude ja mõjuga ning ära avalda üksikasju enne parandust.",
+     "Mittekaubandusliku vaba tarkvarana ei ole see turule lastud toode määruse (EL) 2024/2847 (küberkerksuse määrus) tähenduses."
+    ]
+   ],
+   [
+    "Juurdepääsetavus, lingid, kohaldatav õigus",
+    [
+     "Sait töötab klaviatuuriga, vastab AA kontrastile ja peatab animatsioonid, kui süsteem küsib vähendatud liikumist; anna meile probleemidest teada.",
+     "Me ei vastuta väliste saitide eest, millele linkime. Kohaldatakse Itaalia õigust; tarbijatel säilib õigus pöörduda oma elukohajärgsesse kohtusse."
+    ]
+   ]
+  ]
+ }
+}

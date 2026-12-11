@@ -1,0 +1,368 @@
+{
+ "pagina": {
+  "titolo": "Organizer: aplikacije in datoteke v redu",
+  "descr": "Organizer naenkrat namesti aplikacije, ki jih uporabljate, in uredi vaše datoteke: množično preimenovanje, dvojniki, razvrščanje, čiščenje, PDF-ji in stripi. Ena datoteka, nič za namestiti.",
+  "nav": [
+   "Zmožnosti",
+   "Varnost",
+   "Prenos"
+  ],
+  "tema": "Preklopi na temno temo",
+  "h1": "Vaše aplikacije nameščene naenkrat, datoteke pa <em>končno v redu</em>",
+  "intro": "Organizer naenkrat namesti programe, ki jih vedno uporabljate, v enem oknu pa zbere orodja za preimenovanje, iskanje dvojnikov, razvrščanje in čiščenje vaših map.",
+  "scarica": "Prenesi Organizer {v}",
+  "nota": "Windows 10 in 11, 64-bitni · {p} · ena datoteka, brez namestitve",
+  "fin_titolo": "Preimenuj",
+  "fin_schede": [
+   "Programi",
+   "Preimenuj",
+   "Dvojniki"
+  ],
+  "col": [
+   "Trenutno ime",
+   "Novo ime"
+  ],
+  "fin_piede": "Predogled: 6 datotek, 6 za preimenovanje",
+  "fin_bottone": "Preimenuj označene",
+  "fin_alt": "Predogled preimenovanja: šest fotografij z različnimi imeni postane Vacanze 2026 001, 002, 003",
+  "f_h2": "Po en razdelek za vsako opravilo",
+  "f_sotto": "Vsak razdelek najprej pokaže, kaj bo naredil. Opravi se samo tisto, kar pustite označeno.",
+  "prog": [
+   "Aplikacije",
+   "Seznam aplikacij napišite enkrat; na vsakem novem računalniku jih namesti vse (winget v Windows, apt ali pacman v Linuxu, Homebrew na Macu), tiho, in preskoči tiste, ki so že nameščene. Seznam ostane ob exe datoteki in služi za vsak naslednji računalnik. Pozneje išče posodobitve in posodobi tiste, ki jih označite."
+  ],
+  "schede": [
+   [
+    "Množično preimenovanje",
+    "Iskanje in zamenjava (tudi z regularnimi izrazi), oštevilčenje, velike in male črke, naglasi, predpone. Imena po datumu fotografiranja, po oznakah skladbe, po avtorju in naslovu datotek epub in PDF."
+   ],
+   [
+    "Dvojniki",
+    "Datoteke, enake bajt za bajtom, kopije kot <span class=\"file\">file (1).pdf</span> ali <span class=\"file\">file_compressed.pdf</span>, enake mape na dveh diskih, ista knjiga v različnih formatih. Vi izberete, katero kopijo obdržite."
+   ],
+   [
+    "Premik in razvrščanje",
+    "Zbere vse PDF-je (ali epub ali arhive), razpršene po podmapah, in jih razvrsti v mape od A do Ž, po vrsti datoteke ali po datumu fotografiranja."
+   ],
+   [
+    "Čiščenje",
+    "Obdrži samo določene vrste datotek, odstrani tiste iz izbranega obdobja, izbriše mape, ki so ostale prazne."
+   ],
+   [
+    "Celovitost",
+    "Poišče poškodovane ali okrnjene PDF-je, EPUB-e, stripe, knjige za Kindle in slike, preden jih potrebujete. Vi odločite, kaj gre v koš."
+   ],
+   [
+    "Nadzorne vsote",
+    "Shrani nadzorno vsoto SHA-256 vsake datoteke in pozneje poišče tiste, ki jih je disk neopazno poškodoval."
+   ],
+   [
+    "Arhivi",
+    "Množično razpakira zip, tar, 7z in rar, vsakega v svojo mapo, ali spakira vsako mapo v zip. Arhiv se najprej preveri; nič ne pristane zunaj ciljne mape."
+   ],
+   [
+    "Težavna imena",
+    "Predolge poti, imena, ki se končajo s piko ali presledkom, znaki, ki jih Windows ne sprejme, prazne datoteke: poišče jih in popravi."
+   ],
+   [
+    "Primerjava in prostor",
+    "Primerja dve mapi (samo tukaj, samo tam, različno), skopira, kar manjka, ali naredi drugo enako prvi. Zemljevid ploščic tistega, kar polni disk."
+   ],
+   [
+    "Opazovanje in načrtovanje",
+    "Nove datoteke v mapi razvrsti sam ali vas samo obvesti. Dnevni pregledi, vedno samo predogled. Vse je mogoče razveljaviti iz Zgodovine."
+   ],
+   [
+    "PDF-ji in stripi",
+    "Stisne PDF-je z Ghostscriptom in rezultat obdrži samo, če je res manjši. Mape s slikami pretvori v stripe <span class=\"file\">.cbz</span>."
+   ],
+   [
+    "Mediji",
+    "Filmi, serije, glasba, zvočne knjige, knjige, stripi, manga in fotografije: razporeditev map za predstavnostni strežnik, podatki in ovitki iz odprtih virov, manjkajoči elementi in preskočene številke."
+   ],
+   [
+    "Oznake",
+    "Oznake in ovitki za mp3, m4a, flac, ogg in opus, metapodatki PDF in EPUB, množično: enake vrednosti, iz imena datoteke ali z oštevilčenjem. Razveljavitev iz Zgodovine."
+   ],
+   [
+    "Slike",
+    "Sprememba formata (JPG, PNG, WebP, bere tudi HEIC), zmanjšanje velikosti, odstranitev lokacije GPS ali vseh skritih podatkov. Odstranitev podatkov iz JPG ga ne stisne znova."
+   ],
+   [
+    "Analiza",
+    "Koliko prostora zavzema posamezna vrsta datotek v mapi in katere datoteke so največje, z izvozom v CSV."
+   ],
+   [
+    "Zgodovina",
+    "Vsako preimenovanje, premik in sprememba oznak se zabeleži. En klik in datoteke so spet takšne, kot so bile."
+   ],
+   [
+    "Nastavitve in jeziki",
+    "27 jezikov. Poimenovane prednastavitve za vsak razdelek, profili, zapomnjene zadnje vrednosti. Mapo povlecite na okno ali jo odprite iz menija z desnim klikom."
+   ]
+  ],
+  "s_h2": "Narejen, da ne izgubite ničesar",
+  "s_sotto": "Delo s tisoči datotek naenkrat je priročno, dokler ne gre kaj narobe. Zato na vsakem zavihku veljajo štiri pravila.",
+  "regole": [
+   [
+    "Najprej predogled",
+    "Vidite vsako datoteko, njeno novo ime in kam bo šla, preden se karkoli dotakne."
+   ],
+   [
+    "Samo koš",
+    "Nič se ne izbriše za vedno: vse, kar odstranite, čaka v sistemskem košu."
+   ],
+   [
+    "Nikoli prepisovanja",
+    "Če je ime zasedeno, datoteka postane <span class=\"file\">name (2).pdf</span>. Nobena datoteka ne nadomesti druge."
+   ],
+   [
+    "Vse je mogoče razveljaviti",
+    "Preimenovanja in premike lahko vrnete na zavihku Zgodovina."
+   ]
+  ],
+  "v_h2": "Pravo okno",
+  "v_sotto": "To je Organizer v Windows, v svetli in temni temi. Slika prikazuje italijanski vmesnik.",
+  "v_alt": "Okno programa Organizer na zavihku Preimenuj z osmimi fotografijami v predogledu",
+  "sezioni": "Razdelki strani",
+  "d_h2": "Prenos",
+  "d_sotto": "Ena datoteka: prenesite jo in odprite, tudi z ključka USB.",
+  "d_inst": "Z namestitvijo (meni Start, odstranitev med aplikacijami sistema Windows, brez skrbniških pravic):",
+  "d_col": [
+   "Različica",
+   "Datum",
+   "Datoteka",
+   "Velikost",
+   "SHA-256"
+  ],
+  "d_attuale": "trenutna",
+  "l_h3": "Linux",
+  "l_sotto": "Isto okno v Ubuntuju, Debianu in Archu. Zavihek Programi namešča z apt ali pacman.",
+  "l_col": [
+   "Datoteka",
+   "Za",
+   "Velikost",
+   "SHA-256"
+  ],
+  "l_per": {
+   "appimage": "AppImage: skoraj vsaka distribucija, tudi starejša",
+   "deb": "Ubuntu, Debian, Mint",
+   "arch": "Arch, Manjaro, EndeavourOS",
+   "bin": "ena datoteka, novejše distribucije"
+  },
+  "l_cmd_t": "Namestitev iz terminala, v mapi prenesene datoteke:",
+  "l_req": "AppImage je ena datoteka, ki deluje v skoraj vsaki 64-bitni distribuciji, tudi starejši: zadošča ji glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 ali novejše). Paketi potrebujejo glibc 2.35 (Ubuntu 22.04, Debian 12, Arch ali novejše) in dodajo Organizer v meni aplikacij.",
+  "req": "Zahteva Windows 10 (različica 1809 ali novejša) ali Windows 11, 64-bitni. Vmesnik je na voljo v 27 jezikih, jezik izberete v Nastavitvah. Stiskanje PDF uporablja Ghostscript, ki se namesti posebej: <code>winget install ArtifexSoftware.GhostScript</code>.",
+  "avv_t": "Ob prvem zagonu lahko Windows pokaže sporočilo „Windows je zaščitil vaš računalnik“.",
+  "avv": "To se zgodi z novimi programi brez digitalnega podpisa. Preverite, ali se prstni odtis SHA-256 prenesene datoteke ujema z zgornjim (v PowerShellu: <code>Get-FileHash .\\{f}</code>), nato izberite „Več informacij“ in „Vseeno zaženi“.",
+  "u_h2": "Kako se uporablja",
+  "u_sotto": "Za nastavitev pravkar nameščenega računalnika:",
+  "passi": [
+   "Odprite <span class=\"file\">{f}</span> in pojdite na zavihek <strong>Programi</strong>.",
+   "Pritisnite <strong>Odpri seznam</strong> in napišite programe, ki jih želite. Id vsakega najdete z <code>winget search ime</code>.",
+   "Pritisnite <strong>Preizkus</strong>, da vidite, kaj se bo zgodilo, nato <strong>Namesti označene</strong>. Windows zahteva skrbniške pravice samo enkrat."
+  ],
+  "u_dopo": "Za urejanje datotek: izberite zavihek in mapo, pritisnite <strong>Predogled</strong>, odznačite vse, česar ne želite spreminjati, nato zaženite.",
+  "n_h2": "Kaj je novega",
+  "piede": "Organizer {v} · odprta koda (GPL-3.0) · narejen s Claudom podjetja Anthropic",
+  "os_h2": "Odprta koda",
+  "os_nav": "Odprta koda",
+  "os_p": [
+   "Organizer je prosta programska oprema z licenco <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: uporabljajte, proučujte, spreminjajte in delite ga pod istimi pogoji. Izvorna koda bo objavljena na GitHubu.",
+   "Napisan je s <strong>Claudom</strong>, Anthropicovim modelom umetne inteligence.",
+   "Podatki zavihka Mediji: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Ta izdelek uporablja API TMDB, vendar ga TMDB ni odobril ali certificiral."
+  ],
+  "l_vecchia": "Linux je trenutno na različici {v}: zavihek Mediji bo sledil.",
+  "nota_linux": "64-bitni Linux · {p} · AppImage, ena datoteka",
+  "nota_mac": "macOS 12 ali novejši · Apple Silicon in Intel",
+  "anche": "Tudi za",
+  "m_sotto": "Isto okno na Macu. Zavihek Programi namešča s Homebrewom.",
+  "m_per": {
+   "arm": "Maci s čipom Apple (M1 in novejši)",
+   "intel": "Maci s procesorjem Intel"
+  },
+  "m_req": "Zahteva macOS 12 Monterey ali novejši. Odprite datoteko .dmg in povlecite Organizer v mapo Aplikacije.",
+  "m_avv_t": "Ob prvem zagonu lahko macOS sporoči, da ne more preveriti razvijalca.",
+  "m_avv": "To se zgodi z aplikacijami, ki jih Apple ni podpisal. Preverite, ali se prstni odtis SHA-256 ujema z zgornjim (v Terminalu: <code>shasum -a 256 {f}</code>), nato odprite Sistemske nastavitve, Zasebnost in varnost, in izberite „Vseeno odpri“."
+ },
+ "novita": {
+  "0.11.0": [
+   "Organizer je bil v celoti na novo napisan v jeziku Rust: iste funkcije, isto okno, manjše datoteke (namestitveni program za Windows s 27 na 10 MB, AppImage s 50 na 13 MB).",
+   "Nastavitve, prednastavitve, profili in dnevnik opravil iz prejšnje različice ostanejo veljavni: ničesar ni treba ponoviti.",
+   "Linux: en sam program za vse distribucije z glibc 2.28 ali novejšo (Debian 10, Ubuntu 20.04, AlmaLinux 8 in novejše), preizkušen na enajstih sistemih.",
+   "Ukazna vrstica: »organizer --version« pokaže nameščeno različico."
+  ],
+  "0.10.0": [
+   "27 jezikov: vmesnik sledi jeziku sistema ali tistemu, izbranemu v Nastavitvah.",
+   "Linux: AppImage, ena datoteka, ki deluje tudi v starejših distribucijah. Windows: poleg ene same datoteke je na voljo namestitveni program, ki ne zahteva skrbniških pravic.",
+   "Zrcalo: v Primerjavi naredi drugo mapo enako prvi. Skopira, kar manjka, posodobi, kar se razlikuje (stara različica gre v koš), in samo če to označite, odstrani tisto, česar prva mapa nima.",
+   "Arhivi: množično razpakira zip, tar, 7z in rar, vsakega v mapo z lastnim imenom, ali spakira vsako mapo v zip. Arhiv se najprej preveri; nobena datoteka ne more pristati zunaj ciljne mape.",
+   "Slike: sprememba formata (JPG, PNG, WebP, bere tudi HEIC), zmanjšanje daljše stranice, odstranitev lokacije GPS ali vseh skritih podatkov. Odstranitev podatkov iz JPG ga ne stisne znova.",
+   "Težavna imena: poišče predolge poti, imena, ki se končajo s piko ali presledkom, znake in imena, ki jih Windows ne sprejme, prazne datoteke in pokvarjene povezave ter jih popravi.",
+   "Nadzorne vsote: shrani nadzorno vsoto SHA-256 vsake datoteke v mapi in pozneje poišče tiste, ki jih je disk poškodoval.",
+   "Programi: poišče posodobitve in posodobi samo tiste, ki jih označite. Fotografije: razvrščanje v mape Leto/Mesec po datumu fotografiranja.",
+   "Shranjene nastavitve: poimenovane prednastavitve za vsak razdelek, profili z vrednostmi vseh razdelkov, zadnje vrednosti se zapomnijo ob izhodu.",
+   "Priročno: povlek mape na polje, „Odpri z Organizerjem“ v meniju mape z desnim klikom, „Izvozi CSV“ v vsakem seznamu, obvestilo o izidu nove različice (v Nastavitvah ga je mogoče izklopiti).",
+   "Nov videz: stranski meni, razdeljen na razdelke, zaobljeni gumbi, svetla in temna tema. Meni se premika s kolescem miške in deluje s tipkovnico (puščice, Enter).",
+   "Varneje: imena, ki se končajo s piko ali presledkom (jih ustvarijo Linux ali omrežne skupne rabe), se nikoli ne dotaknejo, ker bi jih Windows zamenjal z datoteko brez pike. Aplikacija sporoči, koliko jih je preskočila.",
+   "Celovitost: datoteka, ki jo je zaklenil drug program ali nima dovoljenja za branje, ni več označena kot poškodovana.",
+   "Oznake: polja je mogoče izpolniti po branju mape; datoteke mp3 z ID3 v2.3 ostanejo v2.3; posodobijo se tudi metapodatki XMP v PDF.",
+   "Popravljeno: opazovana mapa, ki znova in znova preimenuje isto datoteko, premik datotek samo za branje med diski, obnovitev prave različice iz koša, % v imenih map pri stiskanju PDF, velike in male črke pri primerjavi map v Linuxu, izpis ukazne vrstice, preusmerjen v datoteko."
+  ],
+  "0.9.0": [
+   "Ukazna vrstica: iste funkcije brez okna (dvojniki, celovitost, čiščenje, premik, analiza, primerjava, prostor, opazovanje, zgodovina, razveljavitev). Brez --applica pokaže samo predogled; --json za skripte.",
+   "Zavihek Celovitost: poišče poškodovane ali okrnjene PDF, EPUB, CBZ/ZIP, MOBI/AZW in slike. Privzeto hiter pregled, poglobljen na zahtevo. Nič ni označeno: odločite vi.",
+   "Dvojniki, novi načini: ista knjiga v različnih formatih (obdrži želenega, samo če je nepoškodovan), dvojniki druge mape, ki so že v prvi (prva se nikoli ne dotakne), podobne fotografije s predogledom ena ob drugi (obdrži največjo).",
+   "Novi zavihki: Primerjava map (samo tukaj, samo tam, različno, kopiranje manjkajočega brez prepisovanja), Prostor (zemljevid ploščic map in največje datoteke), Opazovanje (nove datoteke v mapi premakne samo ali vas samo obvesti) in Načrtovanje (dnevni pregledi, samo predogled).",
+   "Zgodovina: datoteke, poslane v koš, je mogoče vrniti tja, kjer so bile, vse ali samo nekatere.",
+   "Popravljeno: čiščenje praznih map je zavračalo veje praznih map, vgnezdenih v druge prazne mape."
+  ],
+  "0.5.3": [
+   "Dvojniki po imenu: izberete, ali obdržite original (privzeto) ali različico x_compressed. Prej je vedno zmagala najmanjša datoteka."
+  ],
+  "0.5.2": [
+   "Povezave na mape (junction in symlink) se nikoli ne sledijo: datoteka ni več videti kot dvojnik same sebe, čiščenje pa nikoli ne zapusti izbrane mape.",
+   "Iskanje dvojnikov: napredek v MB tudi pri velikih datotekah, Ustavi deluje tudi sredi datoteke. Po imenu je obdržana datoteka vedno enaka kopija, nikoli drugačna.",
+   "Če po predogledu spremenite možnosti, Zaženi zahteva, da ga ponovite. Ustavljeno opravilo to sporoči.",
+   "Bolj berljivo okno: vidne drsne vrstice, robovi in gumbi, izmenični pasovi skupin, poravnane velikosti, Koš rdeče."
+  ],
+  "0.5.1": [
+   "Diski brez koša (omrežni, ključki USB, kartice): nič se ne izbriše in to sporoči, namesto da bi tvegali trajen izbris.",
+   "Premiki med diski: najprej začasna kopija, original se odstrani šele, ko je kopija popolna. Brez napol prepisanih datotek.",
+   "Linux posodobljen: spletni podatki in ovitki, preverjanje knjižnice in zavihek Oznake zdaj v Debianu, Ubuntuju in Archu."
+  ],
+  "0.5.0": [
+   "Vdelani ovitki v mp3, flac, ogg, opus, m4a in m4b: dodajanje, zamenjava, odstranitev.",
+   "Metapodatki PDF in EPUB v istem zavihku Oznake. Cel original se ohrani, razveljavitev pa ga vrne bajt za bajtom.",
+   "Vsaka datoteka se ureja na kopiji in nadomesti samo, če se nazaj prebrana ujema.",
+   "Popravljeno: skladatelj v datotekah m4a in m4b."
+  ],
+  "0.4.0": [
+   "Zavihek Zvočne oznake: naslov, izvajalec, album, leto, skladba, disk, žanr, skladatelj in komentar množično za mp3, m4a, m4b, flac, ogg, opus, wv, mpc, tta.",
+   "Trije načini: enaka polja na vsaki datoteki, polja, prebrana iz imena datoteke, oštevilčenje skladb. Najprej predogled, nato zapis.",
+   "Vsaka datoteka se po shranjevanju znova prebere in vsaka sprememba gre v Zgodovino: razveljavitev deluje, dokler se oznake od takrat niso spremenile."
+  ],
+  "0.3.0": [
+   "Zavihek Mediji: filmi, serije, glasba, zvočne knjige, knjige, stripi in manga, fotografije. Urejanje map, preverjanje manjkajočih elementov, tehnični podatki.",
+   "Podatki in ovitki iz TMDB (z lastnim ključem), MusicBrainz, Open Library in AniList.",
+   "Organizer je odprtokoden z licenco GPL-3.0, napisan s Claudom."
+  ],
+  "0.2.1": [
+   "Varnejši dvojniki po imenu: „Dune (1984)“ in „Dune (2021)“ nista kopiji, kopije z različno vsebino ostanejo neoznačene.",
+   "Enake mape se primerjajo tudi po vsebini, vsaka datoteka pa se znova preveri tik pred košem.",
+   "Razveljavitev deluje za zamenjave in verige preimenovanj; vse, kar je ostalo, je mogoče poskusiti znova.",
+   "Stisnjen PDF se obdrži samo, če je berljiv in ima isto število strani; nobena datoteka se nikoli ne prepiše.",
+   "Namestitveni program: pravi izhodni kodi in brez ustavljanja ob sporočilih winget."
+  ],
+  "0.2.0": [
+   "Svetla in temna tema v oknu, s paleto strani; ob prvem zagonu sledi temi Windows.",
+   "Poudarjeni gumbi dejanj, bolj berljive tabele, temna naslovna vrstica v temni temi."
+  ],
+  "0.1.0": [
+   "Prva izdaja: namestitveni program aplikacij in sedem zavihkov za datoteke v eni datoteki exe."
+  ]
+ },
+ "legale": {
+  "privacy_titolo": "Zasebnost in piškotki",
+  "note_titolo": "Pravno obvestilo",
+  "avviso_piede": "Prosta programska oprema, ponujena „takšna, kot je“, brez jamstva. Ni povezana z Microsoftom, distribucijami Linuxa ali omenjenimi viri podatkov; blagovne znamke pripadajo njihovim lastnikom.",
+  "aggiornato": "Zadnja posodobitev",
+  "fa_fede": "Ta stran je prevod: če se razlikuje od italijanskega besedila, prevlada <a href=\"/privacy.html\">italijanska različica</a>.",
+  "privacy": [
+   [
+    "Upravljavec podatkov",
+    [
+     "[[TITOLARE]]. Stik: [[CONTATTO]].",
+     "To obvestilo je podano na podlagi členov 13 in 14 Uredbe (EU) 2016/679 (GDPR) ter italijanske zakonodajne uredbe 196/2003, kot jo je spremenila uredba 101/2018."
+    ]
+   ],
+   [
+    "Kaj stran zbira",
+    [
+     "Stran je sestavljena iz statičnih strani: brez računov, obrazcev, novic po e-pošti, oglaševanja, statistike obiskov ali profiliranja. Ne nalaga ničesar z drugih strani.",
+     [
+      "Dnevnik dostopov do strežnika: <strong>izklopljen</strong>.",
+      "Dnevnik napak strežnika: lahko zabeleži naslov IP in zahtevo, kadar kaj spodleti ali je presežena omejitev zahtev. Rotira se v skupni velikosti 15 MB in se uporablja samo za varnost in delovanje. Pravna podlaga: zakoniti interes (člen 6(1)(f)).",
+      "Če nam pišete, obdelujemo vaš naslov in sporočilo, da odgovorimo, in ju hranimo največ 12 mesecev po zaprtju zahteve (člen 6(1)(f))."
+     ]
+    ]
+   ],
+   [
+    "Omrežni ponudnik",
+    [
+     "Promet poteka prek omrežja družbe Cloudflare, Inc., ki kot obdelovalec obdeluje naslov IP in tehnične podatke zahteve za dostavo in zaščito strani ter lahko nastavi piškotke, ki so nujno potrebni za varnost. Podatki se lahko obdelujejo v Združenih državah Amerike na podlagi okvira EU–ZDA za varstvo podatkov in standardnih pogodbenih klavzul. Obvestilo: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+    ]
+   ],
+   [
+    "Piškotki in shramba brskalnika",
+    [
+     "Stran ne nastavlja lastnih piškotkov. Če preklopite temo, brskalnik izbiro zapomni v lokalni shrambi (<code>organizer-tema</code>, vrednost „chiaro“ ali „scuro“): ostane na vaši napravi, nikomur se ne pošlje in jo je mogoče izbrisati v nastavitvah brskalnika.",
+     "Gre za tehnično orodje, ki ste ga zahtevali, zato soglasje ni potrebno (člen 122 uredbe 196/2003 in smernice italijanskega organa o piškotkih z dne 10. junija 2021); zato ni pasice."
+    ]
+   ],
+   [
+    "Program Organizer",
+    [
+     "Program deluje na vašem računalniku: brez računa, brez telemetrije, upravljavcu se ne pošlje nič. Dnevniki razveljavitev in nastavitve (vključno z vašim ključem TMDB) ostanejo v vaši uporabniški mapi. S spletom se poveže samo v teh primerih:",
+     [
+      "obvestilo o novi različici: največ enkrat na dan program prebere majhno datoteko s te strani (<code>versione.json</code>), da izve, ali je izšla novejša različica. Ne pošilja podatkov ali identifikatorjev: stran prejme samo naslov IP in številko različice programa, kot pri vsakem obisku, pod zgoraj navedenimi pogoji. Izklopi se lahko v Nastavitvah programa; ničesar ne prenaša in ne nameščava;",
+      "razdelek Programi: winget (Microsoft) ali apt/pacman prenesejo programe, ki ste jih izbrali, in poiščejo posodobitve, ko to zahtevate;",
+      "razdelek Mediji, podatki in ovitki, ko to zahtevate: iskani naslov in avtor skupaj z vašim naslovom IP prispeta do TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) ali AniList, vsak pod svojim obvestilom o zasebnosti; nekateri so zunaj Evropske unije."
+     ]
+    ]
+   ],
+   [
+    "Vaše pravice",
+    [
+     "Zahtevate lahko dostop, popravek, izbris, omejitev, prenosljivost in ugovarjate obdelavi (členi 15–22 GDPR) s pisanjem na zgornji stik. Pritožbo lahko vložite pri <a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">italijanskem organu za varstvo podatkov</a> ali organu svoje države. Avtomatiziranega odločanja ali profiliranja ni.",
+     "Tehnični podatki so potrebni za prejem strani. Stran ni namenjena otrokom, mlajšim od 14 let, in njihovih podatkov zavestno ne zbira."
+    ]
+   ]
+  ],
+  "note": [
+   [
+    "Kdo vodi stran",
+    [
+     "[[TITOLARE]]. Stik: [[CONTATTO]].",
+     "Osebni, brezplačen, nekomercialen projekt: brez prodaje, naročnin, oglaševanja ali donacij."
+    ]
+   ],
+   [
+    "Licenca programske opreme",
+    [
+     "Organizer je prosta programska oprema: GNU General Public License, različica 3 ali novejša (<a href=\"/download/LICENSE.txt\">celotno besedilo</a>). Priložene knjižnice ohranijo svoje licence: mutagen (GPL-2.0-or-later), pypdf in send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Izvorna koda bo objavljena na GitHubu; do takrat jo je mogoče zahtevati na zgornjem stiku.",
+     "Program je bil napisan s Claudom, Anthropicovim modelom umetne inteligence, pod vodstvom lastnika."
+    ]
+   ],
+   [
+    "Brez jamstva in odgovornosti",
+    [
+     "Programska oprema je ponujena „takšna, kot je“, brez izrecnih ali implicitnih jamstev, vključno z primernostjo za določen namen (razdelka 15 in 16 licence GPL-3.0). Preimenuje, premika, prepisuje arhive in namešča programe: <strong>najprej naredite varnostno kopijo pomembnih datotek</strong> in preverite predogled.",
+     "V obsegu, ki ga dopušča zakon, lastnik ne odgovarja za izgubo podatkov ali škodo zaradi uporabe. Naklep, huda malomarnost (člen 1229 italijanskega Civilnega zakonika) in obvezne pravice potrošnikov ostanejo nedotaknjeni."
+    ]
+   ],
+   [
+    "Vsebina, avtorske pravice in blagovne znamke",
+    [
+     "Program uporabljajte samo za datoteke, ki jih smete imeti in upravljati. Organizer ne prenaša filmov, glasbe, knjig ali stripov in ne zaobide nobene zaščite. Ovitki, zgodbe in preneseni podatki pripadajo svojim lastnikom in zanje veljajo pogoji posameznega vira.",
+     "Ta izdelek uporablja API TMDB, vendar ga TMDB ni odobril ali certificiral.",
+     "Windows in Microsoft Store sta blagovni znamki družbe Microsoft; druga imena in znamke pripadajo svojim lastnikom. Ne implicira se povezava ali podpora."
+    ]
+   ],
+   [
+    "Prenosi in varnost",
+    [
+     "Izvršljive datoteke niso digitalno podpisane: primerjajte prstni odtis SHA-256, objavljen ob vsaki datoteki. Za prijavo ranljivosti pišite na zgornji stik z različico, koraki in vplivom ter ne objavljajte podrobnosti pred popravkom.",
+     "Kot nekomercialna prosta programska oprema ni izdelek, dan na trg v smislu Uredbe (EU) 2024/2847 (Akt o kibernetski odpornosti)."
+    ]
+   ],
+   [
+    "Dostopnost, povezave, veljavno pravo",
+    [
+     "Stran deluje s tipkovnico, ustreza kontrastu AA in ustavi animacije, ko sistem zahteva zmanjšano gibanje; sporočite nam težave.",
+     "Ne odgovarjamo za zunanje strani, na katere povezujemo. Uporablja se italijansko pravo; potrošniki ohranijo sodišča svojega prebivališča."
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+# Organizer per macOS: .dmg per Apple Silicon e per Intel, compilati su Mac veri di GitHub.
+# Parte solo a mano (Actions > macOS > Run workflow). Ogni .dmg passa prima i collaudi due volte
+# e una prova dell'app; poi resta da scaricare fra gli artefatti dell'esecuzione.
+name: macOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dmg:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Librerie
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r strumenti/requirements.txt pyinstaller==6.22.3
+      - name: Collaudi, app e .dmg
+        run: sh mac/crea_dmg.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: organizer-${{ matrix.runner }}
+          path: |
+            rilascio/*.dmg
+            rilascio/*.dmg.sha256
+          if-no-files-found: error
+          retention-days: 14

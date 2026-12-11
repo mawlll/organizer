@@ -1,0 +1,21 @@
+[package]
+name = "organizer-sito"
+description = "Genera il sito di Organizer (pagine statiche, 27 lingue)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dev-dependencies]
+# solo per i collaudi: l'attrezzo Prova (cartelle temporanee) e l'elenco delle lingue del programma
+organizer-core = { path = "../organizer-core", default-features = false, features = ["prova"] }

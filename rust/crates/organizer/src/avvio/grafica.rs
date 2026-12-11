@@ -1,0 +1,186 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+//! La grafica della finestra, robusta su ogni PC: anche Windows appena installato senza driver
+//! video, macchine virtuali, desktop remoto.
+//!
+//! Si prova prima wgpu (DirectX 12 / Vulkan / Metal, con l'adattatore software ammesso: su
+//! Windows c'e' sempre WARP, «Microsoft Basic Render Driver»), poi glow (OpenGL). La variabile
+//! `ORGANIZER_GRAFICA=wgpu|glow` ne forza uno. Se nessuno parte, un messaggio chiaro (finestra
+//! del sistema e stderr), mai un arresto muto. Un errore DOPO che la finestra e' partita non fa
+//! riprovare con l'altra grafica: si dice e basta.
+
+use std::panic::{AssertUnwindSafe, catch_unwind};
+use std::path::PathBuf;
+use std::process::ExitCode;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+
+use eframe::egui_wgpu::{self, WgpuSetup, WgpuSetupCreateNew};
+use eframe::wgpu;
+use organizer_core::{ambiente, tf};
+
+use crate::app::{self, App};
+use crate::scheda::testo_panico;
+use crate::sezioni;
+
+/// Le due grafiche.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Motore {
+    Wgpu,
+    Glow,
+}
+
+impl Motore {
+    pub fn nome(self) -> &'static str {
+        match self {
+            Motore::Wgpu => "wgpu",
+            Motore::Glow => "glow",
+        }
+    }
+}
+
+/// L'ordine in cui provare le grafiche; `forzata` = valore di ORGANIZER_GRAFICA.
+/// Un valore che non conosciamo vale come «automatico».
+pub fn ordine(forzata: Option<&str>) -> Vec<Motore> {
+    match forzata.map(|f| f.trim().to_lowercase()).as_deref() {
+        Some("wgpu") => vec![Motore::Wgpu],
+        Some("glow" | "gl" | "opengl") => vec![Motore::Glow],
+        _ => vec![Motore::Wgpu, Motore::Glow],
+    }
+}
+
+/// Quanto e' preferibile un adattatore (piu' basso = meglio): prima le schede vere (integrata,
+/// che consuma meno, poi dedicata), poi quelle virtuali, per ultimo il software. A parita', le
+/// interfacce native prima di OpenGL.
+pub fn rango(tipo: wgpu::DeviceType, backend: wgpu::Backend) -> (u8, u8) {
+    let t = match tipo {
+        wgpu::DeviceType::IntegratedGpu => 0,
+        wgpu::DeviceType::DiscreteGpu => 1,
+        wgpu::DeviceType::VirtualGpu => 2,
+        wgpu::DeviceType::Other => 3,
+        wgpu::DeviceType::Cpu => 4,
+    };
+    let b = match backend {
+        wgpu::Backend::Dx12 | wgpu::Backend::Vulkan | wgpu::Backend::Metal => 0,
+        wgpu::Backend::Gl => 1,
+        _ => 2,
+    };
+    (t, b)
+}
+
+/// Sceglie l'adattatore fra quelli che sanno disegnare sulla finestra (software compreso).
+fn scegli_adattatore(
+    adattatori: &[wgpu::Adapter],
+    superficie: Option<&wgpu::Surface<'_>>,
+) -> Result<wgpu::Adapter, String> {
+    let mut buoni: Vec<&wgpu::Adapter> =
+        adattatori.iter().filter(|a| superficie.is_none_or(|s| a.is_surface_supported(s))).collect();
+    buoni.sort_by_key(|a| {
+        let info = a.get_info();
+        rango(info.device_type, info.backend)
+    });
+    buoni.first().map(|a| (*a).clone()).ok_or_else(|| {
+        let tutti: Vec<String> = adattatori.iter().map(|a| egui_wgpu::adapter_info_summary(&a.get_info())).collect();
+        format!("nessun adattatore grafico disegna sulla finestra (trovati: {})", tutti.join("; "))
+    })
+}
+
+/// L'icona della finestra (la stessa del sito e di Linux).
+fn icona() -> Option<egui::IconData> {
+    let immagine =
+        image::load_from_memory_with_format(include_bytes!("../../risorse/icona.png"), image::ImageFormat::Png).ok()?;
+    let rgba = immagine.to_rgba8();
+    Some(egui::IconData { width: rgba.width(), height: rgba.height(), rgba: rgba.into_raw() })
+}
+
+/// Le opzioni della finestra per una grafica.
+pub fn opzioni(motore: Motore) -> eframe::NativeOptions {
+    let mut viewport = egui::ViewportBuilder::default()
+        .with_title(app::titolo_finestra())
+        .with_inner_size(app::DIMENSIONI)
+        .with_min_inner_size(app::DIMENSIONI_MINIME)
+        .with_app_id("organizer"); // Linux: lega la finestra alla voce di menu (className di Tk)
+    if let Some(i) = icona() {
+        viewport = viewport.with_icon(Arc::new(i));
+    }
+    let mut o = eframe::NativeOptions {
+        viewport,
+        renderer: match motore {
+            Motore::Wgpu => eframe::Renderer::Wgpu,
+            Motore::Glow => eframe::Renderer::Glow,
+        },
+        persist_window: false,
+        // i caratteri di ripiego li cerca `caratteri` (senza librerie C)
+        system_font_fallback: false,
+        ..Default::default()
+    };
+    let mut setup = WgpuSetupCreateNew::without_display_handle();
+    setup.native_adapter_selector = Some(Arc::new(scegli_adattatore));
+    o.wgpu_options.wgpu_setup = WgpuSetup::CreateNew(setup);
+    o
+}
+
+/// Apre la finestra provando le grafiche in ordine; il codice di uscita del programma.
+pub fn apri(cartella: Option<PathBuf>) -> ExitCode {
+    let forzata = ambiente::variabile_piena("ORGANIZER_GRAFICA");
+    let mut problemi: Vec<String> = Vec::new();
+    for motore in ordine(forzata.as_deref()) {
+        let partita = Arc::new(AtomicBool::new(false));
+        let segno = Arc::clone(&partita);
+        let cartella = cartella.clone();
+        let esito = catch_unwind(AssertUnwindSafe(|| {
+            eframe::run_native(
+                "Organizer",
+                opzioni(motore),
+                Box::new(move |cc| {
+                    segno.store(true, Ordering::SeqCst);
+                    if cfg!(feature = "diagnostica") {
+                        eprintln!("grafica: {}", descrivi(motore, cc));
+                    }
+                    Ok(Box::new(App::nuova(&cc.egui_ctx, sezioni::tutte(), cartella.as_deref())))
+                }),
+            )
+        }));
+        let problema = match esito {
+            Ok(Ok(())) => return ExitCode::SUCCESS,
+            Ok(Err(e)) => e.to_string(),
+            Err(p) => format!("panic: {}", testo_panico(p.as_ref())),
+        };
+        eprintln!("Organizer: grafica {} - {problema}", motore.nome());
+        if partita.load(Ordering::SeqCst) {
+            // la finestra era aperta: non si riapre con l'altra grafica (si perderebbe il lavoro)
+            avvisa(&format!("Organizer: {problema}"));
+            return ExitCode::FAILURE;
+        }
+        problemi.push(format!("{}: {problema}", motore.nome()));
+    }
+    avvisa(&tf(
+        "Organizer non riesce ad aprire la finestra: la grafica di questo computer non risponde.\n\n{0}",
+        &[&problemi.join("\n")],
+    ));
+    ExitCode::FAILURE
+}
+
+/// Quale grafica e' partita, con quale adattatore (prove vere).
+fn descrivi(motore: Motore, cc: &eframe::CreationContext<'_>) -> String {
+    match (&cc.wgpu_render_state, &cc.gl) {
+        (Some(r), _) => format!("{} - {}", motore.nome(), egui_wgpu::adapter_info_summary(&r.adapter.get_info())),
+        (None, Some(_)) => format!("{} - OpenGL", motore.nome()),
+        _ => motore.nome().to_string(),
+    }
+}
+
+/// Un messaggio d'errore fuori dalla finestra: stderr e finestra del sistema.
+fn avvisa(testo: &str) {
+    eprintln!("{testo}");
+    let _ = rfd::MessageDialog::new()
+        .set_level(rfd::MessageLevel::Error)
+        .set_title("Organizer")
+        .set_description(testo)
+        .set_buttons(rfd::MessageButtons::Ok)
+        .show();
+}
+
+#[cfg(test)]
+#[path = "../prove/grafica.rs"]
+mod prove;

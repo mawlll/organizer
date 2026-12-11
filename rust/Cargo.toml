@@ -1,0 +1,43 @@
+# Organizer in Rust: un workspace, due crate.
+#   organizer-core  logica (stesse funzioni dei moduli Python di strumenti/core) + collaudi
+#   organizer       il programma: senza argomenti apre la finestra, con argomenti e' la riga di comando
+[workspace]
+resolver = "3"
+members = ["crates/organizer-core", "crates/organizer", "crates/organizer-sito", "xtask"]
+
+[workspace.package]
+version = "0.11.0"
+edition = "2024"
+rust-version = "1.90"
+license = "GPL-3.0-or-later"
+authors = ["Organizer contributors"]
+homepage = "https://organizer.multiutility.space"
+publish = false
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+# Stabilita': niente arresti improvvisi nel codice vero (nei collaudi sono ammessi, vedi lib.rs).
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2            # le librerie (immagini, hash, zip) veloci anche nei collaudi
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "unwind"         # un errore in un lavoro non chiude la finestra: viene raccolto e mostrato

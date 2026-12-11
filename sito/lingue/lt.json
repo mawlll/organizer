@@ -1,0 +1,368 @@
+{
+ "pagina": {
+  "titolo": "Organizer: programos ir failai tvarkoje",
+  "descr": "Organizer iš karto įdiegia jūsų naudojamas programas ir sutvarko failus: masinis pervadinimas, dublikatai, rūšiavimas, valymas, PDF ir komiksai. Vienas failas, nieko diegti nereikia.",
+  "nav": [
+   "Galimybės",
+   "Saugumas",
+   "Atsisiuntimas"
+  ],
+  "tema": "Perjungti į tamsią temą",
+  "h1": "Jūsų programos įdiegtos iš karto, o failai <em>pagaliau tvarkoje</em>",
+  "intro": "Organizer vienu kartu įdiegia programas, kurias visada naudojate, o viename lange sujungia įrankius pervadinti, ieškoti dublikatų, rūšiuoti ir valyti jūsų aplankus.",
+  "scarica": "Atsisiųsti Organizer {v}",
+  "nota": "Windows 10 ir 11, 64 bitų · {p} · vienas failas, be diegimo",
+  "fin_titolo": "Pervadinti",
+  "fin_schede": [
+   "Programos",
+   "Pervadinti",
+   "Dublikatai"
+  ],
+  "col": [
+   "Dabartinis pavadinimas",
+   "Naujas pavadinimas"
+  ],
+  "fin_piede": "Peržiūra: failų – 6, pervadintinų – 6",
+  "fin_bottone": "Pervadinti pažymėtus",
+  "fin_alt": "Pervadinimo peržiūra: šešios nuotraukos su skirtingais pavadinimais tampa Vacanze 2026 001, 002, 003",
+  "f_h2": "Po skyrių kiekvienam darbui",
+  "f_sotto": "Kiekvienas skyrius pirmiausia parodo, ką darys. Atliekama tik tai, ką paliekate pažymėję.",
+  "prog": [
+   "Programos",
+   "Vieną kartą parašykite programų sąrašą; kiekviename naujame kompiuteryje jis įdiegia jas visas (Windows – winget, Linux – apt arba pacman, Mac – Homebrew), tyliai, praleisdamas jau esančias. Sąrašas lieka šalia exe ir tinka kiekvienam kitam kompiuteriui. Vėliau jis ieško atnaujinimų ir atnaujina tas, kurias pažymite."
+  ],
+  "schede": [
+   [
+    "Masinis pervadinimas",
+    "Paieška ir keitimas (ir reguliariosiomis išraiškomis), numeravimas, didžiosios ir mažosios raidės, diakritiniai ženklai, priešdėliai. Pavadinimai pagal nuotraukos darymo datą, pagal dainos žymas, pagal epub ir PDF autorių bei pavadinimą."
+   ],
+   [
+    "Dublikatai",
+    "Baitas į baitą vienodi failai, kopijos kaip <span class=\"file\">file (1).pdf</span> ar <span class=\"file\">file_compressed.pdf</span>, vienodi aplankai dviejuose diskuose, ta pati knyga skirtingais formatais. Jūs pasirenkate, kurią kopiją palikti."
+   ],
+   [
+    "Perkėlimas ir rūšiavimas",
+    "Surenka visus PDF (arba epub, arba archyvus), išsibarsčiusius po poaplankius, ir išrūšiuoja į aplankus nuo A iki Ž, pagal failo tipą arba nuotraukos darymo datą."
+   ],
+   [
+    "Valymas",
+    "Palieka tik tam tikrų tipų failus, pašalina tam tikro laikotarpio failus, ištrina likusius tuščius aplankus."
+   ],
+   [
+    "Vientisumas",
+    "Randa sugadintus ar nukirstus PDF, EPUB, komiksus, Kindle knygas ir paveikslėlius, kol jų dar neprireikė. Jūs nusprendžiate, kas keliauja į Šiukšlinę."
+   ],
+   [
+    "Kontrolinės sumos",
+    "Išsaugo kiekvieno failo SHA-256 kontrolinę sumą ir vėliau suranda tuos, kuriuos diskas tyliai sugadino."
+   ],
+   [
+    "Archyvai",
+    "Masiškai išpakuoja zip, tar, 7z ir rar, kiekvieną į atskirą aplanką, arba supakuoja kiekvieną aplanką į zip. Archyvas pirmiausia patikrinamas; niekas nepatenka už paskirties aplanko ribų."
+   ],
+   [
+    "Probleminiai pavadinimai",
+    "Per ilgi keliai, pavadinimai, pasibaigiantys tašku ar tarpu, Windows nepriimami simboliai, tušti failai: juos randa ir sutvarko."
+   ],
+   [
+    "Palyginimas ir vieta",
+    "Palygina du aplankus (tik čia, tik ten, skirtingi), nukopijuoja trūkstamus arba padaro antrą tokį pat kaip pirmas. Plytelių žemėlapis to, kas užpildo diską."
+   ],
+   [
+    "Stebėjimas ir planavimas",
+    "Naujus aplanko failus išrūšiuoja pats arba tik praneša. Kasdienės patikros, visada tik peržiūra. Viską galima atšaukti iš Istorijos."
+   ],
+   [
+    "PDF ir komiksai",
+    "Suspaudžia PDF su Ghostscript ir rezultatą palieka tik jei jis tikrai mažesnis. Paveikslėlių aplankus paverčia komiksais <span class=\"file\">.cbz</span>."
+   ],
+   [
+    "Medija",
+    "Filmai, serialai, muzika, audioknygos, knygos, komiksai, manga ir nuotraukos: aplankų išdėstymas medijos serveriui, duomenys ir viršeliai iš atvirų šaltinių, trūkstami elementai ir praleisti numeriai."
+   ],
+   [
+    "Žymos",
+    "mp3, m4a, flac, ogg ir opus žymos bei viršeliai, PDF ir EPUB metaduomenys, masiškai: tos pačios reikšmės, iš failo pavadinimo arba numeruojant. Atšaukimas iš Istorijos."
+   ],
+   [
+    "Paveikslėliai",
+    "Formato keitimas (JPG, PNG, WebP, skaito ir HEIC), dydžio mažinimas, GPS vietos arba visų paslėptų duomenų pašalinimas. Pašalinus duomenis iš JPG, jis nesuspaudžiamas iš naujo."
+   ],
+   [
+    "Analizė",
+    "Kiek vietos aplanke užima kiekvieno tipo failai ir kurie failai didžiausi, su eksportu į CSV."
+   ],
+   [
+    "Istorija",
+    "Kiekvienas pervadinimas, perkėlimas ir žymų pakeitimas užrašomas. Vienas spustelėjimas, ir failai vėl tokie, kokie buvo."
+   ],
+   [
+    "Nustatymai ir kalbos",
+    "27 kalbos. Įvardyti šablonai kiekvienam skyriui, profiliai, įsimenamos paskutinės reikšmės. Aplanką nuvilkite į langą arba atverkite iš dešiniojo pelės mygtuko meniu."
+   ]
+  ],
+  "s_h2": "Sukurta, kad nieko nepraradote",
+  "s_sotto": "Dirbti su tūkstančiais failų iš karto patogu, kol kas nors nenueina klaidingai. Todėl kiekviename skirtuke galioja keturios taisyklės.",
+  "regole": [
+   [
+    "Pirmiausia peržiūra",
+    "Matote kiekvieną failą, jo naują pavadinimą ir kur jis keliaus, kol dar niekas neliesta."
+   ],
+   [
+    "Tik į Šiukšlinę",
+    "Niekas netrinama visam laikui: viskas, ką pašalinate, laukia sistemos šiukšlinėje."
+   ],
+   [
+    "Niekada neperrašyti",
+    "Jei pavadinimas užimtas, failas tampa <span class=\"file\">name (2).pdf</span>. Joks failas nepakeičia kito."
+   ],
+   [
+    "Viską galima atšaukti",
+    "Pervadinimus ir perkėlimus galima atšaukti skirtuke Istorija."
+   ]
+  ],
+  "v_h2": "Tikras langas",
+  "v_sotto": "Taip atrodo Organizer sistemoje Windows, šviesia ir tamsia tema. Paveikslėlyje – itališka sąsaja.",
+  "v_alt": "Organizer langas skirtuke Pervadinti su aštuoniomis nuotraukomis peržiūroje",
+  "sezioni": "Puslapio skyriai",
+  "d_h2": "Atsisiuntimas",
+  "d_sotto": "Vienas failas: atsisiųskite ir atverkite, net iš USB laikmenos.",
+  "d_inst": "Su diegimu (meniu Pradžia, šalinama iš Windows programų, administratoriaus teisių nereikia):",
+  "d_col": [
+   "Versija",
+   "Data",
+   "Failas",
+   "Dydis",
+   "SHA-256"
+  ],
+  "d_attuale": "dabartinė",
+  "l_h3": "Linux",
+  "l_sotto": "Tas pats langas Ubuntu, Debian ir Arch sistemose. Skirtukas Programos diegia per apt arba pacman.",
+  "l_col": [
+   "Failas",
+   "Skirta",
+   "Dydis",
+   "SHA-256"
+  ],
+  "l_per": {
+   "appimage": "AppImage: beveik bet kuri distribucija, ir senesnė",
+   "deb": "Ubuntu, Debian, Mint",
+   "arch": "Arch, Manjaro, EndeavourOS",
+   "bin": "vienas failas, naujos distribucijos"
+  },
+  "l_cmd_t": "Diegimas iš terminalo, atsisiųsto failo aplanke:",
+  "l_req": "AppImage yra vienas failas, veikiantis beveik bet kurioje 64 bitų distribucijoje, ir senesnėje: jam pakanka glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 ar naujesnės). Paketams reikia glibc 2.35 (Ubuntu 22.04, Debian 12, Arch ar naujesnės), jie prideda Organizer į programų meniu.",
+  "req": "Reikalauja Windows 10 (1809 versijos ar naujesnės) arba Windows 11, 64 bitų. Sąsaja išversta į 27 kalbas, kalba pasirenkama Nustatymuose. PDF suspaudimui naudojamas Ghostscript, diegiamas atskirai: <code>winget install ArtifexSoftware.GhostScript</code>.",
+  "avv_t": "Pirmą kartą paleidus Windows gali parodyti „Windows apsaugojo jūsų kompiuterį“.",
+  "avv": "Taip nutinka su naujomis programomis be skaitmeninio parašo. Patikrinkite, ar atsisiųsto failo SHA-256 kontrolinė suma sutampa su pateikta aukščiau (PowerShell: <code>Get-FileHash .\\{f}</code>), tada pasirinkite „Daugiau informacijos“ ir „Vis tiek vykdyti“.",
+  "u_h2": "Kaip naudoti",
+  "u_sotto": "Ką tik įdiegtam kompiuteriui paruošti:",
+  "passi": [
+   "Atverkite <span class=\"file\">{f}</span> ir eikite į skirtuką <strong>Programos</strong>.",
+   "Spustelėkite <strong>Atidaryti sąrašą</strong> ir surašykite norimas programas. Kiekvienos id randamas su <code>winget search pavadinimas</code>.",
+   "Spustelėkite <strong>Bandymas</strong>, kad pamatytumėte, ką bus daroma, tada <strong>Įdiegti pažymėtas</strong>. Windows administratoriaus teisių paprašo tik vieną kartą."
+  ],
+  "u_dopo": "Failams sutvarkyti: pasirinkite skirtuką ir aplanką, spustelėkite <strong>Peržiūra</strong>, nuimkite varnelę nuo to, ko nenorite liesti, tada vykdykite.",
+  "n_h2": "Kas naujo",
+  "piede": "Organizer {v} · atviras kodas (GPL-3.0) · sukurta su Anthropic Claude",
+  "os_h2": "Atviras kodas",
+  "os_nav": "Atviras kodas",
+  "os_p": [
+   "Organizer yra laisvoji programinė įranga pagal <a href=\"/download/LICENSE.txt\">GPL-3.0</a> licenciją: naudokite, tyrinėkite, keiskite ir dalykitės ja tokiomis pačiomis sąlygomis. Šaltinio kodas bus paskelbtas GitHub.",
+   "Ji parašyta su <strong>Claude</strong>, Anthropic dirbtinio intelekto modeliu.",
+   "Skirtuko Medija duomenys: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Šis produktas naudoja TMDB API, bet TMDB jo nepatvirtino ir nesertifikavo."
+  ],
+  "l_vecchia": "Linux šiuo metu yra {v} versijos: skirtukas Medija bus vėliau.",
+  "nota_linux": "64 bitų Linux · {p} · AppImage, vienas failas",
+  "nota_mac": "macOS 12 ar naujesnė · Apple Silicon ir Intel",
+  "anche": "Taip pat",
+  "m_sotto": "Tas pats langas Mac kompiuteryje. Skirtukas Programos diegia per Homebrew.",
+  "m_per": {
+   "arm": "Mac su Apple lustu (M1 ir naujesni)",
+   "intel": "Mac su Intel procesoriumi"
+  },
+  "m_req": "Reikia macOS 12 Monterey ar naujesnės. Atidarykite .dmg failą ir nutempkite Organizer į aplanką Programos.",
+  "m_avv_t": "Pirmą kartą paleidus macOS gali pranešti, kad negali patikrinti kūrėjo.",
+  "m_avv": "Taip nutinka su programomis, kurių nepasirašė Apple. Patikrinkite, ar SHA-256 kontrolinė suma sutampa su pateikta aukščiau (Terminale: <code>shasum -a 256 {f}</code>), tada atidarykite Sistemos nustatymai, Privatumas ir sauga, ir pasirinkite „Vis tiek atidaryti“."
+ },
+ "novita": {
+  "0.11.0": [
+   "Organizer buvo visiškai perrašytas Rust kalba: tos pačios funkcijos, tas pats langas, mažesni failai (Windows diegimo programa nuo 27 iki 10 MB, AppImage nuo 50 iki 13 MB).",
+   "Ankstesnės versijos nustatymai, išankstiniai nustatymai, profiliai ir operacijų žurnalas lieka galioti: nieko nereikia daryti iš naujo.",
+   "Linux: viena programa visiems platinimams su glibc 2.28 ar naujesne (Debian 10, Ubuntu 20.04, AlmaLinux 8 ir vėlesni), išbandyta vienuolikoje sistemų.",
+   "Komandų eilutė: „organizer --version“ parodo įdiegtą versiją."
+  ],
+  "0.10.0": [
+   "27 kalbos: sąsaja seka sistemos kalbą arba Nustatymuose pasirinktąją.",
+   "Linux: AppImage, vienas failas, veikiantis ir senesnėse distribucijose. Windows: be vieno failo, yra ir diegimo programa, kuriai nereikia administratoriaus teisių.",
+   "Veidrodis: skiltyje Palyginimas antrą aplanką padaro tokį pat kaip pirmas. Nukopijuoja trūkstamus, atnaujina skirtingus (sena versija keliauja į Šiukšlinę) ir, tik jei pažymėsite, pašalina tai, ko pirmame aplanke nėra.",
+   "Archyvai: masiškai išpakuoja zip, tar, 7z ir rar, kiekvieną į aplanką su savo pavadinimu, arba supakuoja kiekvieną aplanką į zip. Archyvas pirmiausia patikrinamas; joks failas negali patekti už paskirties aplanko ribų.",
+   "Paveikslėliai: formato keitimas (JPG, PNG, WebP, skaito ir HEIC), ilgosios kraštinės mažinimas, GPS vietos arba visų paslėptų duomenų pašalinimas. Pašalinus duomenis iš JPG, jis nesuspaudžiamas iš naujo.",
+   "Probleminiai pavadinimai: randa per ilgus kelius, pavadinimus, pasibaigiančius tašku ar tarpu, Windows nepriimamus simbolius ir pavadinimus, tuščius failus ir sugadintas nuorodas ir juos sutvarko.",
+   "Kontrolinės sumos: išsaugo kiekvieno aplanko failo SHA-256 kontrolinę sumą ir vėliau suranda tuos, kuriuos diskas sugadino.",
+   "Programos: ieško naujinimų ir atnaujina tik jūsų pažymėtas. Nuotraukos: rūšiavimas į aplankus Metai/Mėnuo pagal darymo datą.",
+   "Išsaugoti nustatymai: įvardyti šablonai kiekvienam skyriui, profiliai su visų skyrių reikšmėmis, paskutinės reikšmės įsimenamos išeinant.",
+   "Patogumai: aplanko nutempimas į lauką, „Atidaryti su Organizer“ aplanko dešiniojo pelės mygtuko meniu, „Eksportuoti CSV“ kiekviename sąraše, pranešimas apie naują versiją (galima išjungti Nustatymuose).",
+   "Naujas vaizdas: šoninis meniu, padalytas į skyrius, užapvalinti mygtukai, šviesi ir tamsi tema. Meniu slenka pelės ratuku ir veikia su klaviatūra (rodyklės, Enter).",
+   "Saugiau: pavadinimai, pasibaigiantys tašku ar tarpu (sukurti Linux ar tinklo aplankų), niekada neliečiami, nes Windows juos supainiotų su failu be taško. Programa praneša, kiek jų praleido.",
+   "Vientisumas: kitos programos užrakintas arba be skaitymo teisės failas nebežymimas kaip sugadintas.",
+   "Žymos: laukus galima užpildyti perskaičius aplanką; ID3 v2.3 mp3 failai lieka v2.3; atnaujinami ir PDF XMP metaduomenys.",
+   "Pataisyta: stebimas aplankas be galo pervadindavo tą patį failą, tik skaitomų failų perkėlimas tarp diskų, tinkamos versijos atkūrimas iš Šiukšlinės, % aplankų pavadinimuose spaudžiant PDF, raidžių registras lyginant aplankus Linux sistemoje, į failą nukreiptas komandų eilutės išvedimas."
+  ],
+  "0.9.0": [
+   "Komandų eilutė: tos pačios funkcijos be lango (dublikatai, vientisumas, valymas, perkėlimas, analizė, palyginimas, vieta, stebėjimas, istorija, atšaukimas). Be --applica rodo tik peržiūrą; --json skriptams.",
+   "Skirtukas Vientisumas: randa sugadintus ar nukirstus PDF, EPUB, CBZ/ZIP, MOBI/AZW ir paveikslėlius. Pagal nutylėjimą greita patikra, išsami pagal pageidavimą. Nieko nepažymėta: sprendžiate jūs.",
+   "Dublikatai, nauji režimai: ta pati knyga skirtingais formatais (palieka pageidaujamą, tik jei ji sveika), antro aplanko dublikatai, jau esantys pirmame (pirmas niekada neliečiamas), panašios nuotraukos su palyginimu greta (palieka didžiausią).",
+   "Nauji skirtukai: Aplankų palyginimas (tik čia, tik ten, skirtingi, trūkstamų kopijavimas neperrašant), Vieta (aplankų plytelių žemėlapis ir didžiausi failai), Stebėjimas (naujus aplanko failus perkelia pats arba tik praneša) ir Planavimas (kasdienės patikros, tik peržiūra).",
+   "Istorija: į Šiukšlinę išsiųstus failus galima grąžinti ten, kur buvo, visus arba tik kai kuriuos.",
+   "Pataisyta: tuščių aplankų valymas atmesdavo tuščių aplankų šakas, įdėtas į kitus tuščius aplankus."
+  ],
+  "0.5.3": [
+   "Dublikatai pagal pavadinimą: pasirinkite, ar palikti originalą (numatyta), ar x_compressed versiją. Anksčiau visada laimėdavo mažiausias failas."
+  ],
+  "0.5.2": [
+   "Aplankų nuorodos (junction ir symlink) niekada nesekamos: failas nebeatrodo savo paties dublikatu, o valymas niekada neišeina už pasirinkto aplanko.",
+   "Dublikatų paieška: pažanga MB ir dideliems failams, Stabdyti veikia net failo viduryje. Pagal pavadinimą paliktas failas visada yra identiška kopija, niekada ne kitoks.",
+   "Jei po peržiūros pakeisite parinktis, Vykdyti paprašys peržiūrą pakartoti. Sustabdytas darbas apie tai praneša.",
+   "Lengviau skaitomas langas: matomos slinkties juostos, kraštinės ir mygtukai, kintančios grupių juostos, sulygiuoti dydžiai, Į Šiukšlinę raudonai."
+  ],
+  "0.5.1": [
+   "Diskai be Šiukšlinės (tinklo, USB laikmenos, kortelės): niekas netrinama ir apie tai pranešama, užuot rizikavus ištrinti negrįžtamai.",
+   "Perkėlimai tarp diskų: pirmiausia laikina kopija, originalas pašalinamas tik kai kopija pilna. Jokių pusiau perkeltų failų.",
+   "Linux atnaujintas: duomenys internete ir viršeliai, bibliotekos patikra ir skirtukas Žymos dabar Debian, Ubuntu ir Arch sistemose."
+  ],
+  "0.5.0": [
+   "Įterpti viršeliai mp3, flac, ogg, opus, m4a ir m4b failuose: pridėjimas, keitimas, šalinimas.",
+   "PDF ir EPUB metaduomenys tame pačiame skirtuke Žymos. Išsaugomas visas originalas, o atšaukimas jį grąžina baitas į baitą.",
+   "Kiekvienas failas redaguojamas kopijoje ir pakeičiamas tik jei perskaitytas atgal sutampa.",
+   "Pataisyta: kompozitorius m4a ir m4b failuose."
+  ],
+  "0.4.0": [
+   "Skirtukas Garso žymos: pavadinimas, atlikėjas, albumas, metai, takelis, diskas, žanras, kompozitorius ir komentaras masiškai mp3, m4a, m4b, flac, ogg, opus, wv, mpc, tta failams.",
+   "Trys būdai: tie patys laukai visuose failuose, laukai iš failo pavadinimo, takelių numeravimas. Pirmiausia peržiūra, paskui įrašymas.",
+   "Kiekvienas failas po išsaugojimo perskaitomas iš naujo ir kiekvienas pakeitimas patenka į Istoriją: atšaukimas veikia, kol žymos nuo to laiko nebuvo keistos."
+  ],
+  "0.3.0": [
+   "Skirtukas Medija: filmai, serialai, muzika, audioknygos, knygos, komiksai ir manga, nuotraukos. Aplankų tvarkymas, trūkstamų elementų patikra, techninė informacija.",
+   "Duomenys ir viršeliai iš TMDB (su jūsų raktu), MusicBrainz, Open Library ir AniList.",
+   "Organizer yra atviro kodo pagal GPL-3.0 licenciją, parašytas su Claude."
+  ],
+  "0.2.1": [
+   "Saugesni dublikatai pagal pavadinimą: „Dune (1984)“ ir „Dune (2021)“ nėra kopijos, skirtingo turinio kopijos lieka nepažymėtos.",
+   "Vienodi aplankai lyginami ir pagal turinį, o kiekvienas failas dar kartą patikrinamas prieš pat Šiukšlinę.",
+   "Atšaukimas veikia sukeitimams ir pervadinimų grandinėms; likusius galima bandyti iš naujo.",
+   "Suspaustas PDF paliekamas tik jei skaitomas ir turi tiek pat puslapių; joks failas niekada neperrašomas.",
+   "Diegimo programa: tikri išėjimo kodai ir nesustojama dėl winget pranešimų."
+  ],
+  "0.2.0": [
+   "Šviesi ir tamsi tema lange su svetainės paletė; pirmą kartą paleidus seka Windows temą.",
+   "Paryškinti veiksmų mygtukai, skaitomesnės lentelės, tamsi pavadinimo juosta tamsioje temoje."
+  ],
+  "0.1.0": [
+   "Pirmasis leidimas: programų diegimo priemonė ir septyni failų skirtukai viename exe."
+  ]
+ },
+ "legale": {
+  "privacy_titolo": "Privatumas ir slapukai",
+  "note_titolo": "Teisinė informacija",
+  "avviso_piede": "Laisvoji programinė įranga, teikiama „tokia, kokia yra“, be garantijos. Nesusijusi su Microsoft, Linux distribucijomis ar paminėtais duomenų šaltiniais; prekių ženklai priklauso jų savininkams.",
+  "aggiornato": "Paskutinį kartą atnaujinta",
+  "fa_fede": "Šis puslapis yra vertimas: jei jis skiriasi nuo itališko teksto, viršenybę turi <a href=\"/privacy.html\">itališkoji versija</a>.",
+  "privacy": [
+   [
+    "Duomenų valdytojas",
+    [
+     "[[TITOLARE]]. Kontaktai: [[CONTATTO]].",
+     "Šis pranešimas pateikiamas pagal Reglamento (ES) 2016/679 (BDAR) 13 ir 14 straipsnius ir Italijos įstatyminį dekretą 196/2003, pakeistą dekretu 101/2018."
+    ]
+   ],
+   [
+    "Ką svetainė renka",
+    [
+     "Svetainę sudaro statiniai puslapiai: jokių paskyrų, formų, naujienlaiškių, reklamos, apsilankymų statistikos ar profiliavimo. Nieko nekrauna iš kitų svetainių.",
+     [
+      "Serverio prieigos žurnalas: <strong>išjungtas</strong>.",
+      "Serverio klaidų žurnalas: gali užfiksuoti IP adresą ir užklausą, kai kas nors nepavyksta arba viršijamas užklausų limitas. Rotuojamas iki 15 MB iš viso ir naudojamas tik saugumui ir veikimui. Teisinis pagrindas: teisėtas interesas (6 straipsnio 1 dalies f punktas).",
+      "Jei mums rašote, jūsų adresą ir žinutę tvarkome, kad atsakytume, ir saugome ne ilgiau kaip 12 mėnesių po užklausos uždarymo (6 straipsnio 1 dalies f punktas)."
+     ]
+    ]
+   ],
+   [
+    "Tinklo paslaugų teikėjas",
+    [
+     "Srautas eina per Cloudflare, Inc. tinklą, kuris kaip duomenų tvarkytojas tvarko IP adresą ir techninius užklausos duomenis puslapiams pateikti ir apsaugoti ir gali nustatyti saugumui griežtai būtinus slapukus. Duomenys gali būti tvarkomi Jungtinėse Amerikos Valstijose pagal ES ir JAV duomenų privatumo sistemą ir standartines sutarčių sąlygas. Pranešimas: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+    ]
+   ],
+   [
+    "Slapukai ir naršyklės saugykla",
+    [
+     "Svetainė nenustato savo slapukų. Jei perjungsite temą, naršyklė pasirinkimą įsimena vietinėje saugykloje (<code>organizer-tema</code>, reikšmė „chiaro“ arba „scuro“): jis lieka jūsų įrenginyje, niekam nesiunčiamas ir gali būti ištrintas naršyklės nustatymuose.",
+     "Tai techninė priemonė, kurios paprašėte, todėl sutikimo nereikia (dekreto 196/2003 122 straipsnis ir Italijos institucijos slapukų gairės, 2021 m. birželio 10 d.); todėl nėra pranešimo juostos."
+    ]
+   ],
+   [
+    "Programa Organizer",
+    [
+     "Programa veikia jūsų kompiuteryje: be paskyros, be telemetrijos, valdytojui nesiunčiama nieko. Atšaukimo žurnalai ir nustatymai (įskaitant jūsų TMDB raktą) lieka jūsų naudotojo aplanke. Prie interneto jungiasi tik šiais atvejais:",
+     [
+      "pranešimas apie naują versiją: ne dažniau kaip kartą per dieną programa perskaito mažą šios svetainės failą (<code>versione.json</code>), kad sužinotų, ar išleista naujesnė versija. Nesiunčia duomenų ar identifikatorių: svetainė gauna tik IP adresą ir programos versijos numerį, kaip per bet kurį apsilankymą, aukščiau nurodytomis sąlygomis. Galima išjungti programos Nustatymuose; nieko neatsisiunčia ir neįdiegia;",
+      "skyrius Programos: winget (Microsoft) arba apt/pacman, jums paprašius, atsisiunčia jūsų pasirinktas programas ir ieško naujinimų;",
+      "skyrius Medija, duomenys ir viršeliai, jums paprašius: ieškomas pavadinimas ir autorius kartu su jūsų IP adresu pasiekia TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) arba AniList, kiekvienas pagal savo privatumo pranešimą; kai kurie yra už Europos Sąjungos ribų."
+     ]
+    ]
+   ],
+   [
+    "Jūsų teisės",
+    [
+     "Galite prašyti prieigos, ištaisymo, ištrynimo, apribojimo, perkeliamumo ir nesutikti su tvarkymu (BDAR 15–22 straipsniai), parašę aukščiau nurodytais kontaktais. Galite pateikti skundą <a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">Italijos duomenų apsaugos institucijai</a> arba savo šalies institucijai. Automatizuoto sprendimų priėmimo ar profiliavimo nėra.",
+     "Techniniai duomenys būtini puslapiams gauti. Svetainė nėra skirta jaunesniems nei 14 metų vaikams ir sąmoningai jų duomenų nerenka."
+    ]
+   ]
+  ],
+  "note": [
+   [
+    "Kas valdo svetainę",
+    [
+     "[[TITOLARE]]. Kontaktai: [[CONTATTO]].",
+     "Asmeninis, nemokamas, nekomercinis projektas: be pardavimų, prenumeratų, reklamos ar aukų."
+    ]
+   ],
+   [
+    "Programinės įrangos licencija",
+    [
+     "Organizer yra laisvoji programinė įranga: GNU General Public License, 3 ar naujesnė versija (<a href=\"/download/LICENSE.txt\">visas tekstas</a>). Įtrauktos bibliotekos išlaiko savo licencijas: mutagen (GPL-2.0-or-later), pypdf ir send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Šaltinio kodas bus paskelbtas GitHub; iki tol jo galima paprašyti aukščiau nurodytais kontaktais.",
+     "Programa parašyta su Claude, Anthropic dirbtinio intelekto modeliu, savininko vadovaujama."
+    ]
+   ],
+   [
+    "Jokios garantijos ir atsakomybė",
+    [
+     "Programinė įranga teikiama „tokia, kokia yra“, be aiškių ar numanomų garantijų, įskaitant tinkamumą tam tikram tikslui (GPL-3.0 15 ir 16 skyriai). Ji pervadina, perkelia, perrašo archyvus ir diegia programas: <strong>pirmiausia sukurkite svarbių failų atsarginę kopiją</strong> ir patikrinkite peržiūrą.",
+     "Kiek leidžia įstatymai, savininkas neatsako už duomenų praradimą ar žalą, atsiradusią naudojant. Tyčia, didelis neatidumas (Italijos Civilinio kodekso 1229 straipsnis) ir imperatyvios vartotojų teisės nepaveikiamos."
+    ]
+   ],
+   [
+    "Turinys, autorių teisės ir prekių ženklai",
+    [
+     "Programą naudokite tik su failais, kuriuos turite teisę turėti ir tvarkyti. Organizer neatsisiunčia filmų, muzikos, knygų ar komiksų ir neapeina jokios apsaugos. Viršeliai, siužetai ir atsisiųsti duomenys priklauso jų savininkams ir jiems taikomos kiekvieno šaltinio sąlygos.",
+     "Šis produktas naudoja TMDB API, bet TMDB jo nepatvirtino ir nesertifikavo.",
+     "Windows ir Microsoft Store yra Microsoft prekių ženklai; kiti pavadinimai ir ženklai priklauso jų savininkams. Jokia sąsaja ar pritarimas nenumanomas."
+    ]
+   ],
+   [
+    "Atsisiuntimai ir saugumas",
+    [
+     "Vykdomieji failai nėra pasirašyti skaitmeniniu parašu: palyginkite prie kiekvieno failo paskelbtą SHA-256 kontrolinę sumą. Apie pažeidžiamumą pranešite aukščiau nurodytais kontaktais, nurodydami versiją, žingsnius ir poveikį, ir neskelbkite detalių iki pataisymo.",
+     "Kaip nekomercinė laisvoji programinė įranga ji nėra produktas, pateiktas rinkai pagal Reglamentą (ES) 2024/2847 (Kibernetinio atsparumo aktas)."
+    ]
+   ],
+   [
+    "Prieinamumas, nuorodos, taikytina teisė",
+    [
+     "Svetainė veikia su klaviatūra, atitinka AA kontrastą ir sustabdo animacijas, kai sistema prašo sumažinto judesio; pranešykite apie problemas.",
+     "Neatsakome už išorines svetaines, į kurias pateikiame nuorodas. Taikoma Italijos teisė; vartotojai išsaugo savo gyvenamosios vietos teismus."
+    ]
+   ]
+  ]
+ }
+}

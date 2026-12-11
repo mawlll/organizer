@@ -1,0 +1,26 @@
+# Compilatore dell'AppImage di Organizer. AlmaLinux 8 = glibc 2.28: l'AppImage gira su tutte le
+# distribuzioni con glibc 2.28 o piu' nuova (Debian 10+, Ubuntu 18.10+, RHEL/Alma/Rocky 8+,
+# openSUSE Leap 15+, Fedora, Arch). Python non e' quello del sistema: e' python-build-standalone
+# (ha tkinter e la libreria condivisa che serve a PyInstaller). Solo per compilare: niente servizi.
+# Ogni file scaricato ha la sua impronta: se cambia, la compilazione si ferma.
+FROM almalinux:8@sha256:768bedc30fe0a536adb0a65d2eddb7caad364e514fbddd0ae9e026975f590342
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN dnf install -y -q xorg-x11-server-Xvfb xorg-x11-xauth libX11 libXft libXrender libXext libXScrnSaver \
+        fontconfig freetype binutils file tar gzip findutils which \
+    && dnf clean all
+
+ARG PYTHON_URL=https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.12.16%2B20261208-x86_64-unknown-linux-gnu-install_only.tar.gz
+ARG PYTHON_SHA=806a07aa04d11dc3d630be26c1b17b282a87b306044dd5c21adaea0a43f05998
+ARG ATTREZZO_URL=https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage
+ARG ATTREZZO_SHA=ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
+# la testa dell'AppImage: statica, non chiede libfuse2 al sistema di chi la apre
+ARG TESTA_URL=https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64
+ARG TESTA_SHA=2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d
+RUN curl -fsSL -o /tmp/python.tgz "$PYTHON_URL" && echo "$PYTHON_SHA  /tmp/python.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/python.tgz -C /opt && rm /tmp/python.tgz \
+    && curl -fsSL -o /opt/appimagetool "$ATTREZZO_URL" && echo "$ATTREZZO_SHA  /opt/appimagetool" | sha256sum -c - \
+    && chmod +x /opt/appimagetool \
+    && curl -fsSL -o /opt/testa-x86_64 "$TESTA_URL" && echo "$TESTA_SHA  /opt/testa-x86_64" | sha256sum -c -
+
+COPY requirements.txt /tmp/requirements.txt
+RUN /opt/python/bin/python3 -m venv /venv && /venv/bin/pip install -q -r /tmp/requirements.txt pyinstaller

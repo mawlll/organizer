@@ -1,0 +1,368 @@
+{
+ "pagina": {
+  "titolo": "Organizer: appar och filer i ordning",
+  "descr": "Organizer installerar apparna du använder i ett svep och städar upp bland dina filer: massomdöpning, dubbletter, sortering, rensning, PDF:er och serier. En enda fil, inget att installera.",
+  "nav": [
+   "Funktioner",
+   "Säkerhet",
+   "Ladda ner"
+  ],
+  "tema": "Byt till mörkt tema",
+  "h1": "Dina appar installerade i ett svep, och dina filer <em>äntligen i ordning</em>",
+  "intro": "Organizer installerar apparna du alltid använder i ett svep och samlar i ett enda fönster verktygen för att byta namn, hitta dubbletter, sortera och städa i dina mappar.",
+  "scarica": "Ladda ner Organizer {v}",
+  "nota": "Windows 10 och 11, 64-bit · {p} · en enda fil, ingen installation",
+  "fin_titolo": "Byt namn",
+  "fin_schede": [
+   "Program",
+   "Byt namn",
+   "Dubbletter"
+  ],
+  "col": [
+   "Nuvarande namn",
+   "Nytt namn"
+  ],
+  "fin_piede": "Förhandsgranskning: 6 filer, 6 att byta namn på",
+  "fin_bottone": "Byt namn på de markerade",
+  "fin_alt": "Förhandsgranskning av namnbyte: sex foton med olika namn blir Vacanze 2026 001, 002, 003",
+  "f_h2": "En del för varje uppgift",
+  "f_sotto": "Varje del visar först vad som kommer att hända. Bara det du låter vara markerat utförs.",
+  "prog": [
+   "Appar",
+   "Skriv din lista med appar en gång; på varje ny dator installerar den alla (winget på Windows, apt eller pacman på Linux, Homebrew på en Mac), tyst, och hoppar över dem som redan finns. Listan ligger kvar bredvid exe-filen och fungerar för varje senare dator. Senare letar den efter uppdateringar och uppdaterar dem du kryssar i."
+  ],
+  "schede": [
+   [
+    "Byt namn i bulk",
+    "Sök och ersätt (även reguljära uttryck), numrering, versaler och gemener, accenter, prefix. Namn hämtade från datumet då ett foto togs, från låtars taggar, från författare och titel i epub- och PDF-filer."
+   ],
+   [
+    "Dubbletter",
+    "Byte för byte identiska filer, kopior som <span class=\"file\">file (1).pdf</span> eller <span class=\"file\">file_compressed.pdf</span>, identiska mappar på två diskar, samma bok i olika format. Du väljer vilken kopia som ska behållas."
+   ],
+   [
+    "Flytta och sortera",
+    "Samla alla PDF-filer (eller epub-filer eller arkiv) som ligger utspridda i undermappar, sortera i mappar från A till Ö, efter filtyp eller efter datumet då ett foto togs."
+   ],
+   [
+    "Rensning",
+    "Behåll bara vissa filtyper, ta bort de från en viss period, radera mappar som blivit tomma."
+   ],
+   [
+    "Integritet",
+    "Hittar trasiga eller avkortade PDF-, EPUB-, serie-, Kindle- och bildfiler innan du behöver dem. Du bestämmer vad som går till papperskorgen."
+   ],
+   [
+    "Kontrollsummor",
+    "Sparar SHA-256-kontrollsumman för varje fil och hittar senare de som disken tyst har skadat."
+   ],
+   [
+    "Arkiv",
+    "Packar upp zip, tar, 7z och rar i bulk, vart och ett i sin egen mapp, eller packar varje mapp till en zip. Arkivet kontrolleras först; ingenting hamnar utanför målmappen."
+   ],
+   [
+    "Problematiska namn",
+    "Sökvägar som är för långa, namn som slutar med punkt eller mellanslag, tecken som Windows inte accepterar, tomma filer: programmet hittar och rättar dem."
+   ],
+   [
+    "Jämför och utrymme",
+    "Jämför två mappar (bara här, bara där, olika), kopiera det som saknas eller gör den andra lik den första. Rutkarta över vad som fyller disken."
+   ],
+   [
+    "Bevaka och schemalägg",
+    "Sorterar nya filer i en mapp automatiskt, eller berättar bara om dem. Dagliga kontroller, alltid bara förhandsgranskning. Allt kan ångras från loggen."
+   ],
+   [
+    "PDF-filer och serier",
+    "Komprimerar PDF-filer med Ghostscript och behåller resultatet bara om det verkligen är mindre. Gör om mappar med bilder till serier i <span class=\"file\">.cbz</span>."
+   ],
+   [
+    "Media",
+    "Filmer, tv-serier, musik, ljudböcker, böcker, serier, manga och foton: mappstruktur för mediaservrar, information och omslag från öppna källor, saknade objekt och hoppade nummer."
+   ],
+   [
+    "Taggar",
+    "Taggar och omslagsbilder i mp3, m4a, flac, ogg och opus, metadata i PDF och EPUB, i bulk: samma värden, från filnamnet eller med numrering. Ångra från loggen."
+   ],
+   [
+    "Bilder",
+    "Byt format (JPG, PNG, WebP, läser HEIC), minska storleken, ta bort GPS-platsen eller all dold data. Att ta bort data från en JPG komprimerar den inte på nytt."
+   ],
+   [
+    "Analys",
+    "Hur mycket utrymme varje filtyp tar i en mapp och vilka filer som är störst, kan exporteras till CSV."
+   ],
+   [
+    "Logg",
+    "Varje namnbyte, flytt och taggändring sparas. Ett klick och filerna är tillbaka som de var."
+   ],
+   [
+    "Inställningar och språk",
+    "27 språk. Namngivna förval för varje del, profiler, senaste värdena kommer ihåg. Dra en mapp till fönstret eller öppna den från högerklicksmenyn."
+   ]
+  ],
+  "s_h2": "Byggt så att du inte förlorar något",
+  "s_sotto": "Att arbeta med tusentals filer på en gång är praktiskt tills något går fel. Därför gäller fyra regler i varje flik.",
+  "regole": [
+   [
+    "Förhandsgranska först",
+    "Se varje fil, dess nya namn och vart den hamnar, innan något rörs."
+   ],
+   [
+    "Bara papperskorgen",
+    "Inget raderas för gott: allt du tar bort väntar i systemets papperskorg."
+   ],
+   [
+    "Skriv aldrig över",
+    "Om ett namn är upptaget blir filen <span class=\"file\">name (2).pdf</span>. Ingen fil ersätter någonsin en annan."
+   ],
+   [
+    "Allt kan ångras",
+    "Namnbyten och flyttar kan rullas tillbaka från fliken Logg."
+   ]
+  ],
+  "v_h2": "Det riktiga fönstret",
+  "v_sotto": "Så här ser Organizer ut på Windows, i ljust och mörkt tema. Bilden visar det italienska gränssnittet.",
+  "v_alt": "Organizer-fönstret på fliken Byt namn med åtta foton i förhandsgranskningen",
+  "sezioni": "Sidans delar",
+  "d_h2": "Ladda ner",
+  "d_sotto": "En enda fil: ladda ner och öppna den, även från ett USB-minne.",
+  "d_inst": "Med installation (Start-menyn, avinstalleras bland apparna i Windows, kräver inte administratörsrättigheter):",
+  "d_col": [
+   "Version",
+   "Datum",
+   "Fil",
+   "Storlek",
+   "SHA-256"
+  ],
+  "d_attuale": "aktuell",
+  "l_h3": "Linux",
+  "l_sotto": "Samma fönster på Ubuntu, Debian och Arch. Fliken Program installerar med apt eller pacman.",
+  "l_col": [
+   "Fil",
+   "För",
+   "Storlek",
+   "SHA-256"
+  ],
+  "l_per": {
+   "appimage": "AppImage: nästan alla distributioner, även äldre",
+   "deb": "Ubuntu, Debian, Mint",
+   "arch": "Arch, Manjaro, EndeavourOS",
+   "bin": "en enda fil, nyare distributioner"
+  },
+  "l_cmd_t": "Installera från terminalen, i mappen med den nedladdade filen:",
+  "l_req": "AppImage är en enda fil som fungerar på nästan alla 64-bitars distributioner, även äldre: den behöver bara glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 eller senare). Paketen kräver glibc 2.35 (Ubuntu 22.04, Debian 12, Arch eller senare) och lägger till Organizer i programmenyn.",
+  "req": "Kräver Windows 10 (version 1809 eller senare) eller Windows 11, 64-bit. Gränssnittet finns på 27 språk, som väljs i Inställningar. PDF-komprimeringen använder Ghostscript, som installeras separat: <code>winget install ArtifexSoftware.GhostScript</code>.",
+  "avv_t": "Vid första starten kan Windows visa ”Windows skyddade datorn”.",
+  "avv": "Det händer med nya program som saknar digital signatur. Kontrollera att SHA-256-fingeravtrycket för den nedladdade filen stämmer med det ovan (i PowerShell: <code>Get-FileHash .\\{f}</code>) och välj sedan ”Mer information” och ”Kör ändå”.",
+  "u_h2": "Så använder du det",
+  "u_sotto": "För att ställa in en nyinstallerad dator:",
+  "passi": [
+   "Öppna <span class=\"file\">{f}</span> och gå till fliken <strong>Program</strong>.",
+   "Tryck på <strong>Öppna listan</strong> och skriv de appar du vill ha. Varje apps id hittar du med <code>winget search name</code>.",
+   "Tryck på <strong>Test</strong> för att se vad som kommer att hända, sedan på <strong>Installera de markerade</strong>. Windows frågar efter administratörsbehörighet en gång."
+  ],
+  "u_dopo": "För att städa bland filer: välj fliken och mappen, tryck på <strong>Förhandsgranskning</strong>, avmarkera allt du inte vill ska röras och kör sedan.",
+  "n_h2": "Nyheter",
+  "piede": "Organizer {v} · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic",
+  "os_h2": "Öppen källkod",
+  "os_nav": "Öppen källkod",
+  "os_p": [
+   "Organizer är fri programvara under licensen <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: använd, studera, ändra och dela den på samma villkor. Källkoden kommer att publiceras på GitHub.",
+   "Det skrevs med <strong>Claude</strong>, Anthropics AI-modell.",
+   "Data i fliken Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Den här produkten använder TMDB:s API men är inte godkänd eller certifierad av TMDB."
+  ],
+  "l_vecchia": "Linux är för närvarande på version {v}: fliken Media följer efter.",
+  "nota_linux": "64-bitars Linux · {p} · AppImage, en enda fil",
+  "nota_mac": "macOS 12 eller senare · Apple Silicon och Intel",
+  "anche": "Även för",
+  "m_sotto": "Samma fönster på en Mac. Fliken Program installerar med Homebrew.",
+  "m_per": {
+   "arm": "Mac med Apple-chip (M1 och senare)",
+   "intel": "Mac med Intel-processor"
+  },
+  "m_req": "Kräver macOS 12 Monterey eller senare. Öppna .dmg-filen och dra Organizer till mappen Program.",
+  "m_avv_t": "Vid första starten kan macOS säga att utvecklaren inte kan verifieras.",
+  "m_avv": "Det händer med appar som inte är signerade av Apple. Kontrollera att SHA-256-fingeravtrycket stämmer med det ovan (i Terminal: <code>shasum -a 256 {f}</code>), öppna sedan Systeminställningar, Integritet och säkerhet, och välj ”Öppna ändå”."
+ },
+ "novita": {
+  "0.11.0": [
+   "Organizer har skrivits om helt i Rust: samma funktioner, samma fönster, mindre filer (installationsprogram för Windows från 27 till 10 MB, AppImage från 50 till 13 MB).",
+   "Inställningar, förinställningar, profiler och åtgärdsloggen från den tidigare versionen gäller fortfarande: inget behöver göras om.",
+   "Linux: ett enda program för alla distributioner med glibc 2.28 eller nyare (Debian 10, Ubuntu 20.04, AlmaLinux 8 och senare), testat på elva system.",
+   "Kommandorad: \"organizer --version\" visar den installerade versionen."
+  ],
+  "0.10.0": [
+   "27 språk: gränssnittet följer systemspråket, eller det som valts i Inställningar.",
+   "Linux: AppImage, en enda fil som även fungerar på äldre distributioner. Windows: förutom den enda filen finns ett installationsprogram, som inte kräver administratörsrättigheter.",
+   "Spegel: i Jämför gör den andra mappen lik den första. Den kopierar det som saknas, uppdaterar det som skiljer sig (den gamla versionen går till papperskorgen) och tar, bara om du markerar det, bort det som den första mappen inte har.",
+   "Arkiv: packar upp zip, tar, 7z och rar i bulk, vart och ett i en mapp med eget namn, eller packar varje mapp till en zip. Arkivet kontrolleras först; ingen fil kan hamna utanför målmappen.",
+   "Bilder: byt format (JPG, PNG, WebP, läser HEIC), minska långsidan, ta bort GPS-platsen eller all dold data. Att ta bort data från en JPG komprimerar den inte på nytt.",
+   "Problematiska namn: hittar för långa sökvägar, namn som slutar med punkt eller mellanslag, tecken och namn som Windows inte accepterar, tomma filer och trasiga länkar, och rättar dem.",
+   "Kontrollsummor: sparar SHA-256-kontrollsumman för varje fil i en mapp och hittar senare de som disken har skadat.",
+   "Program: söker efter uppdateringar och uppdaterar bara de du markerar. Foton: sortering i mappar för år och månad efter datumet då de togs.",
+   "Sparade inställningar: namngivna förval för varje del, profiler med värdena för alla delar, senaste värdena kommer ihåg vid avslut.",
+   "Praktiskt: dra en mapp till ett fält, ”Öppna med Organizer” i mapparnas högerklicksmeny, ”Exportera CSV” i varje lista, en avisering när en ny version finns (kan stängas av i Inställningar).",
+   "Nytt utseende: sidomeny uppdelad i delar, rundade knappar, ljust och mörkt tema. Menyn rullar med mushjulet och fungerar med tangentbordet (piltangenter, Enter).",
+   "Säkrare: namn som slutar med punkt eller mellanslag (skapade av Linux eller nätverksresurser) rörs aldrig, eftersom Windows skulle förväxla dem med filen utan punkt. Appen berättar hur många den hoppade över.",
+   "Integritet: en fil som är låst av ett annat program eller saknar läsbehörighet markeras inte längre som trasig.",
+   "Taggar: fälten kan fyllas i efter att mappen lästs; mp3-filer med ID3 v2.3 förblir v2.3; PDF:ens XMP-metadata uppdateras också.",
+   "Rättat: bevakad mapp som döpte om samma fil om och om igen, flytt av skrivskyddade filer mellan diskar, återställning av rätt version från papperskorgen, % i mappnamn vid komprimering av PDF-filer, skillnad mellan versaler och gemener i mappjämförelse på Linux, kommandoradens utdata omdirigerad till en fil."
+  ],
+  "0.9.0": [
+   "Kommandorad: samma funktioner utan fönster (dubbletter, integritet, rensning, flytt, analys, jämförelse, utrymme, bevakning, logg, ångra). Utan --applica visas bara förhandsgranskningen; --json för skript.",
+   "Fliken Integritet: hittar trasiga eller avkortade PDF-, EPUB-, CBZ/ZIP-, MOBI/AZW- och bildfiler. Snabbkontroll som standard, djupkontroll på begäran. Ingenting är markerat: du bestämmer.",
+   "Dubbletter, nya lägen: samma bok i olika format (behåller det föredragna, bara om det är oskadat), dubbletter av den andra mappen som redan finns i den första (den första rörs aldrig), liknande foton med förhandsvisning sida vid sida (behåller det största).",
+   "Nya flikar: Jämför mappar (bara här, bara där, olika, kopiera det som saknas utan att skriva över), Utrymme (rutkarta över mappar och största filer), Bevaka (flyttar nya filer i en mapp automatiskt, eller berättar bara om dem) och Schemalägg (dagliga kontroller, bara förhandsgranskning).",
+   "Logg: filer som skickats till papperskorgen kan läggas tillbaka där de låg, alla eller bara några.",
+   "Rättat: rensning av tomma mappar vägrade grenar av tomma mappar som låg inuti andra tomma mappar."
+  ],
+  "0.5.3": [
+   "Dubbletter efter namn: välj om originalet (standard) eller x_compressed-versionen ska behållas. Tidigare vann alltid den minsta filen."
+  ],
+  "0.5.2": [
+   "Mapplänkar (junctions och symlänkar) följs aldrig: en fil ser inte längre ut som en dubblett av sig själv och rensningen lämnar aldrig den valda mappen.",
+   "Dubblettsökning: förlopp i MB även för stora filer, Stopp fungerar även mitt i en fil. Efter namn är den behållna filen alltid en identisk kopia, aldrig en annan.",
+   "Om du ändrar alternativ efter förhandsgranskningen ber Kör dig att göra om den. Ett avbrutet jobb säger det.",
+   "Lättare att läsa i fönstret: synliga rullningslister, kanter och knappar, växlande gruppband, justerade storlekar, Papperskorgen i rött."
+  ],
+  "0.5.1": [
+   "Diskar utan papperskorg (nätverk, USB-minnen, kort): ingenting raderas och du får veta det, i stället för att riskera en permanent radering.",
+   "Flytt mellan diskar: tillfällig kopia först, originalet tas bort först när kopian är komplett. Inga halva filer.",
+   "Linux uppdaterat: data och omslag online, bibliotekskontroll och fliken Taggar nu på Debian, Ubuntu och Arch."
+  ],
+  "0.5.0": [
+   "Inbäddade omslagsbilder i mp3, flac, ogg, opus, m4a och m4b: lägg till, ersätt, ta bort.",
+   "PDF- och EPUB-metadata i samma flik Taggar. Hela originalet sparas och ångra återställer det byte för byte.",
+   "Varje fil redigeras på en kopia och ersätts bara om den inlästa filen stämmer.",
+   "Rättat: kompositör i m4a- och m4b-filer."
+  ],
+  "0.4.0": [
+   "Fliken Ljudtaggar: titel, artist, album, år, spår, skiva, genre, kompositör och kommentar i bulk på mp3, m4a, m4b, flac, ogg, opus, wv, mpc, tta.",
+   "Tre sätt: samma fält på varje fil, fält lästa från filnamnet, spårnumrering. Förhandsgranska först, skriv sedan.",
+   "Varje fil läses om efter sparandet och varje ändring hamnar i loggen: ångra fungerar så länge taggarna inte har ändrats sedan dess."
+  ],
+  "0.3.0": [
+   "Fliken Media: filmer, tv-serier, musik, ljudböcker, böcker, serier och manga, foton. Ordning i mappar, kontroll av saknade objekt, teknisk information.",
+   "Information och omslag från TMDB (med din egen nyckel), MusicBrainz, Open Library och AniList.",
+   "Organizer har öppen källkod under licensen GPL-3.0 och är skrivet med Claude."
+  ],
+  "0.2.1": [
+   "Säkrare dubbletter efter namn: ”Dune (1984)” och ”Dune (2021)” är inte kopior, kopior med olika innehåll förblir omarkerade.",
+   "Identiska mappar jämförs även efter innehåll, och varje fil kontrolleras igen precis före papperskorgen.",
+   "Ångra fungerar för byten och kedjor av namnbyten; det som blev kvar kan försökas igen.",
+   "Komprimerad PDF behålls bara om den går att läsa och har samma sidantal; ingen fil skrivs någonsin över.",
+   "Installationsprogrammet: riktiga felkoder och inget stopp vid winget-meddelanden."
+  ],
+  "0.2.0": [
+   "Ljust och mörkt tema i fönstret, med sidans palett; följer Windows-temat vid första starten.",
+   "Markerade åtgärdsknappar, mer lättlästa tabeller, mörk namnlist i mörkt tema."
+  ],
+  "0.1.0": [
+   "Första versionen: appinstallationen och de sju filflikarna i en enda exe-fil."
+  ]
+ },
+ "legale": {
+  "privacy_titolo": "Integritet och cookies",
+  "note_titolo": "Juridisk information",
+  "avviso_piede": "Fri programvara som tillhandahålls ”i befintligt skick”, utan garanti. Ingen koppling till Microsoft, Linux-distributioner eller de nämnda datakällorna; varumärken tillhör sina ägare.",
+  "aggiornato": "Senast uppdaterad",
+  "fa_fede": "Den här sidan är en översättning: om den skiljer sig från den italienska texten gäller den <a href=\"/privacy.html\">italienska versionen</a>.",
+  "privacy": [
+   [
+    "Personuppgiftsansvarig",
+    [
+     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Denna information lämnas enligt artiklarna 13 och 14 i förordning (EU) 2016/679 (GDPR) och den italienska lagstiftande förordningen 196/2003 i dess lydelse enligt förordning 101/2018."
+    ]
+   ],
+   [
+    "Vad webbplatsen samlar in",
+    [
+     "Webbplatsen består av statiska sidor: inga konton, formulär, nyhetsbrev, reklam, besöksstatistik eller profilering. Den laddar ingenting från andra webbplatser.",
+     [
+      "Serverns åtkomstlogg: <strong>avstängd</strong>.",
+      "Serverns fellogg: den kan registrera IP-adressen och begäran när något misslyckas eller en hastighetsgräns överskrids. Den roteras inom totalt 15 MB och används bara för säkerhet och drift. Rättslig grund: berättigat intresse (art. 6.1 f).",
+      "Om du skriver till oss behandlar vi din adress och ditt meddelande för att svara, och sparar dem högst 12 månader efter att ärendet har avslutats (art. 6.1 f)."
+     ]
+    ]
+   ],
+   [
+    "Nätverksleverantör",
+    [
+     "Trafiken går genom nätverket som drivs av Cloudflare, Inc., som behandlar IP-adressen och tekniska uppgifter om begäran som personuppgiftsbiträde för att leverera och skydda sidorna, och som kan sätta cookies som är strikt nödvändiga för säkerheten. Uppgifter kan behandlas i USA enligt EU-US Data Privacy Framework och standardavtalsklausuler. Information: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+    ]
+   ],
+   [
+    "Cookies och lagring i webbläsaren",
+    [
+     "Webbplatsen sätter inga egna cookies. Om du byter tema kommer din webbläsare ihåg valet i lokal lagring (<code>organizer-tema</code>, värdet ”chiaro” eller ”scuro”): det stannar på din enhet, skickas till ingen och kan raderas i webbläsarens inställningar.",
+     "Det är ett tekniskt verktyg som du har bett om, så inget samtycke krävs (art. 122 i förordning 196/2003 och den italienska tillsynsmyndighetens riktlinjer om cookies av den 10 juni 2021); därför finns ingen banner."
+    ]
+   ],
+   [
+    "Programmet Organizer",
+    [
+     "Programmet fungerar på din dator: inget konto, ingen telemetri, ingenting skickas till den personuppgiftsansvarige. Loggar för ångra och inställningar (inklusive din TMDB-nyckel) stannar i din användarmapp. Det ansluter till internet bara i dessa fall:",
+     [
+      "avisering om ny version: högst en gång om dagen läser programmet en liten fil från den här webbplatsen (<code>versione.json</code>) för att få veta om en nyare version finns. Det skickar inga uppgifter och inga identifierare: webbplatsen får bara IP-adressen och programmets versionsnummer, som vid vilket besök som helst, enligt villkoren ovan. Det kan stängas av i programmets Inställningar; det laddar inte ner och installerar ingenting;",
+      "delen Program: winget (Microsoft) eller apt/pacman laddar ner de appar du valt och söker efter uppdateringar, när du ber om det;",
+      "delen Media, information och omslag, när du ber om det: den sökta titeln och författaren, tillsammans med din IP-adress, når TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) eller AniList, var och en enligt sin egen integritetspolicy; några finns utanför Europeiska unionen."
+     ]
+    ]
+   ],
+   [
+    "Dina rättigheter",
+    [
+     "Du kan begära tillgång, rättelse, radering, begränsning, dataportabilitet och göra invändningar mot behandling (artiklarna 15-22 GDPR) genom att skriva till kontakten ovan. Du kan lämna in ett klagomål till <a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">den italienska dataskyddsmyndigheten</a> eller till myndigheten i ditt land. Det förekommer ingen automatiserad beslutsfattning eller profilering.",
+     "Tekniska uppgifter är nödvändiga för att ta emot sidorna. Webbplatsen riktar sig inte till barn under 14 år och samlar inte medvetet in deras uppgifter."
+    ]
+   ]
+  ],
+  "note": [
+   [
+    "Vem som driver webbplatsen",
+    [
+     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Ett personligt, gratis, icke-kommersiellt projekt: ingen försäljning, inga prenumerationer, ingen reklam och inga donationer."
+    ]
+   ],
+   [
+    "Programvarulicens",
+    [
+     "Organizer är fri programvara: GNU General Public License, version 3 eller senare (<a href=\"/download/LICENSE.txt\">fullständig text</a>). Medföljande bibliotek behåller sina egna licenser: mutagen (GPL-2.0-or-later), pypdf och send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Källkoden kommer att publiceras på GitHub; till dess kan den begäras via kontakten ovan.",
+     "Programmet skrevs med Claude, Anthropics AI-modell, under ägarens ledning."
+    ]
+   ],
+   [
+    "Ingen garanti och ansvar",
+    [
+     "Programvaran tillhandahålls ”i befintligt skick”, utan uttryckliga eller underförstådda garantier, inklusive lämplighet för ett visst ändamål (avsnitt 15 och 16 i GPL-3.0). Den byter namn, flyttar, skriver om arkiv och installerar program: <strong>säkerhetskopiera viktiga filer först</strong> och kontrollera förhandsgranskningen.",
+     "I den utsträckning lagen tillåter ansvarar ägaren inte för dataförlust eller skada som uppstår vid användning. Uppsåt, grov vårdslöshet (art. 1229 i den italienska civillagen) och tvingande konsumenträttigheter påverkas inte."
+    ]
+   ],
+   [
+    "Innehåll, upphovsrätt och varumärken",
+    [
+     "Använd programmet bara på filer som du har rätt att äga och hantera. Organizer laddar inte ner filmer, musik, böcker eller serier och kringgår inget skydd. Omslag, handlingar och data som laddas ner tillhör sina ägare och omfattas av varje källas villkor.",
+     "Den här produkten använder TMDB:s API men är inte godkänd eller certifierad av TMDB.",
+     "Windows och Microsoft Store är varumärken som tillhör Microsoft; andra namn och märken tillhör sina ägare. Ingen koppling eller förespråkan antyds."
+    ]
+   ],
+   [
+    "Nedladdningar och säkerhet",
+    [
+     "Körbara filer är inte digitalt signerade: jämför SHA-256-fingeravtrycket som publiceras bredvid varje fil. För att rapportera en sårbarhet, skriv till kontakten ovan med version, steg och påverkan, och publicera inga detaljer före en rättning.",
+     "Som icke-kommersiell fri programvara är den inte en produkt som släpps ut på marknaden enligt förordning (EU) 2024/2847 (Cyber Resilience Act)."
+    ]
+   ],
+   [
+    "Tillgänglighet, länkar, tillämplig lag",
+    [
+     "Webbplatsen fungerar med tangentbord, uppfyller AA-kontrast och stoppar animationer när systemet ber om minskad rörelse; berätta för oss om problem.",
+     "Vi ansvarar inte för externa webbplatser som vi länkar till. Italiensk lag gäller; konsumenter behåller domstolarna på sin hemort."
+    ]
+   ]
+  ]
+ }
+}

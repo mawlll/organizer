@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+log/
+.codegraph/
+rilascio/
+sito/pubblico/download/
+strumenti/build/
+
+# solo in locale: appunti, piani, prove
+.claude/
+NOTE_LOCALI.md
+PIANO_*.md
+anteprime_grafica/
+s1.png
+s2_meta.png
+graphify-out/
+strumenti/lingue/_tmp_*.json
+strumenti/lingue/_delta*.json
+strumenti/lingue/_numerate.json
+*.pyc
+
+# Rust
+rust/target/
+rust/target-*/
+rust/lingue/_delta*.json

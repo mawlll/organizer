@@ -1,0 +1,368 @@
+{
+ "pagina": {
+  "titolo": "Organizer : applications et fichiers en ordre",
+  "descr": "Organizer installe d'un coup les applications que vous utilisez et range vos fichiers : renommage en masse, doublons, tri, nettoyage, PDF et bandes dessinées. Un seul fichier, rien à installer.",
+  "nav": [
+   "Fonctions",
+   "Sécurité",
+   "Téléchargement"
+  ],
+  "tema": "Passer au thème sombre",
+  "h1": "Vos applications installées d'un coup, et enfin vos fichiers <em>bien rangés</em>",
+  "intro": "Organizer installe d'un coup les applications que vous utilisez toujours, et réunit dans une seule fenêtre les outils pour renommer, trouver les doublons, trier et nettoyer vos dossiers.",
+  "scarica": "Télécharger Organizer {v}",
+  "nota": "Windows 10 et 11, 64 bits · {p} · un seul fichier, sans installation",
+  "fin_titolo": "Renommer",
+  "fin_schede": [
+   "Programmes",
+   "Renommer",
+   "Doublons"
+  ],
+  "col": [
+   "Nom actuel",
+   "Nouveau nom"
+  ],
+  "fin_piede": "Aperçu : 6 fichiers, 6 à renommer",
+  "fin_bottone": "Renommer les cochés",
+  "fin_alt": "Aperçu du renommage : six photos aux noms différents deviennent Vacanze 2026 001, 002, 003",
+  "f_h2": "Une section pour chaque tâche",
+  "f_sotto": "Chaque section montre d'abord ce qu'elle va faire. Seul ce que vous laissez coché est exécuté.",
+  "prog": [
+   "Applications",
+   "Écrivez une fois votre liste d'applications ; sur chaque nouveau PC, elle les installe toutes (winget sous Windows, apt ou pacman sous Linux, Homebrew sur Mac), en silence, en sautant celles qui sont déjà là. La liste reste à côté de l'exe et sert pour tous vos futurs PC. Ensuite, elle cherche les mises à jour et met à jour celles que vous cochez."
+  ],
+  "schede": [
+   [
+    "Renommage en masse",
+    "Rechercher et remplacer (expressions régulières comprises), numérotation, casse, accents, préfixes. Des noms tirés de la date de prise de vue d'une photo, des balises d'un morceau, de l'auteur et du titre des epub et des PDF."
+   ],
+   [
+    "Doublons",
+    "Fichiers identiques octet pour octet, copies comme <span class=\"file\">file (1).pdf</span> ou <span class=\"file\">file_compressed.pdf</span>, dossiers identiques sur deux disques, le même livre dans des formats différents. Vous choisissez quelle copie garder."
+   ],
+   [
+    "Déplacer et trier",
+    "Rassemblez tous les PDF (ou epub, ou archives) éparpillés dans les sous-dossiers, triez-les dans des dossiers de A à Z, par type de fichier ou par date de prise de vue d'une photo."
+   ],
+   [
+    "Nettoyage",
+    "Ne garder que certains types de fichiers, supprimer ceux d'une période donnée, effacer les dossiers restés vides."
+   ],
+   [
+    "Intégrité",
+    "Repère les PDF, EPUB, bandes dessinées, livres Kindle et images corrompus ou tronqués avant que vous n'en ayez besoin. Vous décidez ce qui va à la Corbeille."
+   ],
+   [
+    "Sommes de contrôle",
+    "Enregistre la somme de contrôle SHA-256 de chaque fichier et retrouve plus tard ceux que le disque a abîmés en silence."
+   ],
+   [
+    "Archives",
+    "Extrait en masse les zip, tar, 7z et rar, chacun dans son propre dossier, ou compacte chaque dossier en zip. L'archive est d'abord vérifiée ; rien n'atterrit hors du dossier de destination."
+   ],
+   [
+    "Noms problématiques",
+    "Chemins trop longs, noms qui finissent par un point ou une espace, caractères que Windows n'accepte pas, fichiers vides : il les trouve et les corrige."
+   ],
+   [
+    "Comparer et espace",
+    "Comparez deux dossiers (seulement ici, seulement là, différents), copiez ce qui manque ou rendez le second identique au premier. Carte en mosaïque de ce qui remplit le disque."
+   ],
+   [
+    "Surveiller et planifier",
+    "Trie tout seul les nouveaux fichiers d'un dossier, ou se contente de vous prévenir. Contrôles quotidiens, toujours en simple aperçu. Tout peut être annulé depuis l'historique."
+   ],
+   [
+    "PDF et bandes dessinées",
+    "Compresse les PDF avec Ghostscript et ne garde le résultat que s'il est vraiment plus petit. Transforme des dossiers d'images en bandes dessinées <span class=\"file\">.cbz</span>."
+   ],
+   [
+    "Médias",
+    "Films, séries, musique, livres audio, livres, bandes dessinées, mangas et photos : organisation des dossiers pour serveur multimédia, détails et visuels issus de sources ouvertes, éléments manquants et numéros sautés."
+   ],
+   [
+    "Balises",
+    "Balises et pochettes des mp3, m4a, flac, ogg et opus, métadonnées des PDF et EPUB, en masse : mêmes valeurs, d'après le nom du fichier ou par numérotation. Annulation depuis l'historique."
+   ],
+   [
+    "Images",
+    "Changez de format (JPG, PNG, WebP, lit le HEIC), réduisez la taille, supprimez la position GPS ou toutes les données cachées. Retirer des données d'un JPG ne le recompresse pas."
+   ],
+   [
+    "Analyse",
+    "L'espace occupé par chaque type de fichier dans un dossier et les fichiers les plus volumineux, exportables en CSV."
+   ],
+   [
+    "Historique",
+    "Chaque renommage, déplacement et modification de balise est enregistré. Un clic, et les fichiers retrouvent leur état d'origine."
+   ],
+   [
+    "Paramètres et langues",
+    "27 langues. Préréglages nommés pour chaque section, profils, dernières valeurs mémorisées. Glissez un dossier sur la fenêtre ou ouvrez-le depuis le menu contextuel."
+   ]
+  ],
+  "s_h2": "Conçu pour que vous ne perdiez rien",
+  "s_sotto": "Travailler sur des milliers de fichiers à la fois est pratique, jusqu'à ce que quelque chose tourne mal. C'est pourquoi quatre règles valent sur chaque onglet.",
+  "regole": [
+   [
+    "D'abord l'aperçu",
+    "Voyez chaque fichier, son nouveau nom et sa destination, avant que quoi que ce soit ne soit touché."
+   ],
+   [
+    "Uniquement la Corbeille",
+    "Rien n'est supprimé définitivement : tout ce que vous retirez attend dans la Corbeille du système."
+   ],
+   [
+    "Jamais d'écrasement",
+    "Si un nom est pris, le fichier devient <span class=\"file\">name (2).pdf</span>. Aucun fichier ne remplace jamais un autre."
+   ],
+   [
+    "Tout s'annule",
+    "Les renommages et les déplacements peuvent être annulés depuis l'onglet Historique."
+   ]
+  ],
+  "v_h2": "La vraie fenêtre",
+  "v_sotto": "Voici Organizer sous Windows, en thème clair et sombre. L'image montre l'interface en italien.",
+  "v_alt": "La fenêtre d'Organizer sur l'onglet Renommer avec huit photos dans l'aperçu",
+  "sezioni": "Sections de la page",
+  "d_h2": "Téléchargement",
+  "d_sotto": "Un seul fichier : téléchargez-le et ouvrez-le, même depuis une clé USB.",
+  "d_inst": "Avec installation (menu Démarrer, désinstallation depuis les applications de Windows, sans droits d'administrateur) :",
+  "d_col": [
+   "Version",
+   "Date",
+   "Fichier",
+   "Taille",
+   "SHA-256"
+  ],
+  "d_attuale": "actuelle",
+  "l_h3": "Linux",
+  "l_sotto": "La même fenêtre sur Ubuntu, Debian et Arch. L'onglet Programmes installe avec apt ou pacman.",
+  "l_col": [
+   "Fichier",
+   "Pour",
+   "Taille",
+   "SHA-256"
+  ],
+  "l_per": {
+   "appimage": "AppImage : presque toute distribution, même ancienne",
+   "deb": "Ubuntu, Debian, Mint",
+   "arch": "Arch, Manjaro, EndeavourOS",
+   "bin": "fichier unique, distributions récentes"
+  },
+  "l_cmd_t": "Installation depuis le terminal, dans le dossier du fichier téléchargé :",
+  "l_req": "L'AppImage est un fichier unique qui fonctionne sur presque toute distribution 64 bits, même ancienne : il lui suffit de glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 ou ultérieures). Les paquets nécessitent glibc 2.35 (Ubuntu 22.04, Debian 12, Arch ou ultérieures) et ajoutent Organizer au menu des applications.",
+  "req": "Nécessite Windows 10 (version 1809 ou ultérieure) ou Windows 11, 64 bits. L'interface existe en 27 langues, à choisir dans les Paramètres. La compression des PDF utilise Ghostscript, installé à part : <code>winget install ArtifexSoftware.GhostScript</code>.",
+  "avv_t": "Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur ».",
+  "avv": "Cela arrive avec les programmes récents qui n'ont pas de signature numérique. Vérifiez que l'empreinte SHA-256 du fichier téléchargé correspond à celle indiquée ci-dessus (dans PowerShell : <code>Get-FileHash .\\{f}</code>), puis choisissez « Informations complémentaires » et « Exécuter quand même ».",
+  "u_h2": "Mode d'emploi",
+  "u_sotto": "Pour configurer un PC fraîchement installé :",
+  "passi": [
+   "Ouvrez <span class=\"file\">{f}</span> et allez dans l'onglet <strong>Programmes</strong>.",
+   "Cliquez sur <strong>Ouvrir la liste</strong> et écrivez les applications voulues. L'identifiant de chacune se trouve avec <code>winget search nom</code>.",
+   "Cliquez sur <strong>Test</strong> pour voir ce qui sera fait, puis sur <strong>Installer les cochés</strong>. Windows demande une fois les droits d'administrateur."
+  ],
+  "u_dopo": "Pour ranger des fichiers : choisissez l'onglet et le dossier, cliquez sur <strong>Aperçu</strong>, décochez ce que vous ne voulez pas toucher, puis lancez.",
+  "n_h2": "Nouveautés",
+  "piede": "Organizer {v} · open source (GPL-3.0) · réalisé avec Claude d'Anthropic",
+  "os_h2": "Open source",
+  "os_nav": "Open source",
+  "os_p": [
+   "Organizer est un logiciel libre sous licence <a href=\"/download/LICENSE.txt\">GPL-3.0</a> : utilisez-le, étudiez-le, modifiez-le et partagez-le dans les mêmes conditions. Le code source sera publié sur GitHub.",
+   "Il a été écrit avec <strong>Claude</strong>, le modèle d'IA d'Anthropic.",
+   "Données de l'onglet Médias : TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Ce produit utilise l'API de TMDB mais n'est ni approuvé ni certifié par TMDB."
+  ],
+  "l_vecchia": "Linux est actuellement à la version {v} : l'onglet Médias suivra.",
+  "nota_linux": "Linux 64 bits · {p} · AppImage, un seul fichier",
+  "nota_mac": "macOS 12 ou ultérieur · Apple Silicon et Intel",
+  "anche": "Aussi pour",
+  "m_sotto": "La même fenêtre sur un Mac. L'onglet Programmes installe avec Homebrew.",
+  "m_per": {
+   "arm": "Mac avec puce Apple (M1 et ultérieurs)",
+   "intel": "Mac avec processeur Intel"
+  },
+  "m_req": "Nécessite macOS 12 Monterey ou ultérieur. Ouvrez le fichier .dmg et faites glisser Organizer dans le dossier Applications.",
+  "m_avv_t": "Au premier lancement, macOS peut indiquer qu'il ne peut pas vérifier le développeur.",
+  "m_avv": "Cela arrive avec les applications non signées par Apple. Vérifiez que l'empreinte SHA-256 correspond à celle indiquée ci-dessus (dans le Terminal : <code>shasum -a 256 {f}</code>), puis ouvrez Réglages Système, Confidentialité et sécurité, et choisissez « Ouvrir quand même »."
+ },
+ "novita": {
+  "0.11.0": [
+   "Organizer a été entièrement réécrit en Rust : mêmes fonctions, même fenêtre, fichiers plus légers (programme d'installation pour Windows de 27 à 10 Mo, AppImage de 50 à 13 Mo).",
+   "Les réglages, les préréglages, les profils et le journal des opérations de la version précédente restent valables : rien à refaire.",
+   "Linux : un seul programme pour toutes les distributions avec glibc 2.28 ou plus récente (Debian 10, Ubuntu 20.04, AlmaLinux 8 et suivantes), testé sur onze systèmes.",
+   "Ligne de commande : « organizer --version » affiche la version installée."
+  ],
+  "0.10.0": [
+   "27 langues : l'interface suit la langue du système, ou celle choisie dans les Paramètres.",
+   "Linux : AppImage, un fichier unique qui fonctionne aussi sur les distributions plus anciennes. Windows : en plus du fichier unique, il y a un installateur, qui ne demande pas de droits d'administrateur.",
+   "Miroir : dans Comparer, rend le second dossier identique au premier. Il copie ce qui manque, met à jour ce qui diffère (l'ancienne version va à la Corbeille) et, seulement si vous le cochez, supprime ce que le premier dossier n'a pas.",
+   "Archives : extrait en masse les zip, tar, 7z et rar, chacun dans un dossier portant son nom, ou compacte chaque dossier en zip. L'archive est d'abord vérifiée ; aucun fichier ne peut atterrir hors du dossier de destination.",
+   "Images : changement de format (JPG, PNG, WebP, lit le HEIC), réduction du grand côté, suppression de la position GPS ou de toutes les données cachées. Retirer des données d'un JPG ne le recompresse pas.",
+   "Noms problématiques : repère les chemins trop longs, les noms finissant par un point ou une espace, les caractères et noms que Windows n'accepte pas, les fichiers vides et les liens cassés, et les corrige.",
+   "Sommes de contrôle : enregistre la somme SHA-256 de chaque fichier d'un dossier et retrouve plus tard ceux que le disque a abîmés.",
+   "Applications : cherche les mises à jour et ne met à jour que celles que vous cochez. Photos : tri dans des dossiers Année/Mois d'après la date de prise de vue.",
+   "Réglages enregistrés : préréglages nommés pour chaque section, profils contenant les valeurs de toutes les sections, dernières valeurs mémorisées à la fermeture.",
+   "Pratique : glisser un dossier sur un champ, « Ouvrir avec Organizer » dans le menu contextuel des dossiers, « Exporter en CSV » dans chaque liste, un avertissement quand une nouvelle version sort (désactivable dans les Paramètres).",
+   "Nouvel aspect : menu latéral divisé en sections, boutons arrondis, thème clair et sombre. Le menu défile avec la molette et se commande au clavier (flèches, Entrée).",
+   "Plus sûr : les noms finissant par un point ou une espace (créés par Linux ou des partages réseau) ne sont jamais touchés, car Windows les confondrait avec le fichier sans le point. L'application indique combien elle en a ignorés.",
+   "Intégrité : un fichier verrouillé par un autre programme ou sans droit de lecture n'est plus signalé comme corrompu.",
+   "Balises : les champs peuvent être remplis après la lecture du dossier ; les mp3 en ID3 v2.3 restent en v2.3 ; les métadonnées XMP des PDF sont aussi mises à jour.",
+   "Corrigé : dossier surveillé qui renommait sans cesse le même fichier, déplacement de fichiers en lecture seule entre disques, restauration de la bonne version depuis la Corbeille, % dans les noms de dossiers lors de la compression des PDF, casse dans la comparaison de dossiers sous Linux, sortie de la ligne de commande redirigée vers un fichier."
+  ],
+  "0.9.0": [
+   "Ligne de commande : les mêmes fonctions sans la fenêtre (doublons, intégrité, nettoyage, déplacement, analyse, comparaison, espace, surveillance, historique, annulation). Sans --applica, elle n'affiche que l'aperçu ; --json pour les scripts.",
+   "Onglet Intégrité : repère les PDF, EPUB, CBZ/ZIP, MOBI/AZW et images corrompus ou tronqués. Contrôle rapide par défaut, contrôle approfondi sur demande. Rien n'est coché : vous décidez.",
+   "Doublons, nouveaux modes : le même livre dans des formats différents (garde le format préféré, seulement s'il est intact), doublons du second dossier déjà présents dans le premier (le premier n'est jamais touché), photos similaires avec aperçu côte à côte (garde la plus grande).",
+   "Nouveaux onglets : Comparer les dossiers (seulement ici, seulement là, différents, copie des manquants sans écraser), Espace (carte en mosaïque des dossiers et des plus gros fichiers), Surveiller (déplace tout seul les nouveaux fichiers d'un dossier, ou se contente de vous prévenir) et Planifier (contrôles quotidiens, aperçu seulement).",
+   "Historique : les fichiers envoyés à la Corbeille peuvent être remis où ils étaient, tous ou quelques-uns.",
+   "Corrigé : le nettoyage des dossiers vides refusait les branches de dossiers vides imbriqués dans d'autres dossiers vides."
+  ],
+  "0.5.3": [
+   "Doublons par nom : choisissez de garder l'original (par défaut) ou la version x_compressed. Avant, le plus petit fichier gagnait toujours."
+  ],
+  "0.5.2": [
+   "Les liens de dossiers (jonctions et liens symboliques) ne sont jamais suivis : un fichier ne ressemble plus à son propre doublon et le nettoyage ne sort jamais du dossier choisi.",
+   "Recherche de doublons : progression en Mo aussi sur les gros fichiers, Arrêter fonctionne même au milieu d'un fichier. Par nom, le fichier gardé est toujours une copie identique, jamais un fichier différent.",
+   "Si vous changez les options après l'aperçu, Exécuter vous demande de le refaire. Une tâche arrêtée l'indique.",
+   "Fenêtre plus lisible : barres de défilement, bordures et boutons visibles, bandes alternées par groupe, tailles alignées, Corbeille en rouge."
+  ],
+  "0.5.1": [
+   "Disques sans Corbeille (réseau, clés USB, cartes) : rien n'est supprimé et vous en êtes informé, au lieu de risquer une suppression définitive.",
+   "Déplacements entre disques : copie temporaire d'abord, l'original n'est supprimé qu'une fois la copie terminée. Pas de fichiers à moitié copiés.",
+   "Linux mis à jour : données et visuels en ligne, vérification de la bibliothèque et onglet Balises désormais sur Debian, Ubuntu et Arch."
+  ],
+  "0.5.0": [
+   "Pochettes intégrées des mp3, flac, ogg, opus, m4a et m4b : ajout, remplacement, suppression.",
+   "Métadonnées des PDF et EPUB dans le même onglet Balises. L'original est conservé en entier et l'annulation le restaure octet pour octet.",
+   "Chaque fichier est modifié sur une copie et remplacé seulement si la relecture correspond.",
+   "Corrigé : compositeur des fichiers m4a et m4b."
+  ],
+  "0.4.0": [
+   "Onglet balises audio : titre, artiste, album, année, piste, disque, genre, compositeur et commentaire en masse sur mp3, m4a, m4b, flac, ogg, opus, wv, mpc, tta.",
+   "Trois méthodes : mêmes champs sur chaque fichier, champs lus dans le nom du fichier, numérotation des pistes. D'abord l'aperçu, puis l'écriture.",
+   "Chaque fichier est relu après l'enregistrement et chaque modification entre dans l'historique : l'annulation fonctionne tant que les balises n'ont pas été modifiées depuis."
+  ],
+  "0.3.0": [
+   "Onglet Médias : films, séries, musique, livres audio, livres, bandes dessinées et mangas, photos. Rangement des dossiers, contrôle des éléments manquants, informations techniques.",
+   "Détails et visuels depuis TMDB (avec votre propre clé), MusicBrainz, Open Library et AniList.",
+   "Organizer est open source sous licence GPL-3.0, écrit avec Claude."
+  ],
+  "0.2.1": [
+   "Doublons par nom plus sûrs : « Dune (1984) » et « Dune (2021) » ne sont pas des copies, les copies au contenu différent restent décochées.",
+   "Dossiers identiques comparés aussi par leur contenu, et chaque fichier revérifié juste avant la Corbeille.",
+   "L'annulation fonctionne pour les échanges et les chaînes de renommage ; ce qui reste peut être réessayé.",
+   "PDF compressé conservé seulement s'il est lisible avec le même nombre de pages ; aucun fichier n'est jamais écrasé.",
+   "Installateur : vrais codes de sortie et plus d'arrêt sur les messages de winget."
+  ],
+  "0.2.0": [
+   "Thème clair et sombre dans la fenêtre, avec la palette du site ; suit le thème de Windows au premier lancement.",
+   "Boutons d'action mis en évidence, tableaux plus lisibles, barre de titre sombre en thème sombre."
+  ],
+  "0.1.0": [
+   "Première version : l'installateur d'applications et les sept onglets de fichiers dans un seul exe."
+  ]
+ },
+ "legale": {
+  "privacy_titolo": "Confidentialité et cookies",
+  "note_titolo": "Mentions légales",
+  "avviso_piede": "Logiciel libre fourni « en l'état », sans garantie. Sans lien avec Microsoft, les distributions Linux ou les sources de données citées ; les marques appartiennent à leurs propriétaires.",
+  "aggiornato": "Dernière mise à jour",
+  "fa_fede": "Cette page est une traduction : en cas de différence avec le texte italien, la <a href=\"/privacy.html\">version italienne</a> prévaut.",
+  "privacy": [
+   [
+    "Responsable du traitement",
+    [
+     "[[TITOLARE]]. Contact : [[CONTATTO]].",
+     "Cette information est fournie en application des articles 13 et 14 du règlement (UE) 2016/679 (RGPD) et du décret législatif italien 196/2003 tel que modifié par le décret 101/2018."
+    ]
+   ],
+   [
+    "Ce que collecte le site",
+    [
+     "Le site est composé de pages statiques : ni comptes, ni formulaires, ni lettres d'information, ni publicité, ni statistiques de visite, ni profilage. Il ne charge rien depuis d'autres sites.",
+     [
+      "Journal d'accès du serveur : <strong>désactivé</strong>.",
+      "Journal d'erreurs du serveur : il peut enregistrer l'adresse IP et la requête lorsqu'un échec se produit ou qu'une limite de débit est dépassée. Il tourne dans une limite de 15 Mo au total et sert uniquement à la sécurité et au fonctionnement. Base juridique : intérêt légitime (art. 6, par. 1, point f).",
+      "Si vous nous écrivez, nous traitons votre adresse et votre message pour vous répondre, et les conservons au plus 12 mois après la clôture de la demande (art. 6, par. 1, point f)."
+     ]
+    ]
+   ],
+   [
+    "Fournisseur réseau",
+    [
+     "Le trafic passe par le réseau de Cloudflare, Inc., qui traite l'adresse IP et les données techniques de la requête en qualité de sous-traitant pour distribuer et protéger les pages, et peut déposer des cookies strictement nécessaires à la sécurité. Les données peuvent être traitées aux États-Unis dans le cadre du cadre de protection des données UE-États-Unis et de clauses contractuelles types. Information : <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+    ]
+   ],
+   [
+    "Cookies et stockage du navigateur",
+    [
+     "Le site ne dépose aucun cookie propre. Si vous changez de thème, votre navigateur mémorise le choix dans le stockage local (<code>organizer-tema</code>, valeur « chiaro » ou « scuro ») : il reste sur votre appareil, n'est envoyé à personne et peut être effacé depuis les paramètres du navigateur.",
+     "Il s'agit d'un outil technique que vous avez demandé, donc aucun consentement n'est requis (art. 122 du décret 196/2003 et lignes directrices de l'autorité italienne sur les cookies du 10 juin 2021) ; c'est pourquoi il n'y a pas de bandeau."
+    ]
+   ],
+   [
+    "Le programme Organizer",
+    [
+     "Le programme fonctionne sur votre ordinateur : pas de compte, pas de télémétrie, rien n'est envoyé au responsable du traitement. Les journaux d'annulation et les réglages (y compris votre clé TMDB) restent dans votre dossier utilisateur. Il ne se connecte à internet que dans ces cas :",
+     [
+      "avis de nouvelle version : au plus une fois par jour, le programme lit un petit fichier de ce site (<code>versione.json</code>) pour savoir si une version plus récente existe. Il n'envoie aucune donnée ni aucun identifiant : le site reçoit seulement l'adresse IP et le numéro de version du programme, comme pour toute visite, dans les conditions décrites plus haut. Il peut être désactivé dans les Paramètres du programme ; il ne télécharge ni n'installe rien ;",
+      "section Applications : winget (Microsoft) ou apt/pacman téléchargent les applications que vous avez choisies et cherchent les mises à jour, quand vous le demandez ;",
+      "section Médias, détails et visuels, quand vous le demandez : le titre et l'auteur recherchés, avec votre adresse IP, parviennent à TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) ou AniList, chacun selon sa propre politique de confidentialité ; certains sont hors de l'Union européenne."
+     ]
+    ]
+   ],
+   [
+    "Vos droits",
+    [
+     "Vous pouvez demander l'accès, la rectification, l'effacement, la limitation, la portabilité et vous opposer au traitement (articles 15 à 22 du RGPD) en écrivant au contact indiqué plus haut. Vous pouvez introduire une réclamation auprès de l'<a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">autorité italienne de protection des données</a> ou de l'autorité de votre pays. Il n'y a ni décision automatisée ni profilage.",
+     "Les données techniques sont nécessaires pour recevoir les pages. Le site ne s'adresse pas aux enfants de moins de 14 ans et ne collecte pas sciemment leurs données."
+    ]
+   ]
+  ],
+  "note": [
+   [
+    "Qui gère le site",
+    [
+     "[[TITOLARE]]. Contact : [[CONTATTO]].",
+     "Un projet personnel, gratuit et non commercial : ni ventes, ni abonnements, ni publicité, ni dons."
+    ]
+   ],
+   [
+    "Licence du logiciel",
+    [
+     "Organizer est un logiciel libre : licence publique générale GNU, version 3 ou ultérieure (<a href=\"/download/LICENSE.txt\">texte intégral</a>). Les bibliothèques incluses conservent leurs propres licences : mutagen (GPL-2.0-or-later), pypdf et send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Le code source sera publié sur GitHub ; d'ici là, il peut être demandé au contact indiqué plus haut.",
+     "Le programme a été écrit avec Claude, le modèle d'IA d'Anthropic, sous la direction du propriétaire."
+    ]
+   ],
+   [
+    "Absence de garantie et responsabilité",
+    [
+     "Le logiciel est fourni « en l'état », sans garantie expresse ou implicite, y compris d'adéquation à un usage particulier (sections 15 et 16 de la GPL-3.0). Il renomme, déplace, réécrit des archives et installe des programmes : <strong>sauvegardez d'abord les fichiers importants</strong> et vérifiez l'aperçu.",
+     "Dans la mesure permise par la loi, le propriétaire n'est pas responsable des pertes de données ni des dommages découlant de l'utilisation. Le dol, la faute lourde (art. 1229 du Code civil italien) et les droits impératifs des consommateurs restent inchangés."
+    ]
+   ],
+   [
+    "Contenus, droit d'auteur et marques",
+    [
+     "Utilisez le programme uniquement sur des fichiers que vous avez le droit de détenir et de gérer. Organizer ne télécharge ni films, ni musique, ni livres, ni bandes dessinées et ne contourne aucune protection. Les visuels, résumés et données téléchargés appartiennent à leurs propriétaires et sont soumis aux conditions de chaque source.",
+     "Ce produit utilise l'API de TMDB mais n'est ni approuvé ni certifié par TMDB.",
+     "Windows et Microsoft Store sont des marques de Microsoft ; les autres noms et marques appartiennent à leurs propriétaires. Aucun lien ni aval n'est sous-entendu."
+    ]
+   ],
+   [
+    "Téléchargements et sécurité",
+    [
+     "Les exécutables ne sont pas signés numériquement : comparez l'empreinte SHA-256 publiée à côté de chaque fichier. Pour signaler une vulnérabilité, écrivez au contact indiqué plus haut en précisant la version, les étapes et l'impact, et ne publiez pas de détails avant un correctif.",
+     "En tant que logiciel libre non commercial, il n'est pas un produit mis sur le marché au sens du règlement (UE) 2024/2847 (règlement sur la cyber-résilience)."
+    ]
+   ],
+   [
+    "Accessibilité, liens, droit applicable",
+    [
+     "Le site fonctionne au clavier, respecte le contraste AA et arrête les animations lorsque le système demande une réduction des mouvements ; signalez-nous tout problème.",
+     "Nous ne sommes pas responsables des sites externes vers lesquels nous renvoyons. Le droit italien s'applique ; les consommateurs conservent les tribunaux de leur lieu de résidence."
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+# Variabili d'ambiente solo da organizer_core::ambiente: i collaudi le forzano senza toccare il processo.
+disallowed-methods = [
+    { path = "std::env::var", reason = "usa organizer_core::ambiente::variabile" },
+    { path = "std::env::var_os", reason = "usa organizer_core::ambiente::variabile" },
+    { path = "std::env::set_var", reason = "usa prova::Prova::ambiente nei collaudi" },
+    { path = "std::env::remove_var", reason = "usa prova::Prova::ambiente nei collaudi" },
+]

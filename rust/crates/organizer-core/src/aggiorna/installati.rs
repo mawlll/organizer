@@ -1,0 +1,411 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+//! Tutti i programmi installati, con la versione nuova quando c'e'. Windows: `winget list` per
+//! i nomi, `winget upgrade` per le versioni nuove e `winget export` per gli id completi (quando
+//! l'uscita non va a una console winget taglia le colonne lunghe con «…», e un id tagliato non
+//! si puo' aggiornare). Linux: i pacchetti installati a mano (`apt-mark showmanual` +
+//! `dpkg-query`, `pacman -Qe`), macOS: `brew list`. In piu', sempre, i pacchetti con un
+//! aggiornamento che l'elenco non mostrava (librerie installate come dipendenze).
+
+use std::collections::{HashMap, HashSet};
+use std::io;
+use std::path::Path;
+use std::time::Duration;
+
+use serde_json::Value;
+
+use super::{Aggiornamento, analizza_apt, analizza_brew, analizza_pacman, id_winget_ok, versione_ok};
+use crate::base::{Errore, Esito};
+use crate::pacchetti_linux::{self, nome_ok, righe, spazio, togli_spazi};
+use crate::processo::{self, Opzioni};
+use crate::t;
+
+/// Un programma installato.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Installato {
+    pub nome: String,
+    /// L'id (winget) o il nome del pacchetto; quello mostrato se non e' stato possibile risolverlo.
+    pub id: String,
+    pub versione: String,
+    /// La versione nuova, se ce n'e' una.
+    pub nuova: Option<String>,
+    /// True se si puo' aggiornare da qui: versione nuova e id valido sulla riga di comando.
+    pub aggiornabile: bool,
+}
+
+/// Una riga di una tabella di winget: nome, id e le colonne dopo (versione, disponibile, ...).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RigaWinget {
+    pub nome: String,
+    pub id: String,
+    pub versione: String,
+    pub resto: Vec<String>,
+}
+
+/// Quante colonne occupa un carattere sulla console: 2 per i caratteri larghi dell'Asia
+/// orientale (winget allinea le colonne cosi'), 0 per i segni che si combinano, 1 per gli altri.
+fn colonne(c: char) -> usize {
+    let n = c as u32;
+    let zero = matches!(n, 0x0300..=0x036F | 0x200B..=0x200F | 0xFE00..=0xFE0F);
+    if zero {
+        return 0;
+    }
+    let larghi = matches!(
+        n,
+        0x1100..=0x115F
+            | 0x2E80..=0x303E
+            | 0x3041..=0x33FF
+            | 0x3400..=0x4DBF
+            | 0x4E00..=0x9FFF
+            | 0xA000..=0xA4CF
+            | 0xAC00..=0xD7A3
+            | 0xF900..=0xFAFF
+            | 0xFE30..=0xFE4F
+            | 0xFF00..=0xFF60
+            | 0xFFE0..=0xFFE6
+            | 0x1F300..=0x1F64F
+            | 0x1F900..=0x1F9FF
+            | 0x20000..=0x3FFFD
+    );
+    if larghi { 2 } else { 1 }
+}
+
+/// Senza caratteri di controllo (un nome di programma arriva dal registro di Windows).
+fn pulito(s: &str) -> String {
+    s.chars().filter(|c| !c.is_control()).collect::<String>().trim().to_string()
+}
+
+/// Dove comincia ogni colonna dell'intestazione, contando le colonne della console.
+fn inizi(intestazione: &str) -> Vec<usize> {
+    let mut out = Vec::new();
+    let mut col = 0;
+    let mut prima_spazio = true;
+    for c in intestazione.chars() {
+        let sp = spazio(c);
+        if !sp && prima_spazio {
+            out.push(col);
+        }
+        prima_spazio = sp;
+        col += colonne(c);
+    }
+    out
+}
+
+/// La riga tagliata alla colonna `da` della console: (prima, dopo).
+fn taglia(riga: &str, da: usize) -> (&str, &str) {
+    let mut col = 0;
+    for (i, c) in riga.char_indices() {
+        if col >= da {
+            return riga.split_at(i);
+        }
+        col += colonne(c);
+    }
+    (riga, "")
+}
+
+/// `set(r.strip()) == {"-"}`, lunga almeno 11.
+fn trattini(r: &str) -> bool {
+    let s = togli_spazi(r);
+    s.chars().count() > 10 && s.chars().all(|c| c == '-')
+}
+
+/// Le righe delle tabelle di `winget list` / `winget upgrade`. Le intestazioni cambiano con la
+/// lingua: si parte dalla riga di trattini, l'intestazione e' la riga sopra e dice dove comincia la
+/// colonna dell'id; il nome e' tutto quello prima, dopo l'id si legge a parole («< 1.2» e' una
+/// versione sola). Una riga vuota chiude la tabella: dopo ce ne puo' essere un'altra.
+pub fn tabelle_winget(testo: &str) -> Vec<RigaWinget> {
+    let linee: Vec<&str> = righe(testo)
+        .into_iter()
+        // l'animazione di winget riscrive la riga con \r: conta l'ultimo pezzo
+        .map(|r| r.rsplit('\r').next().unwrap_or_default().trim_end_matches(spazio))
+        .collect();
+    let mut out = Vec::new();
+    let mut inizio_id: Option<usize> = None;
+    for (i, r) in linee.iter().enumerate() {
+        if trattini(r) {
+            let intestazione = linee.get(..i).unwrap_or_default().iter().rev().find(|x| !togli_spazi(x).is_empty());
+            inizio_id = intestazione.map(|h| inizi(h)).and_then(|v| v.get(1).copied());
+            continue;
+        }
+        let Some(da) = inizio_id else { continue };
+        if togli_spazi(r).is_empty() {
+            inizio_id = None;
+            continue;
+        }
+        let (grezzo, dopo) = taglia(r, da);
+        let nome = pulito(grezzo);
+        // winget lascia sempre uno spazio fra le colonne: una riga che non e' allineata con
+        // l'intestazione (o una frase sotto la tabella) si salta, meglio che leggerla storta
+        let allineata = grezzo.chars().last().is_some_and(spazio) && dopo.chars().next().is_some_and(|c| !spazio(c));
+        if nome.is_empty() || !allineata {
+            continue;
+        }
+        let parole: Vec<&str> = dopo.split(spazio).filter(|s| !s.is_empty()).collect();
+        let Some((&id, dopo_id)) = parole.split_first() else { continue };
+        let (versione, resto) = match dopo_id {
+            [segno @ ("<" | ">"), v, resto @ ..] => (format!("{segno} {v}"), resto),
+            [v, resto @ ..] => ((*v).to_string(), resto),
+            // versione vuota: il programma c'e' lo stesso
+            [] => (String::new(), dopo_id),
+        };
+        out.push(RigaWinget {
+            nome,
+            id: pulito(id),
+            versione: pulito(&versione),
+            resto: resto.iter().map(|s| pulito(s)).collect(),
+        });
+    }
+    out
+}
+
+/// Gli id completi del file di `winget export` (`Sources[].Packages[].PackageIdentifier`).
+pub fn ids_export(testo: &str) -> Vec<String> {
+    let Ok(dati) = serde_json::from_str::<Value>(testo.trim_start_matches('\u{feff}')) else {
+        return Vec::new();
+    };
+    let fonti = dati.get("Sources").and_then(Value::as_array).cloned().unwrap_or_default();
+    fonti
+        .iter()
+        .filter_map(|f| f.get("Packages").and_then(Value::as_array))
+        .flatten()
+        .filter_map(|p| p.get("PackageIdentifier").and_then(Value::as_str))
+        .filter(|id| id_winget_ok(id))
+        .map(str::to_string)
+        .collect()
+}
+
+/// L'id vero di un id mostrato da winget: com'e' se e' valido, oppure (tagliato con «…») l'unico
+/// id completo che comincia allo stesso modo. `None` se non si sa.
+pub fn risolvi(mostrato: &str, completi: &[String]) -> Option<String> {
+    if let Some(inizio) = mostrato.strip_suffix('\u{2026}') {
+        let mut c = completi.iter().filter(|x| x.starts_with(inizio) && x.len() > inizio.len());
+        return match (c.next(), c.next()) {
+            (Some(unico), None) => Some(unico.clone()),
+            _ => None,
+        };
+    }
+    id_winget_ok(mostrato).then(|| mostrato.to_string())
+}
+
+/// Mette insieme `winget list`, `winget upgrade` e gli id completi di `winget export`.
+pub fn unisci_winget(elenco: &[RigaWinget], aggiornamenti: &[RigaWinget], completi: &[String]) -> Vec<Installato> {
+    let mut nuove: HashMap<String, String> = HashMap::new();
+    let mut nomi_nuovi: Vec<(String, String, String)> = Vec::new();
+    for a in aggiornamenti {
+        let Some(nuova) = a.resto.first().filter(|v| versione_ok(v)) else { continue };
+        let id = risolvi(&a.id, completi).unwrap_or_else(|| a.id.clone());
+        nuove.insert(id.clone(), nuova.clone());
+        nomi_nuovi.push((id, a.nome.clone(), a.versione.clone()));
+    }
+    let mut visti: HashSet<String> = HashSet::new();
+    let mut out = Vec::new();
+    for r in elenco {
+        let vero = risolvi(&r.id, completi);
+        let id = vero.clone().unwrap_or_else(|| r.id.clone());
+        let nuova = nuove.get(&id).cloned();
+        let aggiornabile = nuova.is_some() && vero.is_some();
+        visti.insert(id.clone());
+        out.push(Installato { nome: r.nome.clone(), id, versione: r.versione.clone(), nuova, aggiornabile });
+    }
+    for (id, nome, versione) in nomi_nuovi {
+        if visti.insert(id.clone()) {
+            let nuova = nuove.get(&id).cloned();
+            let aggiornabile = id_winget_ok(&id);
+            out.push(Installato { nome, id, versione, nuova, aggiornabile });
+        }
+    }
+    ordina(&mut out);
+    out
+}
+
+/// Prima quelli da aggiornare, poi per nome (senza badare alle maiuscole).
+fn ordina(v: &mut [Installato]) {
+    v.sort_by_cached_key(|x| (!x.aggiornabile, x.nome.to_lowercase(), x.id.clone()));
+}
+
+/// `apt-mark showmanual`: un nome per riga.
+pub fn analizza_manuali(testo: &str) -> HashSet<String> {
+    righe(testo).into_iter().map(togli_spazi).filter(|n| nome_ok(n)).map(str::to_string).collect()
+}
+
+/// `dpkg-query -W -f '${db:Status-Abbrev}\t${Package}\t${Version}\n'`: solo i pacchetti «ii»
+/// (installati davvero) e, se `manuali` non e' vuoto, solo quelli.
+pub fn analizza_dpkg(testo: &str, manuali: &HashSet<String>) -> Vec<(String, String)> {
+    righe(testo)
+        .into_iter()
+        .filter_map(|r| {
+            let mut p = r.split('\t');
+            let (stato, nome, versione) = (p.next()?, p.next()?, p.next()?);
+            (togli_spazi(stato) == "ii").then(|| (togli_spazi(nome), togli_spazi(versione)))
+        })
+        .filter(|(n, v)| nome_ok(n) && versione_ok(v) && (manuali.is_empty() || manuali.contains(*n)))
+        .map(|(n, v)| (n.to_string(), v.to_string()))
+        .collect()
+}
+
+/// `pacman -Qe` e `brew list --versions`: «nome versione [altre versioni]» (conta l'ultima).
+pub fn analizza_nome_versione(testo: &str) -> Vec<(String, String)> {
+    righe(testo)
+        .into_iter()
+        .filter_map(|r| {
+            let p: Vec<&str> = r.split(spazio).filter(|s| !s.is_empty()).collect();
+            match p.as_slice() {
+                [nome, .., versione] if p.len() >= 2 => Some(((*nome).to_string(), (*versione).to_string())),
+                _ => None,
+            }
+        })
+        .filter(|(n, v)| nome_ok(n) && versione_ok(v))
+        .collect()
+}
+
+/// I pacchetti installati con le loro versioni nuove (apt, pacman, brew).
+pub fn unisci_pacchetti(installati: &[(String, String)], aggiornamenti: &[Aggiornamento]) -> Vec<Installato> {
+    let nuove: HashMap<&str, &str> = aggiornamenti.iter().map(|a| (a.1.as_str(), a.3.as_str())).collect();
+    let mut visti: HashSet<&str> = HashSet::new();
+    let mut out = Vec::new();
+    for (nome, versione) in installati {
+        if !visti.insert(nome.as_str()) {
+            continue;
+        }
+        let nuova = nuove.get(nome.as_str()).map(|s| (*s).to_string());
+        let aggiornabile = nuova.is_some();
+        out.push(Installato { nome: nome.clone(), id: nome.clone(), versione: versione.clone(), nuova, aggiornabile });
+    }
+    for (nome, id, vecchia, nuova) in aggiornamenti {
+        if visti.insert(id.as_str()) {
+            out.push(Installato {
+                nome: nome.clone(),
+                id: id.clone(),
+                versione: vecchia.clone(),
+                nuova: Some(nuova.clone()),
+                aggiornabile: true,
+            });
+        }
+    }
+    ordina(&mut out);
+    out
+}
+
+/// Lancia il comando in inglese (LC_ALL=C): l'uscita anche se finisce male. Un programma che
+/// manca o non risponde e' un errore.
+fn esegui(cmd: &[&str], attesa: Duration) -> Esito<String> {
+    let opzioni = Opzioni {
+        attesa: Some(attesa),
+        ambiente: vec![("LC_ALL".to_string(), Some("C".to_string())), ("LANG".to_string(), Some("C".to_string()))],
+        ..Opzioni::default()
+    };
+    let cmd: Vec<String> = cmd.iter().map(|s| (*s).to_string()).collect();
+    match processo::esegui_con(&cmd, &opzioni) {
+        Ok(u) => Ok(u.out),
+        Err(e) if e.kind() == io::ErrorKind::TimedOut => {
+            Err(Errore::Io(io::Error::new(io::ErrorKind::TimedOut, t("il sistema non ha risposto in tempo"))))
+        }
+        Err(e) => Err(Errore::Io(e)),
+    }
+}
+
+/// Il file di `winget export` in una cartella temporanea, letto e poi cancellato.
+fn export_winget(attesa: Duration) -> Vec<String> {
+    let nome = format!(
+        "organizer-winget-{}-{}.json",
+        std::process::id(),
+        std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or_default()
+    );
+    let file = std::env::temp_dir().join(nome);
+    let percorso = file.display().to_string();
+    let cmd = [
+        "winget",
+        "export",
+        "-o",
+        percorso.as_str(),
+        "--include-versions",
+        "--accept-source-agreements",
+        "--disable-interactivity",
+    ];
+    // winget export finisce male quando un programma non viene da nessuna fonte: il file c'e' lo stesso
+    let _ = esegui(&cmd, attesa);
+    let ids = leggi_e_cancella(&file);
+    ids_export(&ids)
+}
+
+fn leggi_e_cancella(file: &Path) -> String {
+    let testo = std::fs::read_to_string(file).unwrap_or_default();
+    let _ = std::fs::remove_file(file);
+    testo
+}
+
+/// fam = winget | apt | pacman | brew. Errore `Io` se il programma di sistema manca o non risponde,
+/// `Valore` se la famiglia non e' conosciuta.
+pub fn installati(fam: &str) -> Esito<Vec<Installato>> {
+    let attesa = Duration::from_secs(180);
+    let opzioni = ["--accept-source-agreements", "--disable-interactivity"];
+    match fam {
+        "winget" => {
+            let elenco = esegui(&["winget", "list", opzioni[0], opzioni[1]], attesa)?;
+            let aggiornamenti = esegui(&["winget", "upgrade", opzioni[0], opzioni[1]], attesa)?;
+            let elenco = tabelle_winget(&elenco);
+            let aggiornamenti = tabelle_winget(&aggiornamenti);
+            let tagliati = elenco.iter().chain(&aggiornamenti).any(|r| r.id.ends_with('\u{2026}'));
+            let completi = if tagliati { export_winget(attesa) } else { Vec::new() };
+            Ok(unisci_winget(&elenco, &aggiornamenti, &completi))
+        }
+        "apt" => {
+            let manuali = analizza_manuali(&esegui(&["apt-mark", "showmanual"], attesa)?);
+            let formato = "${db:Status-Abbrev}\t${Package}\t${Version}\n";
+            let tutti = esegui(&["dpkg-query", "-W", "-f", formato], attesa)?;
+            let nuovi = analizza_apt(&esegui(&["apt", "list", "--upgradable"], attesa)?);
+            Ok(unisci_pacchetti(&analizza_dpkg(&tutti, &manuali), &nuovi))
+        }
+        "pacman" => {
+            let tutti = analizza_nome_versione(&esegui(&["pacman", "-Qe"], attesa)?);
+            let nuovi = analizza_pacman(&esegui(&["pacman", "-Qu"], attesa)?);
+            Ok(unisci_pacchetti(&tutti, &nuovi))
+        }
+        "brew" => {
+            let Some(b) = pacchetti_linux::brew() else {
+                return Err(Errore::Io(io::Error::new(io::ErrorKind::NotFound, t("Homebrew non c'è su questo Mac"))));
+            };
+            let lunga = Duration::from_secs(300);
+            let mut tutti = analizza_nome_versione(&esegui(&[b.as_str(), "list", "--versions"], lunga)?);
+            tutti.extend(analizza_nome_versione(&esegui(&[b.as_str(), "list", "--cask", "--versions"], lunga)?));
+            let nuovi = analizza_brew(&esegui(&[b.as_str(), "outdated", "--verbose"], lunga)?);
+            Ok(unisci_pacchetti(&tutti, &nuovi))
+        }
+        _ => Err(Errore::valore(t("sistema non supportato"))),
+    }
+}
+
+/// Riga di comando che aggiorna TUTTO quello che ha un aggiornamento.
+/// `root`: `None` = guarda se il programma gira gia' come root.
+pub fn comando_tutto(fam: &str, root: Option<bool>) -> Esito<Vec<String>> {
+    let parole = |p: &[&str]| -> Vec<String> { p.iter().map(|s| (*s).to_string()).collect() };
+    match fam {
+        "winget" => Ok(parole(&[
+            "cmd.exe",
+            "/k",
+            "winget upgrade --all --silent --accept-package-agreements --accept-source-agreements \
+             --disable-interactivity",
+        ])),
+        "brew" => Ok(vec![pacchetti_linux::brew().unwrap_or_else(|| "brew".to_string()), "upgrade".to_string()]),
+        "apt" | "pacman" => {
+            let root = root.unwrap_or_else(pacchetti_linux::root);
+            let mut c: Vec<String> = if root { Vec::new() } else { parole(&["pkexec"]) };
+            if fam == "apt" {
+                c.extend(parole(&[
+                    "/bin/sh",
+                    "-c",
+                    "export DEBIAN_FRONTEND=noninteractive; apt-get update && apt-get upgrade -y \
+                     -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold",
+                ]));
+            } else {
+                c.extend(parole(&["pacman", "-Syu", "--noconfirm"]));
+            }
+            Ok(c)
+        }
+        _ => Err(Errore::valore(t("sistema non supportato"))),
+    }
+}
+
+#[cfg(test)]
+#[path = "prove_installati.rs"]
+mod prove;

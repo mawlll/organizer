@@ -1,0 +1,368 @@
+{
+ "pagina": {
+  "titolo": "Organizer: sovellukset ja tiedostot järjestykseen",
+  "descr": "Organizer asentaa käyttämäsi sovellukset kerralla ja siivoaa tiedostosi: joukkouudelleennimeäminen, kaksoiskappaleet, lajittelu, siivous, PDF:t ja sarjakuvat. Yksi tiedosto, ei mitään asennettavaa.",
+  "nav": [
+   "Ominaisuudet",
+   "Turvallisuus",
+   "Lataa"
+  ],
+  "tema": "Vaihda tummaan teemaan",
+  "h1": "Sovelluksesi asennettuina kerralla, ja tiedostosi <em>vihdoin järjestyksessä</em>",
+  "intro": "Organizer asentaa tarvitsemasi ohjelmat kerralla ja kokoaa yhteen ikkunaan työkalut, joilla nimeät uudelleen, löydät kaksoiskappaleet, lajittelet ja siivoat kansiosi.",
+  "scarica": "Lataa Organizer {v}",
+  "nota": "Windows 10 ja 11, 64-bittinen · {p} · yksi tiedosto, ei asennusta",
+  "fin_titolo": "Nimeä uudelleen",
+  "fin_schede": [
+   "Ohjelmat",
+   "Nimeä uudelleen",
+   "Kaksoiskappaleet"
+  ],
+  "col": [
+   "Nykyinen nimi",
+   "Uusi nimi"
+  ],
+  "fin_piede": "Esikatselu: 6 tiedostoa, 6 nimettävää",
+  "fin_bottone": "Nimeä valitut uudelleen",
+  "fin_alt": "Uudelleennimeämisen esikatselu: kuusi eri nimistä valokuvaa muuttuu nimiksi Vacanze 2026 001, 002, 003",
+  "f_h2": "Oma osio jokaiseen työhön",
+  "f_sotto": "Jokainen osio näyttää ensin, mitä se aikoo tehdä. Vain valituksi jätetyt tehdään.",
+  "prog": [
+   "Sovellukset",
+   "Kirjoita sovelluslistasi kerran; jokaisella uudella koneella se asentaa ne kaikki (Windowsissa winget, Linuxissa apt tai pacman, Macissa Homebrew) hiljaa ja ohittaa jo asennetut. Lista pysyy exen vieressä ja toimii jokaisella seuraavalla koneella. Myöhemmin se etsii päivityksiä ja päivittää ne, jotka valitset."
+  ],
+  "schede": [
+   [
+    "Joukkonimeäminen",
+    "Etsi ja korvaa (myös säännölliset lausekkeet), numerointi, isot ja pienet kirjaimet, aksentit, etuliitteet. Nimet otetaan valokuvan ottopäivästä, kappaleiden tunnisteista sekä epub- ja PDF-tiedostojen tekijästä ja nimestä."
+   ],
+   [
+    "Kaksoiskappaleet",
+    "Tavu tavulta samanlaiset tiedostot, kopiot kuten <span class=\"file\">file (1).pdf</span> tai <span class=\"file\">file_compressed.pdf</span>, samanlaiset kansiot kahdella levyllä, sama kirja eri muodoissa. Valitset, minkä kopion säilytät."
+   ],
+   [
+    "Siirrä ja lajittele",
+    "Kokoa kaikki alikansioihin hajaantuneet PDF-tiedostot (tai epubit tai arkistot), lajittele kansioihin A:sta Ö:hön, tiedostotyypin tai valokuvan ottopäivän mukaan."
+   ],
+   [
+    "Siivous",
+    "Säilytä vain tietyt tiedostotyypit, poista tietyn ajanjakson tiedostot, poista tyhjiksi jääneet kansiot."
+   ],
+   [
+    "Eheys",
+    "Löytää rikkinäiset tai katkenneet PDF-, EPUB-, sarjakuva-, Kindle- ja kuvatiedostot ennen kuin tarvitset niitä. Päätät itse, mitä viedään roskakoriin."
+   ],
+   [
+    "Tarkistussummat",
+    "Tallentaa jokaisen tiedoston SHA-256-tarkistussumman ja löytää myöhemmin ne, jotka levy on hiljaa vahingoittanut."
+   ],
+   [
+    "Arkistot",
+    "Purkaa zip-, tar-, 7z- ja rar-arkistot kerralla, kukin omaan kansioonsa, tai pakkaa jokaisen kansion zipiksi. Arkisto tarkistetaan ensin; mikään ei päädy kohdekansion ulkopuolelle."
+   ],
+   [
+    "Ongelmalliset nimet",
+    "Liian pitkät polut, pisteeseen tai välilyöntiin päättyvät nimet, merkit, joita Windows ei hyväksy, tyhjät tiedostot: ohjelma löytää ja korjaa ne."
+   ],
+   [
+    "Vertaa ja tila",
+    "Vertaa kahta kansiota (vain täällä, vain tuolla, erilaiset), kopioi puuttuvat tai tee toisesta samanlainen kuin ensimmäinen. Ruutukartta siitä, mikä täyttää levyn."
+   ],
+   [
+    "Tarkkaile ja ajasta",
+    "Lajittelee kansion uudet tiedostot itse tai vain kertoo niistä. Päivittäiset tarkistukset, aina vain esikatselu. Kaiken voi kumota lokista."
+   ],
+   [
+    "PDF-tiedostot ja sarjakuvat",
+    "Pakkaa PDF-tiedostot Ghostscriptillä ja säilyttää tuloksen vain, jos se on todella pienempi. Muuttaa kuvakansiot <span class=\"file\">.cbz</span>-sarjakuviksi."
+   ],
+   [
+    "Media",
+    "Elokuvat, sarjat, musiikki, äänikirjat, kirjat, sarjakuvat, manga ja valokuvat: mediapalvelimen kansiorakenne, tiedot ja kansikuvat avoimista lähteistä, puuttuvat kohteet ja ohitetut numerot."
+   ],
+   [
+    "Tunnisteet",
+    "mp3-, m4a-, flac-, ogg- ja opus-tiedostojen tunnisteet ja kansikuvat sekä PDF- ja EPUB-metatiedot joukkona: samat arvot, tiedostonimestä tai numeroinnilla. Kumoa lokista."
+   ],
+   [
+    "Kuvat",
+    "Vaihda muotoa (JPG, PNG, WebP, lukee HEIC:n), pienennä kokoa, poista GPS-sijainti tai kaikki piilotetut tiedot. Tietojen poistaminen JPG:stä ei pakkaa sitä uudelleen."
+   ],
+   [
+    "Analyysi",
+    "Kuinka paljon tilaa kukin tiedostotyyppi vie kansiossa ja mitkä tiedostot ovat suurimmat, vietävissä CSV:hen."
+   ],
+   [
+    "Loki",
+    "Jokainen uudelleennimeäminen, siirto ja tunnisteen muutos tallentuu. Yksi napsautus, ja tiedostot ovat palanneet ennalleen."
+   ],
+   [
+    "Asetukset ja kielet",
+    "27 kieltä. Nimetyt esiasetukset jokaiselle osiolle, profiilit, viimeiset arvot muistetaan. Vedä kansio ikkunaan tai avaa se hiiren kakkospainikkeen valikosta."
+   ]
+  ],
+  "s_h2": "Tehty niin, ettet menetä mitään",
+  "s_sotto": "Tuhansien tiedostojen käsittely kerralla on kätevää, kunnes jokin menee pieleen. Siksi jokaisella välilehdellä pätee neljä sääntöä.",
+  "regole": [
+   [
+    "Esikatselu ensin",
+    "Näet jokaisen tiedoston, sen uuden nimen ja minne se päätyy, ennen kuin mihinkään koskee."
+   ],
+   [
+    "Vain roskakoriin",
+    "Mitään ei poisteta lopullisesti: kaikki poistamasi odottaa järjestelmän roskakorissa."
+   ],
+   [
+    "Ei koskaan ylikirjoitusta",
+    "Jos nimi on varattu, tiedostosta tulee <span class=\"file\">name (2).pdf</span>. Mikään tiedosto ei koskaan korvaa toista."
+   ],
+   [
+    "Kaiken voi kumota",
+    "Uudelleennimeämiset ja siirrot voi perua Loki-välilehdeltä."
+   ]
+  ],
+  "v_h2": "Oikea ikkuna",
+  "v_sotto": "Tältä Organizer näyttää Windowsissa, vaaleana ja tummana teemana. Kuvassa on italiankielinen käyttöliittymä.",
+  "v_alt": "Organizer-ikkuna Nimeä uudelleen -välilehdellä, esikatselussa kahdeksan valokuvaa",
+  "sezioni": "Sivun osiot",
+  "d_h2": "Lataa",
+  "d_sotto": "Yksi tiedosto: lataa ja avaa se, vaikka USB-tikulta.",
+  "d_inst": "Asennettava versio (Käynnistä-valikko, poisto Windowsin sovelluksista, ei vaadi järjestelmänvalvojan oikeuksia):",
+  "d_col": [
+   "Versio",
+   "Päivämäärä",
+   "Tiedosto",
+   "Koko",
+   "SHA-256"
+  ],
+  "d_attuale": "nykyinen",
+  "l_h3": "Linux",
+  "l_sotto": "Sama ikkuna Ubuntussa, Debianissa ja Archissa. Ohjelmat-välilehti asentaa aptilla tai pacmanilla.",
+  "l_col": [
+   "Tiedosto",
+   "Kenelle",
+   "Koko",
+   "SHA-256"
+  ],
+  "l_per": {
+   "appimage": "AppImage: lähes mikä tahansa jakelu, myös vanhempi",
+   "deb": "Ubuntu, Debian, Mint",
+   "arch": "Arch, Manjaro, EndeavourOS",
+   "bin": "yksi tiedosto, uudet jakelut"
+  },
+  "l_cmd_t": "Asenna päätteestä ladatun tiedoston kansiossa:",
+  "l_req": "AppImage on yksi tiedosto, joka toimii lähes missä tahansa 64-bittisessä jakelussa, myös vanhemmassa: sille riittää glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 tai uudempi). Paketit vaativat glibc 2.35:n (Ubuntu 22.04, Debian 12, Arch tai uudempi) ja lisäävät Organizerin sovellusvalikkoon.",
+  "req": "Vaatii Windows 10:n (versio 1809 tai uudempi) tai Windows 11:n, 64-bittisen. Käyttöliittymä on saatavilla 27 kielellä, ja kieli valitaan Asetuksissa. PDF-pakkaus käyttää Ghostscriptiä, joka asennetaan erikseen: <code>winget install ArtifexSoftware.GhostScript</code>.",
+  "avv_t": "Ensimmäisellä käynnistyskerralla Windows voi näyttää viestin ”Windows suojasi tietokoneesi”.",
+  "avv": "Näin käy uusille ohjelmille, joilla ei ole digitaalista allekirjoitusta. Tarkista, että ladatun tiedoston SHA-256-sormenjälki täsmää yllä olevan kanssa (PowerShellissä: <code>Get-FileHash .\\{f}</code>), ja valitse sitten ”Lisätietoja” ja ”Suorita silti”.",
+  "u_h2": "Näin sitä käytetään",
+  "u_sotto": "Uuden koneen valmistelu:",
+  "passi": [
+   "Avaa <span class=\"file\">{f}</span> ja siirry <strong>Ohjelmat</strong>-välilehdelle.",
+   "Paina <strong>Avaa luettelo</strong> ja kirjoita haluamasi sovellukset. Kunkin tunnuksen löydät komennolla <code>winget search name</code>.",
+   "Paina <strong>Kokeilu</strong> nähdäksesi, mitä tapahtuu, ja sitten <strong>Asenna valitut</strong>. Windows pyytää järjestelmänvalvojan oikeuksia kerran."
+  ],
+  "u_dopo": "Tiedostojen siistiminen: valitse välilehti ja kansio, paina <strong>Esikatselu</strong>, poista valinta kaikesta, mihin et halua koskea, ja suorita.",
+  "n_h2": "Uutta",
+  "piede": "Organizer {v} · avoin lähdekoodi (GPL-3.0) · tehty Clauden avulla, Anthropic",
+  "os_h2": "Avoin lähdekoodi",
+  "os_nav": "Avoin lähdekoodi",
+  "os_p": [
+   "Organizer on vapaa ohjelmisto <a href=\"/download/LICENSE.txt\">GPL-3.0</a>-lisenssillä: käytä, tutki, muokkaa ja jaa sitä samoin ehdoin. Lähdekoodi julkaistaan GitHubissa.",
+   "Se on kirjoitettu <strong>Clauden</strong>, Anthropicin tekoälymallin, avulla.",
+   "Media-välilehden tiedot: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Tämä tuote käyttää TMDB:n rajapintaa, mutta TMDB ei ole hyväksynyt tai sertifioinut sitä."
+  ],
+  "l_vecchia": "Linuxin nykyinen versio on {v}: Media-välilehti tulee perässä.",
+  "nota_linux": "64-bittinen Linux · {p} · AppImage, yksi tiedosto",
+  "nota_mac": "macOS 12 tai uudempi · Apple Silicon ja Intel",
+  "anche": "Myös",
+  "m_sotto": "Sama ikkuna Macissa. Ohjelmat-välilehti asentaa Homebrew'lla.",
+  "m_per": {
+   "arm": "Macit, joissa Apple-siru (M1 ja uudemmat)",
+   "intel": "Macit, joissa Intel-suoritin"
+  },
+  "m_req": "Vaatii macOS 12 Montereyn tai uudemman. Avaa .dmg-tiedosto ja vedä Organizer Ohjelmat-kansioon.",
+  "m_avv_t": "Ensimmäisellä käynnistyskerralla macOS voi ilmoittaa, ettei se voi vahvistaa kehittäjää.",
+  "m_avv": "Näin käy apeille, joita Apple ei ole allekirjoittanut. Tarkista, että SHA-256-sormenjälki täsmää yllä olevan kanssa (Päätteessä: <code>shasum -a 256 {f}</code>), avaa sitten Järjestelmäasetukset, Tietosuoja ja turvallisuus, ja valitse ”Avaa silti”."
+ },
+ "novita": {
+  "0.11.0": [
+   "Organizer on kirjoitettu kokonaan uudelleen Rustilla: samat toiminnot, sama ikkuna, pienemmät tiedostot (Windowsin asennusohjelma 27 megatavusta 10:een, AppImage 50 megatavusta 13:een).",
+   "Edellisen version asetukset, esiasetukset, profiilit ja toimintoloki pysyvät voimassa: mitään ei tarvitse tehdä uudelleen.",
+   "Linux: yksi ohjelma kaikille jakeluille, joissa on glibc 2.28 tai uudempi (Debian 10, Ubuntu 20.04, AlmaLinux 8 ja uudemmat), testattu yhdellätoista järjestelmällä.",
+   "Komentorivi: \"organizer --version\" näyttää asennetun version."
+  ],
+  "0.10.0": [
+   "27 kieltä: käyttöliittymä seuraa järjestelmän kieltä tai Asetuksissa valittua kieltä.",
+   "Linux: AppImage, yksi tiedosto, joka toimii myös vanhemmissa jakeluissa. Windows: yhden tiedoston lisäksi on asennusohjelma, joka ei vaadi järjestelmänvalvojan oikeuksia.",
+   "Peili: Vertaa-osiossa tekee toisesta kansiosta samanlaisen kuin ensimmäinen. Kopioi puuttuvat, päivittää erilaiset (vanha versio menee roskakoriin) ja poistaa vain, jos valitset sen, sen, mitä ensimmäisessä kansiossa ei ole.",
+   "Arkistot: purkaa zip-, tar-, 7z- ja rar-arkistot kerralla, kukin omannimiseensä kansioon, tai pakkaa jokaisen kansion zipiksi. Arkisto tarkistetaan ensin; mikään tiedosto ei voi päätyä kohdekansion ulkopuolelle.",
+   "Kuvat: vaihda muotoa (JPG, PNG, WebP, lukee HEIC:n), pienennä pitkää sivua, poista GPS-sijainti tai kaikki piilotetut tiedot. Tietojen poistaminen JPG:stä ei pakkaa sitä uudelleen.",
+   "Ongelmalliset nimet: löytää liian pitkät polut, pisteeseen tai välilyöntiin päättyvät nimet, merkit ja nimet, joita Windows ei hyväksy, tyhjät tiedostot ja rikkinäiset linkit, ja korjaa ne.",
+   "Tarkistussummat: tallentaa kansion jokaisen tiedoston SHA-256-tarkistussumman ja löytää myöhemmin ne, jotka levy on vahingoittanut.",
+   "Ohjelmat: etsii päivityksiä ja päivittää vain valitsemasi. Valokuvat: lajittelu vuosi- ja kuukausikansioihin ottopäivän mukaan.",
+   "Tallennetut asetukset: nimetyt esiasetukset jokaiselle osiolle, profiilit, jotka sisältävät kaikkien osioiden arvot, viimeiset arvot muistetaan suljettaessa.",
+   "Kätevää: vedä kansio kenttään, ”Avaa Organizerilla” kansioiden hiiren kakkospainikkeen valikossa, ”Vie CSV” jokaisessa luettelossa, ilmoitus uudesta versiosta (voi kytkeä pois Asetuksissa).",
+   "Uusi ulkoasu: osioihin jaettu sivuvalikko, pyöristetyt painikkeet, vaalea ja tumma teema. Valikko vierittyy hiiren rullalla ja toimii näppäimistöltä (nuolet, Enter).",
+   "Turvallisempi: pisteeseen tai välilyöntiin päättyviin nimiin (Linuxin tai verkkolevyjen tekemiin) ei koskaan kosketa, koska Windows sekoittaisi ne ilman pistettä olevaan tiedostoon. Ohjelma kertoo, montako se ohitti.",
+   "Eheys: toisen ohjelman lukitsemaa tai ilman lukuoikeutta olevaa tiedostoa ei enää merkitä rikkinäiseksi.",
+   "Tunnisteet: kentät voi täyttää kansion lukemisen jälkeen; ID3 v2.3 -mp3-tiedostot pysyvät v2.3:na; myös PDF:n XMP-metatiedot päivitetään.",
+   "Korjattu: tarkkailtu kansio nimesi saman tiedoston uudelleen yhä uudestaan, kirjoitussuojattujen tiedostojen siirto levyjen välillä, oikean version palautus roskakorista, % kansioiden nimissä PDF-tiedostoja pakattaessa, isot ja pienet kirjaimet kansioiden vertailussa Linuxilla, tiedostoon ohjattu komentorivin tuloste."
+  ],
+  "0.9.0": [
+   "Komentorivi: samat toiminnot ilman ikkunaa (kaksoiskappaleet, eheys, siivous, siirto, analyysi, vertailu, tila, tarkkailu, loki, kumoa). Ilman --applica näyttää vain esikatselun; --json skripteille.",
+   "Eheys-välilehti: löytää rikkinäiset tai katkenneet PDF-, EPUB-, CBZ/ZIP-, MOBI/AZW- ja kuvatiedostot. Oletuksena pikatarkistus, pyydettäessä perusteellinen tarkistus. Mitään ei ole valittu: päätät itse.",
+   "Kaksoiskappaleet, uudet tilat: sama kirja eri muodoissa (säilyttää suositellun, vain jos se on ehjä), toisen kansion kaksoiskappaleet, jotka ovat jo ensimmäisessä (ensimmäiseen ei koskaan kosketa), samankaltaiset valokuvat vierekkäisellä esikatselulla (säilyttää suurimman).",
+   "Uudet välilehdet: Vertaa kansioita (vain täällä, vain tuolla, erilaiset, kopioi puuttuvat ylikirjoittamatta), Tila (ruutukartta kansioista ja suurimmista tiedostoista), Tarkkaile (siirtää kansion uudet tiedostot itse tai vain kertoo niistä) ja Ajasta (päivittäiset tarkistukset, vain esikatselu).",
+   "Loki: roskakoriin viedyt tiedostot voi palauttaa alkuperäiseen paikkaansa, kaikki tai vain osan.",
+   "Korjattu: tyhjien kansioiden siivous hylkäsi toisten tyhjien kansioiden sisällä olevat tyhjien kansioiden haarat."
+  ],
+  "0.5.3": [
+   "Kaksoiskappaleet nimen mukaan: valitse, säilytetäänkö alkuperäinen (oletus) vai x_compressed-versio. Ennen pienin tiedosto voitti aina."
+  ],
+  "0.5.2": [
+   "Kansiolinkkejä (liitoksia ja symbolisia linkkejä) ei koskaan seurata: tiedosto ei enää näytä oman itsensä kaksoiskappaleelta eikä siivous koskaan poistu valitusta kansiosta.",
+   "Kaksoiskappaleiden haku: eteneminen megatavuina myös suurille tiedostoille, Pysäytä toimii kesken tiedoston. Nimen mukaan säilytettävä tiedosto on aina identtinen kopio, ei koskaan erilainen.",
+   "Jos muutat asetuksia esikatselun jälkeen, Suorita pyytää tekemään sen uudelleen. Pysäytetty työ kertoo siitä.",
+   "Ikkuna on helpompi lukea: näkyvät vierityspalkit, reunat ja painikkeet, vuorottelevat ryhmäjuovat, tasatut koot, Roskakori punaisella."
+  ],
+  "0.5.1": [
+   "Levyt ilman roskakoria (verkko, USB-tikut, kortit): mitään ei poisteta ja siitä kerrotaan, sen sijaan että riskeerattaisiin lopullinen poisto.",
+   "Siirrot levyjen välillä: ensin väliaikainen kopio, alkuperäinen poistetaan vasta kun kopio on täydellinen. Ei puolikkaita tiedostoja.",
+   "Linux päivitetty: verkkotiedot ja kansikuvat, kirjaston tarkistus ja Tunnisteet-välilehti nyt Debianilla, Ubuntulla ja Archilla."
+  ],
+  "0.5.0": [
+   "Upotetut kansikuvat mp3-, flac-, ogg-, opus-, m4a- ja m4b-tiedostoissa: lisää, korvaa, poista.",
+   "PDF- ja EPUB-metatiedot samassa Tunnisteet-välilehdessä. Koko alkuperäinen säilytetään ja kumoaminen palauttaa sen tavu tavulta.",
+   "Jokaista tiedostoa muokataan kopiolla, ja se korvataan vasta, jos takaisin luettu täsmää.",
+   "Korjattu: säveltäjä m4a- ja m4b-tiedostoissa."
+  ],
+  "0.4.0": [
+   "Äänitunnisteet-välilehti: nimi, esittäjä, albumi, vuosi, raita, levy, tyylilaji, säveltäjä ja kommentti joukkona mp3-, m4a-, m4b-, flac-, ogg-, opus-, wv-, mpc- ja tta-tiedostoille.",
+   "Kolme tapaa: samat kentät jokaiseen tiedostoon, kentät luettuna tiedostonimestä, raitojen numerointi. Ensin esikatselu, sitten kirjoitus.",
+   "Jokainen tiedosto luetaan uudelleen tallennuksen jälkeen ja jokainen muutos kirjataan lokiin: kumoaminen toimii niin kauan kuin tunnisteita ei ole sen jälkeen muutettu."
+  ],
+  "0.3.0": [
+   "Media-välilehti: elokuvat, sarjat, musiikki, äänikirjat, kirjat, sarjakuvat ja manga, valokuvat. Kansioiden järjestely, puuttuvien kohteiden tarkistus, tekniset tiedot.",
+   "Tiedot ja kansikuvat TMDB:stä (omalla avaimellasi), MusicBrainzista, Open Librarystä ja AniListista.",
+   "Organizer on avointa lähdekoodia GPL-3.0-lisenssillä, kirjoitettu Clauden avulla."
+  ],
+  "0.2.1": [
+   "Turvallisemmat kaksoiskappaleet nimen mukaan: ”Dune (1984)” ja ”Dune (2021)” eivät ole kopioita, sisällöltään erilaiset kopiot jäävät valitsematta.",
+   "Samanlaiset kansiot verrataan myös sisällön mukaan, ja jokainen tiedosto tarkistetaan uudelleen juuri ennen roskakoria.",
+   "Kumoaminen toimii vaihdoille ja uudelleennimeämisketjuille; jäljelle jääneitä voi yrittää uudelleen.",
+   "Pakattu PDF säilytetään vain, jos se on luettavissa ja sivumäärä on sama; mitään tiedostoa ei koskaan kirjoiteta yli.",
+   "Asennusohjelma: oikeat virhekoodit eikä pysähdystä wingetin viesteihin."
+  ],
+  "0.2.0": [
+   "Vaalea ja tumma teema ikkunassa, sivuston paletilla; seuraa Windowsin teemaa ensimmäisellä käynnistyksellä.",
+   "Korostetut toimintopainikkeet, luettavammat taulukot, tumma otsikkopalkki tummassa teemassa."
+  ],
+  "0.1.0": [
+   "Ensimmäinen julkaisu: sovellusasennus ja seitsemän tiedostovälilehteä yhdessä exe-tiedostossa."
+  ]
+ },
+ "legale": {
+  "privacy_titolo": "Tietosuoja ja evästeet",
+  "note_titolo": "Oikeudellinen huomautus",
+  "avviso_piede": "Vapaa ohjelmisto, toimitetaan ”sellaisenaan”, ilman takuuta. Ei yhteyttä Microsoftiin, Linux-jakeluihin tai mainittuihin tietolähteisiin; tavaramerkit kuuluvat omistajilleen.",
+  "aggiornato": "Päivitetty viimeksi",
+  "fa_fede": "Tämä sivu on käännös: jos se poikkeaa italiankielisestä tekstistä, <a href=\"/privacy.html\">italiankielinen versio</a> on ensisijainen.",
+  "privacy": [
+   [
+    "Rekisterinpitäjä",
+    [
+     "[[TITOLARE]]. Yhteystiedot: [[CONTATTO]].",
+     "Tämä tiedote annetaan asetuksen (EU) 2016/679 (GDPR) 13 ja 14 artiklan sekä Italian lainsäädäntöasetuksen 196/2003 nojalla, sellaisena kuin se on muutettuna asetuksella 101/2018."
+    ]
+   ],
+   [
+    "Mitä sivusto kerää",
+    [
+     "Sivusto koostuu staattisista sivuista: ei tilejä, lomakkeita, uutiskirjeitä, mainontaa, kävijätilastoja eikä profilointia. Se ei lataa mitään muilta sivustoilta.",
+     [
+      "Palvelimen käyttöloki: <strong>pois käytöstä</strong>.",
+      "Palvelimen virheloki: se voi tallentaa IP-osoitteen ja pyynnön, kun jokin epäonnistuu tai pyyntöraja ylittyy. Se kiertää enintään 15 Mt:n kokonaiskoossa ja sitä käytetään vain turvallisuuteen ja toimintaan. Oikeusperuste: oikeutettu etu (6 artiklan 1 kohdan f alakohta).",
+      "Jos kirjoitat meille, käsittelemme osoitteesi ja viestisi vastataksemme ja säilytämme ne enintään 12 kuukautta pyynnön päättymisen jälkeen (6 artiklan 1 kohdan f alakohta)."
+     ]
+    ]
+   ],
+   [
+    "Verkkopalveluntarjoaja",
+    [
+     "Liikenne kulkee Cloudflare, Inc. -yhtiön verkon kautta, joka käsittelee IP-osoitetta ja pyynnön teknisiä tietoja henkilötietojen käsittelijänä sivujen toimittamiseksi ja suojaamiseksi ja voi asettaa turvallisuuden kannalta ehdottoman välttämättömiä evästeitä. Tietoja voidaan käsitellä Yhdysvalloissa EU:n ja Yhdysvaltojen tietosuojakehyksen (EU-US Data Privacy Framework) ja vakiosopimuslausekkeiden nojalla. Tiedote: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+    ]
+   ],
+   [
+    "Evästeet ja selaimen tallennustila",
+    [
+     "Sivusto ei aseta omia evästeitä. Jos vaihdat teemaa, selaimesi muistaa valinnan paikallisessa tallennustilassa (<code>organizer-tema</code>, arvo ”chiaro” tai ”scuro”): se pysyy laitteellasi, sitä ei lähetetä kenellekään ja sen voi poistaa selaimen asetuksista.",
+     "Se on tekninen työkalu, jota olet pyytänyt, joten suostumusta ei vaadita (asetuksen 196/2003 122 artikla ja Italian valvontaviranomaisen evästeohjeet 10. kesäkuuta 2021); siksi ei ole bannerria."
+    ]
+   ],
+   [
+    "Organizer-ohjelma",
+    [
+     "Ohjelma toimii tietokoneellasi: ei tiliä, ei telemetriaa, rekisterinpitäjälle ei lähetetä mitään. Kumoamislokit ja asetukset (mukaan lukien TMDB-avaimesi) pysyvät käyttäjäkansiossasi. Se ottaa yhteyden internetiin vain näissä tapauksissa:",
+     [
+      "ilmoitus uudesta versiosta: korkeintaan kerran päivässä ohjelma lukee tältä sivustolta pienen tiedoston (<code>versione.json</code>) saadakseen selville, onko uudempi versio ilmestynyt. Se ei lähetä tietoja eikä tunnisteita: sivusto saa vain IP-osoitteen ja ohjelman versionumeron, kuten jokaisesta vierailusta, edellä kirjoitetuin ehdoin. Sen voi kytkeä pois ohjelman Asetuksissa; se ei lataa eikä asenna mitään;",
+      "Ohjelmat-osio: winget (Microsoft) tai apt/pacman lataa valitsemasi sovellukset ja etsii päivityksiä, kun pyydät;",
+      "Media-osio, tiedot ja kansikuvat, kun pyydät: haettu nimi ja tekijä saapuvat IP-osoitteesi kanssa TMDB:lle, MusicBrainzille, Cover Art Archivelle (Internet Archive), Open Librarylle (Internet Archive) tai AniListille, kullekin niiden oman tietosuojaselosteen mukaisesti; osa on Euroopan unionin ulkopuolella."
+     ]
+    ]
+   ],
+   [
+    "Oikeutesi",
+    [
+     "Voit pyytää pääsyä tietoihin, oikaisua, poistamista, rajoittamista, siirtämistä ja vastustaa käsittelyä (GDPR:n artiklat 15-22) kirjoittamalla yllä olevaan yhteystietoon. Voit tehdä valituksen <a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">Italian tietosuojaviranomaiselle</a> tai oman maasi viranomaiselle. Automaattista päätöksentekoa tai profilointia ei ole.",
+     "Tekniset tiedot ovat välttämättömiä sivujen vastaanottamiseksi. Sivustoa ei suunnata alle 14-vuotiaille lapsille, eikä se kerää tietoisesti heidän tietojaan."
+    ]
+   ]
+  ],
+  "note": [
+   [
+    "Kuka sivustoa ylläpitää",
+    [
+     "[[TITOLARE]]. Yhteystiedot: [[CONTATTO]].",
+     "Henkilökohtainen, ilmainen, ei-kaupallinen hanke: ei myyntiä, tilauksia, mainontaa eikä lahjoituksia."
+    ]
+   ],
+   [
+    "Ohjelmiston lisenssi",
+    [
+     "Organizer on vapaa ohjelmisto: GNU General Public License, versio 3 tai uudempi (<a href=\"/download/LICENSE.txt\">koko teksti</a>). Mukana tulevat kirjastot säilyttävät omat lisenssinsä: mutagen (GPL-2.0-or-later), pypdf ja send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Lähdekoodi julkaistaan GitHubissa; siihen asti sitä voi pyytää yllä olevasta yhteystiedosta.",
+     "Ohjelma on kirjoitettu Clauden, Anthropicin tekoälymallin, avulla omistajan ohjauksessa."
+    ]
+   ],
+   [
+    "Ei takuuta ja vastuu",
+    [
+     "Ohjelmisto toimitetaan ”sellaisenaan”, ilman nimenomaisia tai hiljaisia takuita, mukaan lukien soveltuvuus tiettyyn tarkoitukseen (GPL-3.0:n kohdat 15 ja 16). Se nimeää uudelleen, siirtää, kirjoittaa arkistoja uudelleen ja asentaa ohjelmia: <strong>tee ensin varmuuskopio tärkeistä tiedostoista</strong> ja tarkista esikatselu.",
+     "Lain sallimissa rajoissa omistaja ei vastaa käytöstä johtuvasta tietojen menetyksestä tai vahingosta. Tahallisuus, törkeä huolimattomuus (Italian siviililain 1229 artikla) ja pakottavat kuluttajanoikeudet säilyvät ennallaan."
+    ]
+   ],
+   [
+    "Sisältö, tekijänoikeus ja tavaramerkit",
+    [
+     "Käytä ohjelmaa vain tiedostoihin, joiden omistamiseen ja hallintaan sinulla on oikeus. Organizer ei lataa elokuvia, musiikkia, kirjoja eikä sarjakuvia eikä kierrä mitään suojausta. Ladatut kansikuvat, juonikuvaukset ja tiedot kuuluvat omistajilleen, ja niihin sovelletaan kunkin lähteen ehtoja.",
+     "Tämä tuote käyttää TMDB:n rajapintaa, mutta TMDB ei ole hyväksynyt tai sertifioinut sitä.",
+     "Windows ja Microsoft Store ovat Microsoftin tavaramerkkejä; muut nimet ja merkit kuuluvat omistajilleen. Mitään yhteyttä tai suositusta ei tarkoiteta."
+    ]
+   ],
+   [
+    "Lataukset ja turvallisuus",
+    [
+     "Suoritettavia tiedostoja ei ole allekirjoitettu digitaalisesti: vertaa kunkin tiedoston vieressä julkaistua SHA-256-sormenjälkeä. Ilmoita haavoittuvuudesta kirjoittamalla yllä olevaan yhteystietoon version, vaiheiden ja vaikutuksen kera, äläkä julkaise yksityiskohtia ennen korjausta.",
+     "Ei-kaupallisena vapaana ohjelmistona se ei ole asetuksen (EU) 2024/2847 (Cyber Resilience Act) mukaisesti markkinoille saatettu tuote."
+    ]
+   ],
+   [
+    "Saavutettavuus, linkit, sovellettava laki",
+    [
+     "Sivusto toimii näppäimistöllä, täyttää AA-kontrastivaatimuksen ja pysäyttää animaatiot, kun järjestelmä pyytää vähennettyä liikettä; kerro meille ongelmista.",
+     "Emme vastaa ulkoisista sivustoista, joihin linkitämme. Sovelletaan Italian lakia; kuluttajat säilyttävät asuinpaikkansa tuomioistuimet."
+    ]
+   ]
+  ]
+ }
+}

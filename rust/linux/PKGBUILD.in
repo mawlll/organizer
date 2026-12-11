@@ -1,0 +1,25 @@
+pkgname=organizer
+pkgver=@VERSIONE@
+pkgrel=1
+pkgdesc="File tools: bulk rename, duplicates, sort, cleanup, PDF and comics, app installer"
+arch=('x86_64')
+url="https://organizer.multiutility.space"
+license=('GPL-3.0-or-later')
+# il binario chiede solo la glibc; OpenGL/EGL e X11 li carica all'avvio
+depends=('glibc' 'libglvnd' 'libxkbcommon' 'libxkbcommon-x11' 'libx11' 'libxcursor' 'libxi' 'libxrandr')
+optdepends=('mesa: OpenGL drivers'
+            'wayland: native Wayland window'
+            'xdg-desktop-portal: folder and file pickers'
+            'ghostscript: PDF compression'
+            'polkit: install programs with pacman'
+            'xdg-utils: open files and folders'
+            'noto-fonts-cjk: Chinese text')
+options=('!strip' '!debug')
+source=("Organizer-${pkgver}-linux-x86_64" "organizer.desktop" "icona.png")
+sha256sums=('@SHA_BIN@' '@SHA_DESKTOP@' '@SHA_ICONA@')
+
+package() {
+  install -Dm755 "Organizer-${pkgver}-linux-x86_64" "$pkgdir/usr/bin/organizer"
+  install -Dm644 organizer.desktop "$pkgdir/usr/share/applications/organizer.desktop"
+  install -Dm644 icona.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/organizer.png"
+}

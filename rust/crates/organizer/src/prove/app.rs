@@ -1,0 +1,476 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+//! Collaudi della finestra intera, senza schermo (egui_kittest): avvio in piu' lingue, menu con
+//! mouse e tastiera, tema, «apri <cartella>», lavori, errori e panic che non chiudono niente.
+//! Ogni collaudo comincia con `Prova::nuova()`: dati, impostazioni e lingua in una cartella
+//! temporanea, mai quelli veri.
+
+use std::any::Any;
+use std::path::PathBuf;
+use std::time::{Duration, Instant};
+
+use egui_kittest::Harness;
+use egui_kittest::kittest::Queryable as _;
+use organizer_core::prova::Prova;
+use organizer_core::{lingua, t};
+
+use super::*;
+use crate::scheda::TipoDialogo;
+use crate::sezioni::{self, prova::Prova as SezioneProva};
+
+struct Banco {
+    app: Option<App>,
+    schede: Option<Vec<Box<dyn Scheda>>>,
+    cartella: Option<PathBuf>,
+}
+
+impl Banco {
+    fn app(&mut self) -> &mut App {
+        self.app.as_mut().unwrap()
+    }
+}
+
+/// La finestra con le sezioni di Python (segnaposto) piu' quella di prova in fondo.
+fn finestra(cartella: Option<PathBuf>) -> Harness<'static, Banco> {
+    let mut schede = sezioni::tutte();
+    schede.push(Box::new(SezioneProva { passi: 5, pausa: Duration::ZERO, ..Default::default() }));
+    let banco = Banco { app: None, schede: Some(schede), cartella };
+    Harness::builder().with_size(egui::vec2(1200.0, 760.0)).build_ui_state(
+        |ui, b: &mut Banco| {
+            if b.app.is_none() {
+                let schede = b.schede.take().unwrap_or_default();
+                b.app = Some(App::nuova(ui.ctx(), schede, b.cartella.as_deref()));
+            }
+            b.app().disegna(ui);
+        },
+        banco,
+    )
+}
+
+fn prova_di(app: &mut App) -> &mut SezioneProva {
+    let i = app.indice_di("Prova").unwrap();
+    let s: &mut dyn Any = app.schede[i].as_mut();
+    s.downcast_mut::<SezioneProva>().unwrap()
+}
+
+/// Passa qualche fotogramma finche' `fatto` non e' vero (lavori nei loro fili).
+fn aspetta(h: &mut Harness<'static, Banco>, fatto: impl Fn(&mut App) -> bool) {
+    let inizio = Instant::now();
+    loop {
+        h.step();
+        if fatto(h.state_mut().app()) {
+            break;
+        }
+        assert!(inizio.elapsed() < Duration::from_secs(20), "la finestra non arriva dove deve");
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    h.run_ok();
+}
+
+/// Come l'utente: porta in vista il pulsante (il menu scorre), poi lo preme.
+fn premi(h: &mut Harness<'static, Banco>, testo: &str) {
+    h.get_by_role_and_label(egui::Role::Button, testo).scroll_to_me();
+    h.run_ok();
+    h.get_by_role_and_label(egui::Role::Button, testo).click();
+    h.run_ok();
+}
+
+fn vai_alla_prova(h: &mut Harness<'static, Banco>) {
+    premi(h, "Prova");
+    assert_eq!(h.state_mut().app().scheda_corrente().map(|s| s.sezione()), Some("Prova"));
+}
+
+// tests/test_avvio.py::TestAvvio
+#[test]
+fn test_finestra_e_schede() {
+    let _p = Prova::nuova();
+    let titoli: Vec<&str> = sezioni::tutte().iter().map(|s| s.titolo()).collect();
+    assert_eq!(
+        titoli,
+        [
+            "Programmi",
+            "Programmi installati",
+            "Rinomina",
+            "Duplicati",
+            "Sposta e smista",
+            "Pulizia",
+            "Integrità",
+            "Impronte",
+            "Archivi",
+            "Nomi problematici",
+            "PDF e fumetti",
+            "Media",
+            "Tag",
+            "Immagini",
+            "Analisi",
+            "Confronto",
+            "Spazio",
+            "Osserva",
+            "Pianifica",
+            "Registro",
+            "Impostazioni"
+        ]
+    );
+    let mut h = finestra(None);
+    let app = h.state_mut().app();
+    // menu a gruppi come GRUPPI_MENU, la sezione di prova in fondo; si parte dalla prima voce
+    let gruppi: Vec<(String, Vec<String>)> =
+        app.menu.gruppi.iter().map(|(g, v)| (g.clone(), v.iter().map(|x| x.testo.clone()).collect())).collect();
+    assert_eq!(
+        gruppi[0],
+        ("Strumenti file".to_string(), GRUPPI_MENU[0].1.iter().map(|(t, _)| t.to_string()).collect())
+    );
+    assert_eq!(
+        gruppi.iter().map(|(g, _)| g.as_str()).collect::<Vec<_>>(),
+        ["Strumenti file", "Controllo", "Automatico", "Media", "Sistema", "Prova"]
+    );
+    assert_eq!(app.menu.chiavi().len(), 22);
+    assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Rinomina"));
+    h.get_by_label("Organizer");
+    h.get_by_label("Pronto");
+}
+
+#[test]
+fn titolo_e_nomi_delle_sezioni() {
+    let _p = Prova::nuova();
+    let schede = sezioni::tutte();
+    let nomi: Vec<&str> = schede.iter().map(|s| s.sezione()).collect();
+    assert!(nomi.contains(&"Sposta") && nomi.contains(&"Impostazioni") && nomi.contains(&"Pdf"));
+    let programmi = if organizer_core::ambiente::windows() { "Programmi" } else { "ProgrammiLinux" };
+    assert_eq!(nomi[0], programmi);
+    for s in &schede {
+        assert!(!s.icona().is_empty(), "{} senza icona", s.titolo());
+        assert!(s.gruppo().is_some(), "{} fuori dal menu", s.titolo());
+    }
+    assert_eq!(icona_di("Registro"), Some("reg"));
+    assert_eq!(gruppo_di("Spazio"), Some("Controllo"));
+    assert_eq!(gruppo_di("Prova"), None);
+}
+
+/// La finestra parte in una lingua: niente arresti, niente quadratini (il banco si ferma se un
+/// carattere non ha il suo disegno), testi tutti nei cataloghi.
+fn parte_in(codice: &str) {
+    let p = Prova::nuova();
+    p.lingua(codice);
+    lingua::inizia_registro();
+    let mut h = finestra(None);
+    // un giro per tutte le sezioni, per chiedere tutti i testi
+    let chiavi = h.state_mut().app().menu.chiavi();
+    for c in chiavi {
+        h.state_mut().app().scegli(c);
+        h.run_ok();
+    }
+    let chiesti = lingua::chiudi_registro();
+    assert_eq!(lingua::attuale(), codice);
+    h.get_by_label(&t("Rinomina"));
+    h.get_by_label(&t("Informazioni e licenza"));
+    if codice != "it" {
+        let catalogo = lingua::leggi_catalogo(codice);
+        let fuori: Vec<&String> = chiesti.iter().filter(|x| !catalogo.contains_key(*x) && *x != "Prova").collect();
+        assert!(fuori.is_empty(), "testi senza traduzione in {codice}: {fuori:?}");
+        assert_ne!(t("Rinomina"), "Rinomina");
+    }
+}
+
+// tests/test_lingue.py::TestFinestraInAltraLingua
+#[test]
+fn test_italiano() {
+    parte_in("it");
+}
+
+#[test]
+fn test_inglese() {
+    parte_in("en");
+}
+
+#[test]
+fn test_cinese() {
+    parte_in("zh");
+}
+
+#[test]
+fn test_russo() {
+    parte_in("ru");
+}
+
+#[test]
+fn test_greco_e_ucraino() {
+    parte_in("el");
+    parte_in("uk");
+}
+
+#[test]
+fn tutte_le_lingue_partono() {
+    for (codice, _) in lingua::LINGUE {
+        parte_in(codice);
+    }
+}
+
+#[test]
+fn menu_col_mouse() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    let voci: Vec<(usize, String)> = h
+        .state_mut()
+        .app()
+        .menu
+        .gruppi
+        .iter()
+        .flat_map(|(_, v)| v.iter().map(|x| (x.chiave, x.testo.clone())))
+        .collect();
+    for (chiave, testo) in voci {
+        premi(&mut h, &testo);
+        h.run_ok();
+        let app = h.state_mut().app();
+        assert_eq!(app.corrente(), chiave, "{testo}");
+        assert_eq!(app.menu.corrente, Some(chiave));
+    }
+}
+
+#[test]
+fn menu_da_tastiera() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    let chiavi = h.state_mut().app().menu.chiavi();
+    let primo = h.state_mut().app().menu.gruppi[0].1[0].testo.clone();
+    h.get_by_role_and_label(egui::Role::Button, &primo).focus();
+    h.run_ok();
+    for (i, attesa) in chiavi.iter().enumerate().skip(1) {
+        h.key_press(egui::Key::ArrowDown);
+        h.run_ok();
+        h.key_press(egui::Key::Enter);
+        h.run_ok();
+        assert_eq!(h.state_mut().app().corrente(), *attesa, "voce {i}");
+    }
+    // in giro: dall'ultima si torna alla prima
+    h.key_press(egui::Key::ArrowDown);
+    h.run_ok();
+    h.key_press(egui::Key::Space);
+    h.run_ok();
+    assert_eq!(h.state_mut().app().corrente(), chiavi[0]);
+    h.key_press(egui::Key::ArrowUp);
+    h.run_ok();
+    h.key_press(egui::Key::Enter);
+    h.run_ok();
+    assert_eq!(h.state_mut().app().corrente(), *chiavi.last().unwrap());
+}
+
+#[test]
+fn il_tema_cambia_e_si_ricorda() {
+    let p = Prova::nuova();
+    let mut h = finestra(None);
+    assert_eq!(h.state_mut().app().tema(), Tema::Chiaro); // niente impostazioni, sistema finto: chiaro
+    premi(&mut h, "Tema scuro");
+    h.run_ok();
+    assert_eq!(h.state_mut().app().tema(), Tema::Scuro);
+    assert_eq!(tema::leggi_valore(&p.dati, "tema"), "scuro");
+    assert!(h.ctx.global_style().visuals.dark_mode);
+    assert_eq!(prova_di(h.state_mut().app()).colorata, 1);
+    premi(&mut h, "Tema chiaro");
+    h.run_ok();
+    assert_eq!(h.state_mut().app().tema(), Tema::Chiaro);
+    assert_eq!(tema::leggi_valore(&p.dati, "tema"), "chiaro");
+    // il tema salvato vale al prossimo avvio
+    tema::salva_scelta(&p.dati, Tema::Scuro).unwrap();
+    let mut h = finestra(None);
+    assert_eq!(h.state_mut().app().tema(), Tema::Scuro);
+    h.get_by_label("Tema chiaro");
+}
+
+#[test]
+fn tema_del_sistema_all_avvio() {
+    let p = Prova::nuova();
+    p.sistema(organizer_core::ambiente::Sistema::Windows);
+    p.innesta("tema.registro", Some(0u32));
+    let mut h = finestra(None);
+    assert_eq!(h.state_mut().app().tema(), Tema::Scuro);
+}
+
+// tests/test_nuove_010.py::TestFinestraImpostazioni (la parte «riaperta da Apri con Organizer»)
+#[test]
+fn apri_cartella_arriva_alle_sezioni() {
+    let p = Prova::nuova();
+    let mut h = finestra(Some(p.d.clone()));
+    let app = h.state_mut().app();
+    assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Rinomina")); // prima voce del menu
+    assert_eq!(prova_di(app).cartella, organizer_core::base::testo(&p.d));
+    let s: &mut dyn Any = app.schede[2].as_mut();
+    let rinomina = s.downcast_mut::<sezioni::rinomina::Rinomina>().unwrap();
+    assert_eq!(rinomina.campi.testo("cartella"), p.d.display().to_string());
+    // senza cartella: niente
+    let mut h = finestra(None);
+    assert_eq!(prova_di(h.state_mut().app()).cartella, "");
+}
+
+#[test]
+fn valori_di_tutte_le_sezioni() {
+    let p = Prova::nuova();
+    let mut h = finestra(Some(p.d.clone()));
+    let app = h.state_mut().app();
+    let tutte = app.tutte_le_sezioni(false);
+    assert!(tutte.contains_key("Prova") && tutte.contains_key("Analisi"));
+    // i segnaposto non hanno campi; le sezioni vere si', con la cartella aperta
+    assert!(!tutte.contains_key("Registro"));
+    assert_eq!(tutte["Analisi"]["cartella"], p.d.display().to_string());
+    let mut nuovi = Map::new();
+    nuovi.insert("Prova".to_string(), serde_json::json!({"cartella": "altrove"}));
+    nuovi.insert("Sposta".to_string(), serde_json::json!({"copia": true}));
+    app.metti_tutte(&nuovi, true);
+    assert_eq!(prova_di(app).cartella, "altrove");
+    nuovi.insert("Prova".to_string(), serde_json::json!({"cartella": 5}));
+    app.metti_tutte(&nuovi, true);
+    assert_eq!(prova_di(app).cartella, "altrove"); // forma sbagliata: ignorato
+}
+
+#[test]
+fn lavoro_con_barra_e_fine() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    vai_alla_prova(&mut h);
+    premi(&mut h, "Lavoro");
+    aspetta(&mut h, |app| prova_di(app).risultati.contains(&"fatto 5".to_string()));
+    let app = h.state_mut().app();
+    assert!(!app.finestra.occupato());
+    assert_eq!(app.finestra.testo_stato(), "5 passi");
+    h.get_by_label("5 passi");
+}
+
+#[test]
+fn ferma_un_lavoro_lungo() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    vai_alla_prova(&mut h);
+    {
+        let s = prova_di(h.state_mut().app());
+        s.passi = 100_000;
+        s.pausa = Duration::from_millis(1);
+    }
+    premi(&mut h, "Lavoro");
+    aspetta(&mut h, |app| app.finestra.si_puo_fermare());
+    // un altro lavoro mentre gira: avviso
+    premi(&mut h, "Lavoro");
+    aspetta(&mut h, |app| app.finestra.dialogo().is_some());
+    assert_eq!(
+        h.state_mut().app().finestra.dialogo().map(|d| d.testo.clone()),
+        Some(t("Aspetta che finisca il lavoro in corso."))
+    );
+    premi(&mut h, "OK");
+    h.run_ok();
+    premi(&mut h, "Ferma");
+    aspetta(&mut h, |app| !app.finestra.occupato());
+    let app = h.state_mut().app();
+    assert!(app.finestra.testo_stato().starts_with("Fermato, risultato parziale. "), "{}", app.finestra.testo_stato());
+}
+
+#[test]
+fn errore_del_lavoro_in_un_messaggio() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    vai_alla_prova(&mut h);
+    premi(&mut h, "Errore");
+    aspetta(&mut h, |app| app.finestra.dialogo().is_some());
+    let app = h.state_mut().app();
+    let d = app.finestra.dialogo().unwrap();
+    assert_eq!((d.tipo, d.testo.as_str()), (TipoDialogo::Avviso, "scelta sbagliata"));
+    assert_eq!(app.finestra.testo_stato(), "Errore di prova: errore");
+    h.get_by_label("scelta sbagliata");
+    premi(&mut h, "OK");
+    h.run_ok();
+    assert!(h.state_mut().app().finestra.dialogo().is_none());
+}
+
+#[test]
+fn panic_del_lavoro_non_chiude_niente() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    vai_alla_prova(&mut h);
+    premi(&mut h, "Panic nel lavoro");
+    aspetta(&mut h, |app| app.finestra.dialogo().is_some());
+    let d = h.state_mut().app().finestra.dialogo().map(|d| (d.tipo, d.testo.clone()));
+    assert_eq!(d, Some((TipoDialogo::Errore, "panic: lavoro rotto apposta".to_string())));
+    h.key_press(egui::Key::Escape); // Esc chiude l'avviso
+    h.run_ok();
+    assert!(h.state_mut().app().finestra.dialogo().is_none());
+    // la finestra lavora ancora
+    premi(&mut h, "Lavoro");
+    aspetta(&mut h, |app| prova_di(app).risultati.contains(&"fatto 5".to_string()));
+}
+
+#[test]
+fn panic_nel_disegno_resta_nella_sezione() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    vai_alla_prova(&mut h);
+    premi(&mut h, "Panic nel disegno");
+    h.run_ok();
+    h.run_ok();
+    h.get_by_label("Prova: errore");
+    h.get_by_label("panic: sezione rotta apposta");
+    // il resto della finestra funziona: un'altra sezione, poi di nuovo la prova (riprova)
+    premi(&mut h, "Rinomina");
+    h.run_ok();
+    assert_eq!(h.state_mut().app().scheda_corrente().map(|s| s.titolo()), Some("Rinomina"));
+    vai_alla_prova(&mut h);
+    h.get_by_label("Lavoro");
+}
+
+#[test]
+fn domanda_si_e_no() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    vai_alla_prova(&mut h);
+    premi(&mut h, "Domanda");
+    h.run_ok();
+    h.get_by_label("Va bene?");
+    premi(&mut h, &t("Sì"));
+    h.run_ok();
+    h.run_ok();
+    assert_eq!(prova_di(h.state_mut().app()).risultati, ["sì"]);
+    assert_eq!(h.state_mut().app().finestra.testo_stato(), "risposto sì");
+    premi(&mut h, "Domanda");
+    h.run_ok();
+    premi(&mut h, &t("No"));
+    h.run_ok();
+    assert_eq!(prova_di(h.state_mut().app()).risultati, ["sì"]);
+    // da tastiera: «Sì» ha il fuoco, Invio risponde
+    premi(&mut h, "Domanda");
+    h.run_ok();
+    h.key_press(egui::Key::Enter);
+    h.run_ok();
+    h.run_ok();
+    assert_eq!(prova_di(h.state_mut().app()).risultati, ["sì", "sì"]);
+}
+
+#[test]
+fn informazioni_e_licenza() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    premi(&mut h, "Informazioni e licenza");
+    h.run_ok();
+    let testo = organizer_core::tf(INFORMAZIONI, &[&organizer_core::VERSIONE]);
+    assert!(testo.starts_with(&format!("Organizer {} - open source", organizer_core::VERSIONE)));
+    h.get_by_label(&testo);
+    premi(&mut h, "OK");
+    h.run_ok();
+    assert!(h.query_by_label(&testo).is_none());
+}
+
+#[test]
+fn informazioni_nei_cataloghi() {
+    let _p = Prova::nuova();
+    // la chiave e' quella di Python, carattere per carattere: c'e' nel catalogo inglese
+    assert!(lingua::leggi_catalogo("en").contains_key(INFORMAZIONI));
+}
+
+#[test]
+fn campo_cartella_con_sfoglia() {
+    let p = Prova::nuova();
+    p.innesta("finestra.scegli_cartella", Some(p.d.clone()));
+    let mut h = finestra(None);
+    vai_alla_prova(&mut h);
+    premi(&mut h, "Sfoglia...");
+    h.run_ok();
+    let s = prova_di(h.state_mut().app());
+    assert_eq!(s.cartella, organizer_core::base::testo(&p.d));
+    assert_eq!(s.risultati, ["cartella cambiata"]);
+}

@@ -1,0 +1,41 @@
+# cargo deny check: vulnerabilita', licenze, sorgenti delle librerie di Organizer (Rust).
+# Avvio: cargo deny check   (dalla cartella rust\)
+
+[graph]
+targets = ["x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "aarch64-apple-darwin", "x86_64-apple-darwin"]
+all-features = true
+
+[advisories]
+# Le vulnerabilita' fanno sempre fallire il controllo. Qui solo librerie «non piu' mantenute»
+# (nessuna falla nota), lette una per una l'11/12/2026:
+ignore = [
+    # chrono: date e ore locali in 16 file. Nessuna falla; cambiarla adesso costerebbe stabilita'
+    # senza guadagno di sicurezza. Da rivedere se esce una falla o un successore indicato da RustSec.
+    { id = "RUSTSEC-2026-0543", reason = "chrono: solo non mantenuta, nessuna falla; date locali" },
+    # paste: macro usata solo durante la compilazione da lofty (etichette audio), non e' nel binario
+    { id = "RUSTSEC-2024-0436", reason = "paste: macro di compilazione di lofty, niente codice nel programma" },
+    # zbus_names/zvariant: accessibilita' (AT-SPI) di eframe su Linux, scelte dagli autori di egui
+    { id = "RUSTSEC-2026-0370", reason = "zvariant: accessibilita' Linux di eframe, solo non mantenuta" },
+    { id = "RUSTSEC-2026-0371", reason = "zbus_names: accessibilita' Linux di eframe, solo non mantenuta" },
+    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive: accessibilita' Linux di eframe, solo non mantenuta" },
+]
+
+[licenses]
+# Organizer e' GPL-3.0-or-later: ogni licenza qui sotto e' compatibile
+allow = [
+    "MIT", "MIT-0", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause",
+    "ISC", "Zlib", "Unicode-3.0", "Unicode-DFS-2016", "CC0-1.0", "BSL-1.0", "MPL-2.0",
+    "OFL-1.1", "Ubuntu-font-1.0", "LicenseRef-UFL-1.0", "GPL-3.0-or-later", "LGPL-3.0-or-later", "bzip2-1.0.6",
+    "CDLA-Permissive-2.0", "0BSD", "NCSA",
+]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

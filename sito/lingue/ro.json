@@ -1,0 +1,368 @@
+{
+ "pagina": {
+  "titolo": "Organizer: aplicații și fișiere în ordine",
+  "descr": "Organizer instalează dintr-odată aplicațiile pe care le folosești și îți pune fișierele în ordine: redenumire în masă, duplicate, sortare, curățenie, PDF-uri și benzi desenate. Un singur fișier, nimic de instalat.",
+  "nav": [
+   "Funcții",
+   "Siguranță",
+   "Descărcare"
+  ],
+  "tema": "Treci la tema întunecată",
+  "h1": "Aplicațiile tale instalate dintr-odată, iar fișierele <em>în sfârșit în ordine</em>",
+  "intro": "Organizer instalează dintr-o dată aplicațiile pe care le folosești mereu și strânge într-o singură fereastră uneltele pentru redenumire, duplicate, sortare și curățarea dosarelor.",
+  "scarica": "Descarcă Organizer {v}",
+  "nota": "Windows 10 și 11, pe 64 de biți · {p} · un singur fișier, fără instalare",
+  "fin_titolo": "Redenumește",
+  "fin_schede": [
+   "Programe",
+   "Redenumește",
+   "Duplicate"
+  ],
+  "col": [
+   "Nume actual",
+   "Nume nou"
+  ],
+  "fin_piede": "Previzualizare: 6 fișiere, 6 de redenumit",
+  "fin_bottone": "Redenumește cele bifate",
+  "fin_alt": "Previzualizarea redenumirii: șase fotografii cu nume diferite devin Vacanze 2026 001, 002, 003",
+  "f_h2": "Câte o secțiune pentru fiecare treabă",
+  "f_sotto": "Fiecare secțiune arată mai întâi ce va face. Se face doar ce lași bifat.",
+  "prog": [
+   "Aplicații",
+   "Scrie o dată lista de aplicații; pe fiecare PC nou le instalează pe toate (winget pe Windows, apt sau pacman pe Linux, Homebrew pe Mac), în liniște, sărind peste cele deja prezente. Lista rămâne lângă exe și folosește pentru orice PC următor. Apoi caută actualizări și le actualizează pe cele bifate."
+  ],
+  "schede": [
+   [
+    "Redenumire în masă",
+    "Caută și înlocuiește (inclusiv cu expresii regulate), numerotare, majuscule și minuscule, diacritice, prefixe. Nume luate din data la care a fost făcută o fotografie, din etichetele pieselor muzicale, din autorul și titlul fișierelor epub și PDF."
+   ],
+   [
+    "Duplicate",
+    "Fișiere identice octet cu octet, copii precum <span class=\"file\">file (1).pdf</span> sau <span class=\"file\">file_compressed.pdf</span>, dosare identice pe două discuri, aceeași carte în formate diferite. Tu alegi ce copie păstrezi."
+   ],
+   [
+    "Mutare și sortare",
+    "Strânge toate PDF-urile (sau epub-urile, sau arhivele) risipite prin subdosare, sortează în dosare de la A la Z, după tipul fișierului sau după data la care a fost făcută o fotografie."
+   ],
+   [
+    "Curățare",
+    "Păstrează doar anumite tipuri de fișiere, șterge-le pe cele dintr-o anumită perioadă, elimină dosarele rămase goale."
+   ],
+   [
+    "Integritate",
+    "Găsește PDF-uri, EPUB-uri, benzi desenate, cărți Kindle și imagini defecte sau trunchiate, înainte să ai nevoie de ele. Tu decizi ce ajunge în Coșul de reciclare."
+   ],
+   [
+    "Sume de control",
+    "Salvează suma de control SHA-256 a fiecărui fișier și mai târziu le găsește pe cele stricate pe tăcute de disc."
+   ],
+   [
+    "Arhive",
+    "Extrage în masă zip, tar, 7z și rar, fiecare în propriul dosar, sau împachetează fiecare dosar într-un zip. Arhiva este verificată mai întâi; nimic nu ajunge în afara dosarului de destinație."
+   ],
+   [
+    "Nume problematice",
+    "Căi prea lungi, nume care se termină cu punct sau spațiu, caractere pe care Windows nu le acceptă, fișiere goale: le găsește și le repară."
+   ],
+   [
+    "Comparație și spațiu",
+    "Compară două dosare (doar aici, doar acolo, diferite), copiază ce lipsește sau fă-l pe al doilea identic cu primul. Hartă în blocuri a ceea ce ocupă discul."
+   ],
+   [
+    "Urmărire și programare",
+    "Sortează singur fișierele noi dintr-un dosar sau doar te anunță. Verificări zilnice, mereu doar cu previzualizare. Tot ce s-a făcut poate fi anulat din Jurnal."
+   ],
+   [
+    "PDF-uri și benzi desenate",
+    "Comprimă PDF-uri cu Ghostscript și păstrează rezultatul doar dacă e cu adevărat mai mic. Transformă dosare de imagini în benzi desenate <span class=\"file\">.cbz</span>."
+   ],
+   [
+    "Media",
+    "Filme, seriale, muzică, cărți audio, cărți, benzi desenate, manga și fotografii: structura dosarelor pentru serverul media, detalii și coperți din surse deschise, elemente lipsă și numere sărite."
+   ],
+   [
+    "Etichete",
+    "Etichetele și coperțile pentru mp3, m4a, flac, ogg și opus, metadatele PDF și EPUB, în masă: aceleași valori, din numele fișierului sau prin numerotare. Anulare din Jurnal."
+   ],
+   [
+    "Imagini",
+    "Schimbă formatul (JPG, PNG, WebP, citește HEIC), micșorează dimensiunea, șterge locația GPS sau toate datele ascunse. Ștergerea datelor dintr-un JPG nu îl recomprimă."
+   ],
+   [
+    "Analiză",
+    "Cât spațiu ocupă fiecare tip de fișier într-un dosar și care sunt cele mai mari fișiere, exportabile în CSV."
+   ],
+   [
+    "Jurnal",
+    "Fiecare redenumire, mutare și modificare de etichete este înregistrată. Un clic și fișierele revin cum erau."
+   ],
+   [
+    "Setări și limbi",
+    "27 de limbi. Presetări cu nume pentru fiecare secțiune, profiluri, ultimele valori reținute. Trage un dosar pe fereastră sau deschide-l din meniul clic dreapta."
+   ]
+  ],
+  "s_h2": "Făcut ca să nu pierzi nimic",
+  "s_sotto": "Lucrul pe mii de fișiere deodată e comod până se strică ceva. De aceea pe fiecare filă se aplică patru reguli.",
+  "regole": [
+   [
+    "Mai întâi previzualizarea",
+    "Vezi fiecare fișier, noul lui nume și unde va ajunge, înainte să fie atins ceva."
+   ],
+   [
+    "Doar în Coșul de reciclare",
+    "Nimic nu se șterge definitiv: ce elimini așteaptă în coșul sistemului (Coș pe Mac)."
+   ],
+   [
+    "Nu suprascrie niciodată",
+    "Dacă un nume e ocupat, fișierul devine <span class=\"file\">name (2).pdf</span>. Niciun fișier nu îl înlocuiește pe altul."
+   ],
+   [
+    "Totul poate fi anulat",
+    "Redenumirile și mutările pot fi anulate din fila Jurnal."
+   ]
+  ],
+  "v_h2": "Fereastra adevărată",
+  "v_sotto": "Acesta este Organizer pe Windows, în tema luminoasă și întunecată. Imaginea arată interfața în italiană.",
+  "v_alt": "Fereastra Organizer pe fila Rinomina, cu opt fotografii în previzualizare",
+  "sezioni": "Secțiunile paginii",
+  "d_h2": "Descărcare",
+  "d_sotto": "Un singur fișier: îl descarci și îl deschizi, chiar și de pe un stick USB.",
+  "d_inst": "Cu instalare (meniul Start, se dezinstalează din aplicațiile Windows, fără drepturi de administrator):",
+  "d_col": [
+   "Versiune",
+   "Data",
+   "Fișier",
+   "Dimensiune",
+   "SHA-256"
+  ],
+  "d_attuale": "actuală",
+  "l_h3": "Linux",
+  "l_sotto": "Aceeași fereastră pe Ubuntu, Debian și Arch. Fila Programe instalează cu apt sau pacman.",
+  "l_col": [
+   "Fișier",
+   "Pentru",
+   "Dimensiune",
+   "SHA-256"
+  ],
+  "l_per": {
+   "appimage": "AppImage: aproape orice distribuție, chiar și mai veche",
+   "deb": "Ubuntu, Debian, Mint",
+   "arch": "Arch, Manjaro, EndeavourOS",
+   "bin": "un singur fișier, distribuții recente"
+  },
+  "l_cmd_t": "Instalează din terminal, în dosarul fișierului descărcat:",
+  "l_req": "AppImage este un singur fișier care rulează pe aproape orice distribuție pe 64 de biți, chiar și mai veche: îi ajunge glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 sau mai noi). Pachetele necesită glibc 2.35 (Ubuntu 22.04, Debian 12, Arch sau mai noi) și adaugă Organizer în meniul aplicațiilor.",
+  "req": "Necesită Windows 10 (versiunea 1809 sau mai nouă) sau Windows 11, pe 64 de biți. Interfața este disponibilă în 27 de limbi, alese din Setări. Comprimarea PDF folosește Ghostscript, instalat separat: <code>winget install ArtifexSoftware.GhostScript</code>.",
+  "avv_t": "La prima pornire Windows poate afișa „Windows ți-a protejat PC-ul”.",
+  "avv": "Se întâmplă cu programele noi, fără semnătură digitală. Verifică dacă amprenta SHA-256 a fișierului descărcat se potrivește cu cea de mai sus (în PowerShell: <code>Get-FileHash .\\{f}</code>), apoi alege „Mai multe informații” și „Rulează oricum”.",
+  "u_h2": "Cum se folosește",
+  "u_sotto": "Ca să pui la punct un PC proaspăt instalat:",
+  "passi": [
+   "Deschide <span class=\"file\">{f}</span> și intră în fila <strong>Programe</strong>.",
+   "Apasă <strong>Deschide lista</strong> și scrie aplicațiile dorite. Id-ul fiecăreia se găsește cu <code>winget search name</code>.",
+   "Apasă <strong>Probă (nu instalează)</strong> ca să vezi ce va face, apoi <strong>Instalează cele bifate</strong>. Windows cere drepturi de administrator o singură dată."
+  ],
+  "u_dopo": "Ca să pui în ordine fișiere: alege fila și dosarul, apasă <strong>Previzualizare</strong>, debifează ce nu vrei să fie atins, apoi pornește.",
+  "n_h2": "Noutăți",
+  "piede": "Organizer {v} · open source (GPL-3.0) · făcut cu Claude de la Anthropic",
+  "os_h2": "Open source",
+  "os_nav": "Open source",
+  "os_p": [
+   "Organizer este software liber sub licența <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: îl poți folosi, studia, modifica și distribui în aceiași termeni. Codul sursă va fi publicat pe GitHub.",
+   "A fost scris cu <strong>Claude</strong>, modelul de IA al Anthropic.",
+   "Date pentru fila Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Acest produs folosește API-ul TMDB, dar nu este susținut și nici certificat de TMDB."
+  ],
+  "l_vecchia": "Linux este momentan la versiunea {v}: fila Media va urma.",
+  "nota_linux": "Linux pe 64 de biți · {p} · AppImage, un singur fișier",
+  "nota_mac": "macOS 12 sau mai nou · Apple Silicon și Intel",
+  "anche": "Și pentru",
+  "m_sotto": "Aceeași fereastră pe un Mac. Fila Programe instalează cu Homebrew.",
+  "m_per": {
+   "arm": "Mac cu cip Apple (M1 și mai noi)",
+   "intel": "Mac cu procesor Intel"
+  },
+  "m_req": "Necesită macOS 12 Monterey sau mai nou. Deschide fișierul .dmg și trage Organizer în dosarul Aplicații.",
+  "m_avv_t": "La prima pornire, macOS poate spune că nu poate verifica dezvoltatorul.",
+  "m_avv": "Se întâmplă cu aplicațiile nesemnate de Apple. Verifică dacă amprenta SHA-256 se potrivește cu cea de mai sus (în Terminal: <code>shasum -a 256 {f}</code>), apoi deschide Configurări sistem, Confidențialitate și securitate, și alege „Deschide oricum”."
+ },
+ "novita": {
+  "0.11.0": [
+   "Organizer a fost rescris complet în Rust: aceleași funcții, aceeași fereastră, fișiere mai mici (programul de instalare pentru Windows de la 27 la 10 MB, AppImage de la 50 la 13 MB).",
+   "Setările, presetările, profilurile și jurnalul operațiunilor din versiunea anterioară rămân valabile: nu trebuie refăcut nimic.",
+   "Linux: un singur program pentru toate distribuțiile cu glibc 2.28 sau mai nou (Debian 10, Ubuntu 20.04, AlmaLinux 8 și ulterioare), încercat pe unsprezece sisteme.",
+   "Linie de comandă: „organizer --version” arată versiunea instalată."
+  ],
+  "0.10.0": [
+   "27 de limbi: interfața urmează limba sistemului sau pe cea aleasă în Setări.",
+   "Linux: AppImage, un singur fișier care rulează și pe distribuții mai vechi. Windows: pe lângă fișierul unic există un program de instalare, care nu cere drepturi de administrator.",
+   "Oglindă: în Comparație, face al doilea dosar identic cu primul. Copiază ce lipsește, actualizează ce diferă (versiunea veche ajunge în Coșul de reciclare) și, doar dacă bifezi, elimină ce nu există în primul.",
+   "Arhive: extrage în masă zip, tar, 7z și rar, fiecare într-un dosar cu numele lui, sau împachetează fiecare dosar într-un zip. Arhiva e verificată mai întâi; niciun fișier nu poate ajunge în afara dosarului de destinație.",
+   "Imagini: schimbă formatul (JPG, PNG, WebP, citește HEIC), micșorează latura lungă, șterge locația GPS sau toate datele ascunse. Ștergerea datelor dintr-un JPG nu îl recomprimă.",
+   "Nume problematice: găsește căi prea lungi, nume care se termină cu punct sau spațiu, caractere și nume pe care Windows nu le acceptă, fișiere goale și legături defecte, și le repară.",
+   "Sume de control: salvează suma de control SHA-256 a fiecărui fișier dintr-un dosar și mai târziu le găsește pe cele stricate de disc.",
+   "Aplicații: caută actualizări și le face doar pe cele bifate. Fotografii: sortare în dosare An/Lună după data la care au fost făcute.",
+   "Setări salvate: presetări cu nume pentru fiecare secțiune, profiluri cu valorile tuturor secțiunilor, ultimele valori reținute la ieșire.",
+   "Comod: trage un dosar pe un câmp, „Deschide cu Organizer” în meniul clic dreapta al dosarului, „Exportă CSV” în fiecare listă, o notificare când apare o versiune nouă (se poate opri din Setări).",
+   "Aspect nou: meniu lateral împărțit pe secțiuni, butoane rotunjite, temă deschisă și întunecată. Meniul se derulează cu rotița mouse-ului și merge de la tastatură (săgeți, Enter).",
+   "Mai sigur: numele care se termină cu punct sau spațiu (create de Linux sau de resurse din rețea) nu sunt niciodată atinse, fiindcă Windows le-ar confunda cu fișierul fără punct. Aplicația spune câte a sărit.",
+   "Integritate: un fișier blocat de alt program sau fără drept de citire nu mai este marcat ca defect.",
+   "Etichete: câmpurile pot fi completate după citirea dosarului; fișierele mp3 ID3 v2.3 rămân v2.3; se actualizează și metadatele XMP din PDF.",
+   "Corectat: dosar urmărit care redenumea la nesfârșit același fișier, mutarea între discuri a fișierelor numai pentru citire, restaurarea versiunii corecte din Coșul de reciclare, % în numele dosarelor la comprimarea PDF-urilor, majusculele la compararea dosarelor pe Linux, ieșirea din linia de comandă redirecționată într-un fișier."
+  ],
+  "0.9.0": [
+   "Linia de comandă: aceleași funcții fără fereastră (duplicate, integritate, curățare, mutare, analiză, comparare, spațiu, urmărire, jurnal, anulare). Fără --applica arată doar previzualizarea; --json pentru scripturi.",
+   "Fila Integritate: găsește PDF, EPUB, CBZ/ZIP, MOBI/AZW și imagini defecte sau trunchiate. Verificare rapidă implicit, verificare amănunțită la cerere. Nu e bifat nimic: decizi tu.",
+   "Duplicate, moduri noi: aceeași carte în formate diferite (o păstrează pe cea preferată, doar dacă e intactă), duplicatele din al doilea dosar care există deja în primul (primul nu e atins niciodată), fotografii asemănătoare cu previzualizare alăturată (o păstrează pe cea mai mare).",
+   "File noi: Compară dosare (doar aici, doar acolo, diferite, copiază ce lipsește fără suprascriere), Spațiu (hartă în blocuri a dosarelor și a celor mai mari fișiere), Urmărește (mută singur fișierele noi dintr-un dosar sau doar te anunță) și Programează (verificări zilnice, doar previzualizare).",
+   "Jurnal: fișierele trimise în Coșul de reciclare pot fi puse la loc, toate sau doar unele.",
+   "Corectat: curățarea dosarelor goale refuza ramurile de dosare goale aflate în alte dosare goale."
+  ],
+  "0.5.3": [
+   "Duplicate după nume: alegi dacă păstrezi originalul (implicit) sau versiunea x_compressed. Înainte câștiga mereu fișierul cel mai mic."
+  ],
+  "0.5.2": [
+   "Legăturile de dosar (joncțiuni și legături simbolice) nu sunt urmate niciodată: un fișier nu mai pare duplicatul lui însuși, iar curățarea nu iese din dosarul ales.",
+   "Căutarea duplicatelor: progres în MB și la fișierele mari, Oprire merge și în mijlocul unui fișier. După nume, fișierul păstrat este mereu o copie identică, niciodată una diferită.",
+   "Dacă schimbi opțiunile după previzualizare, Execută îți cere s-o refaci. O lucrare oprită o spune.",
+   "Fereastră mai ușor de citit: bare de derulare, margini și butoane vizibile, benzi alternate pe grupuri, dimensiuni aliniate, Coșul în roșu."
+  ],
+  "0.5.1": [
+   "Discuri fără Coș de reciclare (rețea, stickuri USB, carduri): nu se șterge nimic și ești anunțat, în loc să riști o ștergere definitivă.",
+   "Mutări între discuri: mai întâi o copie temporară, originalul se șterge abia când copia e completă. Fără fișiere pe jumătate.",
+   "Linux actualizat: date online și coperți, verificarea bibliotecii și fila Etichete acum pe Debian, Ubuntu și Arch."
+  ],
+  "0.5.0": [
+   "Coperți încorporate în mp3, flac, ogg, opus, m4a și m4b: adaugi, înlocuiești, ștergi.",
+   "Metadatele PDF și EPUB în aceeași filă Etichete. Originalul se păstrează întreg, iar anularea îl restaurează octet cu octet.",
+   "Fiecare fișier este modificat pe o copie și înlocuit doar dacă citirea ulterioară se potrivește.",
+   "Corectat: compozitorul la fișierele m4a și m4b."
+  ],
+  "0.4.0": [
+   "Fila etichete audio: titlu, artist, album, an, piesă, disc, gen, compozitor și comentariu în masă pe mp3, m4a, m4b, flac, ogg, opus, wv, mpc, tta.",
+   "Trei moduri: aceleași câmpuri pe toate fișierele, câmpuri citite din numele fișierului, numerotarea pieselor. Mai întâi previzualizarea, apoi scrierea.",
+   "Fiecare fișier este recitit după salvare și fiecare modificare intră în Jurnal: anularea merge cât timp etichetele nu au mai fost schimbate."
+  ],
+  "0.3.0": [
+   "Fila Media: filme, seriale, muzică, cărți audio, cărți, benzi desenate și manga, fotografii. Ordonarea dosarelor, verificarea elementelor lipsă, informații tehnice.",
+   "Detalii și coperți de la TMDB (cu cheia ta), MusicBrainz, Open Library și AniList.",
+   "Organizer este open source sub licența GPL-3.0, scris cu Claude."
+  ],
+  "0.2.1": [
+   "Duplicate după nume mai sigure: „Dune (1984)” și „Dune (2021)” nu sunt copii, copiile cu conținut diferit rămân nebifate.",
+   "Dosarele identice sunt comparate și după conținut, iar fiecare fișier este reverificat chiar înainte de Coșul de reciclare.",
+   "Anularea merge pentru schimburi și lanțuri de redenumiri; ce a rămas în urmă poate fi reîncercat.",
+   "PDF-ul comprimat se păstrează doar dacă e lizibil și are același număr de pagini; niciun fișier nu e suprascris vreodată.",
+   "Instalator: coduri de ieșire reale și fără oprire la mesajele winget."
+  ],
+  "0.2.0": [
+   "Temă deschisă și întunecată în fereastră, cu paleta site-ului; la prima pornire urmează tema Windows.",
+   "Butoane de acțiune evidențiate, tabele mai ușor de citit, bară de titlu întunecată în tema întunecată."
+  ],
+  "0.1.0": [
+   "Prima versiune: instalatorul de aplicații și cele șapte file pentru fișiere într-un singur exe."
+  ]
+ },
+ "legale": {
+  "privacy_titolo": "Confidențialitate și cookie-uri",
+  "note_titolo": "Note legale",
+  "avviso_piede": "Software liber oferit „ca atare”, fără garanție. Fără legătură cu Microsoft, distribuțiile Linux sau sursele de date menționate; mărcile aparțin proprietarilor lor.",
+  "aggiornato": "Ultima actualizare",
+  "fa_fede": "Această pagină este o traducere: dacă diferă de textul italian, prevalează <a href=\"/privacy.html\">versiunea italiană</a>.",
+  "privacy": [
+   [
+    "Operatorul de date",
+    [
+     "[[TITOLARE]]. Contact: [[CONTATTO]].",
+     "Această informare este dată în temeiul articolelor 13 și 14 din Regulamentul (UE) 2016/679 (GDPR) și al Decretului legislativ italian 196/2003, modificat prin Decretul 101/2018."
+    ]
+   ],
+   [
+    "Ce colectează site-ul",
+    [
+     "Site-ul este format din pagini statice: fără conturi, formulare, buletine informative, publicitate, statistici de vizitare sau creare de profiluri. Nu încarcă nimic de pe alte site-uri.",
+     [
+      "Jurnalul de acces al serverului: <strong>dezactivat</strong>.",
+      "Jurnalul de erori al serverului: poate înregistra adresa IP și cererea atunci când ceva eșuează sau când se depășește o limită de cereri. Se rotește în limita a 15 MB în total și este folosit doar pentru securitate și funcționare. Temei juridic: interes legitim (art. 6 alin. (1) lit. (f)).",
+      "Dacă ne scrii, prelucrăm adresa și mesajul tău pentru a-ți răspunde și le păstrăm cel mult 12 luni după închiderea solicitării (art. 6 alin. (1) lit. (f))."
+     ]
+    ]
+   ],
+   [
+    "Furnizorul de rețea",
+    [
+     "Traficul trece prin rețeaua Cloudflare, Inc., care prelucrează adresa IP și datele tehnice ale cererii în calitate de persoană împuternicită de operator, pentru a livra și a proteja paginile, și poate seta cookie-uri strict necesare securității. Datele pot fi prelucrate în Statele Unite în temeiul cadrului UE-SUA privind confidențialitatea datelor (Data Privacy Framework) și al clauzelor contractuale standard. Informare: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+    ]
+   ],
+   [
+    "Cookie-uri și stocarea în browser",
+    [
+     "Site-ul nu setează cookie-uri proprii. Dacă schimbi tema, browserul îți reține alegerea în stocarea locală (<code>organizer-tema</code>, valoarea „chiaro” sau „scuro”): rămâne pe dispozitivul tău, nu este trimisă nimănui și poate fi ștearsă din setările browserului.",
+     "Este un instrument tehnic pe care l-ai cerut, deci nu este necesar consimțământul (art. 122 din Decretul 196/2003 și ghidul Autorității italiene privind cookie-urile din 10 iunie 2021); de aceea nu există banner."
+    ]
+   ],
+   [
+    "Programul Organizer",
+    [
+     "Programul lucrează pe calculatorul tău: fără cont, fără telemetrie, nimic nu este trimis operatorului. Jurnalele de anulare și setările (inclusiv cheia ta TMDB) rămân în dosarul tău de utilizator. Se conectează la internet doar în aceste cazuri:",
+     [
+      "notificarea unei versiuni noi: cel mult o dată pe zi programul citește un fișier mic de pe acest site (<code>versione.json</code>) ca să afle dacă a apărut o versiune mai nouă. Nu trimite date și nici identificatori: site-ul primește doar adresa IP și numărul versiunii programului, ca la orice vizită, în condițiile scrise mai sus. Poate fi oprită din Setările programului; nu descarcă și nu instalează nimic;",
+      "secțiunea Aplicații: winget (Microsoft) sau apt/pacman descarcă aplicațiile alese de tine și caută actualizări, atunci când ceri;",
+      "secțiunea Media, detalii și coperți, atunci când ceri: titlul și autorul căutat, împreună cu adresa ta IP, ajung la TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) sau AniList, fiecare conform propriei informări de confidențialitate; unele se află în afara Uniunii Europene."
+     ]
+    ]
+   ],
+   [
+    "Drepturile tale",
+    [
+     "Poți cere accesul, rectificarea, ștergerea, restricționarea, portabilitatea și te poți opune prelucrării (art. 15-22 GDPR) scriind la contactul de mai sus. Poți depune o plângere la <a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">Autoritatea italiană pentru protecția datelor</a> sau la autoritatea din țara ta. Nu există decizii automatizate și nici creare de profiluri.",
+     "Datele tehnice sunt necesare pentru a primi paginile. Site-ul nu se adresează copiilor sub 14 ani și nu colectează în cunoștință de cauză date ale acestora."
+    ]
+   ]
+  ],
+  "note": [
+   [
+    "Cine administrează site-ul",
+    [
+     "[[TITOLARE]]. Contact: [[CONTATTO]].",
+     "Un proiect personal, gratuit, necomercial: fără vânzări, abonamente, publicitate sau donații."
+    ]
+   ],
+   [
+    "Licența software",
+    [
+     "Organizer este software liber: Licența Publică Generală GNU, versiunea 3 sau ulterioară (<a href=\"/download/LICENSE.txt\">textul complet</a>). Bibliotecile incluse își păstrează licențele proprii: mutagen (GPL-2.0-or-later), pypdf și send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Codul sursă va fi publicat pe GitHub; până atunci poate fi cerut la contactul de mai sus.",
+     "Programul a fost scris cu Claude, modelul de IA al Anthropic, sub îndrumarea proprietarului."
+    ]
+   ],
+   [
+    "Fără garanție și răspundere",
+    [
+     "Software-ul este oferit „ca atare”, fără garanții exprese sau implicite, inclusiv privind adecvarea pentru un anumit scop (secțiunile 15 și 16 din GPL-3.0). Redenumește, mută, rescrie arhive și instalează programe: <strong>fă mai întâi o copie de rezervă a fișierelor importante</strong> și verifică previzualizarea.",
+     "În măsura permisă de lege, proprietarul nu răspunde pentru pierderea de date sau pentru daunele rezultate din utilizare. Nu sunt afectate dolul, culpa gravă (art. 1229 din Codul civil italian) și drepturile imperative ale consumatorilor."
+    ]
+   ],
+   [
+    "Conținut, drepturi de autor și mărci",
+    [
+     "Folosește programul doar pe fișiere pe care ai dreptul să le deții și să le gestionezi. Organizer nu descarcă filme, muzică, cărți sau benzi desenate și nu ocolește nicio protecție. Coperțile, rezumatele și datele descărcate aparțin proprietarilor lor și sunt supuse condițiilor fiecărei surse.",
+     "Acest produs folosește API-ul TMDB, dar nu este susținut și nici certificat de TMDB.",
+     "Windows și Microsoft Store sunt mărci ale Microsoft; celelalte nume și mărci aparțin proprietarilor lor. Nu se sugerează nicio afiliere sau susținere."
+    ]
+   ],
+   [
+    "Descărcări și securitate",
+    [
+     "Executabilele nu sunt semnate digital: compară amprenta SHA-256 publicată lângă fiecare fișier. Pentru a raporta o vulnerabilitate, scrie la contactul de mai sus cu versiunea, pașii și impactul, și nu publica detalii înainte de remediere.",
+     "Fiind software liber necomercial, nu este un produs introdus pe piață în sensul Regulamentului (UE) 2024/2847 (Actul privind reziliența cibernetică)."
+    ]
+   ],
+   [
+    "Accesibilitate, linkuri, legea aplicabilă",
+    [
+     "Site-ul poate fi folosit de la tastatură, respectă contrastul AA și oprește animațiile când sistemul cere mișcare redusă; spune-ne dacă apar probleme.",
+     "Nu răspundem pentru site-urile externe la care trimitem. Se aplică legea italiană; consumatorii păstrează instanțele de la locul lor de reședință."
+    ]
+   ]
+  ]
+ }
+}

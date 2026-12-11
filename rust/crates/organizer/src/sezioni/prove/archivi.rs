@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+//! Collaudi della sezione Archivi, con la finestra vera.
+
+use organizer_core::prova::Prova;
+
+use super::*;
+use crate::banco::{self, aspetta, premi};
+
+#[test]
+fn comprime_le_cartelle_poi_le_estrae() {
+    let p = Prova::nuova();
+    p.file("libro/1.txt", "uno");
+    p.file("libro/sotto/2.txt", "due");
+    std::fs::create_dir_all(p.d.join("vuota")).unwrap();
+    let mut h = banco::apri("Archivi");
+    let s = banco::sezione::<Archivi>(&mut h);
+    s.campi.metti_testo("cartella", &p.d.display().to_string());
+    s.campi.metti_indice("modo", 1);
+    premi(&mut h, &t("Anteprima"));
+    aspetta(&mut h);
+    let s = banco::sezione::<Archivi>(&mut h);
+    let valori: Vec<Vec<String>> = s.tab.righe.iter().map(|r| r.valori.clone()).collect();
+    assert_eq!(valori[0], vec!["libro".to_string(), t("cartella"), "2".into(), String::new(), t("pronto")]);
+    assert_eq!(valori[1][4], t("vuota: saltata"));
+    assert!(s.tab.righe[0].attivo && !s.tab.righe[1].attivo && s.tab.righe[1].bloccato);
+    assert_eq!(banco::stato(&mut h), tf("{0} pronti, {1} da non toccare.", &[&1, &1]));
+    premi(&mut h, &t("Esegui sugli spuntati"));
+    banco::si(&mut h);
+    aspetta(&mut h);
+    aspetta(&mut h);
+    assert!(p.d.join("libro.zip").is_file());
+    assert!(p.d.join("libro/1.txt").is_file()); // senza «Cestino» l'originale resta
+    // ora l'altro modo trova lo zip appena fatto
+    let s = banco::sezione::<Archivi>(&mut h);
+    s.campi.metti_indice("modo", 0);
+    s.campi.metti_spunta("sotto", false);
+    premi(&mut h, &t("Anteprima"));
+    aspetta(&mut h);
+    let s = banco::sezione::<Archivi>(&mut h);
+    assert_eq!(s.tab.len(), 1);
+    assert_eq!(s.tab.righe[0].valori[..3], ["libro.zip".to_string(), "zip".into(), "2".into()]);
+}
+
+#[test]
+fn archivio_rotto_resta_bloccato() {
+    let p = Prova::nuova();
+    p.file("rotto.zip", "non sono uno zip");
+    let righe = anteprima_di(&p.d, true, true, None, &|_, _| {});
+    assert_eq!(righe.len(), 1);
+    assert_eq!(righe[0].1, "zip");
+    assert!(!righe[0].4.is_empty());
+    let mut h = banco::apri("Archivi");
+    banco::sezione::<Archivi>(&mut h).campi.metti_testo("cartella", &p.d.display().to_string());
+    premi(&mut h, &t("Anteprima"));
+    aspetta(&mut h);
+    let s = banco::sezione::<Archivi>(&mut h);
+    assert!(s.tab.righe[0].bloccato && s.tab.righe[0].tag == Tag::Problema);
+    // niente spuntato: «Esegui» non chiede niente
+    premi(&mut h, &t("Esegui sugli spuntati"));
+    assert!(p.d.join("rotto.zip").exists());
+}

@@ -1,0 +1,164 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+use serde_json::json;
+
+use super::*;
+use crate::ambiente::Sistema;
+use crate::prova::Prova;
+use crate::rete::{ErroreRete, ScaricaFinto as ReteFinta};
+
+// tests/test_nuove_010.py::TestVersione
+#[test]
+fn test_confronto_di_versioni() {
+    assert!(piu_nuova("0.10.0", "0.9.1")); // 10 > 9: numeri, non testo
+    assert!(!piu_nuova("0.9.1", "0.9.1"));
+    assert!(!piu_nuova("0.9.0", "0.10.0"));
+    assert!(!piu_nuova("boh", "0.1.0"));
+}
+
+// tests/test_nuove_010.py::TestVersione
+#[test]
+fn test_risposta_del_sito_presa_solo_se_in_forma() {
+    let sha = "a".repeat(64);
+    let buona = format!(
+        r#"{{"versione": "0.11.0", "sha256": {{"windows": "{sha}", "linux": "ZZ", "altro": "{sha}"}}, "messaggio": "<b>clicca qui</b>"}}"#
+    );
+    assert_eq!(
+        leggi_risposta(buona.as_bytes()),
+        Some(Risposta { versione: "0.11.0".into(), sha256: BTreeMap::from([("windows".into(), sha.clone())]) })
+    );
+    for cattiva in [
+        &b""[..],
+        b"<html>",
+        b"[1]",
+        br#"{"versione": 3}"#,
+        br#"{"versione": "1.0.0\nfalso"}"#,
+        br#"{"versione": "1.0"}"#,
+        b"\xff\xfe",
+    ] {
+        assert_eq!(leggi_risposta(cattiva), None, "{}", String::from_utf8_lossy(cattiva));
+    }
+}
+
+// tests/test_nuove_010.py::TestVersione
+#[test]
+fn test_una_volta_al_giorno_e_spegnibile() {
+    let p = Prova::nuova();
+    assert!(da_controllare(Some(1000.0)));
+    let nuova = Risposta { versione: "9.0.0".into(), sha256: BTreeMap::new() };
+    let chiamate = Arc::new(AtomicUsize::new(0));
+    let c = chiamate.clone();
+    let n = nuova.clone();
+    let finto: ScaricaFinto = Arc::new(move |_attuale: &str| {
+        c.fetch_add(1, Ordering::SeqCst);
+        Some(n.clone())
+    });
+    p.innesta("versione.scarica", finto);
+    assert_eq!(controlla("0.10.0", false), Some(nuova.clone()));
+    assert_eq!(controlla("0.10.0", false), None); // gia' controllato oggi
+    assert_eq!(chiamate.load(Ordering::SeqCst), 1);
+    assert_eq!(controlla("0.10.0", true), Some(nuova));
+    assert_eq!(controlla("9.0.0", true), None); // non piu' nuova
+    p.togli_innesto("versione.scarica");
+    impostazioni::metti("ultimo_controllo", json!(0)).unwrap();
+    impostazioni::metti_generale("avviso_versione", json!(false)).unwrap();
+    assert!(!da_controllare(None));
+}
+
+// tests/test_nuove_010.py::TestVersione
+#[test]
+fn test_senza_rete_nei_collaudi() {
+    let p = Prova::nuova();
+    p.ambiente("ORGANIZER_SENZA_RETE", Some("1"));
+    assert_eq!(scarica("0.10.0"), None);
+}
+
+// tests/test_mac.py::TestCartellaEVersione
+#[test]
+fn test_impronta_giusta_per_il_mac() {
+    let p = Prova::nuova();
+    p.sistema(Sistema::Mac);
+    p.innesta("versione.macchina", "arm64".to_string());
+    assert_eq!(chiave_sistema(), "mac-arm64");
+    p.innesta("versione.macchina", "x86_64".to_string());
+    assert_eq!(chiave_sistema(), "mac-x86_64");
+    let (a, b) = ("a".repeat(64), "b".repeat(64));
+    let r = leggi_risposta(
+        format!(r#"{{"versione": "1.0.0", "sha256": {{"mac-arm64": "{a}", "mac-x86_64": "{b}", "mac": "{a}"}}}}"#)
+            .as_bytes(),
+    )
+    .unwrap();
+    assert_eq!(r.sha256, BTreeMap::from([("mac-arm64".into(), a), ("mac-x86_64".into(), b)]));
+}
+
+// --- in piu' per Rust ---------------------------------------------------------------------------
+
+#[test]
+fn chiave_degli_altri_sistemi() {
+    let p = Prova::nuova();
+    p.sistema(Sistema::Windows);
+    assert_eq!(chiave_sistema(), "windows");
+    p.sistema(Sistema::Linux);
+    assert_eq!(chiave_sistema(), "linux");
+}
+
+/// La richiesta che parte: indirizzo, intestazioni, tetto di 4 KB, nessun rimando, 6 secondi.
+#[test]
+fn richiesta_al_sito_e_risposte_cattive() {
+    let p = Prova::nuova();
+    p.ambiente("ORGANIZER_SENZA_RETE", None);
+    let vista: Arc<Mutex<Option<Richiesta>>> = Arc::default();
+    let v = vista.clone();
+    let corpo = Arc::new(Mutex::new(br#"{"versione": "0.12.0"}"#.to_vec()));
+    let c = corpo.clone();
+    let finta: ReteFinta = Arc::new(move |r: &Richiesta| {
+        *v.lock().unwrap() = Some(r.clone());
+        Ok(c.lock().unwrap().clone())
+    });
+    p.innesta("rete.scarica", finta);
+    assert_eq!(scarica("0.11.0").unwrap().versione, "0.12.0");
+    let r = vista.lock().unwrap().clone().unwrap();
+    assert_eq!(r.url, INDIRIZZO);
+    assert_eq!(r.valore("User-Agent"), Some("Organizer/0.11.0"));
+    assert_eq!(r.valore("Accept"), Some("application/json"));
+    assert_eq!((r.tetto, r.tempo_massimo, r.corpo), (4096, Duration::from_secs(6), None));
+    assert!(matches!(r.rimandi, Rimandi::Nessuno));
+    // risposta oltre i 4 KB: niente
+    *corpo.lock().unwrap() = format!(r#"{{"versione": "0.12.0", "x": "{}"}}"#, "a".repeat(5000)).into_bytes();
+    assert_eq!(scarica("0.11.0"), None);
+    // errore di rete: niente, mai un errore a video
+    let errore: ReteFinta = Arc::new(|_r: &Richiesta| Err(ErroreRete::Http(302)));
+    p.innesta("rete.scarica", errore);
+    assert_eq!(scarica("0.11.0"), None);
+}
+
+#[test]
+fn ora_del_controllo_e_orologio_spostato() {
+    let _p = Prova::nuova();
+    impostazioni::metti("ultimo_controllo", json!(1_000_000)).unwrap();
+    assert!(!da_controllare(Some(1_000_000.0 + 3600.0)));
+    assert!(da_controllare(Some(1_000_000.0 + 86400.0)));
+    assert!(da_controllare(Some(999_000.0))); // ultimo controllo nel futuro
+    impostazioni::metti("ultimo_controllo", json!("ieri")).unwrap();
+    assert!(da_controllare(Some(5.0)));
+    impostazioni::metti("ultimo_controllo", json!(true)).unwrap(); // Python: True vale 1
+    assert!(!da_controllare(Some(2.0)));
+    impostazioni::metti("ultimo_controllo", json!(1.5)).unwrap();
+    assert!(!da_controllare(Some(2.0)));
+}
+
+#[test]
+fn numeri_come_int_di_python() {
+    assert_eq!(numeri("0.10.0"), Some(vec![0, 10, 0]));
+    assert_eq!(numeri(" 1.+2.1_0"), Some(vec![1, 2, 10]));
+    assert_eq!(numeri("1..2"), None);
+    assert_eq!(numeri("1.x"), None);
+    assert_eq!(numeri("1._2"), None);
+    assert!(piu_nuova("1.0.0.1", "1.0.0")); // tuple: piu' lunga = piu' nuova
+    assert!(!piu_nuova("", "0.0.1"));
+    assert!(piu_nuova(crate::VERSIONE, "0.0.1"));
+}

@@ -1,0 +1,368 @@
+{
+ "pagina": {
+  "titolo": "Organizer: apps en bestanden op orde",
+  "descr": "Organizer installeert in één keer de apps die je gebruikt en ruimt je bestanden op: bulk hernoemen, duplicaten, sorteren, opruimen, pdf's en strips. Eén bestand, niets te installeren.",
+  "nav": [
+   "Functies",
+   "Veiligheid",
+   "Download"
+  ],
+  "tema": "Overschakelen naar het donkere thema",
+  "h1": "Je apps in één keer geïnstalleerd, en je bestanden <em>eindelijk op orde</em>",
+  "intro": "Organizer installeert de apps die je altijd gebruikt in één keer en brengt in één venster de hulpmiddelen samen om te hernoemen, duplicaten te vinden, te sorteren en je mappen op te ruimen.",
+  "scarica": "Organizer {v} downloaden",
+  "nota": "Windows 10 en 11, 64-bits · {p} · één bestand, geen installatie",
+  "fin_titolo": "Hernoemen",
+  "fin_schede": [
+   "Programma's",
+   "Hernoemen",
+   "Duplicaten"
+  ],
+  "col": [
+   "Huidige naam",
+   "Nieuwe naam"
+  ],
+  "fin_piede": "Voorvertoning: 6 bestanden, 6 te hernoemen",
+  "fin_bottone": "Aangevinkte hernoemen",
+  "fin_alt": "Voorvertoning van het hernoemen: zes foto's met verschillende namen worden Vacanze 2026 001, 002, 003",
+  "f_h2": "Een onderdeel voor elke klus",
+  "f_sotto": "Elk onderdeel laat eerst zien wat het gaat doen. Alleen wat je aangevinkt laat, wordt uitgevoerd.",
+  "prog": [
+   "Apps",
+   "Schrijf één keer je lijst met apps; op elke nieuwe pc installeert hij ze allemaal (winget op Windows, apt of pacman op Linux, Homebrew op een Mac), stil, en slaat over wat er al staat. De lijst blijft naast de exe staan en werkt voor elke volgende pc. Later zoekt hij naar updates en werkt bij wat je aanvinkt."
+  ],
+  "schede": [
+   [
+    "Bulkhernoemen",
+    "Zoeken en vervangen (ook met reguliere expressies), nummering, hoofd- en kleine letters, accenten, voorvoegsels. Namen op basis van de opnamedatum van een foto, van songtags, van auteur en titel van epubs en pdf's."
+   ],
+   [
+    "Duplicaten",
+    "Byte-voor-byte identieke bestanden, kopieën zoals <span class=\"file\">file (1).pdf</span> of <span class=\"file\">file_compressed.pdf</span>, identieke mappen op twee schijven, hetzelfde boek in verschillende formaten. Jij kiest welke kopie blijft."
+   ],
+   [
+    "Verplaatsen en sorteren",
+    "Verzamel alle pdf's (of epubs, of archieven) uit submappen, sorteer ze in mappen van A tot Z, op bestandstype of op de opnamedatum van een foto."
+   ],
+   [
+    "Opruiming",
+    "Alleen bepaalde bestandstypen bewaren, die uit een bepaalde periode verwijderen, leeggebleven mappen wissen."
+   ],
+   [
+    "Integriteit",
+    "Vindt kapotte of afgekapte pdf's, EPUB's, strips, Kindle-boeken en afbeeldingen voordat je ze nodig hebt. Jij beslist wat naar de Prullenbak gaat."
+   ],
+   [
+    "Controlesommen",
+    "Bewaart de SHA-256-controlesom van elk bestand en vindt later de bestanden die de schijf ongemerkt heeft beschadigd."
+   ],
+   [
+    "Archieven",
+    "Pakt zip, tar, 7z en rar in bulk uit, elk in een eigen map, of verpakt elke map in een zip. Het archief wordt eerst gecontroleerd; niets belandt buiten de doelmap."
+   ],
+   [
+    "Problematische namen",
+    "Te lange paden, namen die op een punt of spatie eindigen, tekens die Windows niet accepteert, lege bestanden: het vindt en herstelt ze."
+   ],
+   [
+    "Vergelijken en ruimte",
+    "Vergelijk twee mappen (alleen hier, alleen daar, verschillend), kopieer wat ontbreekt of maak de tweede gelijk aan de eerste. Tegelkaart van wat de schijf vult."
+   ],
+   [
+    "Observeren en plannen",
+    "Sorteert nieuwe bestanden van een map vanzelf, of meldt ze alleen. Dagelijkse controles, altijd alleen voorvertoning. Alles is ongedaan te maken via de Geschiedenis."
+   ],
+   [
+    "PDF en strips",
+    "Comprimeert pdf's met Ghostscript en bewaart het resultaat alleen als het echt kleiner is. Maakt van mappen met afbeeldingen <span class=\"file\">.cbz</span>-strips."
+   ],
+   [
+    "Media",
+    "Films, series, muziek, luisterboeken, boeken, strips, manga en foto's: mapindeling voor mediaservers, details en hoesafbeeldingen uit open bronnen, ontbrekende onderdelen en overgeslagen nummers."
+   ],
+   [
+    "Tags",
+    "Tags en hoezen van mp3, m4a, flac, ogg en opus, metadata van pdf en EPUB, in bulk: dezelfde waarden, uit de bestandsnaam of met nummering. Ongedaan maken via de Geschiedenis."
+   ],
+   [
+    "Afbeeldingen",
+    "Wijzig het formaat (JPG, PNG, WebP, leest HEIC), verklein de afmetingen, verwijder de gps-locatie of alle verborgen gegevens. Gegevens uit een JPG verwijderen comprimeert hem niet opnieuw."
+   ],
+   [
+    "Analyse",
+    "Hoeveel ruimte elk bestandstype in een map inneemt en welke bestanden het grootst zijn, te exporteren naar CSV."
+   ],
+   [
+    "Geschiedenis",
+    "Elke hernoeming, verplaatsing en tagwijziging wordt vastgelegd. Eén klik en de bestanden zijn weer zoals ze waren."
+   ],
+   [
+    "Instellingen en talen",
+    "27 talen. Benoemde voorinstellingen voor elk onderdeel, profielen, laatste waarden worden onthouden. Sleep een map naar het venster of open hem via het rechtsklikmenu."
+   ]
+  ],
+  "s_h2": "Gebouwd zodat je niets kwijtraakt",
+  "s_sotto": "Duizenden bestanden tegelijk bewerken is handig tot er iets misgaat. Daarom gelden op elk tabblad vier regels.",
+  "regole": [
+   [
+    "Eerst de voorvertoning",
+    "Zie elk bestand, zijn nieuwe naam en waar het heen gaat, voordat er iets wordt aangeraakt."
+   ],
+   [
+    "Alleen de Prullenbak",
+    "Niets wordt definitief verwijderd: wat je weghaalt, wacht in de Prullenbak van het systeem (Prullenmand op een Mac)."
+   ],
+   [
+    "Nooit overschrijven",
+    "Is een naam bezet, dan wordt het bestand <span class=\"file\">name (2).pdf</span>. Geen enkel bestand vervangt ooit een ander."
+   ],
+   [
+    "Alles is ongedaan te maken",
+    "Hernoemingen en verplaatsingen kunnen worden teruggedraaid via het tabblad Geschiedenis."
+   ]
+  ],
+  "v_h2": "Het echte venster",
+  "v_sotto": "Dit is Organizer op Windows, in licht en donker thema. De afbeelding toont de Italiaanse interface.",
+  "v_alt": "Het Organizer-venster op het tabblad Hernoemen met acht foto's in de voorvertoning",
+  "sezioni": "Onderdelen van de pagina",
+  "d_h2": "Download",
+  "d_sotto": "Eén bestand: download het en open het, ook vanaf een USB-stick.",
+  "d_inst": "Met installatie (Startmenu, te verwijderen via de Windows-apps, geen beheerdersrechten nodig):",
+  "d_col": [
+   "Versie",
+   "Datum",
+   "Bestand",
+   "Grootte",
+   "SHA-256"
+  ],
+  "d_attuale": "actueel",
+  "l_h3": "Linux",
+  "l_sotto": "Hetzelfde venster op Ubuntu, Debian en Arch. Het tabblad Programma's installeert met apt of pacman.",
+  "l_col": [
+   "Bestand",
+   "Voor",
+   "Grootte",
+   "SHA-256"
+  ],
+  "l_per": {
+   "appimage": "AppImage: bijna elke distributie, ook oudere",
+   "deb": "Ubuntu, Debian, Mint",
+   "arch": "Arch, Manjaro, EndeavourOS",
+   "bin": "los bestand, recente distributies"
+  },
+  "l_cmd_t": "Installeren vanuit de terminal, in de map van het gedownloade bestand:",
+  "l_req": "De AppImage is één bestand dat op bijna elke 64-bits distributie draait, ook op oudere: glibc 2.28 is genoeg (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 of nieuwer). De pakketten vereisen glibc 2.35 (Ubuntu 22.04, Debian 12, Arch of nieuwer) en voegen Organizer toe aan het toepassingsmenu.",
+  "req": "Vereist Windows 10 (versie 1809 of nieuwer) of Windows 11, 64-bits. De interface is er in 27 talen, te kiezen in Instellingen. Pdf-compressie gebruikt Ghostscript, dat apart wordt geïnstalleerd: <code>winget install ArtifexSoftware.GhostScript</code>.",
+  "avv_t": "Bij de eerste start kan Windows melden: “Windows heeft uw pc beveiligd”.",
+  "avv": "Dit gebeurt bij nieuwe programma's zonder digitale handtekening. Controleer of de SHA-256-vingerafdruk van het gedownloade bestand overeenkomt met die hierboven (in PowerShell: <code>Get-FileHash .\\{f}</code>) en kies dan “Meer informatie” en “Toch uitvoeren”.",
+  "u_h2": "Zo gebruik je het",
+  "u_sotto": "Zo zet je een pas geïnstalleerde pc klaar:",
+  "passi": [
+   "Open <span class=\"file\">{f}</span> en ga naar het tabblad <strong>Programma's</strong>.",
+   "Klik op <strong>Lijst openen</strong> en schrijf de gewenste apps op. De id van elke app vind je met <code>winget search naam</code>.",
+   "Klik op <strong>Test</strong> om te zien wat er gaat gebeuren en daarna op <strong>Aangevinkte installeren</strong>. Windows vraagt één keer om beheerdersrechten."
+  ],
+  "u_dopo": "Bestanden opruimen: kies het tabblad en de map, klik op <strong>Voorvertoning</strong>, vink uit wat je niet wilt aanraken en voer het uit.",
+  "n_h2": "Nieuw",
+  "piede": "Organizer {v} · open source (GPL-3.0) · gemaakt met Claude van Anthropic",
+  "os_h2": "Open source",
+  "os_nav": "Open source",
+  "os_p": [
+   "Organizer is vrije software onder de licentie <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: gebruik, bestudeer, wijzig en deel het onder dezelfde voorwaarden. De broncode wordt op GitHub gepubliceerd.",
+   "Het is geschreven met <strong>Claude</strong>, het AI-model van Anthropic.",
+   "Gegevens van het tabblad Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Dit product gebruikt de TMDB-API maar wordt niet onderschreven of gecertificeerd door TMDB."
+  ],
+  "l_vecchia": "Linux zit nu op versie {v}: het tabblad Media volgt.",
+  "nota_linux": "64-bits Linux · {p} · AppImage, één bestand",
+  "nota_mac": "macOS 12 of nieuwer · Apple Silicon en Intel",
+  "anche": "Ook voor",
+  "m_sotto": "Hetzelfde venster op een Mac. Het tabblad Programma's installeert met Homebrew.",
+  "m_per": {
+   "arm": "Macs met Apple-chip (M1 en nieuwer)",
+   "intel": "Macs met Intel-processor"
+  },
+  "m_req": "Vereist macOS 12 Monterey of nieuwer. Open het .dmg-bestand en sleep Organizer naar de map Apps.",
+  "m_avv_t": "Bij de eerste start kan macOS melden dat de ontwikkelaar niet kan worden geverifieerd.",
+  "m_avv": "Dit gebeurt bij apps die niet door Apple zijn ondertekend. Controleer of de SHA-256-vingerafdruk overeenkomt met die hierboven (in Terminal: <code>shasum -a 256 {f}</code>), open dan Systeeminstellingen, Privacy en beveiliging, en kies “Open toch”."
+ },
+ "novita": {
+  "0.11.0": [
+   "Organizer is volledig opnieuw geschreven in Rust: dezelfde functies, hetzelfde venster, kleinere bestanden (installatieprogramma voor Windows van 27 naar 10 MB, AppImage van 50 naar 13 MB).",
+   "Instellingen, voorinstellingen, profielen en het logboek van bewerkingen uit de vorige versie blijven geldig: er hoeft niets opnieuw te worden gedaan.",
+   "Linux: één programma voor alle distributies met glibc 2.28 of nieuwer (Debian 10, Ubuntu 20.04, AlmaLinux 8 en later), getest op elf systemen.",
+   "Opdrachtregel: \"organizer --version\" toont de geïnstalleerde versie."
+  ],
+  "0.10.0": [
+   "27 talen: de interface volgt de systeemtaal, of de taal die in Instellingen is gekozen.",
+   "Linux: AppImage, één bestand dat ook op oudere distributies draait. Windows: naast het losse bestand is er een installatieprogramma, waarvoor geen beheerdersrechten nodig zijn.",
+   "Spiegel: maakt bij Vergelijken de tweede map gelijk aan de eerste. Het kopieert wat ontbreekt, werkt bij wat afwijkt (de oude versie gaat naar de Prullenbak) en verwijdert, alleen als je het aanvinkt, wat de eerste map niet heeft.",
+   "Archieven: pakt zip, tar, 7z en rar in bulk uit, elk in een map met zijn eigen naam, of verpakt elke map in een zip. Het archief wordt eerst gecontroleerd; geen enkel bestand kan buiten de doelmap belanden.",
+   "Afbeeldingen: formaat wijzigen (JPG, PNG, WebP, leest HEIC), de lange zijde verkleinen, de gps-locatie of alle verborgen gegevens verwijderen. Gegevens uit een JPG verwijderen comprimeert hem niet opnieuw.",
+   "Problematische namen: vindt te lange paden, namen die op een punt of spatie eindigen, tekens en namen die Windows niet accepteert, lege bestanden en kapotte koppelingen, en herstelt ze.",
+   "Controlesommen: bewaart de SHA-256-som van elk bestand in een map en vindt later de bestanden die de schijf heeft beschadigd.",
+   "Apps: zoekt naar updates en werkt alleen bij wat je aanvinkt. Foto's: sorteren in mappen Jaar/Maand op de opnamedatum.",
+   "Opgeslagen instellingen: benoemde voorinstellingen voor elk onderdeel, profielen met de waarden van alle onderdelen, laatste waarden worden bij het afsluiten onthouden.",
+   "Handig: een map naar een veld slepen, “Openen met Organizer” in het rechtsklikmenu van mappen, “CSV exporteren” in elke lijst, een melding als er een nieuwe versie is (uit te zetten in Instellingen).",
+   "Nieuw uiterlijk: zijmenu verdeeld in onderdelen, afgeronde knoppen, licht en donker thema. Het menu scrolt met het muiswiel en werkt met het toetsenbord (pijlen, Enter).",
+   "Veiliger: namen die op een punt of spatie eindigen (gemaakt door Linux of netwerkshares) worden nooit aangeraakt, want Windows zou ze verwarren met het bestand zonder punt. De app vertelt hoeveel er zijn overgeslagen.",
+   "Integriteit: een bestand dat door een ander programma is vergrendeld of geen leesrechten heeft, wordt niet langer als kapot gemarkeerd.",
+   "Tags: velden kunnen worden ingevuld nadat de map is ingelezen; mp3-bestanden met ID3 v2.3 blijven v2.3; ook de XMP-metadata van pdf's wordt bijgewerkt.",
+   "Opgelost: bewaakte map die hetzelfde bestand steeds opnieuw hernoemde, verplaatsen van alleen-lezenbestanden tussen schijven, herstellen van de juiste versie uit de Prullenbak, % in mapnamen bij het comprimeren van pdf's, hoofdlettergebruik bij het vergelijken van mappen op Linux, uitvoer van de opdrachtregel omgeleid naar een bestand."
+  ],
+  "0.9.0": [
+   "Opdrachtregel: dezelfde functies zonder venster (duplicaten, integriteit, opruiming, verplaatsen, analyse, vergelijken, ruimte, observeren, geschiedenis, ongedaan maken). Zonder --applica toont het alleen de voorvertoning; --json voor scripts.",
+   "Tabblad Integriteit: vindt kapotte of afgekapte PDF, EPUB, CBZ/ZIP, MOBI/AZW en afbeeldingen. Standaard een snelle controle, op verzoek een grondige controle. Niets is aangevinkt: jij beslist.",
+   "Duplicaten, nieuwe modi: hetzelfde boek in verschillende formaten (bewaart het voorkeursformaat, alleen als het intact is), duplicaten van de tweede map die al in de eerste staan (de eerste wordt nooit aangeraakt), vergelijkbare foto's met voorvertoning naast elkaar (bewaart de grootste).",
+   "Nieuwe tabbladen: Mappen vergelijken (alleen hier, alleen daar, verschillend, ontbrekende bestanden kopiëren zonder te overschrijven), Ruimte (tegelkaart van mappen en grootste bestanden), Observeren (verplaatst nieuwe bestanden van een map vanzelf, of meldt ze alleen) en Plannen (dagelijkse controles, alleen voorvertoning).",
+   "Geschiedenis: bestanden die naar de Prullenbak zijn gestuurd, kunnen terug naar waar ze stonden, allemaal of een paar.",
+   "Opgelost: het opruimen van lege mappen weigerde takken van lege mappen die in andere lege mappen zaten."
+  ],
+  "0.5.3": [
+   "Duplicaten op naam: kies of je het origineel (standaard) of de x_compressed-versie bewaart. Eerder won altijd het kleinste bestand."
+  ],
+  "0.5.2": [
+   "Maplinks (junctions en symlinks) worden nooit gevolgd: een bestand lijkt niet langer een duplicaat van zichzelf en het opruimen verlaat nooit de gekozen map.",
+   "Duplicaten zoeken: voortgang in MB ook bij grote bestanden, Stoppen werkt ook midden in een bestand. Op naam is het bewaarde bestand altijd een identieke kopie, nooit een ander bestand.",
+   "Als je na de voorvertoning opties wijzigt, vraagt Uitvoeren je die opnieuw te maken. Een gestopte taak meldt dat.",
+   "Beter leesbaar venster: zichtbare schuifbalken, randen en knoppen, afwisselende groepsbanden, uitgelijnde groottes, Prullenbak in rood."
+  ],
+  "0.5.1": [
+   "Schijven zonder Prullenbak (netwerk, USB-sticks, kaarten): niets wordt verwijderd en je krijgt een melding, in plaats van een definitieve verwijdering te riskeren.",
+   "Verplaatsen tussen schijven: eerst een tijdelijke kopie, het origineel wordt pas verwijderd als de kopie compleet is. Geen halve bestanden.",
+   "Linux bijgewerkt: onlinegegevens en hoesafbeeldingen, bibliotheekcontrole en het tabblad Tags nu op Debian, Ubuntu en Arch."
+  ],
+  "0.5.0": [
+   "Ingebedde hoezen in mp3, flac, ogg, opus, m4a en m4b: toevoegen, vervangen, verwijderen.",
+   "Metadata van pdf en EPUB in hetzelfde tabblad Tags. Het hele origineel blijft bewaard en ongedaan maken herstelt het byte voor byte.",
+   "Elk bestand wordt op een kopie bewerkt en alleen vervangen als het teruglezen overeenkomt.",
+   "Opgelost: componist bij m4a- en m4b-bestanden."
+  ],
+  "0.4.0": [
+   "Tabblad audiotags: titel, artiest, album, jaar, nummer, disc, genre, componist en opmerking in bulk voor mp3, m4a, m4b, flac, ogg, opus, wv, mpc, tta.",
+   "Drie manieren: dezelfde velden op elk bestand, velden uit de bestandsnaam gelezen, nummering. Eerst de voorvertoning, dan schrijven.",
+   "Elk bestand wordt na het opslaan opnieuw gelezen en elke wijziging komt in de Geschiedenis: ongedaan maken werkt zolang de tags sindsdien niet zijn gewijzigd."
+  ],
+  "0.3.0": [
+   "Tabblad Media: films, series, muziek, luisterboeken, boeken, strips en manga, foto's. Mappen opruimen, controle op ontbrekende onderdelen, technische info.",
+   "Details en hoesafbeeldingen van TMDB (met je eigen sleutel), MusicBrainz, Open Library en AniList.",
+   "Organizer is open source onder de licentie GPL-3.0, geschreven met Claude."
+  ],
+  "0.2.1": [
+   "Veiligere duplicaten op naam: “Dune (1984)” en “Dune (2021)” zijn geen kopieën, kopieën met andere inhoud blijven uitgevinkt.",
+   "Identieke mappen worden ook op inhoud vergeleken en elk bestand wordt vlak voor de Prullenbak nog eens gecontroleerd.",
+   "Ongedaan maken werkt bij ruilen en hernoemketens; wat achterblijft kan opnieuw worden geprobeerd.",
+   "Gecomprimeerde pdf wordt alleen bewaard als hij leesbaar is met hetzelfde aantal pagina's; er wordt nooit een bestand overschreven.",
+   "Installatieprogramma: echte afsluitcodes en geen stop bij winget-meldingen."
+  ],
+  "0.2.0": [
+   "Licht en donker thema in het venster, met het kleurenpalet van de site; volgt bij de eerste start het Windows-thema.",
+   "Gemarkeerde actieknoppen, beter leesbare tabellen, donkere titelbalk in het donkere thema."
+  ],
+  "0.1.0": [
+   "Eerste versie: het app-installatieprogramma en de zeven bestandstabbladen in één exe."
+  ]
+ },
+ "legale": {
+  "privacy_titolo": "Privacy en cookies",
+  "note_titolo": "Juridische kennisgeving",
+  "avviso_piede": "Vrije software, geleverd “zoals het is”, zonder garantie. Niet gelieerd aan Microsoft, Linux-distributies of de genoemde gegevensbronnen; merken zijn eigendom van hun eigenaren.",
+  "aggiornato": "Laatst bijgewerkt",
+  "fa_fede": "Deze pagina is een vertaling: wijkt ze af van de Italiaanse tekst, dan prevaleert de <a href=\"/privacy.html\">Italiaanse versie</a>.",
+  "privacy": [
+   [
+    "Verwerkingsverantwoordelijke",
+    [
+     "[[TITOLARE]]. Contact: [[CONTATTO]].",
+     "Deze kennisgeving wordt gedaan op grond van de artikelen 13 en 14 van Verordening (EU) 2016/679 (AVG) en het Italiaanse wetsbesluit 196/2003, zoals gewijzigd bij besluit 101/2018."
+    ]
+   ],
+   [
+    "Wat de site verzamelt",
+    [
+     "De site bestaat uit statische pagina's: geen accounts, formulieren, nieuwsbrieven, advertenties, bezoekstatistieken of profilering. Hij laadt niets van andere sites.",
+     [
+      "Toegangslog van de server: <strong>uitgeschakeld</strong>.",
+      "Foutlog van de server: het kan het IP-adres en het verzoek vastleggen als er iets misgaat of een limiet voor aanvragen wordt overschreden. Het roteert binnen in totaal 15 MB en wordt alleen gebruikt voor beveiliging en werking. Rechtsgrond: gerechtvaardigd belang (art. 6, lid 1, onder f).",
+      "Als je ons schrijft, verwerken we je adres en bericht om te antwoorden en bewaren we ze niet langer dan 12 maanden nadat het verzoek is afgehandeld (art. 6, lid 1, onder f)."
+     ]
+    ]
+   ],
+   [
+    "Netwerkaanbieder",
+    [
+     "Het verkeer loopt via het netwerk van Cloudflare, Inc., dat het IP-adres en technische verzoekgegevens als verwerker verwerkt om de pagina's te leveren en te beschermen, en dat voor de beveiliging strikt noodzakelijke cookies kan plaatsen. Gegevens kunnen in de Verenigde Staten worden verwerkt op grond van het EU-VS-gegevensprivacykader en standaardcontractbepalingen. Kennisgeving: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+    ]
+   ],
+   [
+    "Cookies en opslag in de browser",
+    [
+     "De site plaatst geen eigen cookies. Als je van thema wisselt, onthoudt je browser de keuze in de lokale opslag (<code>organizer-tema</code>, waarde “chiaro” of “scuro”): ze blijft op je apparaat, wordt naar niemand verstuurd en kan via de browserinstellingen worden verwijderd.",
+     "Het is een technisch hulpmiddel waar je om hebt gevraagd, dus toestemming is niet nodig (art. 122 van besluit 196/2003 en de cookierichtsnoeren van de Italiaanse toezichthouder van 10 juni 2021); daarom is er geen banner."
+    ]
+   ],
+   [
+    "Het programma Organizer",
+    [
+     "Het programma werkt op je computer: geen account, geen telemetrie, niets wordt naar de verwerkingsverantwoordelijke gestuurd. Logboeken voor ongedaan maken en instellingen (ook je TMDB-sleutel) blijven in je gebruikersmap. Het maakt alleen in deze gevallen verbinding met internet:",
+     [
+      "melding van een nieuwe versie: hooguit één keer per dag leest het programma een klein bestand van deze site (<code>versione.json</code>) om te weten of er een nieuwere versie is. Het verstuurt geen gegevens en geen identificatiecodes: de site ontvangt alleen het IP-adres en het versienummer van het programma, zoals bij elk bezoek, onder de hierboven beschreven voorwaarden. Het kan worden uitgezet in de Instellingen van het programma; het downloadt en installeert niets;",
+      "onderdeel Apps: winget (Microsoft) of apt/pacman downloaden de apps die je hebt gekozen en zoeken naar updates, wanneer je erom vraagt;",
+      "onderdeel Media, details en hoesafbeeldingen, wanneer je erom vraagt: de gezochte titel en auteur komen, samen met je IP-adres, terecht bij TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) of AniList, elk onder zijn eigen privacyverklaring; sommige bevinden zich buiten de Europese Unie."
+     ]
+    ]
+   ],
+   [
+    "Je rechten",
+    [
+     "Je kunt vragen om inzage, rectificatie, wissing, beperking, overdraagbaarheid en bezwaar maken tegen verwerking (artikelen 15 tot en met 22 AVG) door te schrijven naar het contact hierboven. Je kunt een klacht indienen bij de <a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">Italiaanse gegevensbeschermingsautoriteit</a> of bij de autoriteit van je eigen land. Er is geen geautomatiseerde besluitvorming of profilering.",
+     "Technische gegevens zijn nodig om de pagina's te ontvangen. De site richt zich niet op kinderen onder de 14 jaar en verzamelt hun gegevens niet bewust."
+    ]
+   ]
+  ],
+  "note": [
+   [
+    "Wie de site beheert",
+    [
+     "[[TITOLARE]]. Contact: [[CONTATTO]].",
+     "Een persoonlijk, gratis, niet-commercieel project: geen verkoop, abonnementen, advertenties of donaties."
+    ]
+   ],
+   [
+    "Softwarelicentie",
+    [
+     "Organizer is vrije software: GNU General Public License, versie 3 of later (<a href=\"/download/LICENSE.txt\">volledige tekst</a>). Meegeleverde bibliotheken behouden hun eigen licenties: mutagen (GPL-2.0-or-later), pypdf en send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). De broncode wordt op GitHub gepubliceerd; tot die tijd kan hij worden opgevraagd via het contact hierboven.",
+     "Het programma is geschreven met Claude, het AI-model van Anthropic, onder leiding van de eigenaar."
+    ]
+   ],
+   [
+    "Geen garantie en aansprakelijkheid",
+    [
+     "De software wordt geleverd “zoals ze is”, zonder uitdrukkelijke of impliciete garanties, waaronder geschiktheid voor een bepaald doel (secties 15 en 16 van de GPL-3.0). Ze hernoemt, verplaatst, herschrijft archieven en installeert programma's: <strong>maak eerst een back-up van belangrijke bestanden</strong> en controleer de voorvertoning.",
+     "Voor zover de wet het toestaat, is de eigenaar niet aansprakelijk voor gegevensverlies of schade door gebruik. Opzet, grove nalatigheid (art. 1229 van het Italiaanse Burgerlijk Wetboek) en dwingende consumentenrechten blijven onverlet."
+    ]
+   ],
+   [
+    "Inhoud, auteursrecht en merken",
+    [
+     "Gebruik het programma alleen op bestanden die je mag bezitten en beheren. Organizer downloadt geen films, muziek, boeken of strips en omzeilt geen beveiliging. Gedownloade hoesafbeeldingen, samenvattingen en gegevens zijn eigendom van hun eigenaren en vallen onder de voorwaarden van elke bron.",
+     "Dit product gebruikt de TMDB-API maar wordt niet onderschreven of gecertificeerd door TMDB.",
+     "Windows en Microsoft Store zijn merken van Microsoft; andere namen en merken zijn eigendom van hun eigenaren. Er wordt geen verband of goedkeuring gesuggereerd."
+    ]
+   ],
+   [
+    "Downloads en beveiliging",
+    [
+     "De uitvoerbare bestanden zijn niet digitaal ondertekend: vergelijk de SHA-256-vingerafdruk die naast elk bestand staat. Om een kwetsbaarheid te melden, schrijf je naar het contact hierboven met versie, stappen en gevolgen, en publiceer je geen details vóór een oplossing.",
+     "Als niet-commerciële vrije software is het geen product dat op de markt wordt gebracht in de zin van Verordening (EU) 2024/2847 (Cyberweerbaarheidsverordening)."
+    ]
+   ],
+   [
+    "Toegankelijkheid, links, toepasselijk recht",
+    [
+     "De site werkt met het toetsenbord, voldoet aan AA-contrast en stopt animaties wanneer het systeem om beperkte beweging vraagt; meld ons problemen.",
+     "Wij zijn niet verantwoordelijk voor externe sites waarnaar we linken. Italiaans recht is van toepassing; consumenten behouden de rechters van hun woonplaats."
+    ]
+   ]
+  ]
+ }
+}
