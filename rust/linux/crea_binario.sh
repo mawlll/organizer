@@ -9,9 +9,9 @@ V=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1 | tr -d '\r')
 
 cargo auditable build -q --release --locked -p organizer
 B=/target/release/organizer
-BIN="/out/Organizer-$V-linux-x86_64"
+BIN="/out/Master-Organizer-$V-linux-x86_64"
 install -m755 "$B" "$BIN"
-cd /out && sha256sum "Organizer-$V-linux-x86_64" > "Organizer-$V-linux-x86_64.sha256"
+cd /out && sha256sum "Master-Organizer-$V-linux-x86_64" > "Master-Organizer-$V-linux-x86_64.sha256"
 
 # le librerie che il binario chiede da subito (le grafiche si caricano dopo, solo se servono)
 echo "librerie collegate:"; ldd "$BIN" | awk '{print "  " $1}'
@@ -32,7 +32,7 @@ qui="$(dirname "$(readlink -f "$0")")"
 exec "$qui/usr/bin/organizer" "$@"
 AVVIO
 chmod 755 "$A/AppRun"
-F="Organizer-$V-x86_64.AppImage"
+F="Master-Organizer-$V-x86_64.AppImage"
 T=/home/collaudo/attrezzi
 ARCH=x86_64 "$T/appimagetool" --appimage-extract-and-run --no-appstream --runtime-file "$T/testa-x86_64" "$A" "/tmp/$F" >/tmp/appimagetool.log 2>&1 \
   || { cat /tmp/appimagetool.log; exit 1; }

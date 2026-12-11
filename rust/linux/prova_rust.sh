@@ -27,7 +27,7 @@ case "$MODO" in
   deb|arch) command -v "$PROG" >/dev/null
             test -f /usr/share/applications/organizer.desktop
             test -f /usr/share/icons/hicolor/512x512/apps/organizer.png ;;
-  *) cp "/out/Organizer-$V-x86_64.AppImage" /tmp/o.AppImage && chmod +x /tmp/o.AppImage
+  *) cp "/out/Master-Organizer-$V-x86_64.AppImage" /tmp/o.AppImage && chmod +x /tmp/o.AppImage
      export APPIMAGE_EXTRACT_AND_RUN=1
      PROG=/tmp/o.AppImage ;;
 esac

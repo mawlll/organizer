@@ -9,11 +9,11 @@ license=('GPL-3.0-or-later')
 depends=('glibc' 'fontconfig' 'ttf-font')
 optdepends=('ghostscript: PDF compression' 'polkit: install programs with pacman' 'xdg-utils: open files and folders')
 options=('!strip' '!debug')
-source=("Organizer-${pkgver}-linux-x86_64" "organizer.desktop" "icona.png")
+source=("Master-Organizer-${pkgver}-linux-x86_64" "organizer.desktop" "icona.png")
 sha256sums=('@SHA_BIN@' '@SHA_DESKTOP@' '@SHA_ICONA@')
 
 package() {
-  install -Dm755 "Organizer-${pkgver}-linux-x86_64" "$pkgdir/usr/bin/organizer"
+  install -Dm755 "Master-Organizer-${pkgver}-linux-x86_64" "$pkgdir/usr/bin/organizer"
   install -Dm644 organizer.desktop "$pkgdir/usr/share/applications/organizer.desktop"
   install -Dm644 icona.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/organizer.png"
 }

@@ -25,7 +25,7 @@ exec "$qui/usr/bin/Organizer" "$@"
 AVVIO
 chmod 755 "$A/AppRun"
 
-F="Organizer-$V-x86_64.AppImage"
+F="Master-Organizer-$V-x86_64.AppImage"
 # nel container non c'e' FUSE: lo strumento si estrae da solo; la testa e' quella fissata nell'immagine
 ARCH=x86_64 /opt/appimagetool --appimage-extract-and-run --no-appstream --runtime-file /opt/testa-x86_64 "$A" "/out/$F" >/tmp/appimagetool.log 2>&1 \
   || { cat /tmp/appimagetool.log; exit 1; }

@@ -333,20 +333,28 @@ fn argomenti() {
 }
 
 #[test]
-fn il_portatile_si_chiama_portable_e_il_vecchio_nome_resta_valido() {
+fn i_file_si_chiamano_master_organizer_e_il_nome_vecchio_resta_valido() {
     let p = Prova::nuova();
     let d = p.t.join("download");
     fs::create_dir_all(&d).unwrap();
     let sito = Sito::carica(&p.t.join("nessuna"), &d).unwrap();
     let v = sito.versioni()[0].versione.clone();
-    // solo il nome vecchio (0.13.0 gia' pubblicata): si usa quello
-    let vecchio = format!("Organizer-{v}.exe");
-    fs::File::create(d.join(&vecchio)).unwrap().set_len(1_048_576).unwrap();
-    fs::write(d.join(format!("{vecchio}.sha256")), format!("{:064x}  {vecchio}\n", 1)).unwrap();
-    assert_eq!(sito.dati_file(&v).unwrap().0, vecchio);
-    // arriva il nome nuovo: vince
-    let nuovo = format!("Organizer-{v}-portable.exe");
-    fs::File::create(d.join(&nuovo)).unwrap().set_len(1_048_576).unwrap();
-    fs::write(d.join(format!("{nuovo}.sha256")), format!("{:064x}  {nuovo}\n", 2)).unwrap();
-    assert_eq!(sito.dati_file(&v).unwrap().0, nuovo);
+    let scrivi = |nome: &str, n: u128| {
+        fs::File::create(d.join(nome)).unwrap().set_len(1_048_576).unwrap();
+        fs::write(d.join(format!("{nome}.sha256")), format!("{n:064x}  {nome}
+")).unwrap();
+    };
+    // solo i nomi di prima (0.13.0 gia' pubblicata): si usano quelli
+    scrivi(&format!("Organizer-{v}.exe"), 1);
+    scrivi(&format!("Organizer-{v}-macos-arm64.dmg"), 2);
+    assert_eq!(sito.dati_file(&v).unwrap().0, format!("Organizer-{v}.exe"));
+    assert_eq!(sito.file_mac(&v).unwrap()[0].1, format!("Organizer-{v}-macos-arm64.dmg"));
+    // arrivano i nomi nuovi: vincono
+    scrivi(&format!("Master-Organizer-{v}-portable.exe"), 3);
+    scrivi(&format!("Master-Organizer-{v}-macos-arm64.dmg"), 4);
+    scrivi(&format!("Master-Organizer-{v}-setup.exe"), 5);
+    assert_eq!(sito.dati_file(&v).unwrap().0, format!("Master-Organizer-{v}-portable.exe"));
+    assert_eq!(sito.file_mac(&v).unwrap()[0].1, format!("Master-Organizer-{v}-macos-arm64.dmg"));
+    let pg = sito.pagina(sito.lingua("en").unwrap()).unwrap();
+    assert!(pg.contains(&format!("Master-Organizer-{v}-setup.exe")));
 }

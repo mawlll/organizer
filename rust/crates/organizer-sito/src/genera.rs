@@ -430,11 +430,18 @@ impl Sito {
         self.download.join(nome)
     }
 
-    /// Il nome del file portatile di Windows: `Organizer-<v>-portable.exe`; le versioni uscite prima
-    /// del cambio di nome (0.13.0) hanno ancora `Organizer-<v>.exe`.
+    /// Il nome del file portatile di Windows: `Master-Organizer-<v>-portable.exe`; la 0.13.0, uscita
+    /// prima del cambio di nome, ha ancora `Organizer-<v>.exe`.
     fn nome_portatile(&self, v: &str) -> String {
-        let nuovo = format!("Organizer-{v}-portable.exe");
-        if self.file(&nuovo).exists() { nuovo } else { format!("Organizer-{v}.exe") }
+        self.nome_file(v, "-portable.exe", ".exe")
+    }
+
+    /// Il nome di un file della versione: `Master-Organizer-<v><resto>`; se non c'e' ma c'e' quello
+    /// col nome di prima (`Organizer-<v><vecchio_resto>`, uscito con la 0.13.0) si usa quello.
+    fn nome_file(&self, v: &str, resto: &str, vecchio_resto: &str) -> String {
+        let nuovo = format!("Master-Organizer-{v}{resto}");
+        let vecchio = format!("Organizer-{v}{vecchio_resto}");
+        if !self.file(&nuovo).exists() && self.file(&vecchio).exists() { vecchio } else { nuovo }
     }
 
     /// (nome, MB, sha) dell'exe di Windows della versione: il file deve esserci.
@@ -460,18 +467,18 @@ impl Sito {
     /// (tipo, nome, MB, sha) dei file Linux della versione, solo quelli presenti in download/.
     pub fn file_linux(&self, v: &str) -> Esito<Vec<(&'static str, String, f64, String)>> {
         self.presenti(&[
-            ("appimage", format!("Organizer-{v}-x86_64.AppImage")),
+            ("appimage", self.nome_file(v, "-x86_64.AppImage", "-x86_64.AppImage")),
             ("deb", format!("organizer_{v}_amd64.deb")),
             ("arch", format!("organizer-{v}-1-x86_64.pkg.tar.zst")),
-            ("bin", format!("Organizer-{v}-linux-x86_64")),
+            ("bin", self.nome_file(v, "-linux-x86_64", "-linux-x86_64")),
         ])
     }
 
     /// (tipo, nome, MB, sha) dei .dmg della versione, solo quelli presenti in download/.
     pub fn file_mac(&self, v: &str) -> Esito<Vec<(&'static str, String, f64, String)>> {
         self.presenti(&[
-            ("arm", format!("Organizer-{v}-macos-arm64.dmg")),
-            ("intel", format!("Organizer-{v}-macos-x86_64.dmg")),
+            ("arm", self.nome_file(v, "-macos-arm64.dmg", "-macos-arm64.dmg")),
+            ("intel", self.nome_file(v, "-macos-x86_64.dmg", "-macos-x86_64.dmg")),
         ])
     }
 
@@ -484,7 +491,7 @@ impl Sito {
     /// Riga della tabella di Windows per l'installatore, se c'e' il file della versione:
     /// sta sotto quella dell'exe portatile (owner 11/12/2026: tutte e due, scritto quale e' quale).
     fn riga_setup(&self, l: &Lingua, v: &str) -> Esito<Option<String>> {
-        let nome = format!("Organizer-{v}-setup.exe");
+        let nome = self.nome_file(v, "-setup.exe", "-setup.exe");
         let f = self.file(&nome);
         if !f.exists() {
             return Ok(None);

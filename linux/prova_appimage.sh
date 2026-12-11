@@ -16,7 +16,7 @@ case "$FAMIGLIA" in
   pacman) pacman -Sy --noconfirm --needed xorg-server-xvfb fontconfig ttf-dejavu >/dev/null 2>&1 ;;
 esac
 command -v Xvfb >/dev/null
-cp "/out/Organizer-$V-x86_64.AppImage" /tmp/o.AppImage && chmod +x /tmp/o.AppImage
+cp "/out/Master-Organizer-$V-x86_64.AppImage" /tmp/o.AppImage && chmod +x /tmp/o.AppImage
 export APPIMAGE_EXTRACT_AND_RUN=1 HOME=/tmp/casa ORGANIZER_SENZA_RETE=1
 mkdir -p /tmp/casa /tmp/prova && echo ciao > /tmp/prova/a.txt && echo ciao > /tmp/prova/b.txt
 NOME="$(. /etc/os-release; echo "$PRETTY_NAME") (glibc $(ldd --version 2>&1 | head -1 | grep -o '[0-9]*\.[0-9]*$'))"

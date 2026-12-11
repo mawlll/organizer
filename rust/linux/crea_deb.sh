@@ -4,7 +4,7 @@
 # per questo le librerie grafiche stanno fra le dipendenze anche se ldd non le mostra.
 set -eu
 V="$1"
-BIN="/out/Organizer-$V-linux-x86_64"
+BIN="/out/Master-Organizer-$V-linux-x86_64"
 [ -f "$BIN" ] || { echo "manca $BIN: prima crea_binario.sh"; exit 1; }
 D="/tmp/deb/organizer_${V}_amd64"
 rm -rf /tmp/deb && mkdir -p "$D/DEBIAN" "$D/usr/bin" "$D/usr/share/applications" "$D/usr/share/icons/hicolor/512x512/apps"

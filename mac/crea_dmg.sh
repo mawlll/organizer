@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Organizer per macOS: collaudi (due giri), Organizer.app, prova dell'app, .dmg con impronta.
 # Gira su un Mac (o sul runner macOS del workflow .github/workflows/macos.yml), dalla radice del progetto.
-# Esce in rilascio/: Organizer-<versione>-macos-<arm64|x86_64>.dmg e il suo .sha256
+# Esce in rilascio/: Master-Organizer-<versione>-macos-<arm64|x86_64>.dmg e il suo .sha256
 set -eu
 RADICE=$(pwd)
 cd "$RADICE/strumenti"
@@ -58,7 +58,7 @@ unset ORGANIZER_DATI ORGANIZER_SENZA_RETE ORGANIZER_LINGUA
 mkdir "$LAVORO/dmg"
 cp -R "$APP" "$LAVORO/dmg/"
 ln -s /Applications "$LAVORO/dmg/Applications"
-F="Organizer-$V-macos-$ARCH.dmg"
+F="Master-Organizer-$V-macos-$ARCH.dmg"
 rm -f "$RADICE/rilascio/$F"
 hdiutil create -volname "Organizer $V" -srcfolder "$LAVORO/dmg" -fs HFS+ -format UDZO -ov "$RADICE/rilascio/$F" >/dev/null
 

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Organizer (Rust) per macOS: collaudi due volte, app firmata ad hoc, prova dell'app, .dmg.
 # Gira su un Mac (GitHub Actions: .github/workflows/macos-rust.yml), dalla radice del progetto.
-# Esce in rilascio/Organizer-<versione>-macos-<arm64|x86_64>.dmg con la sua impronta SHA-256.
+# Esce in rilascio/Master-Organizer-<versione>-macos-<arm64|x86_64>.dmg con la sua impronta SHA-256.
 set -eu
 RADICE=$(pwd)
 cd "$RADICE/rust"
@@ -83,7 +83,7 @@ unset ORGANIZER_DATI ORGANIZER_LINGUA
 mkdir "$LAVORO/dmg"
 cp -R "$APP" "$LAVORO/dmg/"
 ln -s /Applications "$LAVORO/dmg/Applications"
-F="Organizer-$V-macos-$ARCH.dmg"
+F="Master-Organizer-$V-macos-$ARCH.dmg"
 rm -f "$RADICE/rilascio/$F"
 hdiutil create -volname "Master Organizer $V" -srcfolder "$LAVORO/dmg" -fs HFS+ -format UDZO -ov "$RADICE/rilascio/$F" >/dev/null
 

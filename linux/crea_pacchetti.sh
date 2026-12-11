@@ -8,7 +8,7 @@ cd /work/strumenti
 V=$(sed -n 's/^VERSIONE = "\(.*\)"/\1/p' organizer_file.pyw | tr -d '\r')   # sorgente con a-capo Windows
 # build.py fa i collaudi due volte (test_avvio apre la finestra: serve uno schermo finto)
 ORGANIZER_RILASCIO=/out xvfb-run -a /venv/bin/python build.py
-BIN=/out/Organizer-$V-linux-x86_64
+BIN=/out/Master-Organizer-$V-linux-x86_64
 
 # .deb: /usr/bin/organizer + voce di menu + icona. Niente strip: rompe il binario PyInstaller.
 D=/tmp/deb/organizer_${V}_amd64
