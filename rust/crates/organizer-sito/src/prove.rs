@@ -331,3 +331,22 @@ fn argomenti() {
     assert!(a(&["--uscita"]).is_err());
     assert!(a(&["genera", "fr"]).is_err());
 }
+
+#[test]
+fn il_portatile_si_chiama_portable_e_il_vecchio_nome_resta_valido() {
+    let p = Prova::nuova();
+    let d = p.t.join("download");
+    fs::create_dir_all(&d).unwrap();
+    let sito = Sito::carica(&p.t.join("nessuna"), &d).unwrap();
+    let v = sito.versioni()[0].versione.clone();
+    // solo il nome vecchio (0.13.0 gia' pubblicata): si usa quello
+    let vecchio = format!("Organizer-{v}.exe");
+    fs::File::create(d.join(&vecchio)).unwrap().set_len(1_048_576).unwrap();
+    fs::write(d.join(format!("{vecchio}.sha256")), format!("{:064x}  {vecchio}\n", 1)).unwrap();
+    assert_eq!(sito.dati_file(&v).unwrap().0, vecchio);
+    // arriva il nome nuovo: vince
+    let nuovo = format!("Organizer-{v}-portable.exe");
+    fs::File::create(d.join(&nuovo)).unwrap().set_len(1_048_576).unwrap();
+    fs::write(d.join(format!("{nuovo}.sha256")), format!("{:064x}  {nuovo}\n", 2)).unwrap();
+    assert_eq!(sito.dati_file(&v).unwrap().0, nuovo);
+}

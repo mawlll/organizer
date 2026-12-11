@@ -430,9 +430,16 @@ impl Sito {
         self.download.join(nome)
     }
 
+    /// Il nome del file portatile di Windows: `Organizer-<v>-portable.exe`; le versioni uscite prima
+    /// del cambio di nome (0.13.0) hanno ancora `Organizer-<v>.exe`.
+    fn nome_portatile(&self, v: &str) -> String {
+        let nuovo = format!("Organizer-{v}-portable.exe");
+        if self.file(&nuovo).exists() { nuovo } else { format!("Organizer-{v}.exe") }
+    }
+
     /// (nome, MB, sha) dell'exe di Windows della versione: il file deve esserci.
     pub fn dati_file(&self, v: &str) -> Esito<(String, f64, String)> {
-        let nome = format!("Organizer-{v}.exe");
+        let nome = self.nome_portatile(v);
         let sha = leggi_sha(&self.file(&format!("{nome}.sha256")))?;
         let mb = megabyte(&self.file(&nome))?;
         Ok((nome, mb, sha))
@@ -800,7 +807,7 @@ impl Sito {
         for (i, ver) in self.testi.versioni.iter().enumerate() {
             // sul sito si scarica solo l'ultima versione (owner 11/12/2026): le vecchie, tolte da
             // download/, spariscono dalla tabella; le loro novita' restano sotto
-            if i > 0 && !self.file(&format!("Organizer-{}.exe", ver.versione)).exists() {
+            if i > 0 && !self.file(&self.nome_portatile(&ver.versione)).exists() {
                 continue;
             }
             let (fn_, mbv, sha) = self.dati_file(&ver.versione)?;

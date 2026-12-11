@@ -2,7 +2,7 @@
   Rilascio Windows di Organizer scritto in Rust: un comando, due file in rilascio\.
   1. cargo auditable build --release: l'exe porta dentro l'elenco delle sue librerie, cosi'
      Trivy e Grype vedono le versioni vere quando lo scansionano
-  2. rilascio\Organizer-<versione>.exe (file unico), con la sua impronta SHA-256
+  2. rilascio\Organizer-<versione>-portable.exe (file unico), con la sua impronta SHA-256
   3. rilascio\Organizer-<versione>-setup.exe: lo stesso exe chiuso dall'installatore di sempre
      (windows\installatore.iss, Inno Setup in un container sotto Wine: niente da installare sul PC)
   La versione viene da rust\Cargo.toml. Lo script Python windows\crea_installatore.ps1 resta per il
@@ -21,7 +21,7 @@ $cargoBin = Join-Path $env:USERPROFILE '.cargo\bin'
 if (Test-Path -LiteralPath $cargoBin) { $env:PATH = "$cargoBin;$env:PATH" }
 $env:CARGO_TARGET_DIR = Join-Path $rust 'target-rilascio'
 $exe = Join-Path $env:CARGO_TARGET_DIR 'release\organizer.exe'
-$unico = Join-Path $out "Organizer-$v.exe"
+$unico = Join-Path $out "Organizer-$v-portable.exe"
 $cartella = Join-Path $out 'cartella-rust\Organizer'
 $setup = "Organizer-$v-setup.exe"
 $inno = 'amake/innosetup@sha256:26a5d82c288fb243aacb5919e528fe3a35a11ec510cbcd79131b32d2c28a2d19'

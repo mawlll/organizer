@@ -12,7 +12,7 @@ Since 0.11.0 Master Organizer is written in Rust (window: [egui](https://github.
 
 | System | File | Notes |
 |---|---|---|
-| Windows 10 and 11, 64-bit | `Organizer-<version>.exe` | One portable file: open it, even from a USB stick |
+| Windows 10 and 11, 64-bit | `Organizer-<version>-portable.exe` | One portable file: open it, even from a USB stick |
 | Windows 10 and 11, 64-bit | `Organizer-<version>-setup.exe` | Installer, no administrator rights needed |
 | Linux, 64-bit | `Organizer-<version>-x86_64.AppImage` | Every distribution with glibc 2.28 or newer (Debian 10, Ubuntu 20.04, AlmaLinux 8 and later) |
 | Debian, Ubuntu | `organizer_<version>_amd64.deb` | `sudo apt install ./organizer_<version>_amd64.deb` |
@@ -23,7 +23,7 @@ Since 0.11.0 Master Organizer is written in Rust (window: [egui](https://github.
 
 Every file has a `.sha256` next to it. Check it before opening the file:
 
-- Windows (PowerShell): `Get-FileHash .\Organizer-0.13.0.exe` and compare it with the `.sha256` file.
+- Windows (PowerShell): `Get-FileHash .\Organizer-0.13.0-portable.exe` and compare it with the `.sha256` file.
 - Linux: `sha256sum -c Organizer-0.13.0-x86_64.AppImage.sha256`
 - macOS (Terminal): `shasum -a 256 -c Organizer-0.13.0-macos-arm64.dmg.sha256`
 
