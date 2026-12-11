@@ -94,8 +94,17 @@ impl Esterno {
         if u.riuscito() || trova().is_some() {
             return Ok(());
         }
-        let ultima = u.err.lines().rev().find(|r| !r.trim().is_empty()).unwrap_or_default();
-        Err(tf("installazione non riuscita: {0}", &[&ultima.chars().take(300).collect::<String>()]))
+        Err(motivo(&u.err, &comando))
+    }
+}
+
+/// Perche' un'installazione non e' riuscita: l'ultima riga d'errore del gestore di pacchetti
+/// (al massimo 300 caratteri), oppure «<programma>: errore» se non ha scritto niente. Senza il
+/// prefisso «installazione non riuscita»: lo mette la finestra, una volta sola.
+pub fn motivo(err: &str, comando: &[String]) -> String {
+    match err.lines().rev().find(|r| !r.trim().is_empty()) {
+        Some(r) => r.trim().chars().take(300).collect(),
+        None => tf("{0}: errore", &[&comando.first().map(String::as_str).unwrap_or_default()]),
     }
 }
 

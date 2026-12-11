@@ -1,0 +1,18 @@
+# Collaudi di Organizer (cargo test) su Debian o Ubuntu veri, non su AlmaLinux come il rilascio.
+# Solo per collaudare: niente servizi, niente porte. Utente normale (i collaudi sui permessi lo richiedono).
+# Base a scelta: --build-arg BASE=debian:12 (predefinita) oppure ubuntu:24.04.
+ARG BASE=debian:12
+FROM ${BASE}
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        gcc g++ make pkg-config git curl ca-certificates file \
+        xvfb xauth libgl1 libegl1 libgl1-mesa-dri libxkbcommon0 libxkbcommon-x11-0 libx11-6 libxcursor1 libxi6 libxrandr2 \
+        libwayland-dev fonts-dejavu-core fonts-noto-cjk \
+    && rm -rf /var/lib/apt/lists/*
+RUN useradd -m collaudo && mkdir -p /target /home/collaudo/.cargo/registry \
+    && chown -R collaudo:collaudo /target /home/collaudo/.cargo
+USER collaudo
+ENV PATH=/home/collaudo/.cargo/bin:$PATH CARGO_TARGET_DIR=/target ORGANIZER_SENZA_RETE=1 LIBGL_ALWAYS_SOFTWARE=1
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+    | sh -s -- -y --profile minimal --default-toolchain 1.100.1
+WORKDIR /src/rust

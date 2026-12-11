@@ -135,8 +135,7 @@ impl Strumento {
             if u.riuscito() {
                 return Ok(());
             }
-            let ultima = u.err.lines().rev().find(|r| !r.trim().is_empty()).unwrap_or_default();
-            return Err(tf("installazione non riuscita: {0}", &[&ultima.chars().take(300).collect::<String>()]));
+            return Err(crate::esterni::motivo(&u.err, &comando));
         };
         let r = Richiesta::get(p.url)
             .intestazione("User-Agent", &format!("Organizer/{}", crate::VERSIONE))

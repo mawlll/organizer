@@ -80,6 +80,10 @@ pub fn leggi_os_release(testo: Option<&str>) -> InfoSistema {
     let testo = match testo {
         Some(t) => t,
         None => {
+            // collaudi: un os-release finto (Debian, Arch...) anche su Windows e Mac
+            if let Some(finto) = crate::innesto!("pacchetti_linux.os_release", String) {
+                return leggi_os_release(Some(&finto));
+            }
             // un file illeggibile (anche non UTF-8) = si prova il prossimo
             let Some(t) =
                 ["/etc/os-release", "/usr/lib/os-release"].iter().find_map(|f| std::fs::read_to_string(f).ok())

@@ -69,8 +69,7 @@ pub fn installa(ferma: &Ferma) -> Result<(), String> {
     if u.riuscito() || trova().is_some() {
         Ok(())
     } else {
-        let ultima = u.err.lines().rev().find(|r| !r.trim().is_empty()).unwrap_or_default();
-        Err(tf("installazione non riuscita: {0}", &[&ultima.chars().take(300).collect::<String>()]))
+        Err(crate::esterni::motivo(&u.err, &comando))
     }
 }
 

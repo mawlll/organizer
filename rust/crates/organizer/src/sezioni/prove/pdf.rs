@@ -39,6 +39,9 @@ fn modo_cambiato_e_ghostscript_mancante() {
     let p = Prova::nuova();
     p.file("a.pdf", "%PDF-1.4 finto");
     let mut h = banco::apri("Pdf");
+    // il comando suggerito dipende dal sistema: qui quello di Windows, su ogni macchina. Dopo
+    // l'apertura: i caratteri restano quelli del sistema vero (niente glifi mancanti)
+    p.sistema(organizer_core::ambiente::Sistema::Windows);
     let s = banco::sezione::<Pdf>(&mut h);
     s.gs = None;
     s.campi.metti_testo("cartella", &p.d.display().to_string());
@@ -93,6 +96,8 @@ fn installa_ghostscript_con_homebrew_e_lo_trova_dopo() {
     aspetta(&mut h);
     assert_eq!(visti.lock().unwrap()[0], ["/opt/homebrew/bin/brew", "install", "ghostscript"]);
     assert_eq!(banco::sezione::<Pdf>(&mut h).gs.as_deref(), Some(gs.as_path()));
+    // a lavoro finito la barra non dice piu' «Installazione di Ghostscript...»
+    assert_eq!(banco::stato(&mut h), t("Pronto"));
     banco::ok(&mut h);
     // ora che c'e' il pulsante diventa «Aggiorna»
     premi(&mut h, &t("Aggiorna Ghostscript"));

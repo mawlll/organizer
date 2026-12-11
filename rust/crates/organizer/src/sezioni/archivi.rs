@@ -29,6 +29,8 @@ pub struct Archivi {
     pub sette: bool,
     /// UnRAR o WinRAR trovato: apre i rar se manca 7-Zip
     pub rar: bool,
+    /// Esito dell'ultima esecuzione: resta davanti allo stato dell'anteprima che la segue
+    pub fatto: Option<String>,
 }
 
 impl Default for Archivi {
@@ -45,6 +47,7 @@ impl Default for Archivi {
             ),
             sette: archivi::sette_zip().is_some(),
             rar: archivi::unrar().is_some(),
+            fatto: None,
         }
     }
 }
@@ -150,7 +153,12 @@ impl Archivi {
                     s.tab.aggiungi(p, vec![rel, tipo, quanti, peso, esito], come);
                 }
                 let tutte = s.tab.len();
-                f.stato(con_cloud(tf("{0} pronti, {1} da non toccare.", &[&buoni, &(tutte - buoni)]), cloud));
+                let pronti = con_cloud(tf("{0} pronti, {1} da non toccare.", &[&buoni, &(tutte - buoni)]), cloud);
+                // dopo «Esegui» l'anteprima si rifa': l'esito non deve sparire dalla barra
+                f.stato(match s.fatto.take() {
+                    Some(fatto) => format!("{fatto} {pronti}"),
+                    None => pronti,
+                });
             },
         );
     }
@@ -190,7 +198,7 @@ impl Archivi {
                         let primi: Vec<&str> = r.errori.iter().take(20).map(String::as_str).collect();
                         f.attenzione(&t("Archivi"), primi.join("\n"));
                     }
-                    f.stato(con_cloud(stato, cloud));
+                    s.fatto = Some(con_cloud(stato, cloud));
                     s.anteprima(f);
                 },
             );
@@ -233,10 +241,19 @@ impl Scheda for Archivi {
         // installa o aggiorna con il gestore di pacchetti del sistema (winget, Homebrew, apt, pacman)
         let voce = if self.sette { segna("Aggiorna 7-Zip") } else { segna("Installa 7-Zip") };
         let rar = if self.rar { segna("Aggiorna WinRAR") } else { segna("Installa WinRAR") };
-        match Tabella::<()>::pulsanti(ui, p, &[voce, rar], !f.occupato()) {
-            Some(0) => self.installa_sette_zip(f),
-            Some(1) => self.installa_winrar(f),
-            _ => {}
+        // l'ultimo pulsante e' quello in evidenza: 7-Zip, il consigliato. Su Linux niente WinRAR:
+        // il 7-Zip delle distribuzioni apre gia' i rar, e unrar su Debian sta fuori dai pacchetti
+        // di base (non-free), quindi il pulsante fallirebbe
+        if organizer_core::ambiente::linux() {
+            if Tabella::<()>::pulsanti(ui, p, &[voce], !f.occupato()).is_some() {
+                self.installa_sette_zip(f);
+            }
+        } else {
+            match Tabella::<()>::pulsanti(ui, p, &[rar, voce], !f.occupato()) {
+                Some(0) => self.installa_winrar(f),
+                Some(1) => self.installa_sette_zip(f),
+                _ => {}
+            }
         }
         ui.add_space(6.0);
         match Tabella::<()>::pulsanti(ui, p, &["Anteprima", "Esegui sugli spuntati"], true) {

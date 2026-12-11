@@ -436,6 +436,11 @@ impl Finestra {
                                 }
                                 self.attiva = precedente;
                             }
+                            // `fine` non ha scritto niente (es. un'installazione): mai «Installazione
+                            // di 7-Zip...» lasciato nella barra a lavoro finito
+                            if self.testo == format!("{}...", lavoro.nome) {
+                                self.stato(t("Pronto"));
+                            }
                             if fermato {
                                 // mai un elenco a meta' scambiato per completo
                                 let ora = self.testo.clone();

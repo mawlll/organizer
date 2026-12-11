@@ -4,6 +4,8 @@
 
 use organizer_core::prova::Prova;
 
+use egui_kittest::kittest::Queryable as _;
+
 use super::*;
 use crate::banco::{self, aspetta, premi};
 
@@ -31,6 +33,9 @@ fn comprime_le_cartelle_poi_le_estrae() {
     aspetta(&mut h);
     assert!(p.d.join("libro.zip").is_file());
     assert!(p.d.join("libro/1.txt").is_file()); // senza «Cestino» l'originale resta
+    // l'anteprima rifatta dopo «Esegui» non cancella l'esito dalla barra
+    let stato = banco::stato(&mut h);
+    assert!(stato.starts_with(&tf("Archivi: {0} fatti, {1} originali nel Cestino.", &[&1, &0])), "{stato}");
     // ora l'altro modo trova lo zip appena fatto
     let s = banco::sezione::<Archivi>(&mut h);
     s.campi.metti_indice("modo", 0);
@@ -86,4 +91,33 @@ fn il_pulsante_di_winrar_usa_winget() {
     premi(&mut h, &t("Installa WinRAR"));
     let m = banco::messaggio(&mut h).unwrap();
     assert!(m.contains("winget install -e --id RARLab.WinRAR"), "{m}");
+}
+
+#[test]
+fn su_linux_niente_winrar_e_installazione_fallita_detta_una_volta() {
+    use organizer_core::ambiente::Sistema;
+    use organizer_core::processo::{RigheFinto, Uscita};
+    use std::sync::Arc;
+    let p = Prova::nuova();
+    p.sistema(Sistema::Linux);
+    p.innesta("pacchetti_linux.os_release", "ID=debian\nVERSION_ID=\"12\"\n".to_string());
+    p.innesta("pacchetti_linux.root", true); // niente pkexec: il comando parte com'e'
+    p.innesta(
+        "processo.righe",
+        Arc::new(|_: &[String]| {
+            let err = "Reading package lists...\nE: Package 'p7zip-full' has no installation candidate\n";
+            Ok((vec![], Uscita { codice: Some(100), err: err.into(), ..Default::default() }))
+        }) as RigheFinto,
+    );
+    let mut h = banco::apri("Archivi");
+    banco::sezione::<Archivi>(&mut h).sette = false;
+    aspetta(&mut h);
+    // unrar su Debian sta in non-free: il pulsante non c'e'
+    assert!(h.query_by_role_and_label(egui::Role::Button, &t("Installa WinRAR")).is_none());
+    premi(&mut h, &t("Installa 7-Zip"));
+    banco::si(&mut h);
+    aspetta(&mut h);
+    let m = banco::messaggio(&mut h).unwrap();
+    assert_eq!(m, tf("Installazione non riuscita: {0}", &[&"E: Package 'p7zip-full' has no installation candidate"]));
+    assert_eq!(banco::stato(&mut h), t("Pronto"));
 }
