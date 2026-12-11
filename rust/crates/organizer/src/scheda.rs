@@ -366,6 +366,11 @@ impl Finestra {
     }
 
     pub(crate) fn metti_firme_al_via(&mut self, generazione: u64, firme: Vec<Firma>) {
+        // Solo per il lavoro ancora in corso: uno gia' finito (coda letta prima della fine del
+        // fotogramma) lascerebbe firme appese, e ogni «Ricarica» dopo userebbe quelle.
+        if self.lavoro.as_ref().is_none_or(|l| l.generazione != generazione) {
+            return;
+        }
         self.firme_al_via = Some((generazione, firme));
     }
 

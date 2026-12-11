@@ -250,6 +250,22 @@ fn firme_al_via() {
 }
 
 #[test]
+fn firme_al_via_di_un_lavoro_gia_finito_non_restano() {
+    // Il lavoro finisce (e la coda si legge) prima che `app.rs` scriva le firme a fine
+    // fotogramma: firme appese a un lavoro morto farebbero dire a ogni «Ricarica» successiva
+    // «Hai cambiato le opzioni dopo l'anteprima» (visto sul Mac Intel, lento).
+    let _p = Prova::nuova();
+    let mut f = finestra();
+    let mut schede: Vec<Box<dyn Scheda>> = vec![Box::new(Finta { firma: "prima".to_string(), ..Default::default() })];
+    f.in_fondo::<Finta, ()>("Anteprima", false, |_, _| Ok(()), |_, (), _| {});
+    aspetta(&mut f, &mut schede);
+    let g = f.prendi_richiesta_firme().unwrap();
+    let firme = schede.iter().map(|s| s.firma()).collect();
+    f.metti_firme_al_via(g, firme);
+    assert_eq!(f.firma_al_via(0), None);
+}
+
+#[test]
 fn cartella_scelta_e_trascinata() {
     let p = Prova::nuova();
     assert_eq!(scegli_cartella(""), None); // nei collaudi mai la finestra vera
