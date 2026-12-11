@@ -126,8 +126,11 @@
   "v_alt": "Okno Master Organizeru na karte Rinomina s ôsmimi fotografiami v náhľade",
   "sezioni": "Sekcie stránky",
   "d_h2": "Stiahnutie",
-  "d_sotto": "Jediný súbor: stiahnete ho a otvoríte, aj z USB kľúča.",
-  "d_inst": "S inštaláciou (ponuka Štart, odstránenie v aplikáciách Windows, bez práv správcu):",
+  "d_sotto": "Pre Windows sú dve podoby: prenosná, len súbor .exe, ktorý otvoríte aj z USB kľúča, alebo inštalátor.",
+  "d_per": {
+    "exe": "Prenosná verzia: len súbor .exe, nič sa neinštaluje.",
+    "setup": "Inštalátor: ponuka Štart, odstránenie v aplikáciách Windows, bez práv správcu."
+  },
   "d_col": [
    "Verzia",
    "Dátum",

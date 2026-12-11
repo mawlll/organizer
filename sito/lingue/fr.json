@@ -126,8 +126,11 @@
   "v_alt": "La fenêtre de Master Organizer sur l'onglet Renommer avec huit photos dans l'aperçu",
   "sezioni": "Sections de la page",
   "d_h2": "Téléchargement",
-  "d_sotto": "Un seul fichier : téléchargez-le et ouvrez-le, même depuis une clé USB.",
-  "d_inst": "Avec installation (menu Démarrer, désinstallation depuis les applications de Windows, sans droits d'administrateur) :",
+  "d_sotto": "Deux formes pour Windows : la version portable, juste le fichier .exe à ouvrir, même depuis une clé USB, ou le programme d'installation.",
+  "d_per": {
+    "exe": "Portable : juste le fichier .exe, rien à installer.",
+    "setup": "Programme d'installation : menu Démarrer, désinstallation depuis les applications de Windows, sans droits d'administrateur."
+  },
   "d_col": [
    "Version",
    "Date",

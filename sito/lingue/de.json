@@ -126,8 +126,11 @@
   "v_alt": "Das Master Organizer-Fenster im Reiter Umbenennen mit acht Fotos in der Vorschau",
   "sezioni": "Abschnitte der Seite",
   "d_h2": "Download",
-  "d_sotto": "Eine Datei: herunterladen und öffnen, auch von einem USB-Stick.",
-  "d_inst": "Mit Installation (Startmenü, Deinstallation über die Windows-Apps, ohne Administratorrechte):",
+  "d_sotto": "Zwei Varianten für Windows: die portable, nur die .exe-Datei zum Öffnen, auch von einem USB-Stick, oder das Installationsprogramm.",
+  "d_per": {
+    "exe": "Portabel: nur die .exe-Datei, keine Installation.",
+    "setup": "Installationsprogramm: Startmenü, Deinstallation über die Windows-Apps, ohne Administratorrechte."
+  },
   "d_col": [
    "Version",
    "Datum",

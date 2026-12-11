@@ -126,8 +126,11 @@
   "v_alt": "Master Organizer logs cilnē Pārdēvēt ar astoņām fotogrāfijām priekšskatījumā",
   "sezioni": "Lapas sadaļas",
   "d_h2": "Lejupielāde",
-  "d_sotto": "Viens fails: lejupielādējiet un atveriet to, pat no USB zibatmiņas.",
-  "d_inst": "Ar instalēšanu (izvēlne Sākt, noņemams Windows lietotņu sarakstā, bez administratora tiesībām):",
+  "d_sotto": "Windows ir divi veidi: pārnēsājamā versija, tikai .exe fails, ko var atvērt pat no USB zibatmiņas, vai instalētājs.",
+  "d_per": {
+    "exe": "Pārnēsājamā: tikai .exe fails, nekas nav jāinstalē.",
+    "setup": "Instalētājs: izvēlne Sākt, noņemams Windows lietotņu sarakstā, bez administratora tiesībām."
+  },
   "d_col": [
    "Versija",
    "Datums",

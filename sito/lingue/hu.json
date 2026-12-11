@@ -126,8 +126,11 @@
   "v_alt": "Az Master Organizer ablaka a Rinomina lapon, nyolc fényképpel az előnézetben",
   "sezioni": "Az oldal szakaszai",
   "d_h2": "Letöltés",
-  "d_sotto": "Egyetlen fájl: töltsd le és nyisd meg, akár pendrive-ról is.",
-  "d_inst": "Telepítővel (Start menü, a Windows alkalmazásai között távolítható el, rendszergazdai jog nem kell):",
+  "d_sotto": "Windowsra két formában: hordozható, csak az .exe fájl, ami akár pendrive-ról is megnyitható, vagy telepítővel.",
+  "d_per": {
+    "exe": "Hordozható: csak az .exe fájl, nincs mit telepíteni.",
+    "setup": "Telepítő: Start menü, a Windows alkalmazásai között távolítható el, rendszergazdai jog nem kell."
+  },
   "d_col": [
    "Verzió",
    "Dátum",

@@ -126,8 +126,11 @@
   "v_alt": "Fereastra Master Organizer pe fila Rinomina, cu opt fotografii în previzualizare",
   "sezioni": "Secțiunile paginii",
   "d_h2": "Descărcare",
-  "d_sotto": "Un singur fișier: îl descarci și îl deschizi, chiar și de pe un stick USB.",
-  "d_inst": "Cu instalare (meniul Start, se dezinstalează din aplicațiile Windows, fără drepturi de administrator):",
+  "d_sotto": "Două forme pentru Windows: cea portabilă, doar fișierul .exe pe care îl deschizi, chiar și de pe un stick USB, sau programul de instalare.",
+  "d_per": {
+    "exe": "Portabilă: doar fișierul .exe, nimic de instalat.",
+    "setup": "Program de instalare: meniul Start, se dezinstalează din aplicațiile Windows, fără drepturi de administrator."
+  },
   "d_col": [
    "Versiune",
    "Data",

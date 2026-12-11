@@ -58,6 +58,13 @@ pub struct PerMac {
     pub intel: String,
 }
 
+/// Le due forme per Windows: l'exe portatile e l'installatore.
+#[derive(Debug, Clone, Deserialize)]
+pub struct PerWindows {
+    pub exe: String,
+    pub setup: String,
+}
+
 #[derive(Debug, Clone, Deserialize)]
 pub struct PerLinux {
     pub appimage: String,
@@ -109,7 +116,7 @@ pub struct Pagina {
     pub m_req: String,
     pub m_avv_t: String,
     pub m_avv: String,
-    pub d_inst: String,
+    pub d_per: PerWindows,
     pub l_per: PerLinux,
     pub l_cmd_t: String,
     pub l_req: String,
@@ -467,19 +474,20 @@ impl Sito {
 
     // ---- pezzi di pagina ----
 
-    /// Riga dell'installatore di Windows, se c'e' il file della versione.
-    fn blocco_setup(&self, l: &Lingua, v: &str) -> Esito<String> {
+    /// Riga della tabella di Windows per l'installatore, se c'e' il file della versione:
+    /// sta sotto quella dell'exe portatile (owner 11/12/2026: tutte e due, scritto quale e' quale).
+    fn riga_setup(&self, l: &Lingua, v: &str) -> Esito<Option<String>> {
         let nome = format!("Organizer-{v}-setup.exe");
         let f = self.file(&nome);
         if !f.exists() {
-            return Ok(String::new());
+            return Ok(None);
         }
         let sha = leggi_sha(&self.file(&format!("{nome}.sha256")))?;
-        Ok(format!(
-            "      <p class=\"requisiti\">{} <a href=\"/download/{nome}\" download><span class=\"file\">{nome}</span></a> · {} · SHA-256 <span class=\"impronta\">{sha}</span></p>\n",
-            l.pagina.d_inst,
+        Ok(Some(format!(
+            "            <tr><td></td><td></td><td><a href=\"/download/{nome}\" download><span class=\"file\">{nome}</span></a><span class=\"per\">{}</span></td><td>{}</td><td class=\"impronta\">{sha}</td></tr>",
+            l.pagina.d_per.setup,
             l.peso(megabyte(&f)?)
-        ))
+        )))
     }
 
     fn blocco_mac(&self, l: &Lingua, v: &str) -> Esito<String> {
@@ -798,11 +806,15 @@ impl Sito {
             let (fn_, mbv, sha) = self.dati_file(&ver.versione)?;
             let segno = if i == 0 { format!("<span class=\"attuale\">{}</span>", t.d_attuale) } else { String::new() };
             versioni.push(format!(
-                "            <tr><td><strong>{}</strong>{segno}</td><td>{}</td><td><a href=\"/download/{fn_}\" download><span class=\"file\">{fn_}</span></a></td><td>{}</td><td class=\"impronta\">{sha}</td></tr>",
+                "            <tr><td><strong>{}</strong>{segno}</td><td>{}</td><td><a href=\"/download/{fn_}\" download><span class=\"file\">{fn_}</span></a><span class=\"per\">{}</span></td><td>{}</td><td class=\"impronta\">{sha}</td></tr>",
                 ver.versione,
                 self.data(&ver.data, &l.codice),
+                t.d_per.exe,
                 l.peso(mbv)
             ));
+            if let Some(riga) = self.riga_setup(l, &ver.versione)? {
+                versioni.push(riga);
+            }
         }
         let versioni = versioni.join("\n");
         let mut novita = Vec::new();
@@ -863,7 +875,6 @@ impl Sito {
         let d_h2 = &t.d_h2;
         let d_sotto = &t.d_sotto;
         let d_col: String = t.d_col.iter().map(|c| format!("<th>{c}</th>")).collect();
-        let setup = self.blocco_setup(l, v)?;
         let req = &t.req;
         let avv_t = &t.avv_t;
         let avv = formatta(&t.avv, &[("f", &f)]);
@@ -997,7 +1008,7 @@ impl Sito {
           </tbody>
         </table>
       </div>
-{setup}      <p class="requisiti">{req}</p>
+      <p class="requisiti">{req}</p>
       <div class="avviso">
         <strong>{avv_t}</strong>
         {avv}

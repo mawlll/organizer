@@ -126,8 +126,11 @@
   "v_alt": "Master Organizer langas skirtuke Pervadinti su aštuoniomis nuotraukomis peržiūroje",
   "sezioni": "Puslapio skyriai",
   "d_h2": "Atsisiuntimas",
-  "d_sotto": "Vienas failas: atsisiųskite ir atverkite, net iš USB laikmenos.",
-  "d_inst": "Su diegimu (meniu Pradžia, šalinama iš Windows programų, administratoriaus teisių nereikia):",
+  "d_sotto": "Windows sistemai dvi formos: nešiojamoji, tik .exe failas, atveriamas net iš USB laikmenos, arba diegimo programa.",
+  "d_per": {
+    "exe": "Nešiojamoji: tik .exe failas, nieko diegti nereikia.",
+    "setup": "Diegimo programa: meniu Pradžia, šalinama iš Windows programų, administratoriaus teisių nereikia."
+  },
   "d_col": [
    "Versija",
    "Data",

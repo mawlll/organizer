@@ -126,8 +126,11 @@
   "v_alt": "La ventana de Master Organizer en la pestaña Renombrar con ocho fotos en la vista previa",
   "sezioni": "Secciones de la página",
   "d_h2": "Descarga",
-  "d_sotto": "Un solo archivo: descárgalo y ábrelo, incluso desde una memoria USB.",
-  "d_inst": "Con instalación (menú Inicio, se quita desde las aplicaciones de Windows, sin permisos de administrador):",
+  "d_sotto": "Dos formas para Windows: la portátil, solo el archivo .exe que se abre, incluso desde una memoria USB, o el instalador.",
+  "d_per": {
+    "exe": "Portátil: solo el archivo .exe, nada que instalar.",
+    "setup": "Instalador: menú Inicio, se quita desde las aplicaciones de Windows, sin permisos de administrador."
+  },
   "d_col": [
    "Versión",
    "Fecha",

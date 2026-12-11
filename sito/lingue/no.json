@@ -126,8 +126,11 @@
   "v_alt": "Master Organizer-vinduet på fanen Gi nytt navn med åtte bilder i forhåndsvisningen",
   "sezioni": "Sidens deler",
   "d_h2": "Last ned",
-  "d_sotto": "Én fil: last den ned og åpne den, selv fra en USB-pinne.",
-  "d_inst": "Med installasjon (Start-menyen, fjernes under apper i Windows, krever ikke administratorrettigheter):",
+  "d_sotto": "To varianter for Windows: den portable, bare .exe-filen som åpnes, selv fra en USB-pinne, eller installasjonsprogrammet.",
+  "d_per": {
+    "exe": "Portabel: bare .exe-filen, ingenting å installere.",
+    "setup": "Installasjonsprogram: Start-menyen, fjernes under apper i Windows, krever ikke administratorrettigheter."
+  },
   "d_col": [
    "Versjon",
    "Dato",

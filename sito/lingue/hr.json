@@ -126,8 +126,11 @@
   "v_alt": "Prozor programa Master Organizer na kartici Preimenuj s osam fotografija u pregledu",
   "sezioni": "Odjeljci stranice",
   "d_h2": "Preuzimanje",
-  "d_sotto": "Jedna datoteka: preuzmite je i otvorite, čak i s USB stika.",
-  "d_inst": "S instalacijom (izbornik Start, uklanja se u aplikacijama sustava Windows, bez administratorskih prava):",
+  "d_sotto": "Za Windows postoje dva oblika: prijenosni, samo datoteka .exe koja se otvara čak i s USB stika, ili instalacijski program.",
+  "d_per": {
+    "exe": "Prijenosna verzija: samo datoteka .exe, ništa se ne instalira.",
+    "setup": "Instalacijski program: izbornik Start, uklanja se u aplikacijama sustava Windows, bez administratorskih prava."
+  },
   "d_col": [
    "Verzija",
    "Datum",

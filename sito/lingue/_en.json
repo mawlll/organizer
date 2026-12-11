@@ -129,7 +129,7 @@
   "v_alt": "The Master Organizer window on the Rename tab with eight photos in the preview",
   "sezioni": "Page sections",
   "d_h2": "Download",
-  "d_sotto": "One file: download it and open it, even from a USB stick.",
+  "d_sotto": "Two forms for Windows: the portable one, just the .exe file to open, even from a USB stick, or the installer.",
   "d_col": [
    "Version",
    "Date",
@@ -154,7 +154,10 @@
   "m_req": "Requires macOS 12 Monterey or later. Open the .dmg file and drag Master Organizer to the Applications folder.",
   "m_avv_t": "On first launch macOS may say it cannot verify the developer.",
   "m_avv": "This happens with apps not signed by Apple. Check that the SHA-256 fingerprint matches the one above (in Terminal: <code>shasum -a 256 {f}</code>), then open System Settings, Privacy &amp; Security, and choose \"Open Anyway\".",
-  "d_inst": "With installation (Start menu, removed from Windows apps, no administrator rights):",
+  "d_per": {
+   "exe": "Portable: just the .exe file, nothing to install.",
+   "setup": "Installer: Start menu entry, uninstall from Windows apps, no administrator rights needed."
+  },
   "l_per": {
    "appimage": "AppImage: almost any distribution, older ones too",
    "deb": "Ubuntu, Debian, Mint",

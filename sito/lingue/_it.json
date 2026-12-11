@@ -129,7 +129,7 @@
   "v_alt": "La finestra di Master Organizer sulla scheda Rinomina con otto foto in anteprima",
   "sezioni": "Sezioni della pagina",
   "d_h2": "Download",
-  "d_sotto": "Un solo file: si scarica e si apre, anche da una chiavetta USB.",
+  "d_sotto": "Per Windows ci sono due forme: la portatile, solo il file .exe da aprire, anche da una chiavetta USB, oppure l'installatore.",
   "d_col": [
    "Versione",
    "Data",
@@ -154,7 +154,10 @@
   "m_req": "Serve macOS 12 Monterey o successivo. Apri il file .dmg e trascina Master Organizer nella cartella Applicazioni.",
   "m_avv_t": "Al primo avvio macOS potrebbe dire che non può verificare lo sviluppatore.",
   "m_avv": "Succede con le app senza firma di Apple. Controlla che l'impronta SHA-256 sia quella qui sopra (nel Terminale: <code>shasum -a 256 {f}</code>), poi apri Impostazioni di Sistema, Privacy e sicurezza, e scegli «Apri comunque».",
-  "d_inst": "Con installazione (menu Start, si toglie dalle app di Windows, senza permessi da amministratore):",
+  "d_per": {
+   "exe": "Portatile: solo il file .exe, niente da installare.",
+   "setup": "Installatore: menu Start, si toglie dalle app di Windows, senza permessi da amministratore."
+  },
   "l_per": {
    "appimage": "AppImage: quasi ogni distribuzione, anche non recente",
    "deb": "Ubuntu, Debian, Mint",

@@ -126,8 +126,11 @@
   "v_alt": "Master Organizer-fönstret på fliken Byt namn med åtta foton i förhandsgranskningen",
   "sezioni": "Sidans delar",
   "d_h2": "Ladda ner",
-  "d_sotto": "En enda fil: ladda ner och öppna den, även från ett USB-minne.",
-  "d_inst": "Med installation (Start-menyn, avinstalleras bland apparna i Windows, kräver inte administratörsrättigheter):",
+  "d_sotto": "Två varianter för Windows: den portabla, bara .exe-filen som öppnas, även från ett USB-minne, eller installationsprogrammet.",
+  "d_per": {
+    "exe": "Portabel: bara .exe-filen, inget att installera.",
+    "setup": "Installationsprogram: Start-menyn, avinstalleras bland apparna i Windows, kräver inte administratörsrättigheter."
+  },
   "d_col": [
    "Version",
    "Datum",

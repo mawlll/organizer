@@ -126,8 +126,11 @@
   "v_alt": "Master Organizer-ikkuna Nimeä uudelleen -välilehdellä, esikatselussa kahdeksan valokuvaa",
   "sezioni": "Sivun osiot",
   "d_h2": "Lataa",
-  "d_sotto": "Yksi tiedosto: lataa ja avaa se, vaikka USB-tikulta.",
-  "d_inst": "Asennettava versio (Käynnistä-valikko, poisto Windowsin sovelluksista, ei vaadi järjestelmänvalvojan oikeuksia):",
+  "d_sotto": "Windowsille kaksi muotoa: siirrettävä, pelkkä .exe-tiedosto, joka aukeaa vaikka USB-tikulta, tai asennusohjelma.",
+  "d_per": {
+    "exe": "Siirrettävä: pelkkä .exe-tiedosto, ei mitään asennettavaa.",
+    "setup": "Asennusohjelma: Käynnistä-valikko, poisto Windowsin sovelluksista, ei vaadi järjestelmänvalvojan oikeuksia."
+  },
   "d_col": [
    "Versio",
    "Päivämäärä",

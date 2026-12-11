@@ -126,8 +126,11 @@
   "v_alt": "Het Master Organizer-venster op het tabblad Hernoemen met acht foto's in de voorvertoning",
   "sezioni": "Onderdelen van de pagina",
   "d_h2": "Download",
-  "d_sotto": "Eén bestand: download het en open het, ook vanaf een USB-stick.",
-  "d_inst": "Met installatie (Startmenu, te verwijderen via de Windows-apps, geen beheerdersrechten nodig):",
+  "d_sotto": "Twee vormen voor Windows: de draagbare, alleen het .exe-bestand om te openen, ook vanaf een USB-stick, of het installatieprogramma.",
+  "d_per": {
+    "exe": "Draagbaar: alleen het .exe-bestand, niets te installeren.",
+    "setup": "Installatieprogramma: Startmenu, te verwijderen via de Windows-apps, geen beheerdersrechten nodig."
+  },
   "d_col": [
    "Versie",
    "Datum",

@@ -126,8 +126,11 @@
   "v_alt": "Master Organizeri aken vahekaardil Nimeta ümber, eelvaates kaheksa fotot",
   "sezioni": "Lehe jaotised",
   "d_h2": "Allalaadimine",
-  "d_sotto": "Üks fail: lae alla ja ava, ka USB-pulgalt.",
-  "d_inst": "Paigaldusega (Start-menüü, eemaldatav Windowsi rakenduste alt, administraatoriõigusi pole vaja):",
+  "d_sotto": "Windowsi jaoks kaks kuju: kaasaskantav, ainult .exe-fail, mis avaneb ka USB-pulgalt, või paigaldaja.",
+  "d_per": {
+    "exe": "Kaasaskantav: ainult .exe-fail, midagi pole vaja paigaldada.",
+    "setup": "Paigaldaja: Start-menüü, eemaldatav Windowsi rakenduste alt, administraatoriõigusi pole vaja."
+  },
   "d_col": [
    "Versioon",
    "Kuupäev",

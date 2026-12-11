@@ -126,8 +126,11 @@
   "v_alt": "Master Organizer-vinduet på fanen Omdøb med otte fotos i forhåndsvisningen",
   "sezioni": "Sidens afsnit",
   "d_h2": "Download",
-  "d_sotto": "Én fil: download den og åbn den, også fra en USB-nøgle.",
-  "d_inst": "Med installation (Start-menuen, fjernes under apps i Windows, kræver ikke administratorrettigheder):",
+  "d_sotto": "To udgaver til Windows: den portable, kun .exe-filen, der åbnes, også fra en USB-nøgle, eller installationsprogrammet.",
+  "d_per": {
+    "exe": "Portabel: kun .exe-filen, intet at installere.",
+    "setup": "Installationsprogram: Start-menuen, fjernes under apps i Windows, kræver ikke administratorrettigheder."
+  },
   "d_col": [
    "Version",
    "Dato",

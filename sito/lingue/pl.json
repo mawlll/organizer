@@ -126,8 +126,11 @@
   "v_alt": "Okno Master Organizera na karcie Zmień nazwy z ośmioma zdjęciami w podglądzie",
   "sezioni": "Sekcje strony",
   "d_h2": "Pobierz",
-  "d_sotto": "Jeden plik: pobierz i otwórz, nawet z pendrive'a.",
-  "d_inst": "Z instalacją (menu Start, odinstalowanie z aplikacji Windows, bez uprawnień administratora):",
+  "d_sotto": "Dla Windows są dwie wersje: przenośna, sam plik .exe do otwarcia, nawet z pendrive'a, albo instalator.",
+  "d_per": {
+    "exe": "Przenośna: sam plik .exe, nic do instalowania.",
+    "setup": "Instalator: menu Start, odinstalowanie z aplikacji Windows, bez uprawnień administratora."
+  },
   "d_col": [
    "Wersja",
    "Data",

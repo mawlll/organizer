@@ -126,8 +126,11 @@
   "v_alt": "A janela do Master Organizer no separador Mudar o nome com oito fotografias na pré-visualização",
   "sezioni": "Secções da página",
   "d_h2": "Transferência",
-  "d_sotto": "Um único ficheiro: transfira-o e abra-o, até a partir de uma pen USB.",
-  "d_inst": "Com instalação (menu Iniciar, remove-se nas aplicações do Windows, sem permissões de administrador):",
+  "d_sotto": "Duas formas para Windows: a portátil, só o ficheiro .exe para abrir, até a partir de uma pen USB, ou o instalador.",
+  "d_per": {
+    "exe": "Portátil: só o ficheiro .exe, nada para instalar.",
+    "setup": "Instalador: menu Iniciar, remove-se nas aplicações do Windows, sem permissões de administrador."
+  },
   "d_col": [
    "Versão",
    "Data",

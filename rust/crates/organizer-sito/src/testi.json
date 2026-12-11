@@ -394,7 +394,7 @@
     "v_alt": "La finestra di Master Organizer sulla scheda Rinomina con otto foto in anteprima",
     "sezioni": "Sezioni della pagina",
     "d_h2": "Download",
-    "d_sotto": "Un solo file: si scarica e si apre, anche da una chiavetta USB.",
+    "d_sotto": "Per Windows ci sono due forme: la portatile, solo il file .exe da aprire, anche da una chiavetta USB, oppure l'installatore.",
     "d_col": [
      "Versione",
      "Data",
@@ -419,7 +419,10 @@
     "m_req": "Serve macOS 12 Monterey o successivo. Apri il file .dmg e trascina Master Organizer nella cartella Applicazioni.",
     "m_avv_t": "Al primo avvio macOS potrebbe dire che non può verificare lo sviluppatore.",
     "m_avv": "Succede con le app senza firma di Apple. Controlla che l'impronta SHA-256 sia quella qui sopra (nel Terminale: <code>shasum -a 256 {f}</code>), poi apri Impostazioni di Sistema, Privacy e sicurezza, e scegli «Apri comunque».",
-    "d_inst": "Con installazione (menu Start, si toglie dalle app di Windows, senza permessi da amministratore):",
+    "d_per": {
+     "exe": "Portatile: solo il file .exe, niente da installare.",
+     "setup": "Installatore: menu Start, si toglie dalle app di Windows, senza permessi da amministratore."
+    },
     "l_per": {
      "appimage": "AppImage: quasi ogni distribuzione, anche non recente",
      "deb": "Ubuntu, Debian, Mint",
@@ -689,7 +692,7 @@
     "v_alt": "The Master Organizer window on the Rename tab with eight photos in the preview",
     "sezioni": "Page sections",
     "d_h2": "Download",
-    "d_sotto": "One file: download it and open it, even from a USB stick.",
+    "d_sotto": "Two forms for Windows: the portable one, just the .exe file to open, even from a USB stick, or the installer.",
     "d_col": [
      "Version",
      "Date",
@@ -714,7 +717,10 @@
     "m_req": "Requires macOS 12 Monterey or later. Open the .dmg file and drag Master Organizer to the Applications folder.",
     "m_avv_t": "On first launch macOS may say it cannot verify the developer.",
     "m_avv": "This happens with apps not signed by Apple. Check that the SHA-256 fingerprint matches the one above (in Terminal: <code>shasum -a 256 {f}</code>), then open System Settings, Privacy &amp; Security, and choose \"Open Anyway\".",
-    "d_inst": "With installation (Start menu, removed from Windows apps, no administrator rights):",
+    "d_per": {
+     "exe": "Portable: just the .exe file, nothing to install.",
+     "setup": "Installer: Start menu entry, uninstall from Windows apps, no administrator rights needed."
+    },
     "l_per": {
      "appimage": "AppImage: almost any distribution, older ones too",
      "deb": "Ubuntu, Debian, Mint",

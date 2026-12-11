@@ -126,8 +126,11 @@
   "v_alt": "Okno programa Master Organizer na zavihku Preimenuj z osmimi fotografijami v predogledu",
   "sezioni": "Razdelki strani",
   "d_h2": "Prenos",
-  "d_sotto": "Ena datoteka: prenesite jo in odprite, tudi z ključka USB.",
-  "d_inst": "Z namestitvijo (meni Start, odstranitev med aplikacijami sistema Windows, brez skrbniških pravic):",
+  "d_sotto": "Za Windows sta dve obliki: prenosna, samo datoteka .exe, ki se odpre tudi s ključka USB, ali namestitveni program.",
+  "d_per": {
+    "exe": "Prenosna različica: samo datoteka .exe, nič se ne namešča.",
+    "setup": "Namestitveni program: meni Start, odstranitev med aplikacijami sistema Windows, brez skrbniških pravic."
+  },
   "d_col": [
    "Različica",
    "Datum",
