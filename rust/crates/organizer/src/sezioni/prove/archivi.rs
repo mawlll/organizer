@@ -60,3 +60,17 @@ fn archivio_rotto_resta_bloccato() {
     premi(&mut h, &t("Esegui sugli spuntati"));
     assert!(p.d.join("rotto.zip").exists());
 }
+
+#[test]
+fn il_pulsante_di_7zip_chiede_il_comando_del_gestore() {
+    use organizer_core::ambiente::Sistema;
+    let p = Prova::nuova();
+    p.sistema(Sistema::Mac);
+    p.innesta("pacchetti_linux.brew", Some("/opt/homebrew/bin/brew".to_string()));
+    let mut h = banco::apri("Archivi");
+    banco::sezione::<Archivi>(&mut h).sette = false;
+    aspetta(&mut h);
+    premi(&mut h, &t("Installa 7-Zip"));
+    let m = banco::messaggio(&mut h).unwrap();
+    assert!(m.contains("/opt/homebrew/bin/brew install sevenzip"), "{m}");
+}

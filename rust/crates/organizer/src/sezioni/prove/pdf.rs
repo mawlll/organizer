@@ -56,3 +56,59 @@ fn modo_cambiato_e_ghostscript_mancante() {
     assert!(banco::sezione::<Pdf>(&mut h).tab.is_empty());
     assert_eq!(banco::stato(&mut h), t("Modo cambiato: rifai l'anteprima."));
 }
+
+#[test]
+fn installa_ghostscript_con_homebrew_e_lo_trova_dopo() {
+    use organizer_core::ambiente::Sistema;
+    use organizer_core::processo::{RigheFinto, TrovaFinto, Uscita};
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::{Arc, Mutex};
+
+    let p = Prova::nuova();
+    p.sistema(Sistema::Mac);
+    p.innesta("pacchetti_linux.brew", Some("/opt/homebrew/bin/brew".to_string()));
+    let gs = p.file("bin/gs", "");
+    let installato = Arc::new(AtomicBool::new(false));
+    let (i, g) = (installato.clone(), gs.clone());
+    p.innesta("processo.trova", Arc::new(move |n: &str| (n == "gs" && i.load(Ordering::SeqCst)).then(|| g.clone())) as TrovaFinto);
+    let visti = Arc::new(Mutex::new(Vec::new()));
+    let (v, i) = (visti.clone(), installato.clone());
+    p.innesta(
+        "processo.righe",
+        Arc::new(move |c: &[String]| {
+            v.lock().unwrap().push(c.to_vec());
+            i.store(true, Ordering::SeqCst);
+            Ok((vec![], Uscita { codice: Some(0), ..Default::default() }))
+        }) as RigheFinto,
+    );
+    let mut h = banco::apri("Pdf");
+    banco::sezione::<Pdf>(&mut h).gs = None; // su Windows un Ghostscript vero potrebbe esserci
+    aspetta(&mut h);
+    premi(&mut h, &t("Installa Ghostscript"));
+    // prima chiede, mostrando il comando
+    let m = banco::messaggio(&mut h).unwrap();
+    assert!(m.contains("/opt/homebrew/bin/brew install ghostscript"), "{m}");
+    assert!(visti.lock().unwrap().is_empty());
+    banco::si(&mut h);
+    aspetta(&mut h);
+    assert_eq!(visti.lock().unwrap()[0], ["/opt/homebrew/bin/brew", "install", "ghostscript"]);
+    assert_eq!(banco::sezione::<Pdf>(&mut h).gs.as_deref(), Some(gs.as_path()));
+    banco::ok(&mut h);
+    // ora che c'e' il pulsante diventa «Aggiorna»
+    premi(&mut h, &t("Aggiorna Ghostscript"));
+    assert!(banco::messaggio(&mut h).unwrap().contains("brew upgrade ghostscript"));
+}
+
+#[test]
+fn senza_homebrew_il_pulsante_dice_dove_prenderlo() {
+    use organizer_core::ambiente::Sistema;
+    let p = Prova::nuova();
+    p.sistema(Sistema::Mac);
+    p.innesta("pacchetti_linux.brew", None::<String>);
+    p.innesta("processo.trova", std::sync::Arc::new(|_: &str| None) as organizer_core::processo::TrovaFinto);
+    let mut h = banco::apri("Pdf");
+    banco::sezione::<Pdf>(&mut h).gs = None;
+    aspetta(&mut h);
+    premi(&mut h, &t("Installa Ghostscript"));
+    assert!(banco::messaggio(&mut h).unwrap().contains("brew.sh"));
+}

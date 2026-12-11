@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use egui::{RichText, Ui};
 use organizer_core::analisi::misura;
 use organizer_core::archivi::{self, Esiti, Modo};
+use organizer_core::lingua::segna;
 use organizer_core::{ambiente, sicuro, t, tf};
 
 use crate::campi::Campi;
@@ -91,6 +92,17 @@ pub fn anteprima_di(
 }
 
 impl Archivi {
+    /// «Installa 7-Zip» / «Aggiorna 7-Zip».
+    pub fn installa_sette_zip(&mut self, f: &mut Finestra) {
+        crate::esterni_ui::installa::<Archivi>(
+            f,
+            &organizer_core::esterni::SETTE_ZIP,
+            self.sette,
+            archivi::sette_zip,
+            |s| s.sette = archivi::sette_zip().is_some(),
+        );
+    }
+
     fn estrae(&self) -> bool {
         self.campi.indice("modo") == 0
     }
@@ -195,9 +207,14 @@ impl Scheda for Archivi {
         ui.horizontal_wrapped(|ui| {
             ui.label(t("Dopo"));
             self.campi.casella(ui, "cestina", &t("originale nel Cestino, solo se riuscito"));
-            let trovato = if self.sette { t(" (trovato)") } else { tf(" (non trovato: {0})", &[&archivi::come_installare_sette_zip()]) };
+            let trovato = if self.sette { t(" (trovato)") } else { t(" (non trovato)") };
             ui.label(RichText::new(t("zip e tar sempre; 7z e rar con 7-Zip") + &trovato).color(p.muto));
         });
+        // installa o aggiorna con il gestore di pacchetti del sistema (winget, Homebrew, apt, pacman)
+        let voce = if self.sette { segna("Aggiorna 7-Zip") } else { segna("Installa 7-Zip") };
+        if Tabella::<()>::pulsanti(ui, p, &[voce], !f.occupato()) == Some(0) {
+            self.installa_sette_zip(f);
+        }
         ui.add_space(6.0);
         match Tabella::<()>::pulsanti(ui, p, &["Anteprima", "Esegui sugli spuntati"], true) {
             Some(0) => self.anteprima(f),

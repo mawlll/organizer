@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use egui::{RichText, Ui};
 use organizer_core::analisi::misura;
 use organizer_core::pdf_cbz::{self, Modo};
+use organizer_core::lingua::segna;
 use organizer_core::{t, tf};
 
 use crate::campi::Campi;
@@ -48,6 +49,17 @@ impl Default for Pdf {
 }
 
 impl Pdf {
+    /// «Installa Ghostscript» / «Aggiorna Ghostscript».
+    pub fn installa_ghostscript(&mut self, f: &mut Finestra) {
+        crate::esterni_ui::installa::<Pdf>(
+            f,
+            &organizer_core::esterni::GHOSTSCRIPT,
+            self.gs.is_some(),
+            pdf_cbz::trova_ghostscript,
+            |s| s.gs = pdf_cbz::trova_ghostscript(),
+        );
+    }
+
     /// Cambio modo = l'anteprima vecchia non vale piu' (cartelle trattate come PDF e viceversa).
     pub fn cambio_modo(&mut self, f: &mut Finestra) {
         let c_era = !self.tab.is_empty();
@@ -189,12 +201,14 @@ impl Scheda for Pdf {
             cambiato = self.campi.tendina(ui, "modo", "", 200.0);
             match &self.gs {
                 Some(gs) => ui.label(RichText::new(tf("Ghostscript: {0}", &[&gs.display()])).color(p.ok)),
-                None => ui.label(
-                    RichText::new(tf("Ghostscript non trovato: {0}", &[&pdf_cbz::come_installare_ghostscript()]))
-                        .color(p.errore),
-                ),
+                None => ui.label(RichText::new(t("Ghostscript non trovato: serve per i PDF.")).color(p.errore)),
             };
         });
+        // installa o aggiorna con il gestore di pacchetti del sistema (winget, Homebrew, apt, pacman)
+        let voce = if self.gs.is_some() { segna("Aggiorna Ghostscript") } else { segna("Installa Ghostscript") };
+        if Tabella::<()>::pulsanti(ui, p, &[voce], !f.occupato()) == Some(0) {
+            self.installa_ghostscript(f);
+        }
         if cambiato {
             self.cambio_modo(f);
         }

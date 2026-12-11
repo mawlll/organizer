@@ -24,7 +24,7 @@ workspace = true
 [features]
 default = ["tutto"]
 tutto = [
-    "sicuro", "impostazioni", "esporta", "rete", "versione", "aggiorna", "pacchetti_linux", "menu_esplora",
+    "sicuro", "impostazioni", "esporta", "rete", "versione", "aggiorna", "pacchetti_linux", "esterni", "menu_esplora",
     "documenti", "copertina", "analisi", "spazio", "pulizia", "nomi", "impronte", "integrita", "archivi",
     "media", "tmdb", "immagini", "duplicati", "confronto", "rinomina", "sposta", "osserva", "tag",
     "pdf_cbz", "raccolte", "online", "cli", "pianifica", "ffmpeg", "video",
@@ -45,6 +45,7 @@ esporta = []
 rete = ["dep:ureq", "dep:rustls"]
 versione = ["impostazioni", "rete"]
 pacchetti_linux = ["dep:libc"]
+esterni = ["pacchetti_linux"]
 aggiorna = ["pacchetti_linux"]
 menu_esplora = []
 documenti = ["x_pdf", "x_zip", "dep:quick-xml"]
@@ -55,7 +56,7 @@ pulizia = ["sicuro"]
 nomi = ["sicuro"]
 impronte = ["sicuro", "x_hash"]
 integrita = ["sicuro", "x_immagini", "x_pdf", "x_zip"]
-archivi = ["sicuro", "x_zip", "dep:tar", "dep:flate2", "dep:bzip2", "dep:lzma-rust2", "dep:libc"]
+archivi = ["sicuro", "esterni", "x_zip", "dep:tar", "dep:flate2", "dep:bzip2", "dep:lzma-rust2", "dep:libc"]
 media = ["sicuro", "esporta", "documenti"]
 tmdb = ["media", "rete"]
 immagini = ["sicuro", "x_immagini", "dep:webp"]

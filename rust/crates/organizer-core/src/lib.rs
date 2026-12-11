@@ -41,6 +41,8 @@ pub mod aggiorna;
 pub mod menu_esplora;
 #[cfg(feature = "pacchetti_linux")]
 pub mod pacchetti_linux;
+#[cfg(feature = "esterni")]
+pub mod esterni;
 
 // --- strumenti per i file ---
 #[cfg(feature = "analisi")]
