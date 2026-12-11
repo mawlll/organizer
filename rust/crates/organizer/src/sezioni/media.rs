@@ -10,8 +10,9 @@ use std::sync::Arc;
 use egui::{RichText, Ui};
 use organizer_core::media::{self, Spostamento};
 use organizer_core::raccolte::{self, Elemento};
-use organizer_core::{ambiente, online, t, tf, tmdb};
+use organizer_core::{ambiente, nuvola, online, t, tf, tmdb};
 
+use super::con_cloud;
 use crate::campi::Campi;
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{self, Come, Tabella, Tag};
@@ -244,12 +245,12 @@ impl Media {
         }
         let c2 = c.clone();
         let titolo = if a == 1 { t("Ricerca online") } else { t("Anteprima") };
-        f.in_fondo::<Media, Risultato>(
+        f.in_fondo::<Media, (Risultato, usize)>(
             &titolo,
             true,
             move |ferma, av| {
                 let g = av.come_fn();
-                Ok(match a {
+                let r = match a {
                     0 if tipo == "video" => {
                         Risultato::Piano(media::piano_riordino(&c2, dest.as_deref(), Some(ferma), Some(&g)))
                     }
@@ -264,9 +265,10 @@ impl Media {
                         Risultato::Righe(righe.into_iter().map(|(a, b)| (a, b, String::new())).collect())
                     }
                     _ => Risultato::Righe(info(tipo, &c2, ferma, &g)),
-                })
+                };
+                Ok((r, nuvola::saltati()))
             },
-            move |s, r, f| {
+            move |s, (r, cloud), f| {
                 s.tab.svuota(f, s.campi.firma());
                 s.online.clear();
                 s.fatta = Some((ti, a, c));
@@ -295,14 +297,15 @@ impl Media {
                             let da = sp.da.display().to_string();
                             s.tab.aggiungi(Ogg::Sposta(sp), vec![da, dove, nota], come);
                         }
-                        f.stato(tf("{0} da spostare, {1} da sistemare.", &[&buoni, &storti]));
+                        f.stato(con_cloud(tf("{0} da spostare, {1} da sistemare.", &[&buoni, &storti]), cloud));
                     }
                     Risultato::Righe(righe) => {
                         let n = righe.len();
                         for (cosa, testo, nota) in righe {
                             s.tab.aggiungi(Ogg::Riga, vec![cosa, testo, nota], Come::default().bloccato(true));
                         }
-                        f.stato(if n > 0 { tf("{0} righe.", &[&n]) } else { t("Niente da segnalare.") });
+                        let testo = if n > 0 { tf("{0} righe.", &[&n]) } else { t("Niente da segnalare.") };
+                        f.stato(con_cloud(testo, cloud));
                     }
                     Risultato::Online(voci, api) => {
                         s.api = api;
@@ -311,9 +314,12 @@ impl Media {
                             s.riga_online(i, r);
                         }
                         s.online = voci;
-                        f.stato(tf(
-                            "{0} trovati. Spuntati solo gli abbinamenti col titolo identico: controlla gli altri.",
-                            &[&n],
+                        f.stato(con_cloud(
+                            tf(
+                                "{0} trovati. Spuntati solo gli abbinamenti col titolo identico: controlla gli altri.",
+                                &[&n],
+                            ),
+                            cloud,
                         ));
                     }
                 }
@@ -594,6 +600,11 @@ fn info(
         }
         let nome = p.display().to_string();
         if tipo == "video" {
+            // solo cloud: leggerne l'intestazione lo scarica, quindi niente riga (contato)
+            if nuvola::da_saltare(p) {
+                g(i + 1, lista.len());
+                continue;
+            }
             match media::info_tecniche(p) {
                 Ok(d) => {
                     let pezzi: Vec<&str> = [d.risoluzione.as_str(), d.video.as_str(), d.durata.as_str()]

@@ -213,7 +213,16 @@ pub fn confronta<S: AsRef<str>>(
         }
         let (Some((pa, sa)), Some((pb, sb))) = (ma.get(*k), mb.get(*k)) else { continue };
         let mut stesso = sa == sb;
+        // solo cloud: stessa dimensione ma il contenuto non si legge (lo scaricherebbe): non si sa se
+        // e' uguale, quindi ne' uguale ne' diverso (mai proposto per essere copiato o tolto)
         if stesso && *sa > 0 {
+            let (cloud_a, cloud_b) = (crate::nuvola::da_saltare(pa), crate::nuvola::da_saltare(pb));
+            if cloud_a || cloud_b {
+                if let Some(av) = avanzamento {
+                    av(i + 1, comuni.len());
+                }
+                continue;
+            }
             stesso = match (impronta(pa, !a_fondo, ferma, None), impronta(pb, !a_fondo, ferma, None)) {
                 (Err(Lettura::Fermato), _) | (_, Err(Lettura::Fermato)) => break,
                 (Ok(x), Ok(y)) => x == y,

@@ -9,8 +9,9 @@ use egui::{RichText, Ui};
 use organizer_core::analisi::misura;
 use organizer_core::pdf_cbz::{self, Modo};
 use organizer_core::lingua::segna;
-use organizer_core::{t, tf};
+use organizer_core::{nuvola, t, tf};
 
+use super::con_cloud;
 use crate::campi::Campi;
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella, Tag};
@@ -76,11 +77,14 @@ impl Pdf {
         let pdf = modo == 0;
         self.modo_anteprima = Some(modo);
         let sotto = self.campi.spunta("sotto");
-        f.in_fondo::<Pdf, Vec<PathBuf>>(
+        f.in_fondo::<Pdf, (Vec<PathBuf>, usize)>(
             &t("Anteprima"),
             true,
-            move |_, _| Ok(if pdf { pdf_cbz::piano_pdf(&c, sotto) } else { pdf_cbz::piano_cbz(&c) }),
-            move |s, lista, f| {
+            move |_, _| {
+                let lista = if pdf { pdf_cbz::piano_pdf(&c, sotto) } else { pdf_cbz::piano_cbz(&c) };
+                Ok((lista, nuvola::saltati()))
+            },
+            move |s, (lista, cloud), f| {
                 s.tab.svuota(f, s.campi.firma());
                 let n = lista.len();
                 for p in lista {
@@ -90,7 +94,8 @@ impl Pdf {
                     let testo = p.display().to_string();
                     s.tab.aggiungi(p, vec![testo, dim], Come::default());
                 }
-                f.stato(if pdf { tf("{0} PDF.", &[&n]) } else { tf("{0} cartelle.", &[&n]) });
+                let testo = if pdf { tf("{0} PDF.", &[&n]) } else { tf("{0} cartelle.", &[&n]) };
+                f.stato(con_cloud(testo, cloud));
             },
         );
     }
@@ -128,7 +133,7 @@ impl Pdf {
         let qualita = pdf_cbz::QUALITA.get(self.campi.indice("qualita")).map_or("ebook", |q| q.1);
         let modo_pdf = if sostituisci { Modo::Sostituisci } else { Modo::Affianca };
         f.chiedi::<Pdf>(&t("Esegui"), cosa, move |_, f| {
-            f.in_fondo::<Pdf, Vec<Esito1>>(
+            f.in_fondo::<Pdf, (Vec<Esito1>, usize)>(
                 &t("PDF e fumetti"),
                 true,
                 move |ferma, av| {
@@ -161,9 +166,9 @@ impl Pdf {
                         });
                         g(i + 1, lista.len());
                     }
-                    Ok(esiti)
+                    Ok((esiti, nuvola::saltati()))
                 },
-                |s, esiti, f| {
+                |s, (esiti, cloud), f| {
                     s.tab.svuota(f, s.campi.firma());
                     let n = esiti.len();
                     for (p, e, problema) in esiti {
@@ -171,7 +176,7 @@ impl Pdf {
                         let testo = p.display().to_string();
                         s.tab.aggiungi(p, vec![testo, e], Come::spenta().tag(tag));
                     }
-                    f.stato(tf("Fatto: {0} elementi.", &[&n]));
+                    f.stato(con_cloud(tf("Fatto: {0} elementi.", &[&n]), cloud));
                 },
             );
         });

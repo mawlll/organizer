@@ -7,8 +7,10 @@ use std::path::{Path, PathBuf};
 
 use egui::{RichText, Ui};
 use organizer_core::impronte::{self, Creato, Verifica};
+use organizer_core::nuvola;
 use organizer_core::{t, tf};
 
+use super::con_cloud;
 use crate::campi::Campi;
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella, Tag};
@@ -40,16 +42,19 @@ impl Impronte {
     pub fn crea(&mut self, f: &mut Finestra) {
         let Some(c) = self.campi.cartella_valida("cartella", f, "cartella") else { return };
         let sotto = self.campi.spunta("sotto");
-        f.in_fondo::<Impronte, Creato>(
+        f.in_fondo::<Impronte, (Creato, usize)>(
             &t("Impronte"),
             true,
             move |ferma, av| {
                 let g = |fatto: usize, totale: usize, unita: &str| av.con_unita(fatto, totale, unita);
-                impronte::crea(&c, sotto, Some(ferma), Some(&g))
+                impronte::crea(&c, sotto, Some(ferma), Some(&g)).map(|r| (r, nuvola::saltati()))
             },
-            |s, r, f| {
+            |s, (r, cloud), f| {
                 s.tab.svuota(f, s.campi.firma());
-                f.stato(tf("Impronte di {0} file salvate ({1} lette ora, {2} tolte).", &[&r.file, &r.nuovi, &r.tolti]));
+                f.stato(con_cloud(
+                    tf("Impronte di {0} file salvate ({1} lette ora, {2} tolte).", &[&r.file, &r.nuovi, &r.tolti]),
+                    cloud,
+                ));
             },
         );
     }
@@ -57,14 +62,14 @@ impl Impronte {
     pub fn verifica(&mut self, f: &mut Finestra) {
         let Some(c) = self.campi.cartella_valida("cartella", f, "cartella") else { return };
         let c2 = c.clone();
-        f.in_fondo::<Impronte, Verifica>(
+        f.in_fondo::<Impronte, (Verifica, usize)>(
             &t("Verifica impronte"),
             true,
             move |ferma, av| {
                 let g = |fatto: usize, totale: usize, unita: &str| av.con_unita(fatto, totale, unita);
-                impronte::verifica(&c2, Some(ferma), Some(&g))
+                impronte::verifica(&c2, Some(ferma), Some(&g)).map(|r| (r, nuvola::saltati()))
             },
-            move |s, r, f| {
+            move |s, (r, cloud), f| {
                 s.tab.svuota(f, s.campi.firma());
                 let gruppi = [&r.rovinati, &r.illeggibili, &r.mancanti, &r.modificati, &r.nuovi];
                 for (lista, (testo, tag)) in gruppi.into_iter().zip(STATI) {
@@ -77,9 +82,12 @@ impl Impronte {
                         );
                     }
                 }
-                f.stato(tf(
-                    "{0} controllati: {1} rovinati, {2} modificati, {3} mancanti, {4} nuovi.",
-                    &[&r.controllati, &r.rovinati.len(), &r.modificati.len(), &r.mancanti.len(), &r.nuovi.len()],
+                f.stato(con_cloud(
+                    tf(
+                        "{0} controllati: {1} rovinati, {2} modificati, {3} mancanti, {4} nuovi.",
+                        &[&r.controllati, &r.rovinati.len(), &r.modificati.len(), &r.mancanti.len(), &r.nuovi.len()],
+                    ),
+                    cloud,
                 ));
             },
         );

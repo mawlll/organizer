@@ -50,6 +50,8 @@ fn apri(p: &Path) -> io::Result<File> {
     if let Some(tipo) = crate::innesto!("integrita.apertura", io::ErrorKind) {
         return Err(io::Error::from(tipo));
     }
+    // solo cloud: aprirlo lo scarica. Come un file bloccato: non si sa controllare, quindi NON e' rotto
+    crate::nuvola::permetti_lettura(p)?;
     File::open(p)
 }
 

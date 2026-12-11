@@ -51,6 +51,7 @@ pub fn carica_immagine(percorso: &Path) -> Esito<(String, Vec<u8>)> {
     if info.len() > TETTO {
         return Err(Errore::valore(t("Immagine troppo grande (massimo 10 MB).")));
     }
+    crate::nuvola::permetti_lettura(percorso)?;
     let dati = std::fs::read(percorso)?;
     let illeggibile = || Errore::valore(t("Il file scelto non è un'immagine leggibile."));
     let lettore =
@@ -110,6 +111,7 @@ fn apri(p: &Path) -> Esito<Famiglia> {
         return Err(Errore::valore(tf("copertina non prevista per {0}", &[&cosa])));
     }
     std::fs::metadata(p)?; // file che manca = errore di sistema, come in Python
+    crate::nuvola::permetti_lettura(p)?; // solo cloud: leggerlo lo scarica
     let tipo = Probe::open(p)
         .map_err(errore_lofty)?
         .guess_file_type()?

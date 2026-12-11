@@ -204,7 +204,7 @@ fn aspetti_con_nome_e_etichetta_distinti() {
     nomi.dedup();
     etichette.sort_unstable();
     etichette.dedup();
-    assert_eq!((nomi.len(), etichette.len()), (6, 6));
+    assert_eq!((nomi.len(), etichette.len()), (7, 7));
     for a in Aspetto::TUTTI {
         assert_eq!(Aspetto::da_nome(a.nome()), Some(a));
     }
@@ -231,7 +231,7 @@ fn colori_semitrasparenti_e_tinte_pienamente_leggibili() {
     let (chiaro, scuro) = (&VETRO_CHIARO, &VETRO_SCURO);
     assert!(chiaro.carta.a() < 255 && scuro.carta.a() < 255);
     assert_eq!((chiaro.testo.a(), scuro.testo.a(), chiaro.accento.a()), (255, 255, 255));
-    for p in [&OCEANO_CHIARO, &OCEANO_SCURO, &TRAMONTO_CHIARO, &TRAMONTO_SCURO, &BOSCO_CHIARO, &BOSCO_SCURO, &LAVANDA_CHIARO, &LAVANDA_SCURO] {
+    for p in [&CONTRASTO_CHIARO, &CONTRASTO_SCURO, &OCEANO_CHIARO, &OCEANO_SCURO, &TRAMONTO_CHIARO, &TRAMONTO_SCURO, &BOSCO_CHIARO, &BOSCO_SCURO, &LAVANDA_CHIARO, &LAVANDA_SCURO] {
         for (nome, c) in p.voci() {
             assert_eq!(c.a(), 255, "{nome} non e' opaco");
         }
@@ -258,7 +258,9 @@ fn testo_leggibile_su_ogni_aspetto() {
         let (x, y) = (luce(a), luce(b));
         (x.max(y) + 0.05) / (x.min(y) + 0.05)
     };
-    let tutte: [(&str, &Palette); 12] = [
+    let tutte: [(&str, &Palette); 14] = [
+        ("contrasto chiaro", &CONTRASTO_CHIARO),
+        ("contrasto scuro", &CONTRASTO_SCURO),
         ("classico chiaro", &CHIARO),
         ("classico scuro", &SCURO),
         ("vetro chiaro", &VETRO_CHIARO),
@@ -279,4 +281,15 @@ fn testo_leggibile_su_ogni_aspetto() {
         assert!(rapporto(p.accento_testo, p.accento) >= 4.5, "{nome}: testo sul pulsante accento");
         assert!(rapporto(p.accento, carta) >= 3.0, "{nome}: accento su carta");
     }
+}
+
+#[test]
+fn scala_salvata_solo_fra_quelle_ammesse() {
+    let p = Prova::nuova();
+    assert_eq!(leggi_scala(&p.d), 1.0);
+    salva_valore(&p.d, "scala", "1.25").unwrap();
+    assert_eq!(leggi_scala(&p.d), 1.25);
+    salva_valore(&p.d, "scala", "9").unwrap();
+    assert_eq!(leggi_scala(&p.d), 1.0); // fuori elenco: 100%
+    assert_eq!(testo_scala(1.25), "125%");
 }

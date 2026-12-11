@@ -62,6 +62,8 @@ impl Tema {
             (Aspetto::Bosco, Tema::Scuro) => &BOSCO_SCURO,
             (Aspetto::Lavanda, Tema::Chiaro) => &LAVANDA_CHIARO,
             (Aspetto::Lavanda, Tema::Scuro) => &LAVANDA_SCURO,
+            (Aspetto::Contrasto, Tema::Chiaro) => &CONTRASTO_CHIARO,
+            (Aspetto::Contrasto, Tema::Scuro) => &CONTRASTO_SCURO,
         }
     }
 }
@@ -76,11 +78,20 @@ pub enum Aspetto {
     Tramonto,
     Bosco,
     Lavanda,
+    /// bianco e nero pieni, accento forte: per chi vede poco
+    Contrasto,
 }
 
 impl Aspetto {
-    pub const TUTTI: [Aspetto; 6] =
-        [Aspetto::Vetro, Aspetto::Standard, Aspetto::Oceano, Aspetto::Tramonto, Aspetto::Bosco, Aspetto::Lavanda];
+    pub const TUTTI: [Aspetto; 7] = [
+        Aspetto::Vetro,
+        Aspetto::Standard,
+        Aspetto::Oceano,
+        Aspetto::Tramonto,
+        Aspetto::Bosco,
+        Aspetto::Lavanda,
+        Aspetto::Contrasto,
+    ];
 
     /// Il nome salvato in `settings.json`.
     pub fn nome(self) -> &'static str {
@@ -91,6 +102,7 @@ impl Aspetto {
             Aspetto::Tramonto => "tramonto",
             Aspetto::Bosco => "bosco",
             Aspetto::Lavanda => "lavanda",
+            Aspetto::Contrasto => "contrasto",
         }
     }
 
@@ -103,6 +115,7 @@ impl Aspetto {
             Aspetto::Tramonto => "Tramonto",
             Aspetto::Bosco => "Bosco",
             Aspetto::Lavanda => "Lavanda",
+            Aspetto::Contrasto => "Contrasto alto",
         }
     }
 
@@ -112,7 +125,8 @@ impl Aspetto {
 }
 
 // le etichette si traducono a video: segnate per chi controlla i cataloghi
-const _ASPETTI: [&str; 6] = [
+const _ASPETTI: [&str; 7] = [
+    organizer_core::lingua::segna("Contrasto alto"),
     organizer_core::lingua::segna("Classico"),
     organizer_core::lingua::segna("Vetro liquido"),
     organizer_core::lingua::segna("Oceano"),
@@ -132,6 +146,23 @@ pub fn aspetto() -> Aspetto {
 pub fn metti_aspetto(a: Aspetto) {
     let i = Aspetto::TUTTI.iter().position(|x| *x == a).unwrap_or(1);
     ASPETTO.store(i as u8, Ordering::Relaxed);
+}
+
+/// Le dimensioni dell'interfaccia che si possono scegliere (zoom di egui).
+pub const SCALE: [f32; 7] = [0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75];
+
+/// «125%».
+pub fn testo_scala(z: f32) -> String {
+    format!("{}%", (z * 100.0).round())
+}
+
+/// La dimensione salvata (`scala` in `settings.json`), una di [`SCALE`]; altrimenti 100%.
+pub fn leggi_scala(cartella: &Path) -> f32 {
+    leggi_valore(cartella, "scala")
+        .parse::<f32>()
+        .ok()
+        .and_then(|z| SCALE.into_iter().find(|s| (s - z).abs() < 0.001))
+        .unwrap_or(1.0)
 }
 
 /// Vero con l'aspetto «vetro»: sfondo sfumato e pannelli semitrasparenti.
@@ -319,6 +350,52 @@ pub const VETRO_SCURO: Palette = Palette {
     pulsante: esa_a("#ffffff", 26),
     testata: esa_a("#ffffff", 20),
     fascia: esa_a("#ffffff", 14),
+};
+
+pub const CONTRASTO_CHIARO: Palette = Palette {
+    fondo: esa("#ffffff"),
+    carta: esa("#ffffff"),
+    campo: esa("#ffffff"),
+    testo: esa("#000000"),
+    tenue: esa("#1f1f1f"),
+    muto: esa("#2b2b2b"),
+    linea: esa("#000000"),
+    accento: esa("#0030c0"),
+    accento_testo: esa("#ffffff"),
+    accento_su: esa("#00208a"),
+    selezione: esa("#ffe600"),
+    premuto: esa("#d0d0d0"),
+    errore: esa("#a00000"),
+    ok: esa("#005a00"),
+    bordo: esa("#000000"),
+    barra: esa("#000000"),
+    barra_su: esa("#000000"),
+    pulsante: esa("#e6e6e6"),
+    testata: esa("#e6e6e6"),
+    fascia: esa("#f0f0f0"),
+};
+
+pub const CONTRASTO_SCURO: Palette = Palette {
+    fondo: esa("#000000"),
+    carta: esa("#000000"),
+    campo: esa("#000000"),
+    testo: esa("#ffffff"),
+    tenue: esa("#e6e6e6"),
+    muto: esa("#d4d4d4"),
+    linea: esa("#ffffff"),
+    accento: esa("#ffe600"),
+    accento_testo: esa("#000000"),
+    accento_su: esa("#fff27a"),
+    selezione: esa("#3a3a00"),
+    premuto: esa("#333333"),
+    errore: esa("#ff8080"),
+    ok: esa("#7dff7d"),
+    bordo: esa("#ffffff"),
+    barra: esa("#ffffff"),
+    barra_su: esa("#ffffff"),
+    pulsante: esa("#1a1a1a"),
+    testata: esa("#1a1a1a"),
+    fascia: esa("#141414"),
 };
 
 pub const OCEANO_CHIARO: Palette = Palette {

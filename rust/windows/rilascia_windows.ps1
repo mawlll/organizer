@@ -35,23 +35,30 @@ function Scrivi-Impronta([string]$file) {
 
 Write-Host "Organizer $v per Windows (Rust)" -ForegroundColor Cyan
 if ($Prova) {
-    "cargo auditable build --release --locked -p organizer   (CARGO_TARGET_DIR=$env:CARGO_TARGET_DIR)"
+    "cargo auditable build --release --locked -p organizer --features portatile   (CARGO_TARGET_DIR=$env:CARGO_TARGET_DIR)"
     "copia $exe -> $unico (+ .sha256)"
+    "cargo auditable build --release --locked -p organizer"
     "copia $exe -> $cartella\Organizer.exe"
     "docker run --rm $inno /DV=$v /DSorgente=Z:\work\rilascio\cartella-rust\Organizer /DUscita=Z:\uscita windows/installatore.iss -> $setup (+ .sha256)"
     return
 }
+
+New-Item -ItemType Directory -Force -Path $out | Out-Null
+# prima il portatile (dati nella cartella «data» accanto all'exe), poi quello dell'installatore
+Push-Location -LiteralPath $rust
+try {
+    cargo auditable build --release --locked -p organizer --features portatile
+    if ($LASTEXITCODE -ne 0) { throw "cargo build del portatile fallito (codice $LASTEXITCODE)" }
+} finally { Pop-Location }
+if (-not (Test-Path -LiteralPath $exe)) { throw "Manca $exe dopo la build" }
+Copy-Item -LiteralPath $exe -Destination $unico -Force
+Scrivi-Impronta $unico
 
 Push-Location -LiteralPath $rust
 try {
     cargo auditable build --release --locked -p organizer
     if ($LASTEXITCODE -ne 0) { throw "cargo build fallito (codice $LASTEXITCODE)" }
 } finally { Pop-Location }
-if (-not (Test-Path -LiteralPath $exe)) { throw "Manca $exe dopo la build" }
-
-New-Item -ItemType Directory -Force -Path $out | Out-Null
-Copy-Item -LiteralPath $exe -Destination $unico -Force
-Scrivi-Impronta $unico
 
 # cartella dell'installatore: ripulita a ogni giro, dentro solo l'exe
 $base = Split-Path -Parent $cartella

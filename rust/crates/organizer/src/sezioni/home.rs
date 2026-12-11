@@ -4,7 +4,7 @@
 //! aiuto. Un clic sulla tessera apre la sezione.
 
 use egui::{Align2, CornerRadius, Frame, Margin, RichText, Sense, Stroke, StrokeKind, Ui, pos2, vec2};
-use organizer_core::t;
+use organizer_core::{t, tf};
 
 use crate::app::GRUPPI_MENU;
 use crate::guide::guida_di;
@@ -49,6 +49,9 @@ impl Scheda for Home {
                             .size(15.0)
                             .color(p.tenue),
                     );
+                    ui.add_space(6.0);
+                    let tasti = if organizer_core::ambiente::mac() { "Cmd+K" } else { "Ctrl+K" };
+                    ui.label(RichText::new(tf("Cerca una sezione: {0}", &[&tasti])).size(13.0).color(p.muto));
                 });
             ui.add_space(14.0);
             for (gruppo, voci) in GRUPPI_MENU {

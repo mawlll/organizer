@@ -8,8 +8,9 @@ use std::path::{Path, PathBuf};
 
 use egui::Ui;
 use organizer_core::tag::{self, Modifica, Piano};
-use organizer_core::{t, tf};
+use organizer_core::{nuvola, t, tf};
 
+use super::con_cloud;
 use crate::campi::Campi;
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{self, Come, Tabella, Tag as Colore};
@@ -122,7 +123,7 @@ impl TagSezione {
         let sotto = self.campi.spunta("sotto");
         let c2 = c.clone();
         type Letto = (PathBuf, BTreeMap<String, String>, String);
-        f.in_fondo::<TagSezione, Vec<Letto>>(
+        f.in_fondo::<TagSezione, (Vec<Letto>, usize)>(
             &t("Lettura tag"),
             true,
             move |ferma, av| {
@@ -139,9 +140,9 @@ impl TagSezione {
                     });
                     g(i + 1, lista.len());
                 }
-                Ok(righe)
+                Ok((righe, nuvola::saltati()))
             },
-            move |s, righe, f| {
+            move |s, (righe, cloud), f| {
                 s.tab.svuota(f, s.campi.firma());
                 let n = righe.len();
                 for (p, tg, err) in righe {
@@ -155,7 +156,7 @@ impl TagSezione {
                     s.tab.aggiungi(Ogg::File(p), valori, come);
                 }
                 s.fase = Some(Fase::Elenco);
-                f.stato(tf("{0} file. Spunta quelli da cambiare, poi Anteprima.", &[&n]));
+                f.stato(con_cloud(tf("{0} file. Spunta quelli da cambiare, poi Anteprima.", &[&n]), cloud));
             },
         );
     }

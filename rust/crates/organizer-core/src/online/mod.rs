@@ -362,6 +362,7 @@ pub fn metti_comicinfo(cbz: &Path, xml: &[u8]) -> Esito<bool> {
     let rotto = || Errore::valore(tf("archivio rotto: {0}", &[&nome(cbz)]));
     let tmp = nome_provvisorio(cbz.parent().unwrap_or(Path::new("")), ".cbz");
     let esito = (|| -> Esito<()> {
+        crate::nuvola::permetti_lettura(cbz)?; // solo cloud: leggerlo lo scarica
         let mut vecchio = zip::ZipArchive::new(File::open(cbz)?).map_err(|_| rotto())?;
         let mut voci = 0usize;
         {

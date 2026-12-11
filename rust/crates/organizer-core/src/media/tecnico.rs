@@ -60,6 +60,7 @@ const ATTESA_STRUMENTI: Duration = Duration::from_secs(60);
 
 /// Le informazioni tecniche del video. Errore = non si legge e mancano gli strumenti esterni.
 pub fn info_tecniche(p: &Path) -> Esito<Tecniche> {
+    crate::nuvola::permetti_lettura(p)?; // solo cloud: ne' lo apriamo ne' ffprobe
     let mut f = File::open(p)?;
     let mut testa = [0u8; 12];
     let letti = leggi_fino(&mut f, &mut testa)?;

@@ -10,8 +10,9 @@ use std::path::{Path, PathBuf};
 use egui::{RichText, Ui};
 use organizer_core::analisi::misura;
 use organizer_core::duplicati::{self, Compressa, Criterio, Gruppo, Modo};
-use organizer_core::{ebook, foto, t, tf};
+use organizer_core::{ebook, foto, nuvola, t, tf};
 
+use super::con_cloud;
 use crate::campi::{Campi, lista_est};
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella, Tag};
@@ -123,23 +124,25 @@ impl Duplicati {
         let crit = criterio(self.campi.indice("criterio"));
         let (sotto, est) = (self.campi.spunta("sotto"), lista_est(&self.campi.testo("est")));
         let comp = if self.campi.indice("compressa") == 1 { Compressa::Compressa } else { Compressa::Originale };
-        f.in_fondo::<Duplicati, Vec<Gruppo>>(
+        f.in_fondo::<Duplicati, (Vec<Gruppo>, usize)>(
             &t("Ricerca duplicati"),
             true,
             move |ferma, av| {
                 let g = av.come_fn();
                 let mb = |fatto: usize, totale: usize, unita: &str| av.con_unita(fatto, totale, unita);
                 let altra = c2.clone().unwrap_or_default();
-                match modo {
+                let gruppi = match modo {
                     0 => Ok(duplicati::per_contenuto(&c, sotto, &est, crit, Some(ferma), Some(&mb))),
                     1 => Ok(duplicati::per_nome(&c, sotto, &est, crit, Some(ferma), Some(&g), comp)),
                     3 => ebook::per_titolo(&c, sotto, &formati, !fra, a_fondo, Some(ferma), Some(&g)),
                     4 => duplicati::fra_cartelle(&c, &altra, sotto, &est, Some(ferma), Some(&mb)),
                     5 => Ok(foto::simili(&c, sotto, &est, soglia, Some(ferma), Some(&g))),
                     _ => duplicati::cartelle_doppie(&c, &altra, true, Some(ferma), Some(&g)),
-                }
+                }?;
+                // i file solo cloud non si leggono: restano fuori dai gruppi, contati
+                Ok((gruppi, nuvola::saltati()))
             },
-            |s, gruppi, f| {
+            |s, (gruppi, cloud), f| {
                 s.gruppi = gruppi;
                 s.tab.svuota(f, s.campi.firma());
                 s.mostra();
@@ -149,9 +152,9 @@ impl Duplicati {
                     .flat_map(|g| g.da_togliere().into_iter().map(|p| g.dimensioni.get(&p).copied().unwrap_or(0)))
                     .sum();
                 let doppioni: usize = s.gruppi.iter().map(|g| g.da_togliere().len()).sum();
-                f.stato(tf(
-                    "{0} gruppi, {1} doppioni, {2} da liberare.",
-                    &[&s.gruppi.len(), &doppioni, &misura(peso as f64)],
+                f.stato(con_cloud(
+                    tf("{0} gruppi, {1} doppioni, {2} da liberare.", &[&s.gruppi.len(), &doppioni, &misura(peso as f64)]),
+                    cloud,
                 ));
             },
         );

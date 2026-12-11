@@ -105,6 +105,77 @@ pub fn sette_zip() -> Option<PathBuf> {
     None
 }
 
+/// UnRAR (o Rar di WinRAR) se c'è: apre i rar quando manca 7-Zip.
+pub fn unrar() -> Option<PathBuf> {
+    for nome in ["unrar", "rar"] {
+        if let Some(p) = processo::trova_o_sistema(nome) {
+            return Some(p);
+        }
+    }
+    if crate::ambiente::windows() {
+        for var in ["ProgramFiles", "ProgramFiles(x86)", "ProgramW6432"] {
+            if let Some(base) = crate::ambiente::variabile_piena(var) {
+                // UnRAR.exe e Rar.exe sono i programmi a riga di comando; WinRAR.exe e' la finestra
+                for exe in ["UnRAR.exe", "Rar.exe"] {
+                    let p = Path::new(&base).join("WinRAR").join(exe);
+                    if p.is_file() {
+                        return Some(p);
+                    }
+                }
+            }
+        }
+    }
+    None
+}
+
+/// Il programma per un rar quando 7-Zip manca; 7-Zip resta il primo (apre anche i 7z).
+fn con_unrar(p: &Path) -> Option<PathBuf> {
+    let n = nome_minuscolo(p);
+    if !(n.ends_with(".rar") || n.ends_with(".cbr")) || sette_zip().is_some() {
+        return None;
+    }
+    unrar()
+}
+
+/// Gli argomenti di UnRAR per l'elenco tecnico: niente commento (`-c-`), niente intestazione del
+/// copyright (`-idc`), uscita in UTF-8 (`-scfr`, altrimenti sulla console di Windows i nomi accentati
+/// escono nella codifica OEM), mai la domanda della password (`-p-`).
+const UNRAR_ELENCO: [&str; 5] = ["lt", "-c-", "-idc", "-scfr", "-p-"];
+
+/// (nome, peso, cartella) dall'elenco tecnico di UnRAR (`unrar lt`). Le etichette («Name», «Nome»...)
+/// sono tradotte nella lingua di WinRAR, quindi conta la posizione: un blocco per voce, separato da
+/// righe vuote; prima riga il nome, terza il peso in cifre (assente o non numerica: una cartella).
+/// Il primo blocco e' l'intestazione dell'archivio (il suo valore e' il percorso dato).
+pub(crate) fn voci_unrar(out: &str, percorso: &str) -> Vec<(String, u64, bool)> {
+    let valore = |riga: &str| riga.split_once(": ").map(|(_, v)| v.trim_end().to_string()).unwrap_or_default();
+    let mut blocchi: Vec<Vec<&str>> = Vec::new();
+    let mut corrente: Vec<&str> = Vec::new();
+    for riga in out.lines() {
+        if riga.trim().is_empty() {
+            if !corrente.is_empty() {
+                blocchi.push(std::mem::take(&mut corrente));
+            }
+        } else {
+            corrente.push(riga);
+        }
+    }
+    if !corrente.is_empty() {
+        blocchi.push(corrente);
+    }
+    let inizio = blocchi.iter().position(|b| valore(b[0]) == percorso).map_or(1, |i| i + 1);
+    blocchi
+        .iter()
+        .skip(inizio)
+        .map(|b| {
+            let peso = b.get(2).map(|r| valore(r)).filter(|v| !v.is_empty() && v.bytes().all(|c| c.is_ascii_digit()));
+            match peso {
+                Some(v) => (valore(b[0]), v.parse().unwrap_or(u64::MAX), false),
+                None => (valore(b[0]), 0, true),
+            }
+        })
+        .collect()
+}
+
 fn nome_minuscolo(p: &Path) -> String {
     p.file_name().map(|n| n.to_string_lossy().to_lowercase()).unwrap_or_default()
 }
@@ -142,7 +213,9 @@ pub fn nome_cartella(p: &Path) -> String {
 
 /// Gli archivi della cartella, in ordine.
 pub fn trova(cartella: &Path, sottocartelle: bool) -> Vec<PathBuf> {
-    let mut v: Vec<PathBuf> = tutti(cartella, sottocartelle, None).filter(|p| tipo(p).is_some()).collect();
+    // solo cloud: per controllarlo o estrarlo va letto, e leggerlo lo scarica: fuori, contato
+    let mut v: Vec<PathBuf> =
+        tutti(cartella, sottocartelle, None).filter(|p| tipo(p).is_some() && !crate::nuvola::da_saltare(p)).collect();
     crate::base::ordina_percorsi(&mut v);
     v
 }
@@ -224,6 +297,11 @@ fn sette(argomenti: &[&str], attesa: Option<Duration>) -> Esito<processo::Uscita
     let Some(exe) = sette_zip() else {
         return Err(rifiutato(tf("serve 7-Zip ({0})", &[&come_installare_sette_zip()])));
     };
+    lancia(&exe, argomenti, attesa)
+}
+
+/// Lancia 7-Zip o UnRAR con l'ingresso chiuso e un tetto di tempo facoltativo.
+fn lancia(exe: &Path, argomenti: &[&str], attesa: Option<Duration>) -> Esito<processo::Uscita> {
     let mut comando = vec![exe.to_string_lossy().into_owned()];
     comando.extend(argomenti.iter().map(|a| a.to_string()));
     // ingresso chiuso: un archivio con password non resta ad aspettare la tastiera
@@ -334,6 +412,8 @@ fn voci_zip(z: &mut zip::ZipArchive<BufReader<File>>) -> Esito<Vec<(String, u64)
 
 /// Tipo, file e byte dell'archivio; rifiutato se non si può estrarre. Non scrive niente.
 pub fn controlla(p: &Path) -> Esito<Info> {
+    // solo cloud: aprirlo lo scarica (anche 7-Zip lo leggerebbe tutto)
+    crate::nuvola::permetti_lettura(p)?;
     match tipo(p) {
         Some(Tipo::Zip) => {
             let mut z = zip::ZipArchive::new(BufReader::new(File::open(p)?)).map_err(errore_zip)?;
@@ -371,12 +451,30 @@ pub fn controlla(p: &Path) -> Esito<Info> {
             Ok(Info { tipo: Tipo::Tar, file: n, byte: peso })
         }
         Some(Tipo::Sette) => {
-            let voci: Vec<_> = elenco_sette(p)?.into_iter().filter(|v| !v.2).collect();
+            let percorso = p.to_string_lossy();
+            // -p-: mai chiedere la password (con password = rifiutato, come con 7-Zip)
+            let rar = con_unrar(p);
+            let voci: Vec<_> = match &rar {
+                Some(u) => {
+                    let mut argomenti = UNRAR_ELENCO.to_vec();
+                    argomenti.extend(["--", &percorso]);
+                    let r = lancia(u, &argomenti, Some(Duration::from_secs(600)))?;
+                    if !r.riuscito() {
+                        return Err(rifiutato(t("non si legge: rovinato o con password")));
+                    }
+                    voci_unrar(&r.out, &percorso)
+                }
+                None => elenco_sette(p)?,
+            };
+            let voci: Vec<_> = voci.into_iter().filter(|v| !v.2).collect();
             for (nome, _, _) in &voci {
                 parti(nome)?;
             }
-            let percorso = p.to_string_lossy();
-            if !sette(&["t", "-y", "-bso0", "-bsp0", "--", &percorso], None)?.riuscito() {
+            let provato = match &rar {
+                Some(u) => lancia(u, &["t", "-y", "-p-", "--", &percorso], None)?,
+                None => sette(&["t", "-y", "-bso0", "-bsp0", "--", &percorso], None)?,
+            };
+            if !provato.riuscito() {
                 return Err(rifiutato(t("rovinato o con password")));
             }
             Ok(Info {
@@ -532,9 +630,19 @@ pub fn estrai(p: &Path, ferma: Option<&Ferma>) -> Esito<(PathBuf, usize)> {
             }
         }
         Tipo::Sette => {
-            let uscita = format!("-o{}", tmp.to_string_lossy());
             let percorso = p.to_string_lossy();
-            if !sette(&["x", "-y", "-bso0", "-bsp0", &uscita, "--", &percorso], None)?.riuscito() {
+            let estratto = match con_unrar(p) {
+                // UnRAR vuole la cartella di destinazione col separatore in fondo
+                Some(u) => {
+                    let dest = format!("{}{}", tmp.to_string_lossy(), std::path::MAIN_SEPARATOR);
+                    lancia(&u, &["x", "-y", "-p-", "-o+", "--", &percorso, &dest], None)?
+                }
+                None => {
+                    let uscita = format!("-o{}", tmp.to_string_lossy());
+                    sette(&["x", "-y", "-bso0", "-bsp0", &uscita, "--", &percorso], None)?
+                }
+            };
+            if !estratto.riuscito() {
                 return Err(rifiutato(t("estrazione non riuscita: rovinato o con password")));
             }
             n = ripulisci_sette(&tmp, &mut resto)?;
@@ -649,6 +757,11 @@ pub fn comprimi(cartella: &Path, ferma: Option<&Ferma>) -> Esito<(PathBuf, usize
                     return Err(Errore::Annullato);
                 }
                 let q = passo.cartella.join(f);
+                // solo cloud: leggerlo lo scarica, e uno zip senza di lui sarebbe a meta': niente zip
+                if crate::nuvola::da_saltare(&q) {
+                    saltati.push(f.to_string_lossy().into_owned());
+                    continue;
+                }
                 let mut sorgente = File::open(&q)?;
                 let m = sorgente.metadata()?;
                 let opzioni = base

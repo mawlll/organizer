@@ -168,3 +168,14 @@ fn test_file_troncati_non_bloccano() {
 fn test_lingua_macintosh() {
     assert_eq!((lingua_mac(0), lingua_mac(3), lingua_mac(32), lingua_mac(500)), ("en", "it", "ru", ""));
 }
+
+// file solo cloud: ne' aperto ne' ffprobe (lo scaricherebbero)
+#[test]
+fn solo_cloud_non_si_legge() {
+    let p = Prova::nuova();
+    let f = p.file("a.mp4", "non e' un video");
+    p.innesta("nuvola.solo_cloud", vec![f.clone()]);
+    crate::nuvola::azzera_saltati();
+    assert!(info_tecniche(&f).is_err());
+    assert_eq!(crate::nuvola::saltati(), 1);
+}

@@ -407,3 +407,39 @@ fn test_nome_copia_e_compresso() {
     assert_eq!(parti_nome("Dune (1984).mkv").map(|x| (x.0, x.1)), Some(("Dune (1984)".to_string(), false)));
     assert_eq!(parti_nome("a (12).b.txt").map(|x| (x.0, x.3)), Some(("a (12).b".to_string(), ".txt".to_string())));
 }
+
+// file solo cloud: mai letti per l'impronta, quindi mai doppioni; contati
+#[test]
+fn solo_cloud_non_si_legge_e_si_conta() {
+    let p = Prova::nuova();
+    p.file("a/x.bin", "stesso contenuto");
+    let nube = p.file("b/x.bin", "stesso contenuto");
+    p.file("c/x.bin", "stesso contenuto");
+    p.innesta("nuvola.solo_cloud", vec![nube.clone()]);
+    let letti = Arc::new(Mutex::new(Vec::<PathBuf>::new()));
+    let l = letti.clone();
+    let vista: ImprontaVista = Arc::new(move |q: &Path, _inizio: bool| l.lock().unwrap().push(q.to_path_buf()));
+    p.innesta("duplicati.impronta", vista);
+    crate::nuvola::azzera_saltati();
+    let g = contenuto(&p.d);
+    assert_eq!(g.len(), 1);
+    assert!(!g[0].elementi.contains(&nube));
+    assert_eq!(g[0].elementi.len(), 2);
+    assert!(!letti.lock().unwrap().contains(&nube));
+    assert_eq!(crate::nuvola::saltati(), 1);
+    // per nome: il file solo cloud non si legge, quindi non e' mai «uguale»: non si propone di toglierlo
+    crate::nuvola::azzera_saltati();
+    p.file("b/x (1).bin", "stesso contenuto");
+    p.innesta("nuvola.solo_cloud", vec![p.d.join("b/x (1).bin")]);
+    let g = per_nome(&p.d.join("b"), false, NESSUNA, Criterio::PiuVecchio, None, None, Compressa::Originale);
+    assert_eq!(g.len(), 1);
+    assert!(g[0].diversi.contains(&p.d.join("b/x (1).bin")));
+    assert!(crate::nuvola::saltati() >= 1);
+    // impostazione spenta: si legge e il file solo cloud e' un doppione come gli altri
+    p.togli_innesto("duplicati.impronta");
+    p.innesta("nuvola.solo_cloud", vec![nube.clone()]);
+    p.innesta("nuvola.saltare", false);
+    let g = contenuto(&p.d);
+    assert_eq!(g[0].elementi.len(), 4);
+    assert!(g[0].elementi.contains(&nube));
+}

@@ -91,6 +91,24 @@ pub fn casa() -> PathBuf {
     std::env::home_dir().unwrap_or_else(|| PathBuf::from("."))
 }
 
+/// La versione portatile: la cartella dei dati accanto all'eseguibile (`usa_cartella_portatile`).
+static PORTATILE: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+
+/// Versione portatile: da qui in poi i dati stanno in `cartella` (di solito `data` accanto
+/// all'exe). Si prova a crearla e a scriverci: se non si puo' (chiavetta protetta, cartella di
+/// sola lettura) si resta sulla cartella dell'utente e si restituisce false.
+pub fn usa_cartella_portatile(cartella: &Path) -> bool {
+    let prova = cartella.join(".scrivibile");
+    let ok = std::fs::create_dir_all(cartella).is_ok() && std::fs::write(&prova, b"ok").is_ok();
+    let _ = std::fs::remove_file(&prova);
+    ok && PORTATILE.set(cartella.to_path_buf()).is_ok()
+}
+
+/// True se gira la versione portatile con la sua cartella dei dati.
+pub fn portatile() -> bool {
+    PORTATILE.get().is_some()
+}
+
 /// La cartella dei dati di Organizer (registro, impostazioni); la crea con dentro `registro`.
 /// `ORGANIZER_DATI` la sposta (collaudi, copie portatili).
 /// Windows `%LOCALAPPDATA%\organizer`, Linux `~/.local/share/organizer`,
@@ -98,6 +116,7 @@ pub fn casa() -> PathBuf {
 pub fn cartella_dati() -> PathBuf {
     let p = match variabile_piena("ORGANIZER_DATI") {
         Some(base) => PathBuf::from(base),
+        None if PORTATILE.get().is_some() => PORTATILE.get().cloned().unwrap_or_default(),
         None => {
             let radice = match sistema() {
                 Sistema::Mac => casa().join("Library").join("Application Support"),

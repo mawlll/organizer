@@ -176,6 +176,7 @@ pub enum Valore {
 
 /// Data di scatto dall'EXIF (foto JPG, TIFF, PNG, WebP); `None` se non c'è o non si legge.
 pub fn data_scatto(p: &Path) -> Option<NaiveDateTime> {
+    crate::nuvola::permetti_lettura(p).ok()?; // solo cloud: leggerla la scarica
     let dati = fs::read(p).ok()?;
     let mut dec = ImageReader::new(Cursor::new(&dati[..])).with_guessed_format().ok()?.into_decoder().ok()?;
     let grezzo = dec.exif_metadata().ok().flatten()?;
@@ -186,6 +187,9 @@ pub fn data_scatto(p: &Path) -> Option<NaiveDateTime> {
 
 fn tag_audio(p: &Path) -> HashMap<String, Valore> {
     let mut out = HashMap::new();
+    if crate::nuvola::da_saltare(p) {
+        return out; // solo cloud: leggerlo lo scarica
+    }
     let Ok(f) = lofty::read_from_path(p) else { return out };
     let Some(tag): Option<&Tag> = f.primary_tag().or_else(|| f.first_tag()) else { return out };
     let g = |k: ItemKey| tag.get_string(k).unwrap_or("").to_string();

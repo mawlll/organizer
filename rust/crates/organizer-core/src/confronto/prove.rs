@@ -296,3 +296,23 @@ fn test_cartelle_annidate_rifiutate() {
     p.file("A/x.txt", "");
     assert!(matches!(confronta(&p.d, &p.d.join("A"), NESSUNA, false, None, None), Err(Errore::Valore(_))));
 }
+
+// file solo cloud: stessa dimensione ma contenuto non letto (lo scaricherebbe): ne' uguale ne'
+// diverso, quindi mai proposto per la copia o l'aggiornamento; contato
+#[test]
+fn solo_cloud_non_si_legge_e_si_conta() {
+    let p = Prova::nuova();
+    p.file("A/x.txt", "11");
+    let nube = p.file("B/x.txt", "22");
+    p.file("A/y.txt", "33");
+    p.file("B/y.txt", "44");
+    p.innesta("nuvola.solo_cloud", vec![nube.clone()]);
+    crate::nuvola::azzera_saltati();
+    let r = confr(&p.d.join("A"), &p.d.join("B"));
+    assert_eq!((r.uguali, r.diversi.len()), (0, 1));
+    assert_eq!(r.diversi[0].rel, "y.txt");
+    assert_eq!(crate::nuvola::saltati(), 1);
+    p.innesta("nuvola.saltare", false);
+    let r = confr(&p.d.join("A"), &p.d.join("B"));
+    assert_eq!(r.diversi.len(), 2);
+}

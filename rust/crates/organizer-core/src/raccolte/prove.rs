@@ -205,3 +205,22 @@ fn test_numeri_con_decimali() {
     assert_eq!(intero(" 7/12"), Some(7));
     assert_eq!(intero("x7"), None);
 }
+
+// file solo cloud: fuori dall'elenco (tag e ComicInfo si leggono dal file), contati; niente riordino
+#[test]
+fn solo_cloud_non_si_legge_e_si_conta() {
+    let p = Prova::nuova();
+    let nube = p.d.join("nube.cbz");
+    cbz(&nube, Some("<ComicInfo><Series>S</Series></ComicInfo>"), 1);
+    let qui = p.d.join("qui.cbz");
+    cbz(&qui, None, 1);
+    p.innesta("nuvola.solo_cloud", vec![nube.clone()]);
+    crate::nuvola::azzera_saltati();
+    assert_eq!(elenco(&p.d, "fumetti", true), vec![qui.clone()]);
+    assert_eq!(crate::nuvola::saltati(), 1);
+    assert!(comicinfo(&nube).is_empty());
+    assert_eq!(info_tecniche(&nube, "fumetti"), "");
+    p.innesta("nuvola.saltare", false);
+    assert_eq!(elenco(&p.d, "fumetti", true).len(), 2);
+    assert!(!comicinfo(&nube).is_empty());
+}

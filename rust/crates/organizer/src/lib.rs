@@ -18,6 +18,8 @@ pub mod icone;
 pub mod navigazione;
 pub mod pulsanti;
 pub mod scheda;
+pub mod segnalazione;
+pub mod terzi;
 pub mod sezioni;
 pub mod tabella;
 pub mod tema;

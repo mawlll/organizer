@@ -38,6 +38,7 @@ fn protetto() -> Errore {
 
 /// Apre il PDF; protetto da password (anche solo con la password del proprietario) = errore.
 fn apri(p: &Path) -> Esito<Document> {
+    crate::nuvola::permetti_lettura(p)?; // solo cloud: leggerlo lo scarica
     let dati = std::fs::read(p)?;
     match Document::load_mem(&dati) {
         Ok(doc) if doc.is_encrypted() || doc.was_encrypted() => Err(protetto()),

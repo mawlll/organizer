@@ -17,6 +17,9 @@ default = ["cli"]
 # La riga di comando (organizer_core::cli::main) con tutto il nucleo e le pianificazioni.
 # Senza (solo per prove della finestra): «organizer <argomenti>» dice che non c'e' ed esce con 2.
 cli = ["organizer-core/tutto"]
+# Versione portatile (un exe solo): impostazioni, registro e programmi scaricati nella cartella
+# «data» accanto all'eseguibile, non in quella dell'utente.
+portatile = []
 # Sezione di prova e schermata su file anche in un eseguibile ottimizzato (prove vere, mai nei rilasci).
 diagnostica = []
 # Serve solo alla macro `innesto!` del nucleo, che guarda il feature «prova» di chi la usa.

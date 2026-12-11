@@ -7,8 +7,9 @@ use std::path::{Path, PathBuf};
 
 use egui::{RichText, Ui};
 use organizer_core::rinomina::{self, Regole, Voce};
-use organizer_core::{t, tf};
+use organizer_core::{nuvola, t, tf};
 
+use super::con_cloud;
 use crate::campi::{Campi, lista_est};
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella, Tag};
@@ -104,15 +105,16 @@ impl Rinomina {
         };
         let (sotto, est, ordine) =
             (self.campi.spunta("sotto"), lista_est(&self.campi.testo("est")), self.campi.scelta("ordine"));
-        f.in_fondo::<Rinomina, Vec<Voce>>(
+        f.in_fondo::<Rinomina, (Vec<Voce>, usize)>(
             &t("Anteprima rinomina"),
             true,
             move |ferma, av| {
                 let g = av.come_fn();
                 let files: Vec<PathBuf> = rinomina::elenca(&c, sotto, &est, ordine);
-                rinomina::anteprima(&files, &r, Some(ferma), Some(&g))
+                let voci = rinomina::anteprima(&files, &r, Some(ferma), Some(&g))?;
+                Ok((voci, nuvola::saltati()))
             },
-            |s, voci, f| {
+            |s, (voci, cloud), f| {
                 s.tab.svuota(f, s.campi.firma());
                 let totale = voci.len();
                 let cambiano = voci.iter().filter(|v| v.attivo).count();
@@ -136,7 +138,7 @@ impl Rinomina {
                     let valori = vec![nome, v.nuovo.clone(), sopra, nota];
                     s.tab.aggiungi(v, valori, come);
                 }
-                f.stato(tf("Anteprima: {0} file, {1} da rinominare.", &[&totale, &cambiano]));
+                f.stato(con_cloud(tf("Anteprima: {0} file, {1} da rinominare.", &[&totale, &cambiano]), cloud));
             },
         );
     }

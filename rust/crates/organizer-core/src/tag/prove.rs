@@ -502,3 +502,20 @@ fn test_registro_rovinato_non_tocca_niente() {
     assert!(prob[0].contains("registro non valido"), "{prob:?}");
     assert_eq!(campo(&f, "title"), "Uno");
 }
+
+// file solo cloud: fuori dall'elenco e non letti (leggerne i tag lo scaricherebbe), contati
+#[test]
+fn solo_cloud_non_si_legge_e_si_conta() {
+    let p = Prova::nuova();
+    let nube = audio(&p, "nube.mp3");
+    let qui = audio(&p, "qui.mp3");
+    p.innesta("nuvola.solo_cloud", vec![nube.clone()]);
+    crate::nuvola::azzera_saltati();
+    assert_eq!(elenco(&p.d, true), vec![qui.clone()]);
+    assert_eq!(crate::nuvola::saltati(), 1);
+    assert!(leggi(&nube).is_err());
+    assert!(leggi(&qui).is_ok());
+    p.innesta("nuvola.saltare", false);
+    assert_eq!(elenco(&p.d, true).len(), 2);
+    assert!(leggi(&nube).is_ok());
+}

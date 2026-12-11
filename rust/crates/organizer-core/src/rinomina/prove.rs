@@ -203,3 +203,19 @@ fn test_ordine_naturale_e_sostituzione_python() {
     assert_eq!(zfill("-5", 3), "-05");
     assert_eq!(caso("ciao MONDO_bello", "iniziali"), "Ciao Mondo_Bello");
 }
+
+// file solo cloud: data di scatto e tag non letti (lo scaricherebbero); la data del file si
+// vede lo stesso (metadati del disco), contato
+#[test]
+fn solo_cloud_non_si_legge_e_si_conta() {
+    let p = Prova::nuova();
+    let nube = jpg_con_data(&p, "nube.jpg", Some("2021:07:15 10:00:00"));
+    p.innesta("nuvola.solo_cloud", vec![nube.clone()]);
+    crate::nuvola::azzera_saltati();
+    assert_eq!(data_scatto(&nube), None);
+    assert_eq!(crate::nuvola::saltati(), 1);
+    let servono: HashSet<String> = ["data".to_string()].into_iter().collect();
+    assert!(metadati(&nube, &servono).unwrap().contains_key("data")); // dalla data del file
+    p.innesta("nuvola.saltare", false);
+    assert!(data_scatto(&nube).is_some());
+}

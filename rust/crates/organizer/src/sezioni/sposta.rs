@@ -7,8 +7,9 @@ use std::path::{Path, PathBuf};
 
 use egui::Ui;
 use organizer_core::sposta::{self, Esiti, Mossa};
-use organizer_core::{t, tf};
+use organizer_core::{nuvola, t, tf};
 
+use super::con_cloud;
 use crate::campi::{Campi, lista_est};
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella, Tag};
@@ -52,18 +53,19 @@ impl Sposta {
         let d = PathBuf::from(dest.trim_matches('"'));
         let (modo, est, sotto) =
             (self.campi.indice("modo"), lista_est(&self.campi.testo("est")), self.campi.spunta("sotto"));
-        f.in_fondo::<Sposta, Vec<Mossa>>(
+        f.in_fondo::<Sposta, (Vec<Mossa>, usize)>(
             &t("Anteprima"),
             true,
             move |_, _| {
-                Ok(match modo {
+                let piano = match modo {
                     0 => sposta::piano_raccogli(&s, &d, &est, sotto),
                     1 => sposta::piano_smista_az(&s, &d, &est, sotto),
                     2 => sposta::piano_smista_estensione(&s, &d, &est, sotto),
                     _ => sposta::piano_smista_data(&s, &d, &est, sotto),
-                })
+                };
+                Ok((piano, nuvola::saltati()))
             },
-            |s, piano, f| {
+            |s, (piano, cloud), f| {
                 s.tab.svuota(f, s.campi.firma());
                 let n = piano.len();
                 for (da, a) in piano {
@@ -73,7 +75,7 @@ impl Sposta {
                     let valori = vec![nome(&da), a.display().to_string(), sopra];
                     s.tab.aggiungi((da, a), valori, come);
                 }
-                f.stato(tf("{0} file. In rosso: nome già preso, avranno ' (2)'.", &[&n]));
+                f.stato(con_cloud(tf("{0} file. In rosso: nome già preso, avranno ' (2)'.", &[&n]), cloud));
             },
         );
     }

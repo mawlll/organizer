@@ -114,6 +114,8 @@ fn cerca_installato(disco: &Path) -> Option<PathBuf> {
 pub fn piano_pdf(cartella: &Path, sottocartelle: bool) -> Vec<PathBuf> {
     let mut v: Vec<PathBuf> = tutti(cartella, sottocartelle, None)
         .filter(|p| suffisso_minuscolo(p) == ".pdf" && p.is_file() && !radice(p).to_lowercase().contains("_compressed"))
+        // solo cloud: Ghostscript lo leggerebbe tutto (lo scaricherebbe): fuori dal piano, contato
+        .filter(|p| !crate::nuvola::da_saltare(p))
         .collect();
     ordina_percorsi(&mut v);
     v
@@ -121,6 +123,7 @@ pub fn piano_pdf(cartella: &Path, sottocartelle: bool) -> Vec<PathBuf> {
 
 /// Pagine del PDF; `None` se non si legge (rotto, cifrato).
 pub fn pagine(p: &Path) -> Option<usize> {
+    crate::nuvola::permetti_lettura(p).ok()?; // solo cloud: leggerlo lo scarica
     let opzioni = lopdf::LoadOptions { strict: false, ..Default::default() };
     let doc = lopdf::Document::load_with_options(p, opzioni).ok()?;
     if doc.is_encrypted() {
@@ -140,6 +143,7 @@ pub fn comprimi_uno(gs: &Path, p: &Path, qualita: &str, modo: Modo, attesa: Dura
     if !p.is_file() || suffisso_minuscolo(p) != ".pdf" {
         return Err(Errore::valore(tf("non è un PDF: {0}", &[&p.display()])));
     }
+    crate::nuvola::permetti_lettura(p)?; // solo cloud: Ghostscript lo leggerebbe tutto
     let prima = fs::metadata(p)?.len();
     let tmp = nome_provvisorio(p.parent().unwrap_or(Path::new("")), ".pdf");
     let esito = comprimi_in(gs, p, &tmp, qualita, modo, attesa, prima);
@@ -272,6 +276,8 @@ pub fn crea_cbz(cartella: &Path, cestina_cartella: bool) -> Esito<(Messaggio, Pa
         // collegamenti: `tutti` li scarta senza dirlo
         saltati.extend(passo.collegamenti.iter().map(|x| x.to_string_lossy().into_owned()));
     }
+    // solo cloud: leggerli li scarica, e un CBZ senza di loro sarebbe a meta': come i non letti
+    saltati.extend(files.iter().filter(|f| crate::nuvola::da_saltare(f)).map(|f| testo(f)));
     if !saltati.is_empty() {
         // come archivi::comprimi: mai un archivio a meta'
         return Err(Errore::Io(io::Error::other(tf(

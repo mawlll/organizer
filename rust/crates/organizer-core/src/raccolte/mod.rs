@@ -94,6 +94,9 @@ pub fn elenco(cartella: &Path, tipo: &str, sottocartelle: bool) -> Vec<PathBuf> 
     let est = estensioni(tipo);
     let mut v: Vec<PathBuf> = tutti(cartella, sottocartelle, None)
         .filter(|p| est.contains(&suffisso_minuscolo(p).as_str()) && p.is_file() && !nome(p).starts_with('.'))
+        // solo cloud: tag, ComicInfo e copertine si leggono dal file, e leggerlo lo scarica: fuori
+        // dall'elenco (contato), cosi' non finisce nemmeno nel riordino con i campi vuoti
+        .filter(|p| !crate::nuvola::da_saltare(p))
         .collect();
     ordina_percorsi(&mut v);
     v
@@ -102,6 +105,9 @@ pub fn elenco(cartella: &Path, tipo: &str, sottocartelle: bool) -> Vec<PathBuf> 
 /// I tag audio che servono (il primo valore di ognuno); file rotto = nessuno.
 fn tag(p: &Path) -> BTreeMap<&'static str, String> {
     let mut out = BTreeMap::new();
+    if crate::nuvola::da_saltare(p) {
+        return out; // solo cloud: leggerlo lo scarica
+    }
     let Ok(f) = lofty::read_from_path(p) else { return out };
     let Some(tag): Option<&Tag> = f.primary_tag().or_else(|| f.first_tag()) else { return out };
     let g = |k: ItemKey| tag.get_string(k).unwrap_or("").trim().to_string();
@@ -165,6 +171,7 @@ pub fn comicinfo(p: &Path) -> BTreeMap<String, String> {
         return out;
     }
     let leggi = || -> Option<Vec<u8>> {
+        crate::nuvola::permetti_lettura(p).ok()?; // solo cloud: leggerlo lo scarica
         let mut z = zip::ZipArchive::new(fs::File::open(p).ok()?).ok()?;
         let nome = z.file_names().flatten().find(|n| n.to_lowercase() == "comicinfo.xml")?.to_string();
         let voce = z.by_name(&nome).ok()?;
@@ -244,6 +251,7 @@ fn opf(f: &Path) -> BTreeMap<&'static str, String> {
         if fs::metadata(f).ok()?.len() > TETTO_XML {
             return None;
         }
+        crate::nuvola::permetti_lettura(f).ok()?; // solo cloud: leggerlo lo scarica
         let dati = fs::read(f).ok()?;
         let testo = String::from_utf8_lossy(dati.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(&dati)).trim().to_string();
         if testo.contains("<!DOCTYPE") || testo.contains("<!ENTITY") {
@@ -640,6 +648,9 @@ fn formato_immagine(f: image::ImageFormat) -> String {
 /// Una riga di informazioni tecniche (durata e qualita' dell'audio, pagine, dimensioni).
 pub fn info_tecniche(file: &Path, tipo: &str) -> String {
     let p = file;
+    if crate::nuvola::da_saltare(p) {
+        return String::new(); // solo cloud: leggerlo lo scarica
+    }
     let est_maiuscola = suffisso(p).trim_start_matches('.').to_uppercase();
     let non_leggibile = |perche: &dyn std::fmt::Display| tf("non leggibile ({0})", &[perche]);
     match tipo {

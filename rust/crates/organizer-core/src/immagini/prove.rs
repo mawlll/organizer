@@ -339,3 +339,24 @@ fn test_webp_con_trasparenza() {
     let px = image::open(p.d.join("t.webp")).unwrap().to_rgba8().get_pixel(3, 3).0;
     assert!(px[3] < 40, "{px:?}");
 }
+
+// file solo cloud: fuori dal piano (leggerlo lo scaricherebbe), contato; GPS non letto
+#[test]
+fn solo_cloud_non_si_legge_e_si_conta() {
+    let p = Prova::nuova();
+    let nube = jpg(&p, "nube.jpg", (400, 200), true);
+    jpg(&p, "qui.jpg", (400, 200), true);
+    p.innesta("nuvola.solo_cloud", vec![nube.clone()]);
+    crate::nuvola::azzera_saltati();
+    let voci = piano(&p.d, true, None, 0, Dati::Gps, false).unwrap();
+    assert_eq!(voci.iter().map(|v| nomi_file(&v.p)).collect::<Vec<_>>(), vec!["qui.jpg".to_string()]);
+    assert_eq!(crate::nuvola::saltati(), 1);
+    assert!(!ha_gps(&nube));
+    p.innesta("nuvola.saltare", false);
+    assert!(ha_gps(&nube));
+    assert_eq!(piano(&p.d, true, None, 0, Dati::Gps, false).unwrap().len(), 2);
+}
+
+fn nomi_file(p: &Path) -> String {
+    p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default()
+}

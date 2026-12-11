@@ -35,9 +35,20 @@ pub mod video;
 pub mod prova;
 
 use organizer_core::ambiente;
+use organizer_core::tf;
 
 use crate::scheda::Scheda;
 use segnaposto::Segnaposto;
+
+/// Il testo di stato, con in coda quanti file solo cloud (OneDrive, iCloud...) non sono stati letti
+/// perche' leggerli li scaricherebbe. Con zero saltati il testo resta com'e'. `saltati` si legge nel
+/// filo del lavoro, subito dopo il lavoro: `organizer_core::nuvola::saltati()`.
+pub fn con_cloud(testo: String, saltati: usize) -> String {
+    if saltati == 0 {
+        return testo;
+    }
+    format!("{testo} {}", tf("{0} file solo cloud saltati (non scaricati).", &[&saltati]))
+}
 
 /// (titolo, nome per i salvataggi) delle sezioni di Python, nell'ordine delle schede.
 /// «Programmi» su Windows e' `SchedaProgrammi`, altrove `SchedaProgrammiLinux`.

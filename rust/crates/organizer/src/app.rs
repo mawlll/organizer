@@ -109,6 +109,8 @@ pub struct App {
     /// Le preimpostazioni della sezione mostrata e quella scelta.
     pub pre_voci: Vec<String>,
     pub pre_nome: String,
+    /// Ctrl+K (Cmd+K sul Mac): la ricerca rapida delle sezioni, col testo scritto.
+    pub ricerca: Option<String>,
 }
 
 /// {sezione: valori} come lo vogliono `impostazioni` (lista in ordine).
@@ -131,6 +133,7 @@ impl App {
     pub fn nuova(ctx: &egui::Context, schede: Vec<Box<dyn Scheda>>, cartella: Option<&Path>) -> App {
         caratteri::installa(ctx);
         tema::metti_aspetto(tema::leggi_aspetto(&ambiente::cartella_dati()));
+        ctx.set_zoom_factor(tema::leggi_scala(&ambiente::cartella_dati()));
         let tema = tema::leggi_scelta(&ambiente::cartella_dati());
         tema::applica(ctx, tema);
         let finestra = Finestra::new(ctx.clone(), tema);
@@ -151,6 +154,7 @@ impl App {
             versione_al_via: cfg!(test), // nei collaudi mai il sito vero
             pre_voci: Vec::new(),
             pre_nome: String::new(),
+            ricerca: None,
         };
         // gli ultimi valori ricordati, PRIMA della cartella aperta (che vince su quella ricordata)
         if impostazioni_vere() && impostazioni::generale_si_no("ricorda") {
@@ -493,9 +497,110 @@ impl App {
 
         egui::CentralPanel::default().frame(Frame::NONE.fill(fondo)).show(ui, |ui| self.destra(ui));
 
+        self.trascinati(&ctx);
+        self.ricerca_rapida(&ctx);
         self.dialogo(&ctx);
         self.finestra_informazioni(&ctx);
         self.forse_schermata(&ctx);
+    }
+
+    /// Le sezioni che corrispondono al testo cercato (titolo o aiuto, maiuscole ignorate),
+    /// prima quelle col testo nel titolo.
+    pub fn cerca_sezioni(&self, testo: &str) -> Vec<usize> {
+        let q = testo.trim().to_lowercase();
+        let mut nel_titolo = Vec::new();
+        let mut nell_aiuto = Vec::new();
+        for (i, s) in self.schede.iter().enumerate() {
+            if icona_di(s.titolo()).is_none() {
+                continue; // la sezione di prova
+            }
+            let titolo = t(s.titolo()).to_lowercase();
+            let aiuto = guida_di(s.titolo()).map(|g| t(g).to_lowercase()).unwrap_or_default();
+            if q.is_empty() || titolo.contains(&q) {
+                nel_titolo.push(i);
+            } else if aiuto.contains(&q) {
+                nell_aiuto.push(i);
+            }
+        }
+        nel_titolo.extend(nell_aiuto);
+        nel_titolo
+    }
+
+    /// Ctrl+K: una finestrella con un campo; Invio apre la prima sezione trovata, Esc chiude.
+    fn ricerca_rapida(&mut self, ctx: &egui::Context) {
+        if ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::K)) {
+            self.ricerca = Some(String::new());
+        }
+        let Some(mut testo) = self.ricerca.take() else { return };
+        let p = self.finestra.palette();
+        let trovate = self.cerca_sezioni(&testo);
+        let mut scelta = None;
+        let mut chiudi = false;
+        let modale = egui::Modal::new(Id::unique("organizer.ricerca")).show(ctx, |ui| {
+            ui.set_width(460.0);
+            let campo = ui.add(
+                egui::TextEdit::singleline(&mut testo)
+                    .hint_text(t("Cerca una sezione"))
+                    .desired_width(f32::INFINITY),
+            );
+            campo.request_focus();
+            if ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+                scelta = trovate.first().copied();
+            }
+            ui.add_space(6.0);
+            for &i in trovate.iter().take(8) {
+                let titolo = self.schede[i].titolo();
+                let r = ui.add(egui::Button::new(RichText::new(t(titolo)).color(p.testo)).frame(false));
+                if r.clicked() {
+                    scelta = Some(i);
+                }
+                if let Some(g) = guida_di(titolo) {
+                    ui.label(RichText::new(t(g)).small().color(p.tenue));
+                }
+            }
+            if trovate.is_empty() {
+                ui.label(RichText::new(t("Nessuna sezione trovata.")).color(p.tenue));
+            }
+        });
+        if modale.should_close() {
+            chiudi = true;
+        }
+        if let Some(i) = scelta {
+            self.scegli(i);
+        } else if !chiudi {
+            self.ricerca = Some(testo);
+        }
+    }
+
+    /// Una cartella (o un file: vale la sua cartella) trascinata sulla finestra: va nel campo
+    /// cartella della sezione aperta; dalla Home va in tutte, e si apre il primo strumento.
+    fn trascinati(&mut self, ctx: &egui::Context) {
+        let (sopra, lasciati) = ctx.input(|i| (!i.raw.hovered_files.is_empty(), i.raw.dropped_files.clone()));
+        if sopra {
+            let area = ctx.content_rect();
+            let pittore = ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, Id::unique("organizer.trascina")));
+            pittore.rect_filled(area, 0.0, egui::Color32::from_black_alpha(120));
+            pittore.text(
+                area.center(),
+                egui::Align2::CENTER_CENTER,
+                t("Lascia qui la cartella da usare"),
+                egui::FontId::proportional(22.0),
+                egui::Color32::WHITE,
+            );
+        }
+        let Some(percorso) = lasciati.first().map(|f| f.path().to_path_buf()) else { return };
+        let cartella = if percorso.is_dir() { percorso } else { percorso.parent().map(Path::to_path_buf).unwrap_or(percorso) };
+        if self.scheda_corrente().map(|s| s.sezione()) == Some("Home") {
+            for s in &mut self.schede {
+                s.apri_cartella(&cartella);
+            }
+            if let Some(primo) = self.menu.chiavi().get(1).copied() {
+                self.scegli(primo);
+            }
+        } else if let Some(s) = self.schede.get_mut(self.corrente) {
+            s.apri_cartella(&cartella);
+        }
+        self.finestra.stato(tf("Cartella scelta: {0}", &[&cartella.display()]));
     }
 
     /// I lavori di sottofondo delle sezioni (anche nascoste). Una sezione che si rompe qui si
@@ -719,12 +824,24 @@ impl App {
             return;
         }
         let p = self.finestra.palette();
-        let mut chiudi = false;
+        let (mut chiudi, mut copia) = (false, false);
         let modale = egui::Modal::new(Id::unique("organizer.informazioni")).show(ctx, |ui| {
             ui.set_max_width(620.0);
             ui.label(RichText::new(format!("Master Organizer {VERSIONE}")).font(egui::FontId::new(15.0, caratteri::forte())));
             ui.add_space(6.0);
             ui.label(RichText::new(tf(INFORMAZIONI, &[&VERSIONE])).color(p.testo));
+            ui.add_space(6.0);
+            egui::CollapsingHeader::new(t("Programmi di terzi e licenze")).id_salt("organizer.terzi").show(ui, |ui| {
+                ui.label(RichText::new(t("Non inclusi: Organizer li trova sul sistema o li installa quando lo chiedi. Ognuno ha la sua licenza.")).color(p.tenue));
+                egui::Grid::new("organizer.terzi.griglia").num_columns(2).spacing([16.0, 4.0]).show(ui, |ui| {
+                    for (nome, licenza, sito) in crate::terzi::PROGRAMMI {
+                        ui.hyperlink_to(*nome, *sito);
+                        ui.label(RichText::new(*licenza).color(p.tenue));
+                        ui.end_row();
+                    }
+                });
+                ui.hyperlink_to(t("Elenco completo, librerie comprese"), crate::terzi::ELENCO);
+            });
             ui.add_space(10.0);
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 let ok = ui.add(Pulsante::new("OK", p).stile(Stile::Accento));
@@ -732,8 +849,22 @@ impl App {
                     ok.request_focus();
                 }
                 chiudi |= ok.clicked();
+                if ui.add(Pulsante::new(t("Copia informazioni per la segnalazione"), p)).clicked() {
+                    copia = true;
+                }
+                ui.hyperlink_to(t("Segnala un problema"), crate::segnalazione::SEGNALAZIONI);
             });
         });
+        if copia {
+            let errori: Vec<(String, String)> = self
+                .schede
+                .iter()
+                .zip(&self.guasti)
+                .filter_map(|(s, g)| g.as_ref().map(|m| (s.titolo().to_string(), m.clone())))
+                .collect();
+            ctx.copy_text(crate::segnalazione::rapporto(self.finestra.tema(), &errori));
+            self.finestra.stato(t("Informazioni copiate: incollale nella segnalazione su GitHub."));
+        }
         if chiudi || modale.should_close() {
             self.informazioni = false;
         }

@@ -298,3 +298,22 @@ fn test_motivo_tradotto() {
     let m = controlla(&p.file("v.pdf", ""), false).unwrap();
     assert_ne!(m, "file vuoto");
 }
+
+// file solo cloud: non si apre (lo scaricherebbe), quindi NON e' rotto; si conta
+#[test]
+fn solo_cloud_non_si_controlla_e_si_conta() {
+    let p = Prova::nuova();
+    let vuoto = p.file("v.pdf", ""); // rotto: file vuoto
+    let sano = p.file("s.pdf", "");
+    assert_eq!(controlla_tutti(&p.d, true, &[] as &[&str], false, None, None).len(), 2);
+    p.innesta("nuvola.solo_cloud", vec![vuoto.clone()]);
+    crate::nuvola::azzera_saltati();
+    let rotti = controlla_tutti(&p.d, true, &[] as &[&str], false, None, None);
+    assert_eq!(rotti.iter().map(|(f, _)| f.clone()).collect::<Vec<_>>(), vec![sano.clone()]);
+    assert_eq!(crate::nuvola::saltati(), 1);
+    assert!(controlla(&vuoto, false).is_none());
+    assert!(illeggibile(&vuoto)); // chi sceglie la copia da tenere non lo sceglie
+    // impostazione spenta: si legge
+    p.innesta("nuvola.saltare", false);
+    assert_eq!(controlla_tutti(&p.d, true, &[] as &[&str], false, None, None).len(), 2);
+}

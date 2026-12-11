@@ -178,7 +178,9 @@ fn non_supportato() -> Errore {
 
 /// Il formato vero del file (non l'estensione).
 fn famiglia(p: &Path) -> Esito<Famiglia> {
-    fs::metadata(p)?; // file che manca = errore di sistema
+    fs::metadata(p)?;
+    crate::nuvola::permetti_lettura(p)?; // solo cloud: leggerlo lo scarica
+    // file che manca = errore di sistema
     let tipo = Probe::open(p).map_err(errore_lofty)?.guess_file_type()?.file_type().ok_or_else(non_supportato)?;
     match tipo {
         FileType::Mpeg => Ok(Famiglia::Id3),
@@ -464,6 +466,8 @@ pub fn elenco(cartella: &Path, sottocartelle: bool) -> Vec<PathBuf> {
     let est = estensioni();
     let mut v: Vec<PathBuf> = tutti(cartella, sottocartelle, None)
         .filter(|p| est.contains(&suffisso_minuscolo(p).as_str()) && p.is_file() && !nome(p).starts_with('.'))
+        // solo cloud: leggerne i tag lo scarica, quindi fuori dall'elenco (e contato)
+        .filter(|p| !crate::nuvola::da_saltare(p))
         .collect();
     ordina_percorsi(&mut v);
     v
@@ -471,6 +475,7 @@ pub fn elenco(cartella: &Path, sottocartelle: bool) -> Vec<PathBuf> {
 
 /// {campo: testo}: piu' valori uniti da «; ». Campo assente = «».
 pub fn leggi(p: &Path) -> Esito<BTreeMap<String, String>> {
+    crate::nuvola::permetti_lettura(p)?;
     let mut out: BTreeMap<String, String> = CAMPI.iter().map(|k| (k.to_string(), String::new())).collect();
     if documenti::gestito(p) {
         out.extend(documenti::leggi(p)?);

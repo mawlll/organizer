@@ -16,6 +16,7 @@ use crate::lingua::t;
 use crate::{Errore, Esito};
 
 fn apri(p: &Path) -> Esito<ZipArchive<File>> {
+    crate::nuvola::permetti_lettura(p)?; // solo cloud: leggerlo lo scarica
     ZipArchive::new(File::open(p)?).map_err(errore_zip)
 }
 

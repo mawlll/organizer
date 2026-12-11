@@ -275,3 +275,11 @@ fn cartella_scelta_e_trascinata() {
     assert_eq!(cartella_trascinata(&f), p.d.join("a"));
     assert_eq!(cartella_trascinata(&p.d), p.d);
 }
+
+#[test]
+fn solo_i_lavori_lunghi_a_finestra_nascosta_si_annunciano() {
+    use std::time::Duration;
+    assert!(!crate::scheda::da_annunciare(Duration::from_secs(5), false));
+    assert!(!crate::scheda::da_annunciare(Duration::from_secs(60), true));
+    assert!(crate::scheda::da_annunciare(Duration::from_secs(60), false));
+}

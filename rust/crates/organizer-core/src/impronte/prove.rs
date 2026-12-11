@@ -120,3 +120,38 @@ fn avanzamento_in_mb() {
     let c = chiamate.lock().unwrap();
     assert_eq!(c.last().unwrap(), &(3, 3, "MB".to_string()));
 }
+
+// file solo cloud: mai letti (leggerli li scaricherebbe), contati, ne' rovinati ne' illeggibili
+#[test]
+fn solo_cloud_non_si_legge_e_si_conta() {
+    let p = Prova::nuova();
+    let a = p.file("a.txt", "contenuto a");
+    let b = p.file("b.txt", "contenuto b");
+    let r = crea(&p.d, true, None, None).unwrap();
+    assert_eq!((r.file, r.nuovi), (2, 2));
+    // b sembra uguale (stessa dimensione e data) ma il contenuto e' cambiato: se si leggesse, sarebbe rovinato
+    let quando = fs::metadata(&b).unwrap().modified().unwrap();
+    fs::write(&b, "contenuto X").unwrap();
+    rimetti_data(&b, quando);
+    p.innesta("nuvola.solo_cloud", vec![b.clone()]);
+    crate::nuvola::azzera_saltati();
+    let v = verifica(&p.d, None, None).unwrap();
+    assert_eq!((v.controllati, v.rovinati.len(), v.illeggibili.len()), (1, 0, 0));
+    assert_eq!(crate::nuvola::saltati(), 1);
+    // con l'impostazione spenta si legge: b e' rovinato
+    p.innesta("nuvola.saltare", false);
+    crate::nuvola::azzera_saltati();
+    let v = verifica(&p.d, None, None).unwrap();
+    assert_eq!((v.controllati, v.rovinati), (2, vec!["b.txt".to_string()]));
+    assert_eq!(crate::nuvola::saltati(), 0);
+    // crea: un file nuovo solo cloud non riceve impronta
+    p.togli_innesto("nuvola.saltare");
+    let c = p.file("c.txt", "contenuto c");
+    p.innesta("nuvola.solo_cloud", vec![c.clone()]);
+    crate::nuvola::azzera_saltati();
+    let r = crea(&p.d, true, None, None).unwrap();
+    assert_eq!((r.file, r.nuovi), (2, 0));
+    assert_eq!(crate::nuvola::saltati(), 1);
+    assert!(!leggi(&p.d).unwrap().contains_key("c.txt"));
+    assert!(leggi(&p.d).unwrap().contains_key(&nome(&a)));
+}

@@ -171,3 +171,24 @@ fn test_miniatura_non_ingrandisce() {
     p.file("rotta.png", "no");
     assert!(miniatura(&p.d.join("rotta.png"), 300).is_err());
 }
+
+// file solo cloud: nessuna impronta (leggerli li scaricherebbe), contati
+#[test]
+fn solo_cloud_non_si_legge_e_si_conta() {
+    let p = Prova::nuova();
+    let nube = salva(&p, "nube.png", &scena(1, 200));
+    salva(&p, "qui.png", &scena(2, 200));
+    p.innesta("nuvola.solo_cloud", vec![nube.clone()]);
+    let conta: ImprontaContata = Arc::new(AtomicUsize::new(0));
+    p.innesta("foto.dhash", conta.clone());
+    crate::nuvola::azzera_saltati();
+    let lista = impronte(&p.d, true, NESSUNA, None, None);
+    assert_eq!(lista.len(), 1);
+    assert_eq!(conta.load(Ordering::SeqCst), 1); // solo «qui.png»
+    assert_eq!(crate::nuvola::saltati(), 1);
+    assert!(dhash(&nube).is_err());
+    assert!(miniatura(&nube, 64).is_err());
+    p.innesta("nuvola.saltare", false);
+    assert!(dhash(&nube).is_ok());
+    assert!(miniatura(&nube, 64).is_ok());
+}

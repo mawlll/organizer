@@ -7,8 +7,9 @@ use std::path::{Path, PathBuf};
 
 use egui::{RichText, Ui};
 use organizer_core::analisi::misura;
-use organizer_core::{integrita, pulizia, t, tf};
+use organizer_core::{integrita, nuvola, pulizia, t, tf};
 
+use super::con_cloud;
 use crate::campi::{Campi, lista_est};
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella, Tag};
@@ -37,14 +38,15 @@ impl Integrita {
         let sotto = self.campi.spunta("sotto");
         let est = lista_est(&self.campi.testo("est"));
         let fondo = self.campi.spunta("a_fondo");
-        f.in_fondo::<Integrita, Vec<(PathBuf, String)>>(
+        f.in_fondo::<Integrita, (Vec<(PathBuf, String)>, usize)>(
             &t("Controllo integrità"),
             true,
             move |ferma, av| {
                 let g = av.come_fn();
-                Ok(integrita::controlla_tutti(&c, sotto, &est, fondo, Some(ferma), Some(&g)))
+                let rotti = integrita::controlla_tutti(&c, sotto, &est, fondo, Some(ferma), Some(&g));
+                Ok((rotti, nuvola::saltati()))
             },
-            |s, rotti, f| {
+            |s, (rotti, cloud), f| {
                 s.tab.svuota(f, s.campi.firma());
                 for (p, motivo) in &rotti {
                     let dim = std::fs::metadata(p).map(|m| misura(m.len() as f64)).unwrap_or_default();
@@ -54,7 +56,7 @@ impl Integrita {
                         Come::spenta().tag(Tag::Problema),
                     );
                 }
-                f.stato(tf("{0} file rotti o troncati.", &[&rotti.len()]));
+                f.stato(con_cloud(tf("{0} file rotti o troncati.", &[&rotti.len()]), cloud));
             },
         );
     }

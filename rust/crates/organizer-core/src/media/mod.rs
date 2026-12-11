@@ -204,6 +204,9 @@ fn leggi_nfo(f: &Path) -> HashMap<&'static str, String> {
     if m.len() > 1_000_000 {
         return out;
     }
+    if crate::nuvola::da_saltare(f) {
+        return out; // solo cloud: leggerlo lo scarica
+    }
     let Ok(byte) = fs::read(f) else { return out };
     let testo = String::from_utf8_lossy(byte.strip_prefix(b"\xef\xbb\xbf").unwrap_or(&byte)).into_owned();
     if testo.contains("<!DOCTYPE") || testo.contains("<!ENTITY") {

@@ -33,7 +33,15 @@ pub type Sezioni = Vec<(String, Valori)>;
 /// Le impostazioni generali e il loro valore di fabbrica (`GENERALI` di Python): il tipo del
 /// valore di fabbrica e' anche l'unico tipo accettato.
 pub const GENERALI: &[(&str, Generale)] =
-    &[("ricorda", Generale::SiNo(true)), ("avviso_versione", Generale::SiNo(true)), ("lingua", Generale::Testo(""))];
+    &[
+        ("ricorda", Generale::SiNo(true)),
+        ("avviso_versione", Generale::SiNo(true)),
+        ("lingua", Generale::Testo("")),
+        // i file «solo cloud» (OneDrive, iCloud...) non si leggono: leggerli li scarica
+        ("salta_cloud", Generale::SiNo(true)),
+        // avviso del sistema quando finisce un lavoro lungo con la finestra in secondo piano
+        ("notifica_fine", Generale::SiNo(false)),
+    ];
 pub const NOME_MAX: usize = 40;
 pub const VOCI_MAX: usize = 60;
 pub const TESTO_MAX: usize = 2000;

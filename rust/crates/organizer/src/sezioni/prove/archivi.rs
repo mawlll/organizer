@@ -74,3 +74,16 @@ fn il_pulsante_di_7zip_chiede_il_comando_del_gestore() {
     let m = banco::messaggio(&mut h).unwrap();
     assert!(m.contains("/opt/homebrew/bin/brew install sevenzip"), "{m}");
 }
+
+#[test]
+fn il_pulsante_di_winrar_usa_winget() {
+    use organizer_core::ambiente::Sistema;
+    let p = Prova::nuova();
+    p.sistema(Sistema::Windows);
+    let mut h = banco::apri("Archivi");
+    banco::sezione::<Archivi>(&mut h).rar = false;
+    aspetta(&mut h);
+    premi(&mut h, &t("Installa WinRAR"));
+    let m = banco::messaggio(&mut h).unwrap();
+    assert!(m.contains("winget install -e --id RARLab.WinRAR"), "{m}");
+}

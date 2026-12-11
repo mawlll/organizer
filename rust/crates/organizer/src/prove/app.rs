@@ -522,3 +522,53 @@ fn l_aspetto_cambia_e_si_ricorda() {
     // chiaro/scuro resta quello che era
     assert_eq!(crate::tema::leggi_scelta(&p.dati), app.tema());
 }
+
+/// Un file lasciato sulla finestra, come lo manda eframe.
+#[derive(Debug)]
+struct Lasciato(PathBuf);
+
+impl egui::DroppedFile for Lasciato {
+    fn path(&self) -> &std::path::Path {
+        &self.0
+    }
+    fn bytes(&self) -> Result<Vec<u8>, String> {
+        Err("non serve".into())
+    }
+}
+
+#[test]
+fn una_cartella_trascinata_va_nella_sezione_aperta() {
+    let p = Prova::nuova();
+    let mut h = finestra(None);
+    // dalla Home: a tutte le sezioni, e si apre il primo strumento
+    let file = p.file("dentro/a.txt", "x");
+    h.input_mut().dropped_files.push(std::sync::Arc::new(Lasciato(file)));
+    h.run_ok();
+    let app = h.state_mut().app();
+    assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Rinomina"));
+    assert_eq!(prova_di(app).cartella, organizer_core::base::testo(&p.d.join("dentro")));
+}
+
+#[test]
+fn ricerca_rapida_trova_per_titolo_e_per_aiuto() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    let app = h.state_mut().app();
+    let titoli = |app: &App, q: &str| app.cerca_sezioni(q).iter().map(|&i| app.schede[i].titolo()).collect::<Vec<_>>();
+    assert_eq!(titoli(app, "dupli"), ["Duplicati"]);
+    // «Cestino» sta nell'aiuto di Pulizia e Spazio, non nel titolo
+    let cestino = titoli(app, "cestino");
+    assert!(cestino.contains(&"Pulizia") && cestino.contains(&"Spazio"), "{cestino:?}");
+    assert!(titoli(app, "").len() >= 24);
+    assert!(titoli(app, "zzzz").is_empty());
+    // Ctrl+K apre, Invio sceglie la prima
+    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::K);
+    h.run_ok();
+    assert!(h.state_mut().app().ricerca.is_some());
+    h.state_mut().app().ricerca = Some("tag".into());
+    h.run_ok();
+    h.key_press(egui::Key::Enter);
+    h.run_ok();
+    assert_eq!(h.state_mut().app().scheda_corrente().map(|s| s.titolo()), Some("Tag"));
+    assert!(h.state_mut().app().ricerca.is_none());
+}

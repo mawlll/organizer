@@ -8,8 +8,9 @@ use std::path::Path;
 use egui::{RichText, Ui};
 use organizer_core::analisi::misura;
 use organizer_core::immagini::{self, Dati, Esiti, Formato, Voce};
-use organizer_core::{t, tf};
+use organizer_core::{nuvola, t, tf};
 
+use super::con_cloud;
 use crate::campi::Campi;
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella, Tag};
@@ -81,11 +82,14 @@ impl Immagini {
         };
         let sotto = self.campi.spunta("sotto");
         let c2 = c.clone();
-        f.in_fondo::<Immagini, Vec<Voce>>(
+        f.in_fondo::<Immagini, (Vec<Voce>, usize)>(
             &t("Immagini"),
             true,
-            move |_, _| immagini::piano(&c2, sotto, formato, lato, dati, sostituisci),
-            move |s, voci, f| {
+            move |_, _| {
+                let voci = immagini::piano(&c2, sotto, formato, lato, dati, sostituisci)?;
+                Ok((voci, nuvola::saltati()))
+            },
+            move |s, (voci, cloud), f| {
                 s.tab.svuota(f, s.campi.firma());
                 let totale = voci.len();
                 let mut pronte = 0usize;
@@ -111,7 +115,7 @@ impl Immagini {
                         );
                     }
                 }
-                f.stato(tf("{0} immagini da fare, {1} saltate.", &[&pronte, &(totale - pronte)]));
+                f.stato(con_cloud(tf("{0} immagini da fare, {1} saltate.", &[&pronte, &(totale - pronte)]), cloud));
             },
         );
     }

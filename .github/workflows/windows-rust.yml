@@ -63,10 +63,15 @@ jobs:
         shell: pwsh
         working-directory: rust
         run: |
+          New-Item -ItemType Directory -Force -Path ../rilascio/da-firmare, ../rilascio/da-firmare-installato | Out-Null
+          # il portatile tiene impostazioni e dati nella cartella «data» accanto a se'
+          cargo auditable build --release --locked -p organizer --features portatile
+          if ($LASTEXITCODE -ne 0) { throw "build del portatile fallita" }
+          Copy-Item target/release/organizer.exe "../rilascio/da-firmare/Master-Organizer-${{ steps.versione.outputs.v }}-portable.exe"
+          # quello dell'installatore usa la cartella dati dell'utente (Program Files non si scrive)
           cargo auditable build --release --locked -p organizer
           if ($LASTEXITCODE -ne 0) { throw "build fallita" }
-          New-Item -ItemType Directory -Force -Path ../rilascio/da-firmare | Out-Null
-          Copy-Item target/release/organizer.exe "../rilascio/da-firmare/Master-Organizer-${{ steps.versione.outputs.v }}-portable.exe"
+          Copy-Item target/release/organizer.exe ../rilascio/da-firmare-installato/Organizer.exe
 
       - name: Exe da firmare
         id: exe-da-firmare
@@ -78,6 +83,31 @@ jobs:
           archive: false
           if-no-files-found: error
           retention-days: 1
+
+      - name: Exe dell'installatore da firmare
+        id: installato-da-firmare
+        if: env.FIRMA == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installato-da-firmare
+          path: rilascio/da-firmare-installato/Organizer.exe
+          archive: false
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Firma dell'exe dell'installatore (SignPath)
+        if: env.FIRMA == 'true'
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.installato-da-firmare.outputs.artifact-id }}
+          skip-decompress: true
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 86400
+          output-artifact-directory: rilascio/firmato-installato
 
       - name: Firma dell'exe (SignPath)
         if: env.FIRMA == 'true'
@@ -105,9 +135,16 @@ jobs:
             $firma = Get-AuthenticodeSignature -LiteralPath "rilascio/$nome"
             if ($firma.Status -ne 'Valid') { throw "firma dell'exe non valida: $($firma.Status)" }
           }
-          # cartella dell'installatore: dentro solo l'exe, come in rust/windows/rilascia_windows.ps1
+          # cartella dell'installatore: dentro solo l'exe normale (non il portatile), come in
+          # rust/windows/rilascia_windows.ps1
+          $dentro = if ($env:FIRMA -eq 'true') { 'rilascio/firmato-installato/Organizer.exe' } else { 'rilascio/da-firmare-installato/Organizer.exe' }
+          if (-not (Test-Path -LiteralPath $dentro)) { throw "manca $dentro" }
+          if ($env:FIRMA -eq 'true') {
+            $firma = Get-AuthenticodeSignature -LiteralPath $dentro
+            if ($firma.Status -ne 'Valid') { throw "firma dell'exe dell'installatore non valida: $($firma.Status)" }
+          }
           New-Item -ItemType Directory -Force -Path rilascio/cartella-rust/Organizer | Out-Null
-          Copy-Item -LiteralPath "rilascio/$nome" -Destination rilascio/cartella-rust/Organizer/Organizer.exe
+          Copy-Item -LiteralPath $dentro -Destination rilascio/cartella-rust/Organizer/Organizer.exe
 
       - name: Inno Setup 7.1.1 (impronta controllata)
         shell: pwsh

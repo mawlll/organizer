@@ -281,6 +281,9 @@ fn leggi_info(dati: &[u8]) -> image::ImageResult<Letta> {
 
 /// True se la foto ha la posizione nell'EXIF.
 pub fn ha_gps(p: &Path) -> bool {
+    if crate::nuvola::da_saltare(p) {
+        return false; // solo cloud: leggerla la scarica
+    }
     fs::read(p)
         .ok()
         .and_then(|d| leggi_info(&d).ok())
@@ -340,6 +343,10 @@ pub fn piano(
     let mut out = Vec::new();
     for p in lista {
         if !p.is_file() || !LEGGE.contains(&est(&p).to_lowercase().as_str()) {
+            continue;
+        }
+        // solo cloud: leggerla la scarica, quindi fuori dal piano (e contata)
+        if crate::nuvola::da_saltare(&p) {
             continue;
         }
         let mut v = Voce { p: p.clone(), ..Default::default() };
@@ -583,6 +590,7 @@ pub fn converti(v: &Voce, dati: Dati, qualita: u8) -> Esito<PathBuf> {
         return Err(Errore::valore(t("gia' a posto")));
     };
     let su = dest.parent().filter(|c| !c.as_os_str().is_empty()).unwrap_or(Path::new("."));
+    crate::nuvola::permetti_lettura(&v.p)?;
     let originale = fs::read(&v.p)?;
     let l = leggi_info(&originale).map_err(errore_immagine)?;
     let exif_nuovo = match dati {

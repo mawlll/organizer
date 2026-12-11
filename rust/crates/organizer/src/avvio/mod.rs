@@ -72,6 +72,15 @@ pub fn cartella_da_argomenti(argomenti: &[OsString]) -> Option<PathBuf> {
 
 /// L'avvio vero: lingua, poi finestra o riga di comando.
 pub fn principale() -> ExitCode {
+    // la versione portatile tiene tutto nella cartella «data» accanto all'exe; PRIMA della lingua,
+    // che si legge dalle impostazioni
+    if cfg!(feature = "portatile")
+        && let Ok(exe) = std::env::current_exe()
+        && let Some(dir) = exe.parent()
+        && !ambiente::usa_cartella_portatile(&dir.join("data"))
+    {
+        eprintln!("Master Organizer: la cartella accanto al programma non si scrive, uso quella dell'utente");
+    }
     lingua::imposta(None);
     let argomenti: Vec<OsString> = std::env::args_os().skip(1).collect();
     match analizza(argomenti, ambiente::mac()) {

@@ -197,6 +197,9 @@ pub fn impronta(
     ferma: Option<&Ferma>,
     letto: Option<&mut dyn FnMut(usize)>,
 ) -> Result<String, Lettura> {
+    // solo cloud: leggerlo lo scarica. Senza impronta il file non e' mai «uguale» a un altro,
+    // quindi non si propone mai da togliere
+    crate::nuvola::permetti_lettura(p)?;
     let mut h = Blake2b::<U20>::new();
     let mut f = File::open(p)?;
     if solo_inizio {

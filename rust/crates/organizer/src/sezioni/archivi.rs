@@ -9,8 +9,9 @@ use egui::{RichText, Ui};
 use organizer_core::analisi::misura;
 use organizer_core::archivi::{self, Esiti, Modo};
 use organizer_core::lingua::segna;
-use organizer_core::{ambiente, sicuro, t, tf};
+use organizer_core::{ambiente, nuvola, sicuro, t, tf};
 
+use super::con_cloud;
 use crate::campi::Campi;
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella, Tag};
@@ -26,6 +27,8 @@ pub struct Archivi {
     pub tab: Tabella<PathBuf>,
     /// 7-Zip trovato all'apertura, come in Python
     pub sette: bool,
+    /// UnRAR o WinRAR trovato: apre i rar se manca 7-Zip
+    pub rar: bool,
 }
 
 impl Default for Archivi {
@@ -41,6 +44,7 @@ impl Default for Archivi {
                 &[470.0, 70.0, 90.0, 100.0, 300.0],
             ),
             sette: archivi::sette_zip().is_some(),
+            rar: archivi::unrar().is_some(),
         }
     }
 }
@@ -103,6 +107,17 @@ impl Archivi {
         );
     }
 
+    /// «Installa WinRAR» / «Aggiorna WinRAR»: alternativa a 7-Zip per i soli rar.
+    pub fn installa_winrar(&mut self, f: &mut Finestra) {
+        crate::esterni_ui::installa(
+            f,
+            &organizer_core::esterni::WINRAR,
+            self.rar,
+            archivi::unrar,
+            |s: &mut Self| s.rar = archivi::unrar().is_some(),
+        );
+    }
+
     fn estrae(&self) -> bool {
         self.campi.indice("modo") == 0
     }
@@ -111,14 +126,15 @@ impl Archivi {
         let Some(c) = self.campi.cartella_valida("cartella", f, "cartella") else { return };
         let (estrae, sotto) = (self.estrae(), self.campi.spunta("sotto"));
         let c2 = c.clone();
-        f.in_fondo::<Archivi, Vec<Voce>>(
+        f.in_fondo::<Archivi, (Vec<Voce>, usize)>(
             &t("Archivi"),
             true,
             move |ferma, av| {
                 let g = av.come_fn();
-                Ok(anteprima_di(&c2, estrae, sotto, Some(ferma), &g))
+                let righe = anteprima_di(&c2, estrae, sotto, Some(ferma), &g);
+                Ok((righe, nuvola::saltati()))
             },
-            move |s, righe, f| {
+            move |s, (righe, cloud), f| {
                 s.tab.svuota(f, s.campi.firma());
                 let mut buoni = 0usize;
                 for (p, tipo, quanti, peso, problema) in righe {
@@ -134,7 +150,7 @@ impl Archivi {
                     s.tab.aggiungi(p, vec![rel, tipo, quanti, peso, esito], come);
                 }
                 let tutte = s.tab.len();
-                f.stato(tf("{0} pronti, {1} da non toccare.", &[&buoni, &(tutte - buoni)]));
+                f.stato(con_cloud(tf("{0} pronti, {1} da non toccare.", &[&buoni, &(tutte - buoni)]), cloud));
             },
         );
     }
@@ -158,14 +174,15 @@ impl Archivi {
         });
         let modo = if estrae { Modo::Estrai } else { Modo::Comprimi };
         f.chiedi::<Archivi>(&t("Archivi"), domanda, move |_, f| {
-            f.in_fondo::<Archivi, Esiti>(
+            f.in_fondo::<Archivi, (Esiti, usize)>(
                 &t("Archivi"),
                 true,
                 move |ferma, av| {
                     let g = av.come_fn();
-                    Ok(archivi::esegui(&scelti, modo, cestina, Some(ferma), Some(&g)))
+                    let esiti = archivi::esegui(&scelti, modo, cestina, Some(ferma), Some(&g));
+                    Ok((esiti, nuvola::saltati()))
                 },
-                |s, r, f| {
+                |s, (r, cloud), f| {
                     let mut stato =
                         tf("Archivi: {0} fatti, {1} originali nel Cestino.", &[&r.fatti.len(), &r.cestinati]);
                     if !r.errori.is_empty() {
@@ -173,7 +190,7 @@ impl Archivi {
                         let primi: Vec<&str> = r.errori.iter().take(20).map(String::as_str).collect();
                         f.attenzione(&t("Archivi"), primi.join("\n"));
                     }
-                    f.stato(stato);
+                    f.stato(con_cloud(stato, cloud));
                     s.anteprima(f);
                 },
             );
@@ -209,11 +226,17 @@ impl Scheda for Archivi {
             self.campi.casella(ui, "cestina", &t("originale nel Cestino, solo se riuscito"));
             let trovato = if self.sette { t(" (trovato)") } else { t(" (non trovato)") };
             ui.label(RichText::new(t("zip e tar sempre; 7z e rar con 7-Zip") + &trovato).color(p.muto));
+            if !self.sette && self.rar {
+                ui.label(RichText::new(t("rar con WinRAR")).color(p.muto));
+            }
         });
         // installa o aggiorna con il gestore di pacchetti del sistema (winget, Homebrew, apt, pacman)
         let voce = if self.sette { segna("Aggiorna 7-Zip") } else { segna("Installa 7-Zip") };
-        if Tabella::<()>::pulsanti(ui, p, &[voce], !f.occupato()) == Some(0) {
-            self.installa_sette_zip(f);
+        let rar = if self.rar { segna("Aggiorna WinRAR") } else { segna("Installa WinRAR") };
+        match Tabella::<()>::pulsanti(ui, p, &[voce, rar], !f.occupato()) {
+            Some(0) => self.installa_sette_zip(f),
+            Some(1) => self.installa_winrar(f),
+            _ => {}
         }
         ui.add_space(6.0);
         match Tabella::<()>::pulsanti(ui, p, &["Anteprima", "Esegui sugli spuntati"], true) {

@@ -10,7 +10,9 @@
 pub mod ambiente;
 pub mod base;
 pub mod lingua;
+pub mod nuvola;
 pub mod processo;
+pub mod notifica;
 #[cfg(any(test, feature = "prova"))]
 pub mod prova;
 

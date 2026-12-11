@@ -37,6 +37,8 @@ pub type ImprontaContata = Arc<AtomicUsize>;
 
 /// (impronta 64 bit, larghezza, altezza). Errore = file illeggibile o non un'immagine.
 pub fn dhash(p: &Path) -> Result<(u64, u32, u32), String> {
+    // solo cloud: leggerla la scarica
+    crate::nuvola::permetti_lettura(p).map_err(|e| e.to_string())?;
     if let Some(conta) = crate::innesto!("foto.dhash", ImprontaContata) {
         conta.fetch_add(1, Ordering::SeqCst);
     }
@@ -64,6 +66,7 @@ pub fn dhash(p: &Path) -> Result<(u64, u32, u32), String> {
 /// Una miniatura dritta (orientamento EXIF applicato) che sta in `lato` x `lato`: (larghezza,
 /// altezza, pixel RGBA). Per le foto affiancate di Duplicati. Errore = non si legge.
 pub fn miniatura(p: &Path, lato: u32) -> Result<(u32, u32, Vec<u8>), String> {
+    crate::nuvola::permetti_lettura(p).map_err(|e| e.to_string())?;
     let dati = fs::read(p).map_err(|e| e.to_string())?;
     let lettore = ImageReader::new(Cursor::new(&dati[..])).with_guessed_format().map_err(|e| e.to_string())?;
     let mut dec = lettore.into_decoder().map_err(|e| e.to_string())?;

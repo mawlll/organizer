@@ -40,6 +40,16 @@ pub static SETTE_ZIP: Esterno = Esterno {
     pacman: "p7zip",
 };
 
+/// WinRAR (UnRAR su Mac e Linux): apre i rar quando manca 7-Zip. WinRAR e' a pagamento dopo la
+/// prova, UnRAR gratuito; su Debian e Ubuntu il pacchetto sta nei depositi «non-free»/«multiverse».
+pub static WINRAR: Esterno = Esterno {
+    nome: "WinRAR",
+    id_winget: "RARLab.WinRAR",
+    brew: "rar",
+    apt: "unrar",
+    pacman: "unrar",
+};
+
 impl Esterno {
     /// Il comando che installa (o, con `aggiorna`, aggiorna) il programma; `Err` con il perche' se
     /// su questo computer non si puo' (Homebrew assente, sistema non supportato).

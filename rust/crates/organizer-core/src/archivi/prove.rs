@@ -314,3 +314,100 @@ fn test_sette_finto() {
     p.innesta("processo.esegui", finto);
     assert_eq!(controlla(&a).unwrap(), Info { tipo: Tipo::Sette, file: 1, byte: 3 });
 }
+
+// file solo cloud: un archivio non si apre (lo scaricherebbe) e una cartella con un file solo cloud
+// non si chiude in uno zip a meta'
+#[test]
+fn solo_cloud_non_si_legge_e_si_conta() {
+    let p = Prova::nuova();
+    let nube = fai_zip(&p, "nube.zip", &[("a.txt", "uno")]);
+    let qui = fai_zip(&p, "qui.zip", &[("a.txt", "uno")]);
+    p.innesta("nuvola.solo_cloud", vec![nube.clone()]);
+    crate::nuvola::azzera_saltati();
+    assert_eq!(trova(&p.d, false), vec![qui.clone()]);
+    assert_eq!(crate::nuvola::saltati(), 1);
+    assert!(controlla(&nube).is_err());
+    assert!(controlla(&qui).is_ok());
+    // cartella con un file solo cloud: niente zip
+    let dentro = p.file("album/a.txt", "uno");
+    p.file("album/b.txt", "due");
+    p.innesta("nuvola.solo_cloud", vec![dentro.clone()]);
+    crate::nuvola::azzera_saltati();
+    assert!(comprimi(&p.d.join("album"), None).is_err());
+    assert_eq!(crate::nuvola::saltati(), 1);
+    assert!(!p.d.join("album.zip").exists());
+    p.innesta("nuvola.saltare", false);
+    assert_eq!(comprimi(&p.d.join("album"), None).unwrap().1, 2);
+}
+
+// UnRAR (WinRAR) al posto di 7-Zip, solo per i rar: l'elenco si legge per posizione perche' le
+// etichette sono tradotte (WinRAR italiano: «Nome», «Dimensione»)
+#[test]
+fn voci_unrar_per_posizione_in_ogni_lingua() {
+    let italiano = "\r\nArchivio: x.rar\r\nDettagli: RAR 5\r\n\r\n        Nome: a.txt\r\n        Tipo: File\r\n  Dimensione: 5\r\nDimensione compressa: 5\r\n\r\n        Nome: sotto/è b.txt\r\n        Tipo: File\r\n  Dimensione: 3000000\r\n\r\n        Nome: sotto\r\n        Tipo: Cartella\r\n    Modifica: 2026-12-11 21:37:31,79\r\n";
+    let attese = vec![("a.txt".to_string(), 5, false), ("sotto/è b.txt".to_string(), 3_000_000, false), ("sotto".to_string(), 0, true)];
+    assert_eq!(voci_unrar(italiano, "x.rar"), attese);
+    let inglese = italiano.replace("Archivio", "Archive").replace("Nome", "Name").replace("Dimensione", "Size").replace("Cartella", "Directory");
+    assert_eq!(voci_unrar(&inglese, "x.rar"), attese);
+    assert!(voci_unrar("", "x.rar").is_empty());
+}
+
+#[test]
+fn rar_con_unrar_quando_manca_sette_zip() {
+    let p = Prova::nuova();
+    let a = p.file("x.rar", "finto");
+    let b = p.file("y.7z", "finto");
+    p.ambiente("ProgramFiles", Some(p.t.to_str().unwrap()));
+    p.ambiente("ProgramFiles(x86)", None);
+    p.ambiente("ProgramW6432", None);
+    // c'e' solo unrar: i rar passano da lui, i 7z restano rifiutati
+    p.innesta("processo.trova", Arc::new(|n: &str| (n == "unrar").then(|| PathBuf::from("unrar"))) as processo::TrovaFinto);
+    let elenco = "Archive: PERCORSO\nDetails: RAR 5\n\n  Name: a.txt\n  Type: File\n  Size: 3\n\n  Name: d\n  Type: Directory\n  Modified: 2026-12-11 21:37:31,79\n";
+    let percorso = a.to_string_lossy().into_owned();
+    let comandi = Arc::new(std::sync::Mutex::new(Vec::<Vec<String>>::new()));
+    let visti = comandi.clone();
+    let finto: processo::EseguiFinto = Arc::new(move |c: &[String], _: &processo::Opzioni| {
+        visti.lock().unwrap().push(c.to_vec());
+        let out = if c.get(1).map(String::as_str) == Some("lt") { elenco.replace("PERCORSO", &percorso) } else { String::new() };
+        Ok(processo::Uscita { codice: Some(0), out, err: String::new() })
+    });
+    p.innesta("processo.esegui", finto);
+    assert_eq!(controlla(&a).unwrap(), Info { tipo: Tipo::Sette, file: 1, byte: 3 });
+    let c = comandi.lock().unwrap().clone();
+    assert_eq!(c[0][..6], ["unrar", "lt", "-c-", "-idc", "-scfr", "-p-"]);
+    assert!(c.iter().all(|c| c.contains(&"-p-".to_string())), "mai la domanda della password: {c:?}");
+    assert!(matches!(controlla(&b), Err(Errore::Valore(m)) if m.contains("7-Zip")));
+}
+
+// giro vero con WinRAR, se installato (Windows): crea un rar con Rar.exe e lo estrae con UnRAR.exe
+#[test]
+fn rar_vero_estratto_con_unrar() {
+    let cartella = Path::new(r"C:\Program Files\WinRAR");
+    if !cfg!(windows) || !cartella.join("Rar.exe").is_file() {
+        return;
+    }
+    let p = Prova::nuova();
+    p.file("src/a.txt", "ciao");
+    p.file("src/sotto/è b.txt", "xyz12");
+    let rar = p.t.join("prova.rar");
+    let fatto = std::process::Command::new(cartella.join("Rar.exe"))
+        .args(["a", "-r", "-ep1", "-idq"])
+        .arg(&rar)
+        .arg(p.d.join("src").join("*"))
+        .output()
+        .unwrap();
+    assert!(fatto.status.success(), "{}{}", String::from_utf8_lossy(&fatto.stdout), String::from_utf8_lossy(&fatto.stderr));
+    // 7-Zip nascosto: una Program Files finta con dentro solo WinRAR\UnRAR.exe
+    let pf = p.t.join("pf");
+    fs::create_dir_all(pf.join("WinRAR")).unwrap();
+    fs::copy(cartella.join("UnRAR.exe"), pf.join("WinRAR").join("UnRAR.exe")).unwrap();
+    p.innesta("processo.trova", Arc::new(|_: &str| None) as processo::TrovaFinto);
+    p.ambiente("ProgramFiles", Some(pf.to_str().unwrap()));
+    p.ambiente("ProgramFiles(x86)", None);
+    p.ambiente("ProgramW6432", None);
+    assert!(sette_zip().is_none() && unrar().is_some());
+    assert_eq!(controlla(&rar).unwrap(), Info { tipo: Tipo::Sette, file: 2, byte: 9 });
+    let (dove, n) = estrai(&rar, None).unwrap();
+    assert_eq!(n, 2);
+    assert_eq!(fs::read_to_string(dove.join("sotto").join("è b.txt")).unwrap(), "xyz12");
+}

@@ -233,3 +233,30 @@ fn test_ghostscript_installato_il_piu_recente() {
     assert!(testo(&trovato).contains("gs10.03.0") && nome(&trovato) == "gswin64c.exe", "{trovato:?}");
     assert_eq!(cerca_installato(&p.t.join("niente")), None);
 }
+
+// file solo cloud: un PDF non si comprime (Ghostscript lo leggerebbe tutto) e un fumetto non si
+// archivia a meta'; contati
+#[test]
+fn solo_cloud_non_si_legge_e_si_conta() {
+    let p = Prova::nuova();
+    let nube = p.d.join("nube.pdf");
+    pdf(&nube, 1, 0);
+    let qui = p.d.join("qui.pdf");
+    pdf(&qui, 1, 0);
+    p.innesta("nuvola.solo_cloud", vec![nube.clone()]);
+    crate::nuvola::azzera_saltati();
+    assert_eq!(piano_pdf(&p.d, false), vec![qui.clone()]);
+    assert_eq!(crate::nuvola::saltati(), 1);
+    assert!(pagine(&nube).is_none());
+    assert_eq!(pagine(&qui), Some(1));
+    // fumetto con una pagina solo cloud: niente CBZ
+    let pagina = p.file("Vol1/01.jpg", "a");
+    p.file("Vol1/02.jpg", "b");
+    p.innesta("nuvola.solo_cloud", vec![pagina.clone()]);
+    crate::nuvola::azzera_saltati();
+    assert!(crea_cbz(&p.d.join("Vol1"), false).is_err());
+    assert_eq!(crate::nuvola::saltati(), 1);
+    assert!(!p.d.join("Vol1.cbz").exists());
+    p.innesta("nuvola.saltare", false);
+    assert!(crea_cbz(&p.d.join("Vol1"), false).is_ok());
+}

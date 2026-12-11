@@ -8,8 +8,9 @@ use std::path::{Path, PathBuf};
 use egui::{RichText, Ui};
 use organizer_core::analisi::misura;
 use organizer_core::confronto::{self as co, Scelto};
-use organizer_core::{sposta, t, tf};
+use organizer_core::{nuvola, sposta, t, tf};
 
+use super::con_cloud;
 use crate::campi::{Campi, lista_est};
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella, Tag};
@@ -53,14 +54,15 @@ impl Confronto {
         let est = lista_est(&self.campi.testo("est"));
         let fondo = self.campi.spunta("a_fondo");
         let (a2, b2) = (a.clone(), b.clone());
-        f.in_fondo::<Confronto, co::Risultato>(
+        f.in_fondo::<Confronto, (co::Risultato, usize)>(
             &t("Confronto"),
             true,
             move |ferma, av| {
                 let g = av.come_fn();
-                co::confronta(&a2, &b2, &est, fondo, Some(ferma), Some(&g))
+                let r = co::confronta(&a2, &b2, &est, fondo, Some(ferma), Some(&g))?;
+                Ok((r, nuvola::saltati()))
             },
-            move |s, r, f| {
+            move |s, (r, cloud), f| {
                 s.risultato = Some((a, b));
                 s.incompleto = r.incompleto;
                 s.tab.svuota(f, s.campi.firma());
@@ -92,7 +94,7 @@ impl Confronto {
                 if r.incompleto {
                     stato.push_str(&t(" Confronto incompleto (fermato o cartelle non lette)."));
                 }
-                f.stato(stato);
+                f.stato(con_cloud(stato, cloud));
             },
         );
     }

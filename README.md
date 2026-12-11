@@ -12,7 +12,7 @@ Since 0.11.0 Master Organizer is written in Rust (window: [egui](https://github.
 
 | System | File | Notes |
 |---|---|---|
-| Windows 10 and 11, 64-bit | `Master-Organizer-<version>-portable.exe` | One portable file: open it, even from a USB stick |
+| Windows 10 and 11, 64-bit | `Master-Organizer-<version>-portable.exe` | One portable file: open it, even from a USB stick. Settings, history and downloaded tools stay in a `data` folder next to it |
 | Windows 10 and 11, 64-bit | `Master-Organizer-<version>-setup.exe` | Installer, no administrator rights needed |
 | Linux, 64-bit | `Master-Organizer-<version>-x86_64.AppImage` | Every distribution with glibc 2.28 or newer (Debian 10, Ubuntu 20.04, AlmaLinux 8 and later) |
 | Debian, Ubuntu | `organizer_<version>_amd64.deb` | `sudo apt install ./organizer_<version>_amd64.deb` |

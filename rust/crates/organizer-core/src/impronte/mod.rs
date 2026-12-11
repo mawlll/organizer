@@ -18,6 +18,7 @@ use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
 
 use crate::base::{Ferma, nome};
+use crate::nuvola;
 use crate::sicuro::tutti;
 use crate::{Errore, Esito, t};
 
@@ -131,12 +132,18 @@ pub fn crea(cartella: &Path, sottocartelle: bool, ferma: Option<&Ferma>, avanzam
     let vecchie = leggi(cartella).unwrap_or_default();
     let ora = elenco(cartella, sottocartelle);
     let da_fare = |k: &str, byte: u64, mtime: i64| vecchie.get(k).is_none_or(|v| !stessi(v, byte, mtime));
-    let totale: u64 = ora.iter().filter(|(k, v)| da_fare(k, v.1, v.2)).map(|(_, v)| v.1).sum();
+    // i file solo cloud non si leggono (leggerli li scarica): niente impronta nuova, e restano
+    // contati; quella vecchia, se c'e', resta com'e'
+    let totale: u64 =
+        ora.iter().filter(|(k, v)| da_fare(k, v.1, v.2) && !nuvola::da_saltare(&v.0)).map(|(_, v)| v.1).sum();
     let mut letti = contatore(avanzamento, totale);
     let mut voci = Map::new();
     let mut nuovi = 0usize;
     for (rel, (p, byte, mtime)) in &ora {
         if da_fare(rel, *byte, *mtime) {
+            if nuvola::da_saltare(p) {
+                continue;
+            }
             match sha(p, ferma, &mut letti) {
                 Ok(h) => {
                     voci.insert(rel.clone(), json!([h, byte, mtime]));
@@ -189,7 +196,7 @@ pub fn verifica(cartella: &Path, ferma: Option<&Ferma>, avanzamento: Avanzamento
         .and_then(|d| d.get("sottocartelle").map(|v| v.as_bool().unwrap_or(true)))
         .unwrap_or(true);
     let ora = elenco(cartella, sotto);
-    let totale: u64 = salvate.keys().filter_map(|k| ora.get(k)).map(|v| v.1).sum();
+    let totale: u64 = salvate.keys().filter_map(|k| ora.get(k)).filter(|v| !nuvola::da_saltare(&v.0)).map(|v| v.1).sum();
     let mut letti = contatore(avanzamento, totale);
     let mut r = Verifica::default();
     for (rel, salvata) in &salvate {
@@ -199,6 +206,10 @@ pub fn verifica(cartella: &Path, ferma: Option<&Ferma>, avanzamento: Avanzamento
         };
         if !stessi(salvata, *byte, *mtime) {
             r.modificati.push(rel.clone());
+            continue;
+        }
+        // solo cloud: non si legge, quindi non si sa (ne' controllato ne' rovinato ne' illeggibile)
+        if nuvola::da_saltare(p) {
             continue;
         }
         let uguale = match sha(p, ferma, &mut letti) {

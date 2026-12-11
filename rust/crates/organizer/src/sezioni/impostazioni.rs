@@ -25,6 +25,12 @@ pub struct Impostazioni {
     rileggi: bool,
     /// L'aspetto scelto, col nome mostrato.
     aspetto: String,
+    /// La dimensione dell'interfaccia scelta («125%»).
+    scala: String,
+    /// avviso del sistema a fine lavoro lungo
+    notifica: bool,
+    /// salta i file solo cloud (non scaricati)
+    cloud: bool,
 }
 
 /// Le voci del menu delle lingue: (codice, nome); "" = la lingua del sistema.
@@ -42,11 +48,14 @@ impl Default for Impostazioni {
             lingua: nome,
             ricorda: impostazioni::generale_si_no("ricorda"),
             avviso: impostazioni::generale_si_no("avviso_versione"),
+            notifica: impostazioni::generale_si_no("notifica_fine"),
+            cloud: impostazioni::generale_si_no("salta_cloud"),
             menu: menu_esplora::disponibile().then(|| menu_esplora::attivo(menu_esplora::BASE)),
             profili: Vec::new(),
             profilo: String::new(),
             rileggi: false,
             aspetto: t(crate::tema::aspetto().etichetta()),
+            scala: crate::tema::testo_scala(crate::tema::leggi_scala(&organizer_core::ambiente::cartella_dati())),
         };
         s.elenca();
         s
@@ -58,6 +67,16 @@ impl Impostazioni {
         self.profili = impostazioni::profili().into_iter().map(|(n, _)| n).collect();
         if !self.profili.contains(&self.profilo) {
             self.profilo = self.profili.first().cloned().unwrap_or_default();
+        }
+    }
+
+    /// La dimensione dell'interfaccia: subito, e ricordata.
+    pub fn cambia_scala(&mut self, f: &mut Finestra, z: f32) {
+        self.scala = crate::tema::testo_scala(z);
+        f.ctx().set_zoom_factor(z);
+        let dati = organizer_core::ambiente::cartella_dati();
+        if let Err(e) = crate::tema::salva_valore(&dati, "scala", &z.to_string()) {
+            f.mostra_errore(&t("Impostazioni"), e);
         }
     }
 
@@ -193,12 +212,34 @@ impl Scheda for Impostazioni {
             nota(ui, t("Chiaro o scuro si cambia col pulsante in basso a destra."));
         });
         ui.horizontal_wrapped(|ui| {
+            ui.add_sized([largo, 20.0], egui::Label::new(t("Dimensione")));
+            let voci: Vec<String> = crate::tema::SCALE.iter().map(|z| crate::tema::testo_scala(*z)).collect();
+            if menu_voci(ui, "scala", &t("Dimensione"), &voci, &mut self.scala, 120.0)
+                && let Some(z) = crate::tema::SCALE.iter().copied().find(|z| crate::tema::testo_scala(*z) == self.scala)
+            {
+                self.cambia_scala(f, z);
+            }
+            nota(ui, t("Testo e pulsanti più grandi o più piccoli."));
+        });
+        ui.horizontal_wrapped(|ui| {
             ui.add_sized([largo, 20.0], egui::Label::new(t("All'avvio")));
             if ui.checkbox(&mut self.ricorda, t("ricorda gli ultimi valori di ogni sezione")).changed() {
                 Self::generale(f, "ricorda", self.ricorda);
             }
             if ui.add(Pulsante::new(t("Dimentica i valori ricordati"), p)).clicked() {
                 self.dimentica(f);
+            }
+        });
+        ui.horizontal_wrapped(|ui| {
+            ui.add_sized([largo, 20.0], egui::Label::new(t("Avvisi")));
+            if ui.checkbox(&mut self.notifica, t("avvisa quando finisce un lavoro lungo (con la finestra in secondo piano)")).changed() {
+                Self::generale(f, "notifica_fine", self.notifica);
+            }
+        });
+        ui.horizontal_wrapped(|ui| {
+            ui.add_sized([largo, 20.0], egui::Label::new(t("Cloud")));
+            if ui.checkbox(&mut self.cloud, t("non leggere i file solo cloud (OneDrive, iCloud...): leggerli li scarica")).changed() {
+                Self::generale(f, "salta_cloud", self.cloud);
             }
         });
         ui.horizontal_wrapped(|ui| {

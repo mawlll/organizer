@@ -189,6 +189,8 @@ struct Lavoro {
     ricevi: Receiver<Messaggio>,
     fine: Option<Fine>,
     generazione: u64,
+    /// quando e' partito: un lavoro lungo finito si annuncia (`avviso_di_fine`)
+    inizio: std::time::Instant,
 }
 
 /// La barra di avanzamento: niente, indeterminata (lavoro appena partito) o fatti/totale.
@@ -355,6 +357,7 @@ impl Finestra {
             ricevi,
             fine: Some(fine),
             generazione: self.generazione,
+            inizio: std::time::Instant::now(),
         });
         self.fermabile = fermabile;
         self.barra = Barra::Indeterminata;
@@ -382,6 +385,19 @@ impl Finestra {
     /// le opzioni con cui e' partito il lavoro che riempie l'elenco, non quelle di adesso.
     pub fn firma_al_via(&self, indice: usize) -> Option<&[(String, String)]> {
         self.firme_al_via.as_ref().and_then(|(_, f)| f.get(indice)).map(Vec::as_slice)
+    }
+
+    /// Un lavoro lungo e' finito mentre si guardava altrove: lampeggia la finestra e, se scelto
+    /// nelle Impostazioni, arriva l'avviso del sistema col testo di stato.
+    fn avviso_di_fine(&self, nome: &str, durata: std::time::Duration) {
+        let a_fuoco = self.ctx.input(|i| i.focused);
+        if !da_annunciare(durata, a_fuoco) {
+            return;
+        }
+        self.ctx.send_viewport_cmd(egui::ViewportCommand::RequestUserAttention(egui::UserAttentionType::Informational));
+        if !cfg!(test) && organizer_core::impostazioni::generale_si_no("notifica_fine") {
+            organizer_core::notifica::manda("Master Organizer", &format!("{nome}: {}", self.testo));
+        }
     }
 
     /// Legge i messaggi del lavoro (`_leggi_coda` di Python): avanzamento e fine.
@@ -431,6 +447,7 @@ impl Finestra {
                             self.mostra_errore(&lavoro.nome, p);
                         }
                     }
+                    self.avviso_di_fine(&lavoro.nome, lavoro.inizio.elapsed());
                     // `fine` puo' aver gia' avviato un altro lavoro con le SUE firme: quelle restano
                     if self.firme_al_via.as_ref().is_some_and(|(g, _)| *g == lavoro.generazione) {
                         self.firme_al_via = None;
@@ -673,3 +690,11 @@ pub fn campo_cartella(ui: &mut Ui, p: &Palette, etichetta: &str, valore: &mut St
 #[cfg(test)]
 #[path = "prove/scheda.rs"]
 mod prove;
+
+/// Un lavoro si annuncia se e' durato almeno [`LAVORO_LUNGO`] e la finestra non e' in primo piano.
+pub fn da_annunciare(durata: std::time::Duration, a_fuoco: bool) -> bool {
+    durata >= LAVORO_LUNGO && !a_fuoco
+}
+
+/// Da quanto un lavoro e' «lungo».
+pub const LAVORO_LUNGO: std::time::Duration = std::time::Duration::from_secs(20);
