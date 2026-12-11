@@ -532,11 +532,15 @@ fn ab_av1_dal_tar_zst() {
 #[test]
 fn ab_av1_si_installa_solo_se_l_impronta_coincide() {
     let p = Prova::nuova();
+    // Linux: c'e' il file pronto; sul Mac si installerebbe davvero con Homebrew
+    p.sistema(crate::ambiente::Sistema::Linux);
+    p.innesta("pacchetti_linux.brew", None::<String>);
     p.innesta("ffmpeg.arch", "x86_64");
     let finto: crate::rete::ScaricaFinto = Arc::new(|_| Ok(b"non e' ab-av1".to_vec()));
     p.innesta("rete.scarica", finto);
     let e = abav1::installa(&Ferma::nuovo(), &|_, _| {});
-    if abav1::pacchetto().is_some() {
+    assert!(abav1::pacchetto().is_some());
+    {
         assert_eq!(e.unwrap_err(), t("il file scaricato non corrisponde all'impronta: non installato"));
         assert!(!abav1::cartella().exists() || std::fs::read_dir(abav1::cartella()).unwrap().next().is_none());
     }

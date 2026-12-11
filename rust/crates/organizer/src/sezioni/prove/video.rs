@@ -15,6 +15,8 @@ use crate::banco::{self, aspetta, premi};
 /// Nessun ffmpeg nel sistema, e `-version` risponde come un ffmpeg vero.
 fn senza_ffmpeg(p: &Prova) {
     p.innesta("processo.trova", Arc::new(|_: &str| None) as TrovaFinto);
+    // sul Mac della CI c'e' Homebrew con un ffmpeg vero: mai usarlo nei collaudi
+    p.innesta("pacchetti_linux.brew", None::<String>);
     p.innesta(
         "processo.esegui",
         Arc::new(|c: &[String], _: &Opzioni| {
@@ -384,7 +386,6 @@ const PROBE: &str = r#"{"format":{"format_long_name":"MPEG-PS","duration":"60.0"
 #[test]
 fn dischi_info_cd_e_masterizza() {
     let p = Prova::nuova();
-    p.sistema(Sistema::Windows);
     senza_ffmpeg(&p);
     let visti = ffmpeg_del_sistema(&p);
     let (ff, fp, ts) = (p.file("bin/ffmpeg", ""), p.file("bin/ffprobe", ""), p.file("bin/tsMuxeR", ""));
@@ -414,6 +415,9 @@ fn dischi_info_cd_e_masterizza() {
         p.file(&format!("d/Film/VIDEO_TS/{n}"), "x");
     }
     let mut h = apri();
+    // Windows forzato DOPO l'apertura: prima la finestra cercherebbe i caratteri di Windows
+    p.sistema(Sistema::Windows);
+    rileggi(&mut h);
     // il Blu-ray chiede tsMuxer: qui c'e' gia' nel sistema
     let s = sezione(&mut h);
     let bd = FORMATI.iter().position(|(f, _)| *f == Formato::BluRay).unwrap();
