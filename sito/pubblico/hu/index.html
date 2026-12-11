@@ -101,15 +101,16 @@
         <h1>Az alkalmazásaid egyszerre telepítve, a fájljaid pedig <em>végre rendben</em></h1>
         <p>Az Organizer egyszerre telepíti a mindig használt alkalmazásokat, és egyetlen ablakban gyűjti össze az átnevezés, a duplikátumok keresése, a rendezés és a mappák takarításának eszközeit.</p>
         <div class="azioni">
-          <a class="bottone" href="/download/Organizer-0.11.0.exe" download data-linux="/download/Organizer-0.11.0-x86_64.AppImage">Organizer 0.11.0 letöltése</a>
-          <span class="nota" data-os="win">Windows 10 és 11, 64 bites · 30,5 MB · egyetlen fájl, telepítés nélkül</span>
+          <a class="bottone" href="/download/Organizer-0.12.0.exe" download data-linux="/download/Organizer-0.12.0-x86_64.AppImage" data-mac="#macos">Organizer 0.12.0 letöltése</a>
+          <span class="nota" data-os="win">Windows 10 és 11, 64 bites · 30,6 MB · egyetlen fájl, telepítés nélkül</span>
           <span class="nota" data-os="linux" hidden>64 bites Linux · 13,1 MB · AppImage, egyetlen fájl</span>
-          <span class="nota anche">Ezekre is <a href="#linux">Linux</a></span>
+          <span class="nota" data-os="mac" hidden>macOS 12 vagy újabb · Apple Silicon és Intel</span>
+          <span class="nota anche">Ezekre is <a href="#linux">Linux</a> · <a href="#macos">macOS</a></span>
         </div>
       </div>
       <div class="anteprima" role="img" aria-label="Az átnevezés előnézete: hat különböző nevű fénykép Vacanze 2026 001, 002, 003 lesz">
         <div class="finestra">
-          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer 0.11.0 · Átnevezés
+          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer 0.12.0 · Átnevezés
             <span class="schede-finte"><span>Programok</span><span class="attiva">Átnevezés</span><span>Duplikátumok</span></span>
           </div>
           <table>
@@ -251,15 +252,15 @@
             <tr><th>Verzió</th><th>Dátum</th><th>Fájl</th><th>Méret</th><th>SHA-256</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>0.11.0</strong><span class="attuale">aktuális</span></td><td>2026-12-11</td><td><a href="/download/Organizer-0.11.0.exe" download><span class="file">Organizer-0.11.0.exe</span></a></td><td>30,5 MB</td><td class="impronta">ad7ecde2539fe247205f4faea87b1bc06cbe1c4e3b68027ccadfe603d7014d48</td></tr>
+            <tr><td><strong>0.12.0</strong><span class="attuale">aktuális</span></td><td>2026-12-11</td><td><a href="/download/Organizer-0.12.0.exe" download><span class="file">Organizer-0.12.0.exe</span></a></td><td>30,6 MB</td><td class="impronta">823f0c71819770c22b0ef35800d093ed2d954832061098b2e3bcc2d89919467d</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="requisiti">Telepítővel (Start menü, a Windows alkalmazásai között távolítható el, rendszergazdai jog nem kell): <a href="/download/Organizer-0.11.0-setup.exe" download><span class="file">Organizer-0.11.0-setup.exe</span></a> · 10,3 MB · SHA-256 <span class="impronta">e7eb3c2d404ef59b15808d2be00c56b393fed90312bbc943cd30ea59c4a2d3a7</span></p>
+      <p class="requisiti">Telepítővel (Start menü, a Windows alkalmazásai között távolítható el, rendszergazdai jog nem kell): <a href="/download/Organizer-0.12.0-setup.exe" download><span class="file">Organizer-0.12.0-setup.exe</span></a> · 10,4 MB · SHA-256 <span class="impronta">309add2df58e15defe3af7391e84dd5c2e5d2b7d7049ccac031babd9598ef552</span></p>
       <p class="requisiti">Windows 10 (1809-es vagy újabb verzió) vagy Windows 11 kell, 64 bites. A felület 27 nyelven érhető el, a Beállításokban választható ki. A PDF-tömörítés a külön telepített Ghostscriptet használja: <code>winget install ArtifexSoftware.GhostScript</code>.</p>
       <div class="avviso">
         <strong>Az első indításkor a Windows megjelenítheti: „A Windows megvédte a számítógépet”.</strong>
-        Ez az új, digitális aláírás nélküli programoknál előfordul. Ellenőrizd, hogy a letöltött fájl SHA-256 ujjlenyomata egyezik a fentivel (PowerShellben: <code>Get-FileHash .\Organizer-0.11.0.exe</code>), majd válaszd a „További információ” és a „Futtatás mindenképpen” lehetőséget.
+        Ez az új, digitális aláírás nélküli programoknál előfordul. Ellenőrizd, hogy a letöltött fájl SHA-256 ujjlenyomata egyezik a fentivel (PowerShellben: <code>Get-FileHash .\Organizer-0.12.0.exe</code>), majd válaszd a „További információ” és a „Futtatás mindenképpen” lehetőséget.
       </div>
       <h3 class="linux" id="linux">Linux</h3>
       <p class="sotto">Ugyanez az ablak Ubuntun, Debianon és Archon. A Programok lap apt-tal vagy pacmannel telepít.</p>
@@ -269,21 +270,39 @@
             <tr><th>Fájl</th><th>Ehhez</th><th>Méret</th><th>SHA-256</th></tr>
           </thead>
           <tbody>
-            <tr><td><a href="/download/Organizer-0.11.0-x86_64.AppImage" download><span class="file">Organizer-0.11.0-x86_64.AppImage</span></a></td><td>AppImage: szinte bármely disztribúció, régebbi is</td><td>13,1 MB</td><td class="impronta">9a731da1c0a724702e413a2da8ebdd9c6d3cdde252ff88330496fedb52dd30ca</td></tr>
-            <tr><td><a href="/download/organizer_0.11.0_amd64.deb" download><span class="file">organizer_0.11.0_amd64.deb</span></a></td><td>Ubuntu, Debian, Mint</td><td>9,5 MB</td><td class="impronta">f7e97e8be515084fe75ca5e781102b5b5d5fc865f431e6520f0a7e271472cdcd</td></tr>
-            <tr><td><a href="/download/organizer-0.11.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.11.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch, Manjaro, EndeavourOS</td><td>12,9 MB</td><td class="impronta">6e2f34015c81d8718f62a840f7f242b3ddf5fd65238788cd136902f9f1295a5a</td></tr>
-            <tr><td><a href="/download/Organizer-0.11.0-linux-x86_64" download><span class="file">Organizer-0.11.0-linux-x86_64</span></a></td><td>egyetlen fájl, friss disztribúciók</td><td>32,5 MB</td><td class="impronta">5530d76920c53db8c817dbdc4ed0ca8e219bf581e0953e7565f5ca60473de302</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-x86_64.AppImage" download><span class="file">Organizer-0.12.0-x86_64.AppImage</span></a></td><td>AppImage: szinte bármely disztribúció, régebbi is</td><td>13,1 MB</td><td class="impronta">ba6fe77dfc37eb24efa4af4ce5923798a334779b5cc7d7e84f2cbdf90ba46b82</td></tr>
+            <tr><td><a href="/download/organizer_0.12.0_amd64.deb" download><span class="file">organizer_0.12.0_amd64.deb</span></a></td><td>Ubuntu, Debian, Mint</td><td>9,6 MB</td><td class="impronta">6882e0f94da7ab3a941e67533850d470bd9a38a7a4d41c8c6036096a814de5fb</td></tr>
+            <tr><td><a href="/download/organizer-0.12.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.12.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch, Manjaro, EndeavourOS</td><td>13,0 MB</td><td class="impronta">e0989b598795dd97b9c0ce039344f296c1d0b45e81dc9271722e60c922018266</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-linux-x86_64" download><span class="file">Organizer-0.12.0-linux-x86_64</span></a></td><td>egyetlen fájl, friss disztribúciók</td><td>32,6 MB</td><td class="impronta">3348ffdc959b6ea5b749ef1b63657b8fa4eac1649dae78b298bf26f167d93183</td></tr>
           </tbody>
         </table>
       </div>
       <p class="requisiti">Telepítés terminálból, a letöltött fájl mappájában:</p>
       <ul class="comandi">
-        <li><code>chmod +x Organizer-0.11.0-x86_64.AppImage &amp;&amp; ./Organizer-0.11.0-x86_64.AppImage</code></li>
-        <li><code>sudo apt install ./organizer_0.11.0_amd64.deb</code></li>
-        <li><code>sudo pacman -U organizer-0.11.0-1-x86_64.pkg.tar.zst</code></li>
-        <li><code>chmod +x Organizer-0.11.0-linux-x86_64 &amp;&amp; ./Organizer-0.11.0-linux-x86_64</code></li>
+        <li><code>chmod +x Organizer-0.12.0-x86_64.AppImage &amp;&amp; ./Organizer-0.12.0-x86_64.AppImage</code></li>
+        <li><code>sudo apt install ./organizer_0.12.0_amd64.deb</code></li>
+        <li><code>sudo pacman -U organizer-0.12.0-1-x86_64.pkg.tar.zst</code></li>
+        <li><code>chmod +x Organizer-0.12.0-linux-x86_64 &amp;&amp; ./Organizer-0.12.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">Az AppImage egyetlen fájl, amely szinte bármely 64 bites disztribúción elindul, régebbin is: elég hozzá a glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 vagy újabb). A csomagokhoz glibc 2.35 kell (Ubuntu 22.04, Debian 12, Arch vagy újabb), és felveszik az Organizert az alkalmazások menüjébe.</p>
+      <h3 class="linux" id="macos">macOS</h3>
+      <p class="sotto">Ugyanaz az ablak Macen. A Programok lap Homebrew-val telepít.</p>
+      <div class="scarica">
+        <table class="versioni">
+          <thead>
+            <tr><th>Fájl</th><th>Ehhez</th><th>Méret</th><th>SHA-256</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/download/Organizer-0.12.0-macos-arm64.dmg" download><span class="file">Organizer-0.12.0-macos-arm64.dmg</span></a></td><td>Apple chipes Macek (M1 és újabb)</td><td>11,8 MB</td><td class="impronta">d55920063d784cc818feccc85cabfcf0232cb15f2a46b6ab37db949dcd8fdb08</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-macos-x86_64.dmg" download><span class="file">Organizer-0.12.0-macos-x86_64.dmg</span></a></td><td>Intel processzoros Macek</td><td>13,1 MB</td><td class="impronta">566b88037ddc890eca0295742e594a95ef361be8056570fb703daa4459ad40d6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="requisiti">macOS 12 Monterey vagy újabb szükséges. Nyisd meg a .dmg fájlt, és húzd az Organizert az Alkalmazások mappába.</p>
+      <div class="avviso">
+        <strong>Az első indításkor a macOS jelezheti, hogy nem tudja ellenőrizni a fejlesztőt.</strong>
+        Ez az Apple által nem aláírt appoknál fordul elő. Ellenőrizd, hogy az SHA-256 ujjlenyomat egyezik a fentivel (a Terminálban: <code>shasum -a 256 Organizer-0.12.0-macos-arm64.dmg</code>), majd nyisd meg a Rendszerbeállítások, Adatvédelem és biztonság részt, és válaszd a „Megnyitás mindenképp” lehetőséget.
+      </div>
     </div>
   </section>
 
@@ -292,7 +311,7 @@
       <h2>Használat</h2>
       <p class="sotto">Egy frissen telepített gép beállításához:</p>
       <ol class="passi">
-        <li>Nyisd meg a <span class="file">Organizer-0.11.0.exe</span> fájlt, és lépj a <strong>Programok</strong> lapra.</li>
+        <li>Nyisd meg a <span class="file">Organizer-0.12.0.exe</span> fájlt, és lépj a <strong>Programok</strong> lapra.</li>
         <li>Nyomd meg az <strong>Lista megnyitása</strong> gombot, és írd be a kívánt alkalmazásokat. Mindegyik azonosítóját a <code>winget search name</code> paranccsal találod meg.</li>
         <li>Nyomd meg a <strong>Próba (nem telepít)</strong> gombot, hogy lásd, mit fog tenni, majd az <strong>Bejelöltek telepítése</strong> gombot. A Windows egyszer kér rendszergazdai jogot.</li>
       </ol>
@@ -303,6 +322,12 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Újdonságok</h2>
+      <h3>0.12.0 · 2026-12-11</h3>
+      <ul>
+        <li>Új rész: «Telepített programok»: a számítógép összes programja, az új verzióval, ha van. A bejelöltek frissülnek, vagy mind egy kattintással (Windowson winget, Linuxon apt vagy pacman, Macen Homebrew).</li>
+        <li>Linux: az apt-frissítések megtartják a meglévő beállítófájlokat, ahelyett hogy egy kérdésnél megállnának.</li>
+        <li>A forráskód a GitHubon van: a hivatkozás az oldal alján található.</li>
+      </ul>
       <h3>0.11.0 · 2026-12-11</h3>
       <ul>
         <li>Az Organizert teljesen újraírtuk Rust nyelven: ugyanazok a funkciók, ugyanaz az ablak, kisebb fájlok (a Windows telepítő 27 MB helyett 10 MB, az AppImage 50 MB helyett 13 MB).</li>
@@ -402,9 +427,9 @@
 </main>
 
 <footer>
-  <div class="giro">Organizer 0.11.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
+  <div class="giro">Organizer 0.12.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
     <p>Szabad szoftver „adott állapotban”, garancia nélkül. Nincs kapcsolatban a Microsofttal, a Linux-disztribúciókkal és a megemlített adatforrásokkal; a védjegyek tulajdonosaiké.</p>
-    <p><a href="/hu/privacy.html">Adatvédelem és sütik</a> · <a href="/hu/legal.html">Jogi nyilatkozat</a></p>
+    <p><a href="/hu/privacy.html">Adatvédelem és sütik</a> · <a href="/hu/legal.html">Jogi nyilatkozat</a> · <a href="https://github.com/mawlll/organizer" rel="noopener">GitHub</a></p>
   </div>
 </footer>
 

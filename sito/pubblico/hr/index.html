@@ -101,15 +101,16 @@
         <h1>Vaše aplikacije instalirane odjednom, a datoteke <em>napokon u redu</em></h1>
         <p>Organizer odjednom instalira programe koje uvijek koristite, a u jednom prozoru okuplja alate za preimenovanje, traženje duplikata, razvrstavanje i čišćenje vaših mapa.</p>
         <div class="azioni">
-          <a class="bottone" href="/download/Organizer-0.11.0.exe" download data-linux="/download/Organizer-0.11.0-x86_64.AppImage">Preuzmi Organizer 0.11.0</a>
-          <span class="nota" data-os="win">Windows 10 i 11, 64-bitni · 30,5 MB · jedna datoteka, bez instalacije</span>
+          <a class="bottone" href="/download/Organizer-0.12.0.exe" download data-linux="/download/Organizer-0.12.0-x86_64.AppImage" data-mac="#macos">Preuzmi Organizer 0.12.0</a>
+          <span class="nota" data-os="win">Windows 10 i 11, 64-bitni · 30,6 MB · jedna datoteka, bez instalacije</span>
           <span class="nota" data-os="linux" hidden>64-bitni Linux · 13,1 MB · AppImage, jedna datoteka</span>
-          <span class="nota anche">Također za <a href="#linux">Linux</a></span>
+          <span class="nota" data-os="mac" hidden>macOS 12 ili noviji · Apple Silicon i Intel</span>
+          <span class="nota anche">Također za <a href="#linux">Linux</a> · <a href="#macos">macOS</a></span>
         </div>
       </div>
       <div class="anteprima" role="img" aria-label="Pregled preimenovanja: šest fotografija s različitim nazivima postaju Vacanze 2026 001, 002, 003">
         <div class="finestra">
-          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer 0.11.0 · Preimenuj
+          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer 0.12.0 · Preimenuj
             <span class="schede-finte"><span>Programi</span><span class="attiva">Preimenuj</span><span>Duplikati</span></span>
           </div>
           <table>
@@ -251,15 +252,15 @@
             <tr><th>Verzija</th><th>Datum</th><th>Datoteka</th><th>Veličina</th><th>SHA-256</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>0.11.0</strong><span class="attuale">trenutna</span></td><td>2026-12-11</td><td><a href="/download/Organizer-0.11.0.exe" download><span class="file">Organizer-0.11.0.exe</span></a></td><td>30,5 MB</td><td class="impronta">ad7ecde2539fe247205f4faea87b1bc06cbe1c4e3b68027ccadfe603d7014d48</td></tr>
+            <tr><td><strong>0.12.0</strong><span class="attuale">trenutna</span></td><td>2026-12-11</td><td><a href="/download/Organizer-0.12.0.exe" download><span class="file">Organizer-0.12.0.exe</span></a></td><td>30,6 MB</td><td class="impronta">823f0c71819770c22b0ef35800d093ed2d954832061098b2e3bcc2d89919467d</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="requisiti">S instalacijom (izbornik Start, uklanja se u aplikacijama sustava Windows, bez administratorskih prava): <a href="/download/Organizer-0.11.0-setup.exe" download><span class="file">Organizer-0.11.0-setup.exe</span></a> · 10,3 MB · SHA-256 <span class="impronta">e7eb3c2d404ef59b15808d2be00c56b393fed90312bbc943cd30ea59c4a2d3a7</span></p>
+      <p class="requisiti">S instalacijom (izbornik Start, uklanja se u aplikacijama sustava Windows, bez administratorskih prava): <a href="/download/Organizer-0.12.0-setup.exe" download><span class="file">Organizer-0.12.0-setup.exe</span></a> · 10,4 MB · SHA-256 <span class="impronta">309add2df58e15defe3af7391e84dd5c2e5d2b7d7049ccac031babd9598ef552</span></p>
       <p class="requisiti">Zahtijeva Windows 10 (verzija 1809 ili novija) ili Windows 11, 64-bitni. Sučelje je dostupno na 27 jezika, a jezik se bira u Postavkama. Sažimanje PDF-a koristi Ghostscript, koji se instalira zasebno: <code>winget install ArtifexSoftware.GhostScript</code>.</p>
       <div class="avviso">
         <strong>Pri prvom pokretanju Windows može prikazati poruku „Windows je zaštitio vaše računalo”.</strong>
-        To se događa s novim programima bez digitalnog potpisa. Provjerite da SHA-256 otisak preuzete datoteke odgovara gornjem (u PowerShellu: <code>Get-FileHash .\Organizer-0.11.0.exe</code>), zatim odaberite „Dodatne informacije” i „Ipak pokreni”.
+        To se događa s novim programima bez digitalnog potpisa. Provjerite da SHA-256 otisak preuzete datoteke odgovara gornjem (u PowerShellu: <code>Get-FileHash .\Organizer-0.12.0.exe</code>), zatim odaberite „Dodatne informacije” i „Ipak pokreni”.
       </div>
       <h3 class="linux" id="linux">Linux</h3>
       <p class="sotto">Isti prozor na Ubuntuu, Debianu i Archu. Kartica Programi instalira pomoću apt ili pacman.</p>
@@ -269,21 +270,39 @@
             <tr><th>Datoteka</th><th>Za</th><th>Veličina</th><th>SHA-256</th></tr>
           </thead>
           <tbody>
-            <tr><td><a href="/download/Organizer-0.11.0-x86_64.AppImage" download><span class="file">Organizer-0.11.0-x86_64.AppImage</span></a></td><td>AppImage: gotovo svaka distribucija, i starija</td><td>13,1 MB</td><td class="impronta">9a731da1c0a724702e413a2da8ebdd9c6d3cdde252ff88330496fedb52dd30ca</td></tr>
-            <tr><td><a href="/download/organizer_0.11.0_amd64.deb" download><span class="file">organizer_0.11.0_amd64.deb</span></a></td><td>Ubuntu, Debian, Mint</td><td>9,5 MB</td><td class="impronta">f7e97e8be515084fe75ca5e781102b5b5d5fc865f431e6520f0a7e271472cdcd</td></tr>
-            <tr><td><a href="/download/organizer-0.11.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.11.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch, Manjaro, EndeavourOS</td><td>12,9 MB</td><td class="impronta">6e2f34015c81d8718f62a840f7f242b3ddf5fd65238788cd136902f9f1295a5a</td></tr>
-            <tr><td><a href="/download/Organizer-0.11.0-linux-x86_64" download><span class="file">Organizer-0.11.0-linux-x86_64</span></a></td><td>jedna datoteka, novije distribucije</td><td>32,5 MB</td><td class="impronta">5530d76920c53db8c817dbdc4ed0ca8e219bf581e0953e7565f5ca60473de302</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-x86_64.AppImage" download><span class="file">Organizer-0.12.0-x86_64.AppImage</span></a></td><td>AppImage: gotovo svaka distribucija, i starija</td><td>13,1 MB</td><td class="impronta">ba6fe77dfc37eb24efa4af4ce5923798a334779b5cc7d7e84f2cbdf90ba46b82</td></tr>
+            <tr><td><a href="/download/organizer_0.12.0_amd64.deb" download><span class="file">organizer_0.12.0_amd64.deb</span></a></td><td>Ubuntu, Debian, Mint</td><td>9,6 MB</td><td class="impronta">6882e0f94da7ab3a941e67533850d470bd9a38a7a4d41c8c6036096a814de5fb</td></tr>
+            <tr><td><a href="/download/organizer-0.12.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.12.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch, Manjaro, EndeavourOS</td><td>13,0 MB</td><td class="impronta">e0989b598795dd97b9c0ce039344f296c1d0b45e81dc9271722e60c922018266</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-linux-x86_64" download><span class="file">Organizer-0.12.0-linux-x86_64</span></a></td><td>jedna datoteka, novije distribucije</td><td>32,6 MB</td><td class="impronta">3348ffdc959b6ea5b749ef1b63657b8fa4eac1649dae78b298bf26f167d93183</td></tr>
           </tbody>
         </table>
       </div>
       <p class="requisiti">Instalacija iz terminala, u mapi preuzete datoteke:</p>
       <ul class="comandi">
-        <li><code>chmod +x Organizer-0.11.0-x86_64.AppImage &amp;&amp; ./Organizer-0.11.0-x86_64.AppImage</code></li>
-        <li><code>sudo apt install ./organizer_0.11.0_amd64.deb</code></li>
-        <li><code>sudo pacman -U organizer-0.11.0-1-x86_64.pkg.tar.zst</code></li>
-        <li><code>chmod +x Organizer-0.11.0-linux-x86_64 &amp;&amp; ./Organizer-0.11.0-linux-x86_64</code></li>
+        <li><code>chmod +x Organizer-0.12.0-x86_64.AppImage &amp;&amp; ./Organizer-0.12.0-x86_64.AppImage</code></li>
+        <li><code>sudo apt install ./organizer_0.12.0_amd64.deb</code></li>
+        <li><code>sudo pacman -U organizer-0.12.0-1-x86_64.pkg.tar.zst</code></li>
+        <li><code>chmod +x Organizer-0.12.0-linux-x86_64 &amp;&amp; ./Organizer-0.12.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">AppImage je jedna datoteka koja radi na gotovo svakoj 64-bitnoj distribuciji, i starijoj: dovoljan joj je glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 ili novije). Paketi trebaju glibc 2.35 (Ubuntu 22.04, Debian 12, Arch ili novije) i dodaju Organizer u izbornik aplikacija.</p>
+      <h3 class="linux" id="macos">macOS</h3>
+      <p class="sotto">Isti prozor na Macu. Kartica Programi instalira pomoću Homebrewa.</p>
+      <div class="scarica">
+        <table class="versioni">
+          <thead>
+            <tr><th>Datoteka</th><th>Za</th><th>Veličina</th><th>SHA-256</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/download/Organizer-0.12.0-macos-arm64.dmg" download><span class="file">Organizer-0.12.0-macos-arm64.dmg</span></a></td><td>Mac s Appleovim čipom (M1 i noviji)</td><td>11,8 MB</td><td class="impronta">d55920063d784cc818feccc85cabfcf0232cb15f2a46b6ab37db949dcd8fdb08</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-macos-x86_64.dmg" download><span class="file">Organizer-0.12.0-macos-x86_64.dmg</span></a></td><td>Mac s Intelovim procesorom</td><td>13,1 MB</td><td class="impronta">566b88037ddc890eca0295742e594a95ef361be8056570fb703daa4459ad40d6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="requisiti">Potreban je macOS 12 Monterey ili noviji. Otvorite datoteku .dmg i povucite Organizer u mapu Aplikacije.</p>
+      <div class="avviso">
+        <strong>Pri prvom pokretanju macOS može javiti da ne može provjeriti razvojnog programera.</strong>
+        To se događa s aplikacijama koje Apple nije potpisao. Provjerite da SHA-256 otisak odgovara gornjem (u Terminalu: <code>shasum -a 256 Organizer-0.12.0-macos-arm64.dmg</code>), zatim otvorite Postavke sustava, Privatnost i sigurnost, i odaberite „Ipak otvori”.
+      </div>
     </div>
   </section>
 
@@ -292,7 +311,7 @@
       <h2>Kako se koristi</h2>
       <p class="sotto">Za postavljanje tek instaliranog računala:</p>
       <ol class="passi">
-        <li>Otvorite <span class="file">Organizer-0.11.0.exe</span> i idite na karticu <strong>Programi</strong>.</li>
+        <li>Otvorite <span class="file">Organizer-0.12.0.exe</span> i idite na karticu <strong>Programi</strong>.</li>
         <li>Pritisnite <strong>Otvori popis</strong> i napišite programe koje želite. Id svakog od njih nalazi se s <code>winget search naziv</code>.</li>
         <li>Pritisnite <strong>Proba</strong> da vidite što će se dogoditi, zatim <strong>Instaliraj označene</strong>. Windows traži administratorska prava samo jednom.</li>
       </ol>
@@ -303,6 +322,12 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Što je novo</h2>
+      <h3>0.12.0 · 2026-12-11</h3>
+      <ul>
+        <li>Novi odjeljak «Instalirani programi»: svi programi na računalu, s novom verzijom kad postoji. Ažuriraju se označeni ili svi jednim klikom (winget na Windowsu, apt ili pacman na Linuxu, Homebrew na Macu).</li>
+        <li>Linux: ažuriranja s apt zadržavaju postojeće konfiguracijske datoteke umjesto da stanu na pitanju.</li>
+        <li>Izvorni kod je na GitHubu: poveznica je na dnu stranice.</li>
+      </ul>
       <h3>0.11.0 · 2026-12-11</h3>
       <ul>
         <li>Organizer je u potpunosti iznova napisan u Rustu: iste funkcije, isti prozor, manje datoteke (instalacijski program za Windows s 27 na 10 MB, AppImage s 50 na 13 MB).</li>
@@ -402,9 +427,9 @@
 </main>
 
 <footer>
-  <div class="giro">Organizer 0.11.0 · otvoreni kod (GPL-3.0) · napravljen uz Claude tvrtke Anthropic
+  <div class="giro">Organizer 0.12.0 · otvoreni kod (GPL-3.0) · napravljen uz Claude tvrtke Anthropic
     <p>Slobodan softver koji se pruža „kakav jest”, bez jamstva. Nema povezanosti s Microsoftom, distribucijama Linuxa ni spomenutim izvorima podataka; žigovi pripadaju njihovim vlasnicima.</p>
-    <p><a href="/hr/privacy.html">Privatnost i kolačići</a> · <a href="/hr/legal.html">Pravna napomena</a></p>
+    <p><a href="/hr/privacy.html">Privatnost i kolačići</a> · <a href="/hr/legal.html">Pravna napomena</a> · <a href="https://github.com/mawlll/organizer" rel="noopener">GitHub</a></p>
   </div>
 </footer>
 

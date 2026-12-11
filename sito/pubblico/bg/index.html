@@ -101,15 +101,16 @@
         <h1>Приложенията ви инсталирани наведнъж, а файловете ви <em>най-сетне в ред</em></h1>
         <p>Organizer инсталира наведнъж програмите, които ползвате всеки ден, и събира в един прозорец инструментите за преименуване, търсене на дубликати, сортиране и почистване на папките ви.</p>
         <div class="azioni">
-          <a class="bottone" href="/download/Organizer-0.11.0.exe" download data-linux="/download/Organizer-0.11.0-x86_64.AppImage">Изтегли Organizer 0.11.0</a>
-          <span class="nota" data-os="win">Windows 10 и 11, 64-битов · 30,5 MB · един файл, без инсталиране</span>
+          <a class="bottone" href="/download/Organizer-0.12.0.exe" download data-linux="/download/Organizer-0.12.0-x86_64.AppImage" data-mac="#macos">Изтегли Organizer 0.12.0</a>
+          <span class="nota" data-os="win">Windows 10 и 11, 64-битов · 30,6 MB · един файл, без инсталиране</span>
           <span class="nota" data-os="linux" hidden>64-битов Linux · 13,1 MB · AppImage, един файл</span>
-          <span class="nota anche">Също за <a href="#linux">Linux</a></span>
+          <span class="nota" data-os="mac" hidden>macOS 12 или по-нова · Apple Silicon и Intel</span>
+          <span class="nota anche">Също за <a href="#linux">Linux</a> · <a href="#macos">macOS</a></span>
         </div>
       </div>
       <div class="anteprima" role="img" aria-label="Преглед на преименуването: шест снимки с различни имена стават Vacanze 2026 001, 002, 003">
         <div class="finestra">
-          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer 0.11.0 · Преименувай
+          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer 0.12.0 · Преименувай
             <span class="schede-finte"><span>Програми</span><span class="attiva">Преименувай</span><span>Дубликати</span></span>
           </div>
           <table>
@@ -251,15 +252,15 @@
             <tr><th>Версия</th><th>Дата</th><th>Файл</th><th>Размер</th><th>SHA-256</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>0.11.0</strong><span class="attuale">текуща</span></td><td>2026-12-11</td><td><a href="/download/Organizer-0.11.0.exe" download><span class="file">Organizer-0.11.0.exe</span></a></td><td>30,5 MB</td><td class="impronta">ad7ecde2539fe247205f4faea87b1bc06cbe1c4e3b68027ccadfe603d7014d48</td></tr>
+            <tr><td><strong>0.12.0</strong><span class="attuale">текуща</span></td><td>2026-12-11</td><td><a href="/download/Organizer-0.12.0.exe" download><span class="file">Organizer-0.12.0.exe</span></a></td><td>30,6 MB</td><td class="impronta">823f0c71819770c22b0ef35800d093ed2d954832061098b2e3bcc2d89919467d</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="requisiti">С инсталиране (меню Старт, премахва се от приложенията на Windows, без администраторски права): <a href="/download/Organizer-0.11.0-setup.exe" download><span class="file">Organizer-0.11.0-setup.exe</span></a> · 10,3 MB · SHA-256 <span class="impronta">e7eb3c2d404ef59b15808d2be00c56b393fed90312bbc943cd30ea59c4a2d3a7</span></p>
+      <p class="requisiti">С инсталиране (меню Старт, премахва се от приложенията на Windows, без администраторски права): <a href="/download/Organizer-0.12.0-setup.exe" download><span class="file">Organizer-0.12.0-setup.exe</span></a> · 10,4 MB · SHA-256 <span class="impronta">309add2df58e15defe3af7391e84dd5c2e5d2b7d7049ccac031babd9598ef552</span></p>
       <p class="requisiti">Изисква Windows 10 (версия 1809 или по-нова) или Windows 11, 64-битов. Интерфейсът е на 27 езика, избира се в Настройки. Свиването на PDF ползва Ghostscript, който се инсталира отделно: <code>winget install ArtifexSoftware.GhostScript</code>.</p>
       <div class="avviso">
         <strong>При първо стартиране Windows може да покаже „Windows защити вашия компютър“.</strong>
-        Това се случва с нови програми без цифров подпис. Проверете дали отпечатъкът SHA-256 на изтегления файл съвпада с горния (в PowerShell: <code>Get-FileHash .\Organizer-0.11.0.exe</code>), после изберете „Повече информация“ и „Изпълни въпреки това“.
+        Това се случва с нови програми без цифров подпис. Проверете дали отпечатъкът SHA-256 на изтегления файл съвпада с горния (в PowerShell: <code>Get-FileHash .\Organizer-0.12.0.exe</code>), после изберете „Повече информация“ и „Изпълни въпреки това“.
       </div>
       <h3 class="linux" id="linux">Linux</h3>
       <p class="sotto">Същият прозорец на Ubuntu, Debian и Arch. Разделът Програми инсталира с apt или pacman.</p>
@@ -269,21 +270,39 @@
             <tr><th>Файл</th><th>За</th><th>Размер</th><th>SHA-256</th></tr>
           </thead>
           <tbody>
-            <tr><td><a href="/download/Organizer-0.11.0-x86_64.AppImage" download><span class="file">Organizer-0.11.0-x86_64.AppImage</span></a></td><td>AppImage: почти всяка дистрибуция, и по-стара</td><td>13,1 MB</td><td class="impronta">9a731da1c0a724702e413a2da8ebdd9c6d3cdde252ff88330496fedb52dd30ca</td></tr>
-            <tr><td><a href="/download/organizer_0.11.0_amd64.deb" download><span class="file">organizer_0.11.0_amd64.deb</span></a></td><td>Ubuntu, Debian, Mint</td><td>9,5 MB</td><td class="impronta">f7e97e8be515084fe75ca5e781102b5b5d5fc865f431e6520f0a7e271472cdcd</td></tr>
-            <tr><td><a href="/download/organizer-0.11.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.11.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch, Manjaro, EndeavourOS</td><td>12,9 MB</td><td class="impronta">6e2f34015c81d8718f62a840f7f242b3ddf5fd65238788cd136902f9f1295a5a</td></tr>
-            <tr><td><a href="/download/Organizer-0.11.0-linux-x86_64" download><span class="file">Organizer-0.11.0-linux-x86_64</span></a></td><td>един файл, нови дистрибуции</td><td>32,5 MB</td><td class="impronta">5530d76920c53db8c817dbdc4ed0ca8e219bf581e0953e7565f5ca60473de302</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-x86_64.AppImage" download><span class="file">Organizer-0.12.0-x86_64.AppImage</span></a></td><td>AppImage: почти всяка дистрибуция, и по-стара</td><td>13,1 MB</td><td class="impronta">ba6fe77dfc37eb24efa4af4ce5923798a334779b5cc7d7e84f2cbdf90ba46b82</td></tr>
+            <tr><td><a href="/download/organizer_0.12.0_amd64.deb" download><span class="file">organizer_0.12.0_amd64.deb</span></a></td><td>Ubuntu, Debian, Mint</td><td>9,6 MB</td><td class="impronta">6882e0f94da7ab3a941e67533850d470bd9a38a7a4d41c8c6036096a814de5fb</td></tr>
+            <tr><td><a href="/download/organizer-0.12.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.12.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch, Manjaro, EndeavourOS</td><td>13,0 MB</td><td class="impronta">e0989b598795dd97b9c0ce039344f296c1d0b45e81dc9271722e60c922018266</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-linux-x86_64" download><span class="file">Organizer-0.12.0-linux-x86_64</span></a></td><td>един файл, нови дистрибуции</td><td>32,6 MB</td><td class="impronta">3348ffdc959b6ea5b749ef1b63657b8fa4eac1649dae78b298bf26f167d93183</td></tr>
           </tbody>
         </table>
       </div>
       <p class="requisiti">Инсталиране от терминала, в папката на изтегления файл:</p>
       <ul class="comandi">
-        <li><code>chmod +x Organizer-0.11.0-x86_64.AppImage &amp;&amp; ./Organizer-0.11.0-x86_64.AppImage</code></li>
-        <li><code>sudo apt install ./organizer_0.11.0_amd64.deb</code></li>
-        <li><code>sudo pacman -U organizer-0.11.0-1-x86_64.pkg.tar.zst</code></li>
-        <li><code>chmod +x Organizer-0.11.0-linux-x86_64 &amp;&amp; ./Organizer-0.11.0-linux-x86_64</code></li>
+        <li><code>chmod +x Organizer-0.12.0-x86_64.AppImage &amp;&amp; ./Organizer-0.12.0-x86_64.AppImage</code></li>
+        <li><code>sudo apt install ./organizer_0.12.0_amd64.deb</code></li>
+        <li><code>sudo pacman -U organizer-0.12.0-1-x86_64.pkg.tar.zst</code></li>
+        <li><code>chmod +x Organizer-0.12.0-linux-x86_64 &amp;&amp; ./Organizer-0.12.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">AppImage е един файл, който работи на почти всяка 64-битова дистрибуция, и по-стара: стига му glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 или по-нови). Пакетите изискват glibc 2.35 (Ubuntu 22.04, Debian 12, Arch или по-нови) и добавят Organizer в менюто с приложения.</p>
+      <h3 class="linux" id="macos">macOS</h3>
+      <p class="sotto">Същият прозорец на Mac. Разделът Програми инсталира с Homebrew.</p>
+      <div class="scarica">
+        <table class="versioni">
+          <thead>
+            <tr><th>Файл</th><th>За</th><th>Размер</th><th>SHA-256</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/download/Organizer-0.12.0-macos-arm64.dmg" download><span class="file">Organizer-0.12.0-macos-arm64.dmg</span></a></td><td>Mac с чип на Apple (M1 и по-нови)</td><td>11,8 MB</td><td class="impronta">d55920063d784cc818feccc85cabfcf0232cb15f2a46b6ab37db949dcd8fdb08</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-macos-x86_64.dmg" download><span class="file">Organizer-0.12.0-macos-x86_64.dmg</span></a></td><td>Mac с процесор Intel</td><td>13,1 MB</td><td class="impronta">566b88037ddc890eca0295742e594a95ef361be8056570fb703daa4459ad40d6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="requisiti">Изисква macOS 12 Monterey или по-нова. Отворете файла .dmg и плъзнете Organizer в папката „Приложения“.</p>
+      <div class="avviso">
+        <strong>При първото стартиране macOS може да съобщи, че не може да провери разработчика.</strong>
+        Това се случва с приложения, които не са подписани от Apple. Проверете дали отпечатъкът SHA-256 съвпада с горния (в Терминал: <code>shasum -a 256 Organizer-0.12.0-macos-arm64.dmg</code>), после отворете Системни настройки, Поверителност и сигурност, и изберете „Отвори въпреки това“.
+      </div>
     </div>
   </section>
 
@@ -292,7 +311,7 @@
       <h2>Как се ползва</h2>
       <p class="sotto">За да настроите току-що инсталиран компютър:</p>
       <ol class="passi">
-        <li>Отворете <span class="file">Organizer-0.11.0.exe</span> и идете в раздела <strong>Програми</strong>.</li>
+        <li>Отворете <span class="file">Organizer-0.12.0.exe</span> и идете в раздела <strong>Програми</strong>.</li>
         <li>Натиснете <strong>Отвори списъка</strong> и напишете желаните програми. Идентификаторът на всяка се намира с <code>winget search име</code>.</li>
         <li>Натиснете <strong>Проба</strong>, за да видите какво ще се случи, после <strong>Инсталирай отметнатите</strong>. Windows поисква администраторски права само веднъж.</li>
       </ol>
@@ -303,6 +322,12 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Какво ново</h2>
+      <h3>0.12.0 · 2026-12-11</h3>
+      <ul>
+        <li>Нов раздел „Инсталирани програми“: всички програми на компютъра, с новата версия, когато има такава. Обновяват се отметнатите или всички с едно щракване (winget в Windows, apt или pacman в Linux, Homebrew на Mac).</li>
+        <li>Linux: обновяванията с apt запазват съществуващите конфигурационни файлове, вместо да спират на въпрос.</li>
+        <li>Изходният код е в GitHub: връзката е в долната част на страницата.</li>
+      </ul>
       <h3>0.11.0 · 2026-12-11</h3>
       <ul>
         <li>Organizer е пренаписан изцяло на Rust: същите функции, същият прозорец, по-малки файлове (инсталаторът за Windows от 27 на 10 MB, AppImage от 50 на 13 MB).</li>
@@ -402,9 +427,9 @@
 </main>
 
 <footer>
-  <div class="giro">Organizer 0.11.0 · с отворен код (GPL-3.0) · направен с Claude от Anthropic
+  <div class="giro">Organizer 0.12.0 · с отворен код (GPL-3.0) · направен с Claude от Anthropic
     <p>Свободен софтуер, предоставян „както е“, без гаранция. Няма връзка с Microsoft, дистрибуциите на Linux или споменатите източници на данни; търговските марки принадлежат на техните собственици.</p>
-    <p><a href="/bg/privacy.html">Поверителност и бисквитки</a> · <a href="/bg/legal.html">Правна информация</a></p>
+    <p><a href="/bg/privacy.html">Поверителност и бисквитки</a> · <a href="/bg/legal.html">Правна информация</a> · <a href="https://github.com/mawlll/organizer" rel="noopener">GitHub</a></p>
   </div>
 </footer>
 

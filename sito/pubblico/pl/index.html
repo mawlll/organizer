@@ -101,15 +101,16 @@
         <h1>Twoje aplikacje zainstalowane za jednym razem, a pliki <em>wreszcie w porządku</em></h1>
         <p>Organizer instaluje od razu programy, których zawsze używasz, i zbiera w jednym oknie narzędzia do zmiany nazw, szukania duplikatów, sortowania i czyszczenia folderów.</p>
         <div class="azioni">
-          <a class="bottone" href="/download/Organizer-0.11.0.exe" download data-linux="/download/Organizer-0.11.0-x86_64.AppImage">Pobierz Organizer 0.11.0</a>
-          <span class="nota" data-os="win">Windows 10 i 11, 64-bitowy · 30,5 MB · jeden plik, bez instalacji</span>
+          <a class="bottone" href="/download/Organizer-0.12.0.exe" download data-linux="/download/Organizer-0.12.0-x86_64.AppImage" data-mac="#macos">Pobierz Organizer 0.12.0</a>
+          <span class="nota" data-os="win">Windows 10 i 11, 64-bitowy · 30,6 MB · jeden plik, bez instalacji</span>
           <span class="nota" data-os="linux" hidden>Linux 64-bitowy · 13,1 MB · AppImage, jeden plik</span>
-          <span class="nota anche">Także dla <a href="#linux">Linux</a></span>
+          <span class="nota" data-os="mac" hidden>macOS 12 lub nowszy · Apple Silicon i Intel</span>
+          <span class="nota anche">Także dla <a href="#linux">Linux</a> · <a href="#macos">macOS</a></span>
         </div>
       </div>
       <div class="anteprima" role="img" aria-label="Podgląd zmiany nazw: sześć zdjęć o różnych nazwach zmienia się w Vacanze 2026 001, 002, 003">
         <div class="finestra">
-          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer 0.11.0 · Zmień nazwy
+          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer 0.12.0 · Zmień nazwy
             <span class="schede-finte"><span>Programy</span><span class="attiva">Zmień nazwy</span><span>Duplikaty</span></span>
           </div>
           <table>
@@ -251,15 +252,15 @@
             <tr><th>Wersja</th><th>Data</th><th>Plik</th><th>Rozmiar</th><th>SHA-256</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>0.11.0</strong><span class="attuale">aktualna</span></td><td>2026-12-11</td><td><a href="/download/Organizer-0.11.0.exe" download><span class="file">Organizer-0.11.0.exe</span></a></td><td>30,5 MB</td><td class="impronta">ad7ecde2539fe247205f4faea87b1bc06cbe1c4e3b68027ccadfe603d7014d48</td></tr>
+            <tr><td><strong>0.12.0</strong><span class="attuale">aktualna</span></td><td>2026-12-11</td><td><a href="/download/Organizer-0.12.0.exe" download><span class="file">Organizer-0.12.0.exe</span></a></td><td>30,6 MB</td><td class="impronta">823f0c71819770c22b0ef35800d093ed2d954832061098b2e3bcc2d89919467d</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="requisiti">Z instalacją (menu Start, odinstalowanie z aplikacji Windows, bez uprawnień administratora): <a href="/download/Organizer-0.11.0-setup.exe" download><span class="file">Organizer-0.11.0-setup.exe</span></a> · 10,3 MB · SHA-256 <span class="impronta">e7eb3c2d404ef59b15808d2be00c56b393fed90312bbc943cd30ea59c4a2d3a7</span></p>
+      <p class="requisiti">Z instalacją (menu Start, odinstalowanie z aplikacji Windows, bez uprawnień administratora): <a href="/download/Organizer-0.12.0-setup.exe" download><span class="file">Organizer-0.12.0-setup.exe</span></a> · 10,4 MB · SHA-256 <span class="impronta">309add2df58e15defe3af7391e84dd5c2e5d2b7d7049ccac031babd9598ef552</span></p>
       <p class="requisiti">Wymaga Windows 10 (wersja 1809 lub nowsza) albo Windows 11, 64-bitowego. Interfejs jest dostępny w 27 językach, do wyboru w Ustawieniach. Kompresja PDF używa Ghostscripta, instalowanego osobno: <code>winget install ArtifexSoftware.GhostScript</code>.</p>
       <div class="avviso">
         <strong>Przy pierwszym uruchomieniu Windows może wyświetlić komunikat „System Windows ochronił ten komputer”.</strong>
-        Dzieje się tak z nowymi programami bez podpisu cyfrowego. Sprawdź, czy odcisk SHA-256 pobranego pliku zgadza się z podanym powyżej (w PowerShellu: <code>Get-FileHash .\Organizer-0.11.0.exe</code>), a potem wybierz „Więcej informacji” i „Uruchom mimo to”.
+        Dzieje się tak z nowymi programami bez podpisu cyfrowego. Sprawdź, czy odcisk SHA-256 pobranego pliku zgadza się z podanym powyżej (w PowerShellu: <code>Get-FileHash .\Organizer-0.12.0.exe</code>), a potem wybierz „Więcej informacji” i „Uruchom mimo to”.
       </div>
       <h3 class="linux" id="linux">Linux</h3>
       <p class="sotto">To samo okno w Ubuntu, Debianie i Archu. Karta Programy instaluje przez apt lub pacman.</p>
@@ -269,21 +270,39 @@
             <tr><th>Plik</th><th>Dla</th><th>Rozmiar</th><th>SHA-256</th></tr>
           </thead>
           <tbody>
-            <tr><td><a href="/download/Organizer-0.11.0-x86_64.AppImage" download><span class="file">Organizer-0.11.0-x86_64.AppImage</span></a></td><td>AppImage: prawie każda dystrybucja, także starsza</td><td>13,1 MB</td><td class="impronta">9a731da1c0a724702e413a2da8ebdd9c6d3cdde252ff88330496fedb52dd30ca</td></tr>
-            <tr><td><a href="/download/organizer_0.11.0_amd64.deb" download><span class="file">organizer_0.11.0_amd64.deb</span></a></td><td>Ubuntu, Debian, Mint</td><td>9,5 MB</td><td class="impronta">f7e97e8be515084fe75ca5e781102b5b5d5fc865f431e6520f0a7e271472cdcd</td></tr>
-            <tr><td><a href="/download/organizer-0.11.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.11.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch, Manjaro, EndeavourOS</td><td>12,9 MB</td><td class="impronta">6e2f34015c81d8718f62a840f7f242b3ddf5fd65238788cd136902f9f1295a5a</td></tr>
-            <tr><td><a href="/download/Organizer-0.11.0-linux-x86_64" download><span class="file">Organizer-0.11.0-linux-x86_64</span></a></td><td>jeden plik, nowsze dystrybucje</td><td>32,5 MB</td><td class="impronta">5530d76920c53db8c817dbdc4ed0ca8e219bf581e0953e7565f5ca60473de302</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-x86_64.AppImage" download><span class="file">Organizer-0.12.0-x86_64.AppImage</span></a></td><td>AppImage: prawie każda dystrybucja, także starsza</td><td>13,1 MB</td><td class="impronta">ba6fe77dfc37eb24efa4af4ce5923798a334779b5cc7d7e84f2cbdf90ba46b82</td></tr>
+            <tr><td><a href="/download/organizer_0.12.0_amd64.deb" download><span class="file">organizer_0.12.0_amd64.deb</span></a></td><td>Ubuntu, Debian, Mint</td><td>9,6 MB</td><td class="impronta">6882e0f94da7ab3a941e67533850d470bd9a38a7a4d41c8c6036096a814de5fb</td></tr>
+            <tr><td><a href="/download/organizer-0.12.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.12.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch, Manjaro, EndeavourOS</td><td>13,0 MB</td><td class="impronta">e0989b598795dd97b9c0ce039344f296c1d0b45e81dc9271722e60c922018266</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-linux-x86_64" download><span class="file">Organizer-0.12.0-linux-x86_64</span></a></td><td>jeden plik, nowsze dystrybucje</td><td>32,6 MB</td><td class="impronta">3348ffdc959b6ea5b749ef1b63657b8fa4eac1649dae78b298bf26f167d93183</td></tr>
           </tbody>
         </table>
       </div>
       <p class="requisiti">Zainstaluj z terminala, w folderze pobranego pliku:</p>
       <ul class="comandi">
-        <li><code>chmod +x Organizer-0.11.0-x86_64.AppImage &amp;&amp; ./Organizer-0.11.0-x86_64.AppImage</code></li>
-        <li><code>sudo apt install ./organizer_0.11.0_amd64.deb</code></li>
-        <li><code>sudo pacman -U organizer-0.11.0-1-x86_64.pkg.tar.zst</code></li>
-        <li><code>chmod +x Organizer-0.11.0-linux-x86_64 &amp;&amp; ./Organizer-0.11.0-linux-x86_64</code></li>
+        <li><code>chmod +x Organizer-0.12.0-x86_64.AppImage &amp;&amp; ./Organizer-0.12.0-x86_64.AppImage</code></li>
+        <li><code>sudo apt install ./organizer_0.12.0_amd64.deb</code></li>
+        <li><code>sudo pacman -U organizer-0.12.0-1-x86_64.pkg.tar.zst</code></li>
+        <li><code>chmod +x Organizer-0.12.0-linux-x86_64 &amp;&amp; ./Organizer-0.12.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">AppImage to jeden plik, który działa na prawie każdej 64-bitowej dystrybucji, także starszej: wystarczy glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 lub nowsze). Pakiety wymagają glibc 2.35 (Ubuntu 22.04, Debian 12, Arch lub nowsze) i dodają Organizer do menu aplikacji.</p>
+      <h3 class="linux" id="macos">macOS</h3>
+      <p class="sotto">To samo okno na Macu. Karta Programy instaluje przez Homebrew.</p>
+      <div class="scarica">
+        <table class="versioni">
+          <thead>
+            <tr><th>Plik</th><th>Dla</th><th>Rozmiar</th><th>SHA-256</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/download/Organizer-0.12.0-macos-arm64.dmg" download><span class="file">Organizer-0.12.0-macos-arm64.dmg</span></a></td><td>Maki z czipem Apple (M1 i nowsze)</td><td>11,8 MB</td><td class="impronta">d55920063d784cc818feccc85cabfcf0232cb15f2a46b6ab37db949dcd8fdb08</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-macos-x86_64.dmg" download><span class="file">Organizer-0.12.0-macos-x86_64.dmg</span></a></td><td>Maki z procesorem Intel</td><td>13,1 MB</td><td class="impronta">566b88037ddc890eca0295742e594a95ef361be8056570fb703daa4459ad40d6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="requisiti">Wymaga macOS 12 Monterey lub nowszego. Otwórz plik .dmg i przeciągnij Organizer do folderu Aplikacje.</p>
+      <div class="avviso">
+        <strong>Przy pierwszym uruchomieniu macOS może napisać, że nie może zweryfikować dewelopera.</strong>
+        Tak bywa z aplikacjami niepodpisanymi przez Apple. Sprawdź, czy odcisk SHA-256 zgadza się z podanym powyżej (w Terminalu: <code>shasum -a 256 Organizer-0.12.0-macos-arm64.dmg</code>), a potem otwórz Ustawienia systemowe, Prywatność i ochrona, i wybierz „Otwórz mimo to”.
+      </div>
     </div>
   </section>
 
@@ -292,7 +311,7 @@
       <h2>Jak z tego korzystać</h2>
       <p class="sotto">Aby przygotować świeżo zainstalowany komputer:</p>
       <ol class="passi">
-        <li>Otwórz <span class="file">Organizer-0.11.0.exe</span> i przejdź do karty <strong>Programy</strong>.</li>
+        <li>Otwórz <span class="file">Organizer-0.12.0.exe</span> i przejdź do karty <strong>Programy</strong>.</li>
         <li>Naciśnij <strong>Otwórz listę</strong> i wpisz aplikacje, które chcesz mieć. Identyfikator każdej znajdziesz poleceniem <code>winget search name</code>.</li>
         <li>Naciśnij <strong>Próba</strong>, aby zobaczyć, co się stanie, a potem <strong>Zainstaluj zaznaczone</strong>. Windows poprosi o uprawnienia administratora jeden raz.</li>
       </ol>
@@ -303,6 +322,12 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Co nowego</h2>
+      <h3>0.12.0 · 2026-12-11</h3>
+      <ul>
+        <li>Nowa sekcja «Zainstalowane programy»: wszystkie programy na komputerze, z nową wersją, jeśli jest. Aktualizuje się zaznaczone albo wszystkie jednym kliknięciem (winget w Windows, apt lub pacman w Linuksie, Homebrew na Macu).</li>
+        <li>Linux: aktualizacje przez apt zachowują istniejące pliki konfiguracyjne, zamiast zatrzymywać się na pytaniu.</li>
+        <li>Kod źródłowy jest na GitHubie: link jest na dole strony.</li>
+      </ul>
       <h3>0.11.0 · 2026-12-11</h3>
       <ul>
         <li>Organizer został napisany od nowa w języku Rust: te same funkcje, to samo okno, mniejsze pliki (instalator dla Windows z 27 do 10 MB, AppImage z 50 do 13 MB).</li>
@@ -402,9 +427,9 @@
 </main>
 
 <footer>
-  <div class="giro">Organizer 0.11.0 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
+  <div class="giro">Organizer 0.12.0 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
     <p>Wolne oprogramowanie dostarczane „takie, jakie jest”, bez gwarancji. Brak związku z Microsoftem, dystrybucjami Linuksa ani wymienionymi źródłami danych; znaki towarowe należą do ich właścicieli.</p>
-    <p><a href="/pl/privacy.html">Prywatność i pliki cookie</a> · <a href="/pl/legal.html">Informacja prawna</a></p>
+    <p><a href="/pl/privacy.html">Prywatność i pliki cookie</a> · <a href="/pl/legal.html">Informacja prawna</a> · <a href="https://github.com/mawlll/organizer" rel="noopener">GitHub</a></p>
   </div>
 </footer>
 

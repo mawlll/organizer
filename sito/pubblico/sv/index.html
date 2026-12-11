@@ -101,15 +101,16 @@
         <h1>Dina appar installerade i ett svep, och dina filer <em>äntligen i ordning</em></h1>
         <p>Organizer installerar apparna du alltid använder i ett svep och samlar i ett enda fönster verktygen för att byta namn, hitta dubbletter, sortera och städa i dina mappar.</p>
         <div class="azioni">
-          <a class="bottone" href="/download/Organizer-0.11.0.exe" download data-linux="/download/Organizer-0.11.0-x86_64.AppImage">Ladda ner Organizer 0.11.0</a>
-          <span class="nota" data-os="win">Windows 10 och 11, 64-bit · 30,5 MB · en enda fil, ingen installation</span>
+          <a class="bottone" href="/download/Organizer-0.12.0.exe" download data-linux="/download/Organizer-0.12.0-x86_64.AppImage" data-mac="#macos">Ladda ner Organizer 0.12.0</a>
+          <span class="nota" data-os="win">Windows 10 och 11, 64-bit · 30,6 MB · en enda fil, ingen installation</span>
           <span class="nota" data-os="linux" hidden>64-bitars Linux · 13,1 MB · AppImage, en enda fil</span>
-          <span class="nota anche">Även för <a href="#linux">Linux</a></span>
+          <span class="nota" data-os="mac" hidden>macOS 12 eller senare · Apple Silicon och Intel</span>
+          <span class="nota anche">Även för <a href="#linux">Linux</a> · <a href="#macos">macOS</a></span>
         </div>
       </div>
       <div class="anteprima" role="img" aria-label="Förhandsgranskning av namnbyte: sex foton med olika namn blir Vacanze 2026 001, 002, 003">
         <div class="finestra">
-          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer 0.11.0 · Byt namn
+          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer 0.12.0 · Byt namn
             <span class="schede-finte"><span>Program</span><span class="attiva">Byt namn</span><span>Dubbletter</span></span>
           </div>
           <table>
@@ -251,15 +252,15 @@
             <tr><th>Version</th><th>Datum</th><th>Fil</th><th>Storlek</th><th>SHA-256</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>0.11.0</strong><span class="attuale">aktuell</span></td><td>2026-12-11</td><td><a href="/download/Organizer-0.11.0.exe" download><span class="file">Organizer-0.11.0.exe</span></a></td><td>30,5 MB</td><td class="impronta">ad7ecde2539fe247205f4faea87b1bc06cbe1c4e3b68027ccadfe603d7014d48</td></tr>
+            <tr><td><strong>0.12.0</strong><span class="attuale">aktuell</span></td><td>2026-12-11</td><td><a href="/download/Organizer-0.12.0.exe" download><span class="file">Organizer-0.12.0.exe</span></a></td><td>30,6 MB</td><td class="impronta">823f0c71819770c22b0ef35800d093ed2d954832061098b2e3bcc2d89919467d</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="requisiti">Med installation (Start-menyn, avinstalleras bland apparna i Windows, kräver inte administratörsrättigheter): <a href="/download/Organizer-0.11.0-setup.exe" download><span class="file">Organizer-0.11.0-setup.exe</span></a> · 10,3 MB · SHA-256 <span class="impronta">e7eb3c2d404ef59b15808d2be00c56b393fed90312bbc943cd30ea59c4a2d3a7</span></p>
+      <p class="requisiti">Med installation (Start-menyn, avinstalleras bland apparna i Windows, kräver inte administratörsrättigheter): <a href="/download/Organizer-0.12.0-setup.exe" download><span class="file">Organizer-0.12.0-setup.exe</span></a> · 10,4 MB · SHA-256 <span class="impronta">309add2df58e15defe3af7391e84dd5c2e5d2b7d7049ccac031babd9598ef552</span></p>
       <p class="requisiti">Kräver Windows 10 (version 1809 eller senare) eller Windows 11, 64-bit. Gränssnittet finns på 27 språk, som väljs i Inställningar. PDF-komprimeringen använder Ghostscript, som installeras separat: <code>winget install ArtifexSoftware.GhostScript</code>.</p>
       <div class="avviso">
         <strong>Vid första starten kan Windows visa ”Windows skyddade datorn”.</strong>
-        Det händer med nya program som saknar digital signatur. Kontrollera att SHA-256-fingeravtrycket för den nedladdade filen stämmer med det ovan (i PowerShell: <code>Get-FileHash .\Organizer-0.11.0.exe</code>) och välj sedan ”Mer information” och ”Kör ändå”.
+        Det händer med nya program som saknar digital signatur. Kontrollera att SHA-256-fingeravtrycket för den nedladdade filen stämmer med det ovan (i PowerShell: <code>Get-FileHash .\Organizer-0.12.0.exe</code>) och välj sedan ”Mer information” och ”Kör ändå”.
       </div>
       <h3 class="linux" id="linux">Linux</h3>
       <p class="sotto">Samma fönster på Ubuntu, Debian och Arch. Fliken Program installerar med apt eller pacman.</p>
@@ -269,21 +270,39 @@
             <tr><th>Fil</th><th>För</th><th>Storlek</th><th>SHA-256</th></tr>
           </thead>
           <tbody>
-            <tr><td><a href="/download/Organizer-0.11.0-x86_64.AppImage" download><span class="file">Organizer-0.11.0-x86_64.AppImage</span></a></td><td>AppImage: nästan alla distributioner, även äldre</td><td>13,1 MB</td><td class="impronta">9a731da1c0a724702e413a2da8ebdd9c6d3cdde252ff88330496fedb52dd30ca</td></tr>
-            <tr><td><a href="/download/organizer_0.11.0_amd64.deb" download><span class="file">organizer_0.11.0_amd64.deb</span></a></td><td>Ubuntu, Debian, Mint</td><td>9,5 MB</td><td class="impronta">f7e97e8be515084fe75ca5e781102b5b5d5fc865f431e6520f0a7e271472cdcd</td></tr>
-            <tr><td><a href="/download/organizer-0.11.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.11.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch, Manjaro, EndeavourOS</td><td>12,9 MB</td><td class="impronta">6e2f34015c81d8718f62a840f7f242b3ddf5fd65238788cd136902f9f1295a5a</td></tr>
-            <tr><td><a href="/download/Organizer-0.11.0-linux-x86_64" download><span class="file">Organizer-0.11.0-linux-x86_64</span></a></td><td>en enda fil, nyare distributioner</td><td>32,5 MB</td><td class="impronta">5530d76920c53db8c817dbdc4ed0ca8e219bf581e0953e7565f5ca60473de302</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-x86_64.AppImage" download><span class="file">Organizer-0.12.0-x86_64.AppImage</span></a></td><td>AppImage: nästan alla distributioner, även äldre</td><td>13,1 MB</td><td class="impronta">ba6fe77dfc37eb24efa4af4ce5923798a334779b5cc7d7e84f2cbdf90ba46b82</td></tr>
+            <tr><td><a href="/download/organizer_0.12.0_amd64.deb" download><span class="file">organizer_0.12.0_amd64.deb</span></a></td><td>Ubuntu, Debian, Mint</td><td>9,6 MB</td><td class="impronta">6882e0f94da7ab3a941e67533850d470bd9a38a7a4d41c8c6036096a814de5fb</td></tr>
+            <tr><td><a href="/download/organizer-0.12.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.12.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch, Manjaro, EndeavourOS</td><td>13,0 MB</td><td class="impronta">e0989b598795dd97b9c0ce039344f296c1d0b45e81dc9271722e60c922018266</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-linux-x86_64" download><span class="file">Organizer-0.12.0-linux-x86_64</span></a></td><td>en enda fil, nyare distributioner</td><td>32,6 MB</td><td class="impronta">3348ffdc959b6ea5b749ef1b63657b8fa4eac1649dae78b298bf26f167d93183</td></tr>
           </tbody>
         </table>
       </div>
       <p class="requisiti">Installera från terminalen, i mappen med den nedladdade filen:</p>
       <ul class="comandi">
-        <li><code>chmod +x Organizer-0.11.0-x86_64.AppImage &amp;&amp; ./Organizer-0.11.0-x86_64.AppImage</code></li>
-        <li><code>sudo apt install ./organizer_0.11.0_amd64.deb</code></li>
-        <li><code>sudo pacman -U organizer-0.11.0-1-x86_64.pkg.tar.zst</code></li>
-        <li><code>chmod +x Organizer-0.11.0-linux-x86_64 &amp;&amp; ./Organizer-0.11.0-linux-x86_64</code></li>
+        <li><code>chmod +x Organizer-0.12.0-x86_64.AppImage &amp;&amp; ./Organizer-0.12.0-x86_64.AppImage</code></li>
+        <li><code>sudo apt install ./organizer_0.12.0_amd64.deb</code></li>
+        <li><code>sudo pacman -U organizer-0.12.0-1-x86_64.pkg.tar.zst</code></li>
+        <li><code>chmod +x Organizer-0.12.0-linux-x86_64 &amp;&amp; ./Organizer-0.12.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">AppImage är en enda fil som fungerar på nästan alla 64-bitars distributioner, även äldre: den behöver bara glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 eller senare). Paketen kräver glibc 2.35 (Ubuntu 22.04, Debian 12, Arch eller senare) och lägger till Organizer i programmenyn.</p>
+      <h3 class="linux" id="macos">macOS</h3>
+      <p class="sotto">Samma fönster på en Mac. Fliken Program installerar med Homebrew.</p>
+      <div class="scarica">
+        <table class="versioni">
+          <thead>
+            <tr><th>Fil</th><th>För</th><th>Storlek</th><th>SHA-256</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/download/Organizer-0.12.0-macos-arm64.dmg" download><span class="file">Organizer-0.12.0-macos-arm64.dmg</span></a></td><td>Mac med Apple-chip (M1 och senare)</td><td>11,8 MB</td><td class="impronta">d55920063d784cc818feccc85cabfcf0232cb15f2a46b6ab37db949dcd8fdb08</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-macos-x86_64.dmg" download><span class="file">Organizer-0.12.0-macos-x86_64.dmg</span></a></td><td>Mac med Intel-processor</td><td>13,1 MB</td><td class="impronta">566b88037ddc890eca0295742e594a95ef361be8056570fb703daa4459ad40d6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="requisiti">Kräver macOS 12 Monterey eller senare. Öppna .dmg-filen och dra Organizer till mappen Program.</p>
+      <div class="avviso">
+        <strong>Vid första starten kan macOS säga att utvecklaren inte kan verifieras.</strong>
+        Det händer med appar som inte är signerade av Apple. Kontrollera att SHA-256-fingeravtrycket stämmer med det ovan (i Terminal: <code>shasum -a 256 Organizer-0.12.0-macos-arm64.dmg</code>), öppna sedan Systeminställningar, Integritet och säkerhet, och välj ”Öppna ändå”.
+      </div>
     </div>
   </section>
 
@@ -292,7 +311,7 @@
       <h2>Så använder du det</h2>
       <p class="sotto">För att ställa in en nyinstallerad dator:</p>
       <ol class="passi">
-        <li>Öppna <span class="file">Organizer-0.11.0.exe</span> och gå till fliken <strong>Program</strong>.</li>
+        <li>Öppna <span class="file">Organizer-0.12.0.exe</span> och gå till fliken <strong>Program</strong>.</li>
         <li>Tryck på <strong>Öppna listan</strong> och skriv de appar du vill ha. Varje apps id hittar du med <code>winget search name</code>.</li>
         <li>Tryck på <strong>Test</strong> för att se vad som kommer att hända, sedan på <strong>Installera de markerade</strong>. Windows frågar efter administratörsbehörighet en gång.</li>
       </ol>
@@ -303,6 +322,12 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nyheter</h2>
+      <h3>0.12.0 · 2026-12-11</h3>
+      <ul>
+        <li>Ny del «Installerade program»: alla program på datorn, med den nya versionen när det finns en. De markerade uppdateras, eller alla med ett klick (winget på Windows, apt eller pacman på Linux, Homebrew på Mac).</li>
+        <li>Linux: uppdateringar med apt behåller de befintliga konfigurationsfilerna i stället för att stanna vid en fråga.</li>
+        <li>Källkoden finns på GitHub: länken finns längst ned på sidan.</li>
+      </ul>
       <h3>0.11.0 · 2026-12-11</h3>
       <ul>
         <li>Organizer har skrivits om helt i Rust: samma funktioner, samma fönster, mindre filer (installationsprogram för Windows från 27 till 10 MB, AppImage från 50 till 13 MB).</li>
@@ -402,9 +427,9 @@
 </main>
 
 <footer>
-  <div class="giro">Organizer 0.11.0 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
+  <div class="giro">Organizer 0.12.0 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
     <p>Fri programvara som tillhandahålls ”i befintligt skick”, utan garanti. Ingen koppling till Microsoft, Linux-distributioner eller de nämnda datakällorna; varumärken tillhör sina ägare.</p>
-    <p><a href="/sv/privacy.html">Integritet och cookies</a> · <a href="/sv/legal.html">Juridisk information</a></p>
+    <p><a href="/sv/privacy.html">Integritet och cookies</a> · <a href="/sv/legal.html">Juridisk information</a> · <a href="https://github.com/mawlll/organizer" rel="noopener">GitHub</a></p>
   </div>
 </footer>
 

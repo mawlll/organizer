@@ -101,15 +101,16 @@
         <h1>一次装好你的应用，文件也<em>终于井井有条</em></h1>
         <p>Organizer 一次装好你常用的软件，并把重命名、查找重复项、排序和清理文件夹的工具集中在同一个窗口里。</p>
         <div class="azioni">
-          <a class="bottone" href="/download/Organizer-0.11.0.exe" download data-linux="/download/Organizer-0.11.0-x86_64.AppImage">下载 Organizer 0.11.0</a>
-          <span class="nota" data-os="win">Windows 10 和 11，64 位 · 30.5 MB · 单个文件，无需安装</span>
+          <a class="bottone" href="/download/Organizer-0.12.0.exe" download data-linux="/download/Organizer-0.12.0-x86_64.AppImage" data-mac="#macos">下载 Organizer 0.12.0</a>
+          <span class="nota" data-os="win">Windows 10 和 11，64 位 · 30.6 MB · 单个文件，无需安装</span>
           <span class="nota" data-os="linux" hidden>64 位 Linux · 13.1 MB · AppImage，单个文件</span>
-          <span class="nota anche">也适用于 <a href="#linux">Linux</a></span>
+          <span class="nota" data-os="mac" hidden>macOS 12 或更高版本 · Apple Silicon 和 Intel</span>
+          <span class="nota anche">也适用于 <a href="#linux">Linux</a> · <a href="#macos">macOS</a></span>
         </div>
       </div>
       <div class="anteprima" role="img" aria-label="重命名预览：六张名称各异的照片变成 Vacanze 2026 001、002、003">
         <div class="finestra">
-          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer 0.11.0 · 重命名
+          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer 0.12.0 · 重命名
             <span class="schede-finte"><span>程序</span><span class="attiva">重命名</span><span>重复项</span></span>
           </div>
           <table>
@@ -251,15 +252,15 @@
             <tr><th>版本</th><th>日期</th><th>文件</th><th>大小</th><th>SHA-256</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>0.11.0</strong><span class="attuale">当前</span></td><td>2026-12-11</td><td><a href="/download/Organizer-0.11.0.exe" download><span class="file">Organizer-0.11.0.exe</span></a></td><td>30.5 MB</td><td class="impronta">ad7ecde2539fe247205f4faea87b1bc06cbe1c4e3b68027ccadfe603d7014d48</td></tr>
+            <tr><td><strong>0.12.0</strong><span class="attuale">当前</span></td><td>2026-12-11</td><td><a href="/download/Organizer-0.12.0.exe" download><span class="file">Organizer-0.12.0.exe</span></a></td><td>30.6 MB</td><td class="impronta">823f0c71819770c22b0ef35800d093ed2d954832061098b2e3bcc2d89919467d</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="requisiti">安装版（加入开始菜单，可在 Windows 应用中卸载，无需管理员权限）： <a href="/download/Organizer-0.11.0-setup.exe" download><span class="file">Organizer-0.11.0-setup.exe</span></a> · 10.3 MB · SHA-256 <span class="impronta">e7eb3c2d404ef59b15808d2be00c56b393fed90312bbc943cd30ea59c4a2d3a7</span></p>
+      <p class="requisiti">安装版（加入开始菜单，可在 Windows 应用中卸载，无需管理员权限）： <a href="/download/Organizer-0.12.0-setup.exe" download><span class="file">Organizer-0.12.0-setup.exe</span></a> · 10.4 MB · SHA-256 <span class="impronta">309add2df58e15defe3af7391e84dd5c2e5d2b7d7049ccac031babd9598ef552</span></p>
       <p class="requisiti">需要 Windows 10（1809 或更高版本）或 Windows 11，64 位。界面提供 27 种语言，可在设置中选择。PDF 压缩使用 Ghostscript，需单独安装：<code>winget install ArtifexSoftware.GhostScript</code>。</p>
       <div class="avviso">
         <strong>首次启动时，Windows 可能会提示“Windows 已保护你的电脑”。</strong>
-        没有数字签名的新程序都会这样。请核对下载文件的 SHA-256 指纹与上面列出的一致（在 PowerShell 中：<code>Get-FileHash .\Organizer-0.11.0.exe</code>），然后选择“更多信息”和“仍要运行”。
+        没有数字签名的新程序都会这样。请核对下载文件的 SHA-256 指纹与上面列出的一致（在 PowerShell 中：<code>Get-FileHash .\Organizer-0.12.0.exe</code>），然后选择“更多信息”和“仍要运行”。
       </div>
       <h3 class="linux" id="linux">Linux</h3>
       <p class="sotto">同样的窗口，适用于 Ubuntu、Debian 和 Arch。“程序”标签页通过 apt 或 pacman 安装。</p>
@@ -269,21 +270,39 @@
             <tr><th>文件</th><th>适用于</th><th>大小</th><th>SHA-256</th></tr>
           </thead>
           <tbody>
-            <tr><td><a href="/download/Organizer-0.11.0-x86_64.AppImage" download><span class="file">Organizer-0.11.0-x86_64.AppImage</span></a></td><td>AppImage：几乎所有发行版，较旧的也行</td><td>13.1 MB</td><td class="impronta">9a731da1c0a724702e413a2da8ebdd9c6d3cdde252ff88330496fedb52dd30ca</td></tr>
-            <tr><td><a href="/download/organizer_0.11.0_amd64.deb" download><span class="file">organizer_0.11.0_amd64.deb</span></a></td><td>Ubuntu、Debian、Mint</td><td>9.5 MB</td><td class="impronta">f7e97e8be515084fe75ca5e781102b5b5d5fc865f431e6520f0a7e271472cdcd</td></tr>
-            <tr><td><a href="/download/organizer-0.11.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.11.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch、Manjaro、EndeavourOS</td><td>12.9 MB</td><td class="impronta">6e2f34015c81d8718f62a840f7f242b3ddf5fd65238788cd136902f9f1295a5a</td></tr>
-            <tr><td><a href="/download/Organizer-0.11.0-linux-x86_64" download><span class="file">Organizer-0.11.0-linux-x86_64</span></a></td><td>单个文件，适用于较新的发行版</td><td>32.5 MB</td><td class="impronta">5530d76920c53db8c817dbdc4ed0ca8e219bf581e0953e7565f5ca60473de302</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-x86_64.AppImage" download><span class="file">Organizer-0.12.0-x86_64.AppImage</span></a></td><td>AppImage：几乎所有发行版，较旧的也行</td><td>13.1 MB</td><td class="impronta">ba6fe77dfc37eb24efa4af4ce5923798a334779b5cc7d7e84f2cbdf90ba46b82</td></tr>
+            <tr><td><a href="/download/organizer_0.12.0_amd64.deb" download><span class="file">organizer_0.12.0_amd64.deb</span></a></td><td>Ubuntu、Debian、Mint</td><td>9.6 MB</td><td class="impronta">6882e0f94da7ab3a941e67533850d470bd9a38a7a4d41c8c6036096a814de5fb</td></tr>
+            <tr><td><a href="/download/organizer-0.12.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.12.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch、Manjaro、EndeavourOS</td><td>13.0 MB</td><td class="impronta">e0989b598795dd97b9c0ce039344f296c1d0b45e81dc9271722e60c922018266</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-linux-x86_64" download><span class="file">Organizer-0.12.0-linux-x86_64</span></a></td><td>单个文件，适用于较新的发行版</td><td>32.6 MB</td><td class="impronta">3348ffdc959b6ea5b749ef1b63657b8fa4eac1649dae78b298bf26f167d93183</td></tr>
           </tbody>
         </table>
       </div>
       <p class="requisiti">在终端中安装，位于已下载文件所在的文件夹：</p>
       <ul class="comandi">
-        <li><code>chmod +x Organizer-0.11.0-x86_64.AppImage &amp;&amp; ./Organizer-0.11.0-x86_64.AppImage</code></li>
-        <li><code>sudo apt install ./organizer_0.11.0_amd64.deb</code></li>
-        <li><code>sudo pacman -U organizer-0.11.0-1-x86_64.pkg.tar.zst</code></li>
-        <li><code>chmod +x Organizer-0.11.0-linux-x86_64 &amp;&amp; ./Organizer-0.11.0-linux-x86_64</code></li>
+        <li><code>chmod +x Organizer-0.12.0-x86_64.AppImage &amp;&amp; ./Organizer-0.12.0-x86_64.AppImage</code></li>
+        <li><code>sudo apt install ./organizer_0.12.0_amd64.deb</code></li>
+        <li><code>sudo pacman -U organizer-0.12.0-1-x86_64.pkg.tar.zst</code></li>
+        <li><code>chmod +x Organizer-0.12.0-linux-x86_64 &amp;&amp; ./Organizer-0.12.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">AppImage 是单个文件，几乎能在所有 64 位发行版上运行，较旧的也行：只需 glibc 2.28（Debian 10、Ubuntu 20.04、RHEL 8、openSUSE Leap 15 或更新版本）。软件包需要 glibc 2.35（Ubuntu 22.04、Debian 12、Arch 或更新版本），并会把 Organizer 加入应用程序菜单。</p>
+      <h3 class="linux" id="macos">macOS</h3>
+      <p class="sotto">Mac 上的同一个窗口。“程序”标签页用 Homebrew 安装。</p>
+      <div class="scarica">
+        <table class="versioni">
+          <thead>
+            <tr><th>文件</th><th>适用于</th><th>大小</th><th>SHA-256</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/download/Organizer-0.12.0-macos-arm64.dmg" download><span class="file">Organizer-0.12.0-macos-arm64.dmg</span></a></td><td>搭载 Apple 芯片的 Mac（M1 及更新机型）</td><td>11.8 MB</td><td class="impronta">d55920063d784cc818feccc85cabfcf0232cb15f2a46b6ab37db949dcd8fdb08</td></tr>
+            <tr><td><a href="/download/Organizer-0.12.0-macos-x86_64.dmg" download><span class="file">Organizer-0.12.0-macos-x86_64.dmg</span></a></td><td>搭载 Intel 处理器的 Mac</td><td>13.1 MB</td><td class="impronta">566b88037ddc890eca0295742e594a95ef361be8056570fb703daa4459ad40d6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="requisiti">需要 macOS 12 Monterey 或更高版本。打开 .dmg 文件，把 Organizer 拖到“应用程序”文件夹。</p>
+      <div class="avviso">
+        <strong>首次打开时，macOS 可能会提示无法验证开发者。</strong>
+        未经 Apple 签名的应用都会这样。请核对 SHA-256 指纹与上面列出的一致（在终端中：<code>shasum -a 256 Organizer-0.12.0-macos-arm64.dmg</code>），然后打开“系统设置”中的“隐私与安全性”，选择“仍要打开”。
+      </div>
     </div>
   </section>
 
@@ -292,7 +311,7 @@
       <h2>如何使用</h2>
       <p class="sotto">设置刚装好系统的电脑：</p>
       <ol class="passi">
-        <li>打开 <span class="file">Organizer-0.11.0.exe</span>，进入<strong>程序</strong>标签页。</li>
+        <li>打开 <span class="file">Organizer-0.12.0.exe</span>，进入<strong>程序</strong>标签页。</li>
         <li>点击<strong>打开列表</strong>，写下你想要的应用。每个应用的 id 可以用 <code>winget search 名称</code> 找到。</li>
         <li>点击<strong>试运行</strong>查看它会做什么，然后点击<strong>安装已勾选项</strong>。Windows 只会请求一次管理员权限。</li>
       </ol>
@@ -303,6 +322,12 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>新功能</h2>
+      <h3>0.12.0 · 2026-12-11</h3>
+      <ul>
+        <li>新增「已安装的程序」部分：列出电脑上的所有程序，有新版本时一并显示。可以更新勾选的程序，也可以一键全部更新（Windows 用 winget，Linux 用 apt 或 pacman，Mac 用 Homebrew）。</li>
+        <li>Linux：使用 apt 更新时保留现有的配置文件，不会停在提问上。</li>
+        <li>源代码在 GitHub 上：链接在页面底部。</li>
+      </ul>
       <h3>0.11.0 · 2026-12-11</h3>
       <ul>
         <li>Organizer 已用 Rust 完全重写：功能相同，窗口相同，文件更小（Windows 安装程序从 27 MB 减到 10 MB，AppImage 从 50 MB 减到 13 MB）。</li>
@@ -402,9 +427,9 @@
 </main>
 
 <footer>
-  <div class="giro">Organizer 0.11.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
+  <div class="giro">Organizer 0.12.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
     <p>自由软件，按“现状”提供，不附带任何保证。与 Microsoft、Linux 发行版或所提及的数据来源无关联；商标归其各自所有者所有。</p>
-    <p><a href="/zh/privacy.html">隐私和 Cookie</a> · <a href="/zh/legal.html">法律声明</a></p>
+    <p><a href="/zh/privacy.html">隐私和 Cookie</a> · <a href="/zh/legal.html">法律声明</a> · <a href="https://github.com/mawlll/organizer" rel="noopener">GitHub</a></p>
   </div>
 </footer>
 
