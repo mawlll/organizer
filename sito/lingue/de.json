@@ -171,7 +171,7 @@
   "os_h2": "Open Source",
   "os_nav": "Open Source",
   "os_p": [
-   "Master Organizer ist freie Software unter der Lizenz <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: nutzen, untersuchen, ändern und weitergeben unter denselben Bedingungen. Der Quellcode liegt auf <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+   "Master Organizer ist freie Software unter der Lizenz <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: nutzen, untersuchen, ändern und weitergeben unter denselben Bedingungen. Der Quellcode liegt auf <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
    "Geschrieben wurde es mit <strong>Claude</strong>, dem KI-Modell von Anthropic.",
    "Daten des Reiters Medien: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Dieses Produkt verwendet die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert."
   ],
@@ -344,7 +344,7 @@
    [
     "Softwarelizenz",
     [
-     "Master Organizer ist freie Software: GNU General Public License, Version 3 oder neuer (<a href=\"/download/LICENSE.txt\">Volltext</a>). Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen: mutagen (GPL-2.0-or-later), pypdf und send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Der Quellcode liegt auf <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+     "Master Organizer ist freie Software: GNU General Public License, Version 3 oder neuer (<a href=\"/download/LICENSE.txt\">Volltext</a>). Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen: mutagen (GPL-2.0-or-later), pypdf und send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Der Quellcode liegt auf <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
      "Das Programm wurde mit Claude, dem KI-Modell von Anthropic, unter Anleitung des Inhabers geschrieben."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Downloads und Sicherheit",
     [
-     "Die ausführbaren Dateien sind nicht digital signiert: Vergleiche den neben jeder Datei veröffentlichten SHA-256-Fingerabdruck. Um eine Sicherheitslücke zu melden, nutze das private GitHub-Formular <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> (Reiter Security des Repositorys) mit Version, Schritten und Auswirkung und veröffentliche keine Einzelheiten vor einer Korrektur.",
+     "Die ausführbaren Dateien sind nicht digital signiert: Vergleiche den neben jeder Datei veröffentlichten SHA-256-Fingerabdruck. Um eine Sicherheitslücke zu melden, nutze das private GitHub-Formular <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> (Reiter Security des Repositorys) mit Version, Schritten und Auswirkung und veröffentliche keine Einzelheiten vor einer Korrektur.",
      "Als nicht kommerzielle freie Software ist sie kein im Sinne der Verordnung (EU) 2024/2847 (Cyberresilienzgesetz) in Verkehr gebrachtes Produkt."
     ]
    ],

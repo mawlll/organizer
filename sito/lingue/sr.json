@@ -171,7 +171,7 @@
   "os_h2": "Отворени код",
   "os_nav": "Отворени код",
   "os_p": [
-   "Master Organizer је слободан софтвер под лиценцом <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: користите га, проучавајте, мењајте и делите под истим условима. Изворни код је на <a href=\"https://github.com/mawlll/organizer\">GitHub-у</a>.",
+   "Master Organizer је слободан софтвер под лиценцом <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: користите га, проучавајте, мењајте и делите под истим условима. Изворни код је на <a href=\"https://github.com/mawlll/master-organizer\">GitHub-у</a>.",
    "Написан је уз <strong>Claude</strong>, Anthropic-ов модел вештачке интелигенције.",
    "Подаци картице Медији: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Овај производ користи TMDB API, али га TMDB није одобрио нити сертификовао."
   ],
@@ -344,7 +344,7 @@
    [
     "Лиценца софтвера",
     [
-     "Master Organizer је слободан софтвер: GNU General Public License, верзија 3 или новија (<a href=\"/download/LICENSE.txt\">цео текст</a>). Приложене библиотеке задржавају сопствене лиценце: mutagen (GPL-2.0-or-later), pypdf и send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Изворни код је на <a href=\"https://github.com/mawlll/organizer\">GitHub-у</a>.",
+     "Master Organizer је слободан софтвер: GNU General Public License, верзија 3 или новија (<a href=\"/download/LICENSE.txt\">цео текст</a>). Приложене библиотеке задржавају сопствене лиценце: mutagen (GPL-2.0-or-later), pypdf и send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Изворни код је на <a href=\"https://github.com/mawlll/master-organizer\">GitHub-у</a>.",
      "Програм је написан уз Claude, Anthropic-ов модел вештачке интелигенције, под вођством власника."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Преузимања и безбедност",
     [
-     "Извршне датотеке нису дигитално потписане: упоредите SHA-256 отисак објављен уз сваку датотеку. За пријаву рањивости користите приватни образац <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> на GitHub-у (картица Security репозиторијума) са верзијом, корацима и утицајем и не објављујте појединости пре исправке.",
+     "Извршне датотеке нису дигитално потписане: упоредите SHA-256 отисак објављен уз сваку датотеку. За пријаву рањивости користите приватни образац <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> на GitHub-у (картица Security репозиторијума) са верзијом, корацима и утицајем и не објављујте појединости пре исправке.",
      "Као некомерцијални слободан софтвер није производ стављен на тржиште у смислу Уредбе (ЕУ) 2024/2847 (Акт о сајбер отпорности)."
     ]
    ],

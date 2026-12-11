@@ -171,7 +171,7 @@
   "os_h2": "Open source",
   "os_nav": "Open source",
   "os_p": [
-   "Master Organizer je svobodný software pod licencí <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: používejte, studujte, upravujte a sdílejte ho za stejných podmínek. Zdrojový kód je na <a href=\"https://github.com/mawlll/organizer\">GitHubu</a>.",
+   "Master Organizer je svobodný software pod licencí <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: používejte, studujte, upravujte a sdílejte ho za stejných podmínek. Zdrojový kód je na <a href=\"https://github.com/mawlll/master-organizer\">GitHubu</a>.",
    "Vznikl s pomocí <strong>Claude</strong>, AI modelu společnosti Anthropic.",
    "Data karty Média: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Tento produkt využívá API služby TMDB, ale není jí schválen ani certifikován."
   ],
@@ -344,7 +344,7 @@
    [
     "Licence softwaru",
     [
-     "Master Organizer je svobodný software: GNU General Public License, verze 3 nebo novější (<a href=\"/download/LICENSE.txt\">plné znění</a>). Přibalené knihovny mají své vlastní licence: mutagen (GPL-2.0-or-later), pypdf a send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Zdrojový kód je na <a href=\"https://github.com/mawlll/organizer\">GitHubu</a>.",
+     "Master Organizer je svobodný software: GNU General Public License, verze 3 nebo novější (<a href=\"/download/LICENSE.txt\">plné znění</a>). Přibalené knihovny mají své vlastní licence: mutagen (GPL-2.0-or-later), pypdf a send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Zdrojový kód je na <a href=\"https://github.com/mawlll/master-organizer\">GitHubu</a>.",
      "Program vznikl s pomocí Claude, AI modelu společnosti Anthropic, pod vedením majitele."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Stahování a bezpečnost",
     [
-     "Spustitelné soubory nejsou digitálně podepsané: porovnejte otisk SHA-256 zveřejněný u každého souboru. Zranitelnost nahlaste soukromě přes formulář <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> na GitHubu (karta Security repozitáře) s uvedením verze, postupu a dopadu a nezveřejňujte podrobnosti před opravou.",
+     "Spustitelné soubory nejsou digitálně podepsané: porovnejte otisk SHA-256 zveřejněný u každého souboru. Zranitelnost nahlaste soukromě přes formulář <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> na GitHubu (karta Security repozitáře) s uvedením verze, postupu a dopadu a nezveřejňujte podrobnosti před opravou.",
      "Jako nekomerční svobodný software není produktem uvedeným na trh ve smyslu nařízení (EU) 2024/2847 (akt o kybernetické odolnosti)."
     ]
    ],

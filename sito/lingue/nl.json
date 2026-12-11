@@ -171,7 +171,7 @@
   "os_h2": "Open source",
   "os_nav": "Open source",
   "os_p": [
-   "Master Organizer is vrije software onder de licentie <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: gebruik, bestudeer, wijzig en deel het onder dezelfde voorwaarden. De broncode staat op <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+   "Master Organizer is vrije software onder de licentie <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: gebruik, bestudeer, wijzig en deel het onder dezelfde voorwaarden. De broncode staat op <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
    "Het is geschreven met <strong>Claude</strong>, het AI-model van Anthropic.",
    "Gegevens van het tabblad Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Dit product gebruikt de TMDB-API maar wordt niet onderschreven of gecertificeerd door TMDB."
   ],
@@ -344,7 +344,7 @@
    [
     "Softwarelicentie",
     [
-     "Master Organizer is vrije software: GNU General Public License, versie 3 of later (<a href=\"/download/LICENSE.txt\">volledige tekst</a>). Meegeleverde bibliotheken behouden hun eigen licenties: mutagen (GPL-2.0-or-later), pypdf en send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). De broncode staat op <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+     "Master Organizer is vrije software: GNU General Public License, versie 3 of later (<a href=\"/download/LICENSE.txt\">volledige tekst</a>). Meegeleverde bibliotheken behouden hun eigen licenties: mutagen (GPL-2.0-or-later), pypdf en send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). De broncode staat op <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
      "Het programma is geschreven met Claude, het AI-model van Anthropic, onder leiding van de eigenaar."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Downloads en beveiliging",
     [
-     "De uitvoerbare bestanden zijn niet digitaal ondertekend: vergelijk de SHA-256-vingerafdruk die naast elk bestand staat. Om een kwetsbaarheid te melden, gebruik je het privéformulier <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> van GitHub (tabblad Security van de repository) met versie, stappen en gevolgen, en publiceer je geen details vóór een oplossing.",
+     "De uitvoerbare bestanden zijn niet digitaal ondertekend: vergelijk de SHA-256-vingerafdruk die naast elk bestand staat. Om een kwetsbaarheid te melden, gebruik je het privéformulier <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> van GitHub (tabblad Security van de repository) met versie, stappen en gevolgen, en publiceer je geen details vóór een oplossing.",
      "Als niet-commerciële vrije software is het geen product dat op de markt wordt gebracht in de zin van Verordening (EU) 2024/2847 (Cyberweerbaarheidsverordening)."
     ]
    ],

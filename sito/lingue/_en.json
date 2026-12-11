@@ -182,7 +182,7 @@
   "os_h2": "Open source",
   "os_nav": "Open source",
   "os_p": [
-   "Master Organizer is free software under the <a href=\"/download/LICENSE.txt\">GPL-3.0</a> license: use, study, change and share it under the same terms. The source code is on <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+   "Master Organizer is free software under the <a href=\"/download/LICENSE.txt\">GPL-3.0</a> license: use, study, change and share it under the same terms. The source code is on <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
    "It was written with <strong>Claude</strong>, Anthropic's AI model.",
    "Media tab data: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. This product uses the TMDB API but is not endorsed or certified by TMDB."
   ],
@@ -344,7 +344,7 @@
    [
     "Software license",
     [
-     "Master Organizer is free software: GNU General Public License, version 3 or later (<a href=\"/download/LICENSE.txt\">full text</a>). Bundled libraries keep their own licenses: mutagen (GPL-2.0-or-later), pypdf and send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). The source code is on <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+     "Master Organizer is free software: GNU General Public License, version 3 or later (<a href=\"/download/LICENSE.txt\">full text</a>). Bundled libraries keep their own licenses: mutagen (GPL-2.0-or-later), pypdf and send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). The source code is on <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
      "The program was written with Claude, Anthropic's AI model, under the owner's direction."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Downloads and security",
     [
-     "Executables are not digitally signed: compare the SHA-256 fingerprint published next to each file. To report a vulnerability use GitHub's private <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> form (Security tab of the repository) with version, steps and impact, and do not publish details before a fix.",
+     "Executables are not digitally signed: compare the SHA-256 fingerprint published next to each file. To report a vulnerability use GitHub's private <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> form (Security tab of the repository) with version, steps and impact, and do not publish details before a fix.",
      "As non-commercial free software it is not a product placed on the market under Regulation (EU) 2024/2847 (Cyber Resilience Act)."
     ]
    ],

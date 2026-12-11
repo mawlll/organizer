@@ -171,7 +171,7 @@
   "os_h2": "Open source",
   "os_nav": "Open source",
   "os_p": [
-   "Master Organizer este software liber sub licența <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: îl poți folosi, studia, modifica și distribui în aceiași termeni. Codul sursă este pe <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+   "Master Organizer este software liber sub licența <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: îl poți folosi, studia, modifica și distribui în aceiași termeni. Codul sursă este pe <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
    "A fost scris cu <strong>Claude</strong>, modelul de IA al Anthropic.",
    "Date pentru fila Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Acest produs folosește API-ul TMDB, dar nu este susținut și nici certificat de TMDB."
   ],
@@ -344,7 +344,7 @@
    [
     "Licența software",
     [
-     "Master Organizer este software liber: Licența Publică Generală GNU, versiunea 3 sau ulterioară (<a href=\"/download/LICENSE.txt\">textul complet</a>). Bibliotecile incluse își păstrează licențele proprii: mutagen (GPL-2.0-or-later), pypdf și send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Codul sursă este pe <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+     "Master Organizer este software liber: Licența Publică Generală GNU, versiunea 3 sau ulterioară (<a href=\"/download/LICENSE.txt\">textul complet</a>). Bibliotecile incluse își păstrează licențele proprii: mutagen (GPL-2.0-or-later), pypdf și send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Codul sursă este pe <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
      "Programul a fost scris cu Claude, modelul de IA al Anthropic, sub îndrumarea proprietarului."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Descărcări și securitate",
     [
-     "Executabilele nu sunt semnate digital: compară amprenta SHA-256 publicată lângă fiecare fișier. Pentru a raporta o vulnerabilitate, folosește formularul privat <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> de pe GitHub (fila Security a depozitului) cu versiunea, pașii și impactul, și nu publica detalii înainte de remediere.",
+     "Executabilele nu sunt semnate digital: compară amprenta SHA-256 publicată lângă fiecare fișier. Pentru a raporta o vulnerabilitate, folosește formularul privat <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> de pe GitHub (fila Security a depozitului) cu versiunea, pașii și impactul, și nu publica detalii înainte de remediere.",
      "Fiind software liber necomercial, nu este un produs introdus pe piață în sensul Regulamentului (UE) 2024/2847 (Actul privind reziliența cibernetică)."
     ]
    ],

@@ -6,7 +6,7 @@ Non sono un parere legale: se il sito diventa commerciale vanno rifatti.
 Il sito vero si genera col generatore Rust (`organizer-sito genera`), da `testi.json`.
 """
 TITOLARE = "mawlll"
-CONTATTO = "https://github.com/mawlll/organizer/issues"
+CONTATTO = "https://github.com/mawlll/master-organizer/issues"
 AGGIORNATO = {"it": "10 dicembre 2026", "en": "10 December 2026"}
 AGGIORNATO_ISO = "2026-12-10"                      # per le lingue che non scrivono la data per esteso
 ETICHETTA_AGGIORNATO = {"it": "Aggiornato il", "en": "Last updated"}

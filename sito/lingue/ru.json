@@ -171,7 +171,7 @@
   "os_h2": "Открытый код",
   "os_nav": "Открытый код",
   "os_p": [
-   "Master Organizer — свободное программное обеспечение под лицензией <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: используйте, изучайте, изменяйте и распространяйте его на тех же условиях. Исходный код опубликован на <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+   "Master Organizer — свободное программное обеспечение под лицензией <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: используйте, изучайте, изменяйте и распространяйте его на тех же условиях. Исходный код опубликован на <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
    "Он написан с помощью <strong>Claude</strong>, модели искусственного интеллекта Anthropic.",
    "Данные вкладки «Медиа»: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Этот продукт использует API TMDB, но не одобрен и не сертифицирован TMDB."
   ],
@@ -344,7 +344,7 @@
    [
     "Лицензия на программу",
     [
-     "Master Organizer — свободное программное обеспечение: Стандартная общественная лицензия GNU версии 3 или более поздней (<a href=\"/download/LICENSE.txt\">полный текст</a>). Входящие в состав библиотеки сохраняют свои лицензии: mutagen (GPL-2.0-or-later), pypdf и send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Исходный код опубликован на <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+     "Master Organizer — свободное программное обеспечение: Стандартная общественная лицензия GNU версии 3 или более поздней (<a href=\"/download/LICENSE.txt\">полный текст</a>). Входящие в состав библиотеки сохраняют свои лицензии: mutagen (GPL-2.0-or-later), pypdf и send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Исходный код опубликован на <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
      "Программа написана с помощью Claude, модели искусственного интеллекта Anthropic, под руководством владельца."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Загрузки и безопасность",
     [
-     "Исполняемые файлы не имеют цифровой подписи: сверяйте отпечаток SHA-256, опубликованный рядом с каждым файлом. Чтобы сообщить об уязвимости, воспользуйтесь закрытой формой <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> на GitHub (вкладка Security репозитория), указав версию, шаги и последствия, и не публикуйте подробности до исправления.",
+     "Исполняемые файлы не имеют цифровой подписи: сверяйте отпечаток SHA-256, опубликованный рядом с каждым файлом. Чтобы сообщить об уязвимости, воспользуйтесь закрытой формой <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> на GitHub (вкладка Security репозитория), указав версию, шаги и последствия, и не публикуйте подробности до исправления.",
      "Как некоммерческое свободное программное обеспечение оно не является продуктом, размещённым на рынке в смысле Регламента (ЕС) 2024/2847 (Закон о киберустойчивости)."
     ]
    ],

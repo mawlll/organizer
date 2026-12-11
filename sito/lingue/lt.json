@@ -171,7 +171,7 @@
   "os_h2": "Atviras kodas",
   "os_nav": "Atviras kodas",
   "os_p": [
-   "Master Organizer yra laisvoji programinė įranga pagal <a href=\"/download/LICENSE.txt\">GPL-3.0</a> licenciją: naudokite, tyrinėkite, keiskite ir dalykitės ja tokiomis pačiomis sąlygomis. Šaltinio kodas yra <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+   "Master Organizer yra laisvoji programinė įranga pagal <a href=\"/download/LICENSE.txt\">GPL-3.0</a> licenciją: naudokite, tyrinėkite, keiskite ir dalykitės ja tokiomis pačiomis sąlygomis. Šaltinio kodas yra <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
    "Ji parašyta su <strong>Claude</strong>, Anthropic dirbtinio intelekto modeliu.",
    "Skirtuko Medija duomenys: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Šis produktas naudoja TMDB API, bet TMDB jo nepatvirtino ir nesertifikavo."
   ],
@@ -344,7 +344,7 @@
    [
     "Programinės įrangos licencija",
     [
-     "Master Organizer yra laisvoji programinė įranga: GNU General Public License, 3 ar naujesnė versija (<a href=\"/download/LICENSE.txt\">visas tekstas</a>). Įtrauktos bibliotekos išlaiko savo licencijas: mutagen (GPL-2.0-or-later), pypdf ir send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Šaltinio kodas yra <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+     "Master Organizer yra laisvoji programinė įranga: GNU General Public License, 3 ar naujesnė versija (<a href=\"/download/LICENSE.txt\">visas tekstas</a>). Įtrauktos bibliotekos išlaiko savo licencijas: mutagen (GPL-2.0-or-later), pypdf ir send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Šaltinio kodas yra <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
      "Programa parašyta su Claude, Anthropic dirbtinio intelekto modeliu, savininko vadovaujama."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Atsisiuntimai ir saugumas",
     [
-     "Vykdomieji failai nėra pasirašyti skaitmeniniu parašu: palyginkite prie kiekvieno failo paskelbtą SHA-256 kontrolinę sumą. Apie pažeidžiamumą praneškite privačia GitHub forma <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> (saugyklos skirtukas Security), nurodydami versiją, žingsnius ir poveikį, ir neskelbkite detalių iki pataisymo.",
+     "Vykdomieji failai nėra pasirašyti skaitmeniniu parašu: palyginkite prie kiekvieno failo paskelbtą SHA-256 kontrolinę sumą. Apie pažeidžiamumą praneškite privačia GitHub forma <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> (saugyklos skirtukas Security), nurodydami versiją, žingsnius ir poveikį, ir neskelbkite detalių iki pataisymo.",
      "Kaip nekomercinė laisvoji programinė įranga ji nėra produktas, pateiktas rinkai pagal Reglamentą (ES) 2024/2847 (Kibernetinio atsparumo aktas)."
     ]
    ],

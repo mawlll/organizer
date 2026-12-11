@@ -171,7 +171,7 @@
   "os_h2": "Otwarte oprogramowanie",
   "os_nav": "Otwarte oprogramowanie",
   "os_p": [
-   "Master Organizer to wolne oprogramowanie na licencji <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: używaj, badaj, zmieniaj i udostępniaj je na tych samych zasadach. Kod źródłowy jest na <a href=\"https://github.com/mawlll/organizer\">GitHubie</a>.",
+   "Master Organizer to wolne oprogramowanie na licencji <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: używaj, badaj, zmieniaj i udostępniaj je na tych samych zasadach. Kod źródłowy jest na <a href=\"https://github.com/mawlll/master-organizer\">GitHubie</a>.",
    "Został napisany z pomocą <strong>Claude</strong>, modelu AI firmy Anthropic.",
    "Dane karty Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Ten produkt korzysta z API TMDB, ale nie jest przez TMDB popierany ani certyfikowany."
   ],
@@ -344,7 +344,7 @@
    [
     "Licencja oprogramowania",
     [
-     "Master Organizer jest wolnym oprogramowaniem: GNU General Public License, wersja 3 lub nowsza (<a href=\"/download/LICENSE.txt\">pełny tekst</a>). Dołączone biblioteki zachowują własne licencje: mutagen (GPL-2.0-or-later), pypdf i send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Kod źródłowy jest na <a href=\"https://github.com/mawlll/organizer\">GitHubie</a>.",
+     "Master Organizer jest wolnym oprogramowaniem: GNU General Public License, wersja 3 lub nowsza (<a href=\"/download/LICENSE.txt\">pełny tekst</a>). Dołączone biblioteki zachowują własne licencje: mutagen (GPL-2.0-or-later), pypdf i send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Kod źródłowy jest na <a href=\"https://github.com/mawlll/master-organizer\">GitHubie</a>.",
      "Program został napisany z pomocą Claude, modelu AI firmy Anthropic, pod kierunkiem właściciela."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Pobieranie i bezpieczeństwo",
     [
-     "Pliki wykonywalne nie są podpisane cyfrowo: porównaj odcisk SHA-256 opublikowany obok każdego pliku. Aby zgłosić lukę w zabezpieczeniach, użyj prywatnego formularza <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> na GitHubie (karta Security repozytorium), podając wersję, kroki i skutki, i nie publikuj szczegółów przed poprawką.",
+     "Pliki wykonywalne nie są podpisane cyfrowo: porównaj odcisk SHA-256 opublikowany obok każdego pliku. Aby zgłosić lukę w zabezpieczeniach, użyj prywatnego formularza <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> na GitHubie (karta Security repozytorium), podając wersję, kroki i skutki, i nie publikuj szczegółów przed poprawką.",
      "Jako niekomercyjne wolne oprogramowanie nie jest produktem wprowadzanym do obrotu w rozumieniu rozporządzenia (UE) 2024/2847 (Akt o cyberodporności)."
     ]
    ],

@@ -171,7 +171,7 @@
   "os_h2": "Atvērtais kods",
   "os_nav": "Atvērtais kods",
   "os_p": [
-   "Master Organizer ir brīvā programmatūra ar <a href=\"/download/LICENSE.txt\">GPL-3.0</a> licenci: lietojiet, pētiet, mainiet un daliet to ar tiem pašiem noteikumiem. Pirmkods ir pieejams vietnē <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+   "Master Organizer ir brīvā programmatūra ar <a href=\"/download/LICENSE.txt\">GPL-3.0</a> licenci: lietojiet, pētiet, mainiet un daliet to ar tiem pašiem noteikumiem. Pirmkods ir pieejams vietnē <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
    "To uzrakstīja ar <strong>Claude</strong>, Anthropic mākslīgā intelekta modeli.",
    "Cilnes Mediji dati: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Šis produkts izmanto TMDB API, taču TMDB to neapstiprina un nesertificē."
   ],
@@ -344,7 +344,7 @@
    [
     "Programmatūras licence",
     [
-     "Master Organizer ir brīvā programmatūra: GNU Vispārējā publiskā licence, 3. versija vai jaunāka (<a href=\"/download/LICENSE.txt\">pilns teksts</a>). Iekļautās bibliotēkas saglabā savas licences: mutagen (GPL-2.0-or-later), pypdf un send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Pirmkods ir pieejams vietnē <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+     "Master Organizer ir brīvā programmatūra: GNU Vispārējā publiskā licence, 3. versija vai jaunāka (<a href=\"/download/LICENSE.txt\">pilns teksts</a>). Iekļautās bibliotēkas saglabā savas licences: mutagen (GPL-2.0-or-later), pypdf un send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Pirmkods ir pieejams vietnē <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
      "Programma tika uzrakstīta ar Claude, Anthropic mākslīgā intelekta modeli, īpašnieka vadībā."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Lejupielādes un drošība",
     [
-     "Izpildāmie faili nav digitāli parakstīti: salīdziniet SHA-256 pirkstu nospiedumu, kas publicēts blakus katram failam. Lai ziņotu par ievainojamību, izmantojiet GitHub privāto veidlapu <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> (repozitorija cilne Security), norādot versiju, soļus un ietekmi, un nepublicējiet detaļas pirms labojuma.",
+     "Izpildāmie faili nav digitāli parakstīti: salīdziniet SHA-256 pirkstu nospiedumu, kas publicēts blakus katram failam. Lai ziņotu par ievainojamību, izmantojiet GitHub privāto veidlapu <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> (repozitorija cilne Security), norādot versiju, soļus un ietekmi, un nepublicējiet detaļas pirms labojuma.",
      "Kā nekomerciāla brīvā programmatūra tā nav produkts, kas tiek laists tirgū saskaņā ar Regulu (ES) 2024/2847 (Kiberizturības akts)."
     ]
    ],

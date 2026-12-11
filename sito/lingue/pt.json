@@ -171,7 +171,7 @@
   "os_h2": "Código aberto",
   "os_nav": "Código aberto",
   "os_p": [
-   "O Master Organizer é software livre sob a licença <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: use-o, estude-o, altere-o e partilhe-o nos mesmos termos. O código-fonte está no <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+   "O Master Organizer é software livre sob a licença <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: use-o, estude-o, altere-o e partilhe-o nos mesmos termos. O código-fonte está no <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
    "Foi escrito com o <strong>Claude</strong>, o modelo de IA da Anthropic.",
    "Dados do separador Multimédia: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Este produto usa a API do TMDB, mas não é apoiado nem certificado pelo TMDB."
   ],
@@ -344,7 +344,7 @@
    [
     "Licença do software",
     [
-     "O Master Organizer é software livre: Licença Pública Geral GNU, versão 3 ou posterior (<a href=\"/download/LICENSE.txt\">texto completo</a>). As bibliotecas incluídas mantêm as suas próprias licenças: mutagen (GPL-2.0-or-later), pypdf e send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). O código-fonte está no <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+     "O Master Organizer é software livre: Licença Pública Geral GNU, versão 3 ou posterior (<a href=\"/download/LICENSE.txt\">texto completo</a>). As bibliotecas incluídas mantêm as suas próprias licenças: mutagen (GPL-2.0-or-later), pypdf e send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). O código-fonte está no <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
      "O programa foi escrito com o Claude, o modelo de IA da Anthropic, sob a direção do titular."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Transferências e segurança",
     [
-     "Os executáveis não estão assinados digitalmente: compare a impressão digital SHA-256 publicada junto a cada ficheiro. Para comunicar uma vulnerabilidade, use o formulário privado <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> do GitHub (separador Security do repositório) com a versão, os passos e o impacto, e não publique pormenores antes de haver uma correção.",
+     "Os executáveis não estão assinados digitalmente: compare a impressão digital SHA-256 publicada junto a cada ficheiro. Para comunicar uma vulnerabilidade, use o formulário privado <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> do GitHub (separador Security do repositório) com a versão, os passos e o impacto, e não publique pormenores antes de haver uma correção.",
      "Sendo software livre sem fins comerciais, não é um produto colocado no mercado na aceção do Regulamento (UE) 2024/2847 (Regulamento de Ciber-Resiliência)."
     ]
    ],

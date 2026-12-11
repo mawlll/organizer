@@ -171,7 +171,7 @@
   "os_h2": "Open source",
   "os_nav": "Open source",
   "os_p": [
-   "Master Organizer er fri software under licensen <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: brug, studér, ændr og del den på samme vilkår. Kildekoden ligger på <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+   "Master Organizer er fri software under licensen <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: brug, studér, ændr og del den på samme vilkår. Kildekoden ligger på <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
    "Det er skrevet med <strong>Claude</strong>, Anthropics AI-model.",
    "Data i fanen Medier: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Dette produkt bruger TMDB's API, men er ikke godkendt eller certificeret af TMDB."
   ],
@@ -344,7 +344,7 @@
    [
     "Softwarelicens",
     [
-     "Master Organizer er fri software: GNU General Public License, version 3 eller senere (<a href=\"/download/LICENSE.txt\">fuld tekst</a>). Medfølgende biblioteker beholder deres egne licenser: mutagen (GPL-2.0-or-later), pypdf og send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Kildekoden ligger på <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+     "Master Organizer er fri software: GNU General Public License, version 3 eller senere (<a href=\"/download/LICENSE.txt\">fuld tekst</a>). Medfølgende biblioteker beholder deres egne licenser: mutagen (GPL-2.0-or-later), pypdf og send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Kildekoden ligger på <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
      "Programmet er skrevet med Claude, Anthropics AI-model, under ejerens ledelse."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Downloads og sikkerhed",
     [
-     "Eksekverbare filer er ikke digitalt signerede: sammenlign SHA-256-fingeraftrykket, der er offentliggjort ved siden af hver fil. For at rapportere en sårbarhed skal du bruge GitHubs private formular <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> (fanen Security i repositoriet) med version, trin og konsekvens og ikke offentliggøre detaljer, før der er en rettelse.",
+     "Eksekverbare filer er ikke digitalt signerede: sammenlign SHA-256-fingeraftrykket, der er offentliggjort ved siden af hver fil. For at rapportere en sårbarhed skal du bruge GitHubs private formular <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> (fanen Security i repositoriet) med version, trin og konsekvens og ikke offentliggøre detaljer, før der er en rettelse.",
      "Som ikke-kommerciel fri software er den ikke et produkt, der bringes i omsætning i henhold til forordning (EU) 2024/2847 (Cyber Resilience Act)."
     ]
    ],

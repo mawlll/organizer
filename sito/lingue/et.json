@@ -171,7 +171,7 @@
   "os_h2": "Avatud lähtekood",
   "os_nav": "Avatud lähtekood",
   "os_p": [
-   "Master Organizer on vaba tarkvara <a href=\"/download/LICENSE.txt\">GPL-3.0</a> litsentsi all: kasuta, uuri, muuda ja jaga seda samadel tingimustel. Lähtekood on <a href=\"https://github.com/mawlll/organizer\">GitHubis</a>.",
+   "Master Organizer on vaba tarkvara <a href=\"/download/LICENSE.txt\">GPL-3.0</a> litsentsi all: kasuta, uuri, muuda ja jaga seda samadel tingimustel. Lähtekood on <a href=\"https://github.com/mawlll/master-organizer\">GitHubis</a>.",
    "See kirjutati <strong>Claude'iga</strong>, Anthropicu tehisintellekti mudeliga.",
    "Vahekaardi Meedia andmed: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. See toode kasutab TMDB API-t, kuid TMDB ei toeta ega sertifitseeri seda."
   ],
@@ -344,7 +344,7 @@
    [
     "Tarkvara litsents",
     [
-     "Master Organizer on vaba tarkvara: GNU üldine avalik litsents, versioon 3 või hilisem (<a href=\"/download/LICENSE.txt\">täistekst</a>). Kaasatud teekidel säilivad oma litsentsid: mutagen (GPL-2.0-or-later), pypdf ja send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Lähtekood on <a href=\"https://github.com/mawlll/organizer\">GitHubis</a>.",
+     "Master Organizer on vaba tarkvara: GNU üldine avalik litsents, versioon 3 või hilisem (<a href=\"/download/LICENSE.txt\">täistekst</a>). Kaasatud teekidel säilivad oma litsentsid: mutagen (GPL-2.0-or-later), pypdf ja send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Lähtekood on <a href=\"https://github.com/mawlll/master-organizer\">GitHubis</a>.",
      "Programm kirjutati Claude'iga, Anthropicu tehisintellekti mudeliga, omaniku juhtimisel."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Allalaadimised ja turvalisus",
     [
-     "Käivitusfailid ei ole digitaalselt allkirjastatud: võrdle iga faili kõrval avaldatud SHA-256 sõrmejälge. Haavatavusest teatamiseks kasuta GitHubi privaatset vormi <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> (hoidla vahekaart Security) koos versiooni, sammude ja mõjuga ning ära avalda üksikasju enne parandust.",
+     "Käivitusfailid ei ole digitaalselt allkirjastatud: võrdle iga faili kõrval avaldatud SHA-256 sõrmejälge. Haavatavusest teatamiseks kasuta GitHubi privaatset vormi <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> (hoidla vahekaart Security) koos versiooni, sammude ja mõjuga ning ära avalda üksikasju enne parandust.",
      "Mittekaubandusliku vaba tarkvarana ei ole see turule lastud toode määruse (EL) 2024/2847 (küberkerksuse määrus) tähenduses."
     ]
    ],

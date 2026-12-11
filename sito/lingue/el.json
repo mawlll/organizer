@@ -171,7 +171,7 @@
   "os_h2": "Ανοιχτός κώδικας",
   "os_nav": "Ανοιχτός κώδικας",
   "os_p": [
-   "Το Master Organizer είναι ελεύθερο λογισμικό με άδεια <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: χρησιμοποίησέ το, μελέτησέ το, τροποποίησέ το και μοιράσου το με τους ίδιους όρους. Ο πηγαίος κώδικας είναι στο <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+   "Το Master Organizer είναι ελεύθερο λογισμικό με άδεια <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: χρησιμοποίησέ το, μελέτησέ το, τροποποίησέ το και μοιράσου το με τους ίδιους όρους. Ο πηγαίος κώδικας είναι στο <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
    "Γράφτηκε με το <strong>Claude</strong>, το μοντέλο τεχνητής νοημοσύνης της Anthropic.",
    "Δεδομένα της καρτέλας Μέσα: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Αυτό το προϊόν χρησιμοποιεί το API του TMDB αλλά δεν υποστηρίζεται ούτε πιστοποιείται από το TMDB."
   ],
@@ -344,7 +344,7 @@
    [
     "Άδεια λογισμικού",
     [
-     "Το Master Organizer είναι ελεύθερο λογισμικό: GNU General Public License, έκδοση 3 ή νεότερη (<a href=\"/download/LICENSE.txt\">πλήρες κείμενο</a>). Οι ενσωματωμένες βιβλιοθήκες διατηρούν τις δικές τους άδειες: mutagen (GPL-2.0-or-later), pypdf και send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Ο πηγαίος κώδικας είναι στο <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+     "Το Master Organizer είναι ελεύθερο λογισμικό: GNU General Public License, έκδοση 3 ή νεότερη (<a href=\"/download/LICENSE.txt\">πλήρες κείμενο</a>). Οι ενσωματωμένες βιβλιοθήκες διατηρούν τις δικές τους άδειες: mutagen (GPL-2.0-or-later), pypdf και send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Ο πηγαίος κώδικας είναι στο <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
      "Το πρόγραμμα γράφτηκε με το Claude, το μοντέλο τεχνητής νοημοσύνης της Anthropic, υπό την καθοδήγηση του ιδιοκτήτη."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Λήψεις και ασφάλεια",
     [
-     "Τα εκτελέσιμα δεν φέρουν ψηφιακή υπογραφή: σύγκρινε το αποτύπωμα SHA-256 που δημοσιεύεται δίπλα σε κάθε αρχείο. Για να αναφέρεις ευπάθεια, χρησιμοποίησε την ιδιωτική φόρμα <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> του GitHub (καρτέλα Security του αποθετηρίου) με την έκδοση, τα βήματα και τις επιπτώσεις, και μη δημοσιεύσεις λεπτομέρειες πριν από τη διόρθωση.",
+     "Τα εκτελέσιμα δεν φέρουν ψηφιακή υπογραφή: σύγκρινε το αποτύπωμα SHA-256 που δημοσιεύεται δίπλα σε κάθε αρχείο. Για να αναφέρεις ευπάθεια, χρησιμοποίησε την ιδιωτική φόρμα <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> του GitHub (καρτέλα Security του αποθετηρίου) με την έκδοση, τα βήματα και τις επιπτώσεις, και μη δημοσιεύσεις λεπτομέρειες πριν από τη διόρθωση.",
      "Ως μη εμπορικό ελεύθερο λογισμικό, δεν αποτελεί προϊόν που διατίθεται στην αγορά κατά την έννοια του κανονισμού (ΕΕ) 2024/2847 (πράξη για την ανθεκτικότητα στον κυβερνοχώρο)."
     ]
    ],

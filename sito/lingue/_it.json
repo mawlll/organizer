@@ -182,7 +182,7 @@
   "os_h2": "Open source",
   "os_nav": "Open source",
   "os_p": [
-   "Master Organizer è software libero con licenza <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: puoi usarlo, studiarlo, modificarlo e ridistribuirlo alle stesse condizioni. Il codice sorgente è su <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+   "Master Organizer è software libero con licenza <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: puoi usarlo, studiarlo, modificarlo e ridistribuirlo alle stesse condizioni. Il codice sorgente è su <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
    "È stato scritto con <strong>Claude</strong>, il modello di intelligenza artificiale di Anthropic.",
    "Dati per la scheda Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. This product uses the TMDB API but is not endorsed or certified by TMDB."
   ],
@@ -344,7 +344,7 @@
    [
     "Licenza del software",
     [
-     "Master Organizer è software libero: GNU General Public License, versione 3 o successive (<a href=\"/download/LICENSE.txt\">testo completo</a>). Le librerie incluse mantengono le loro licenze: mutagen (GPL-2.0-or-later), pypdf e send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Il codice sorgente è su <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
+     "Master Organizer è software libero: GNU General Public License, versione 3 o successive (<a href=\"/download/LICENSE.txt\">testo completo</a>). Le librerie incluse mantengono le loro licenze: mutagen (GPL-2.0-or-later), pypdf e send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Il codice sorgente è su <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a>.",
      "Il programma è stato scritto con Claude, il modello di intelligenza artificiale di Anthropic, sotto la direzione del titolare."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Download e sicurezza",
     [
-     "Gli eseguibili non hanno firma digitale: confronta l'impronta SHA-256 pubblicata accanto a ogni file. Per segnalare una vulnerabilità usa la segnalazione privata di GitHub, <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> (scheda Security del repository): indica versione, passi e conseguenze, senza pubblicare i dettagli prima di una correzione.",
+     "Gli eseguibili non hanno firma digitale: confronta l'impronta SHA-256 pubblicata accanto a ogni file. Per segnalare una vulnerabilità usa la segnalazione privata di GitHub, <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> (scheda Security del repository): indica versione, passi e conseguenze, senza pubblicare i dettagli prima di una correzione.",
      "Trattandosi di software libero non commerciale, non è un prodotto immesso sul mercato ai sensi del Regolamento (UE) 2024/2847 (Cyber Resilience Act)."
     ]
    ],

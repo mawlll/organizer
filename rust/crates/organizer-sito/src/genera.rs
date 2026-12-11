@@ -23,7 +23,7 @@ use crate::lingue_sito::{self, LINGUE, PUNTO_DECIMALE, SEGNA_CONTATTO, SEGNA_TIT
 
 pub const SITO: &str = "https://organizer.multiutility.space";
 /// Il codice sorgente, nel piede di ogni pagina.
-pub const REPO_GITHUB: &str = "https://github.com/mawlll/organizer";
+pub const REPO_GITHUB: &str = "https://github.com/mawlll/master-organizer";
 
 /// I testi scritti nel programma: italiano, inglese, versioni, dati legali.
 const TESTI: &str = include_str!("testi.json");

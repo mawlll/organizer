@@ -171,7 +171,7 @@
   "os_h2": "Odprta koda",
   "os_nav": "Odprta koda",
   "os_p": [
-   "Master Organizer je prosta programska oprema z licenco <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: uporabljajte, proučujte, spreminjajte in delite ga pod istimi pogoji. Izvorna koda je na <a href=\"https://github.com/mawlll/organizer\">GitHubu</a>.",
+   "Master Organizer je prosta programska oprema z licenco <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: uporabljajte, proučujte, spreminjajte in delite ga pod istimi pogoji. Izvorna koda je na <a href=\"https://github.com/mawlll/master-organizer\">GitHubu</a>.",
    "Napisan je s <strong>Claudom</strong>, Anthropicovim modelom umetne inteligence.",
    "Podatki zavihka Mediji: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Ta izdelek uporablja API TMDB, vendar ga TMDB ni odobril ali certificiral."
   ],
@@ -344,7 +344,7 @@
    [
     "Licenca programske opreme",
     [
-     "Master Organizer je prosta programska oprema: GNU General Public License, različica 3 ali novejša (<a href=\"/download/LICENSE.txt\">celotno besedilo</a>). Priložene knjižnice ohranijo svoje licence: mutagen (GPL-2.0-or-later), pypdf in send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Izvorna koda je na <a href=\"https://github.com/mawlll/organizer\">GitHubu</a>.",
+     "Master Organizer je prosta programska oprema: GNU General Public License, različica 3 ali novejša (<a href=\"/download/LICENSE.txt\">celotno besedilo</a>). Priložene knjižnice ohranijo svoje licence: mutagen (GPL-2.0-or-later), pypdf in send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Izvorna koda je na <a href=\"https://github.com/mawlll/master-organizer\">GitHubu</a>.",
      "Program je bil napisan s Claudom, Anthropicovim modelom umetne inteligence, pod vodstvom lastnika."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Prenosi in varnost",
     [
-     "Izvršljive datoteke niso digitalno podpisane: primerjajte prstni odtis SHA-256, objavljen ob vsaki datoteki. Za prijavo ranljivosti uporabite zasebni obrazec <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> na GitHubu (zavihek Security repozitorija) z različico, koraki in vplivom ter ne objavljajte podrobnosti pred popravkom.",
+     "Izvršljive datoteke niso digitalno podpisane: primerjajte prstni odtis SHA-256, objavljen ob vsaki datoteki. Za prijavo ranljivosti uporabite zasebni obrazec <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> na GitHubu (zavihek Security repozitorija) z različico, koraki in vplivom ter ne objavljajte podrobnosti pred popravkom.",
      "Kot nekomercialna prosta programska oprema ni izdelek, dan na trg v smislu Uredbe (EU) 2024/2847 (Akt o kibernetski odpornosti)."
     ]
    ],

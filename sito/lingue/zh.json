@@ -171,7 +171,7 @@
   "os_h2": "开源",
   "os_nav": "开源",
   "os_p": [
-   "Master Organizer 是自由软件，采用 <a href=\"/download/LICENSE.txt\">GPL-3.0</a> 许可证：可在相同条款下使用、研究、修改和分享。源代码在 <a href=\"https://github.com/mawlll/organizer\">GitHub</a> 上。",
+   "Master Organizer 是自由软件，采用 <a href=\"/download/LICENSE.txt\">GPL-3.0</a> 许可证：可在相同条款下使用、研究、修改和分享。源代码在 <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a> 上。",
    "它由 Anthropic 的 AI 模型 <strong>Claude</strong> 协助编写。",
    "“媒体”标签页的数据来源：TMDB、MusicBrainz、Cover Art Archive、Open Library、AniList。本产品使用 TMDB API，但未获 TMDB 认可或认证。"
   ],
@@ -344,7 +344,7 @@
    [
     "软件许可证",
     [
-     "Master Organizer 是自由软件：GNU 通用公共许可证，第 3 版或更高版本（<a href=\"/download/LICENSE.txt\">全文</a>）。所含的库保留各自的许可证：mutagen（GPL-2.0-or-later）、pypdf 和 send2trash（BSD-3-Clause）、Pillow（MIT-CMU）、pymediainfo（MIT）、MediaInfo（BSD-2-Clause）。源代码在 <a href=\"https://github.com/mawlll/organizer\">GitHub</a> 上。",
+     "Master Organizer 是自由软件：GNU 通用公共许可证，第 3 版或更高版本（<a href=\"/download/LICENSE.txt\">全文</a>）。所含的库保留各自的许可证：mutagen（GPL-2.0-or-later）、pypdf 和 send2trash（BSD-3-Clause）、Pillow（MIT-CMU）、pymediainfo（MIT）、MediaInfo（BSD-2-Clause）。源代码在 <a href=\"https://github.com/mawlll/master-organizer\">GitHub</a> 上。",
      "该程序在所有者的指导下，由 Anthropic 的 AI 模型 Claude 协助编写。"
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "下载与安全",
     [
-     "可执行文件没有数字签名：请核对每个文件旁发布的 SHA-256 指纹。如需报告漏洞，请使用 GitHub 的私密表单 <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a>（仓库的 Security 标签页），说明版本、步骤和影响，并请勿在修复前公开细节。",
+     "可执行文件没有数字签名：请核对每个文件旁发布的 SHA-256 指纹。如需报告漏洞，请使用 GitHub 的私密表单 <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a>（仓库的 Security 标签页），说明版本、步骤和影响，并请勿在修复前公开细节。",
      "作为非商业的自由软件，它不属于第 (EU) 2024/2847 号条例（《网络韧性法案》）所指投放市场的产品。"
     ]
    ],

@@ -171,7 +171,7 @@
   "os_h2": "Nyílt forráskód",
   "os_nav": "Nyílt forráskód",
   "os_p": [
-   "Az Master Organizer szabad szoftver a <a href=\"/download/LICENSE.txt\">GPL-3.0</a> licenc alatt: ugyanezen feltételekkel használhatod, tanulmányozhatod, módosíthatod és megoszthatod. A forráskód a <a href=\"https://github.com/mawlll/organizer\">GitHubon</a> van.",
+   "Az Master Organizer szabad szoftver a <a href=\"/download/LICENSE.txt\">GPL-3.0</a> licenc alatt: ugyanezen feltételekkel használhatod, tanulmányozhatod, módosíthatod és megoszthatod. A forráskód a <a href=\"https://github.com/mawlll/master-organizer\">GitHubon</a> van.",
    "A <strong>Claude</strong> segítségével készült, az Anthropic MI-modelljével.",
    "A Média lap adatai: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Ez a termék a TMDB API-t használja, de a TMDB nem támogatja és nem hitelesítette."
   ],
@@ -344,7 +344,7 @@
    [
     "Szoftverlicenc",
     [
-     "Az Master Organizer szabad szoftver: GNU General Public License, 3. vagy újabb verzió (<a href=\"/download/LICENSE.txt\">teljes szöveg</a>). A mellékelt könyvtárak megtartják saját licencüket: mutagen (GPL-2.0-or-later), pypdf és send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). A forráskód a <a href=\"https://github.com/mawlll/organizer\">GitHubon</a> van.",
+     "Az Master Organizer szabad szoftver: GNU General Public License, 3. vagy újabb verzió (<a href=\"/download/LICENSE.txt\">teljes szöveg</a>). A mellékelt könyvtárak megtartják saját licencüket: mutagen (GPL-2.0-or-later), pypdf és send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). A forráskód a <a href=\"https://github.com/mawlll/master-organizer\">GitHubon</a> van.",
      "A programot a Claude, az Anthropic MI-modellje segítségével írták a tulajdonos irányításával."
     ]
    ],
@@ -367,7 +367,7 @@
    [
     "Letöltések és biztonság",
     [
-     "A futtatható fájlok nincsenek digitálisan aláírva: hasonlítsd össze az egyes fájlok mellett közölt SHA-256 ujjlenyomatot. Sérülékenység bejelentéséhez használd a GitHub privát <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> űrlapját (a tároló Security lapja) a verzióval, a lépésekkel és a hatással, és a javítás előtt ne tedd közzé a részleteket.",
+     "A futtatható fájlok nincsenek digitálisan aláírva: hasonlítsd össze az egyes fájlok mellett közölt SHA-256 ujjlenyomatot. Sérülékenység bejelentéséhez használd a GitHub privát <a href=\"https://github.com/mawlll/master-organizer/security/advisories/new\">Report a vulnerability</a> űrlapját (a tároló Security lapja) a verzióval, a lépésekkel és a hatással, és a javítás előtt ne tedd közzé a részleteket.",
      "Nem kereskedelmi szabad szoftverként nem tekinthető a 2024/2847 rendelet (kiberrezilienciáról szóló jogszabály) szerinti forgalomba hozott terméknek."
     ]
    ],
