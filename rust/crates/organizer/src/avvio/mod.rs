@@ -96,7 +96,7 @@ fn riga_di_comando(argomenti: Vec<OsString>) -> i32 {
 /// Senza il feature «cli» (nucleo non ancora completo) la riga di comando non c'e'.
 #[cfg(not(feature = "cli"))]
 fn riga_di_comando(_argomenti: Vec<OsString>) -> i32 {
-    eprintln!("Organizer: questa compilazione non ha la riga di comando (feature «cli»).");
+    eprintln!("Master Organizer: questa compilazione non ha la riga di comando (feature «cli»).");
     2
 }
 

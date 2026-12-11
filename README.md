@@ -1,12 +1,12 @@
-# Organizer
+# Master Organizer
 
 **Your apps installed in one go, and your files in order at last.**
 
-Organizer installs the apps you always use in one go and gathers in a single window the tools to rename, find duplicates, sort and clean up your folders. One file, nothing else to install. Windows, Linux and macOS, interface in 27 languages.
+Master Organizer installs the apps you always use in one go and gathers in a single window the tools to rename, find duplicates, sort and clean up your folders. One file, nothing else to install. Windows, Linux and macOS, interface in 27 languages.
 
 Site: https://organizer.multiutility.space · Downloads: [Releases](../../releases)
 
-Since 0.11.0 Organizer is written in Rust (window: [egui](https://github.com/emilk/egui)). Versions up to 0.10 were written in Python: their sources are still in `strumenti/`, kept for reference.
+Since 0.11.0 Master Organizer is written in Rust (window: [egui](https://github.com/emilk/egui)). Versions up to 0.10 were written in Python: their sources are still in `strumenti/`, kept for reference.
 
 ## Download
 
@@ -101,7 +101,7 @@ The interface is written in Italian; the other 26 languages are in `rust/lingue/
 
 ## License
 
-**Open source, GPL-3.0-or-later** (see `LICENSE`). Copyright (C) 2026 Organizer contributors. No warranty.
+**Open source, GPL-3.0-or-later** (see `LICENSE`). Copyright (C) 2026 Master Organizer contributors. No warranty.
 
 **Made with Claude**, Anthropic's AI model.
 

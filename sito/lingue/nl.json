@@ -1,7 +1,7 @@
 {
  "pagina": {
-  "titolo": "Organizer: apps en bestanden op orde",
-  "descr": "Organizer installeert in één keer de apps die je gebruikt en ruimt je bestanden op: bulk hernoemen, duplicaten, sorteren, opruimen, pdf's en strips. Eén bestand, niets te installeren.",
+  "titolo": "Master Organizer: apps en bestanden op orde",
+  "descr": "Master Organizer installeert in één keer de apps die je gebruikt en ruimt je bestanden op: bulk hernoemen, duplicaten, sorteren, opruimen, pdf's en strips. Eén bestand, niets te installeren.",
   "nav": [
    "Functies",
    "Veiligheid",
@@ -9,8 +9,8 @@
   ],
   "tema": "Overschakelen naar het donkere thema",
   "h1": "Je apps in één keer geïnstalleerd, en je bestanden <em>eindelijk op orde</em>",
-  "intro": "Organizer installeert de apps die je altijd gebruikt in één keer en brengt in één venster de hulpmiddelen samen om te hernoemen, duplicaten te vinden, te sorteren en je mappen op te ruimen.",
-  "scarica": "Organizer {v} downloaden",
+  "intro": "Master Organizer installeert de apps die je altijd gebruikt in één keer en brengt in één venster de hulpmiddelen samen om te hernoemen, duplicaten te vinden, te sorteren en je mappen op te ruimen.",
+  "scarica": "Master Organizer {v} downloaden",
   "nota": "Windows 10 en 11, 64-bits · {p} · één bestand, geen installatie",
   "fin_titolo": "Hernoemen",
   "fin_schede": [
@@ -122,8 +122,8 @@
    ]
   ],
   "v_h2": "Het echte venster",
-  "v_sotto": "Dit is Organizer op Windows, in licht en donker thema. De afbeelding toont de Italiaanse interface.",
-  "v_alt": "Het Organizer-venster op het tabblad Hernoemen met acht foto's in de voorvertoning",
+  "v_sotto": "Dit is Master Organizer op Windows, in licht en donker thema. De afbeelding toont de Italiaanse interface.",
+  "v_alt": "Het Master Organizer-venster op het tabblad Hernoemen met acht foto's in de voorvertoning",
   "sezioni": "Onderdelen van de pagina",
   "d_h2": "Download",
   "d_sotto": "Eén bestand: download het en open het, ook vanaf een USB-stick.",
@@ -151,7 +151,7 @@
    "bin": "los bestand, recente distributies"
   },
   "l_cmd_t": "Installeren vanuit de terminal, in de map van het gedownloade bestand:",
-  "l_req": "De AppImage is één bestand dat op bijna elke 64-bits distributie draait, ook op oudere: glibc 2.28 is genoeg (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 of nieuwer). De pakketten vereisen glibc 2.35 (Ubuntu 22.04, Debian 12, Arch of nieuwer) en voegen Organizer toe aan het toepassingsmenu.",
+  "l_req": "De AppImage is één bestand dat op bijna elke 64-bits distributie draait, ook op oudere: glibc 2.28 is genoeg (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 of nieuwer). De pakketten vereisen glibc 2.35 (Ubuntu 22.04, Debian 12, Arch of nieuwer) en voegen Master Organizer toe aan het toepassingsmenu.",
   "req": "Vereist Windows 10 (versie 1809 of nieuwer) of Windows 11, 64-bits. De interface is er in 27 talen, te kiezen in Instellingen. Pdf-compressie gebruikt Ghostscript, dat apart wordt geïnstalleerd: <code>winget install ArtifexSoftware.GhostScript</code>.",
   "avv_t": "Bij de eerste start kan Windows melden: “Windows heeft uw pc beveiligd”.",
   "avv": "Dit gebeurt bij nieuwe programma's zonder digitale handtekening. Controleer of de SHA-256-vingerafdruk van het gedownloade bestand overeenkomt met die hierboven (in PowerShell: <code>Get-FileHash .\\{f}</code>) en kies dan “Meer informatie” en “Toch uitvoeren”.",
@@ -164,11 +164,11 @@
   ],
   "u_dopo": "Bestanden opruimen: kies het tabblad en de map, klik op <strong>Voorvertoning</strong>, vink uit wat je niet wilt aanraken en voer het uit.",
   "n_h2": "Nieuw",
-  "piede": "Organizer {v} · open source (GPL-3.0) · gemaakt met Claude van Anthropic",
+  "piede": "Master Organizer {v} · open source (GPL-3.0) · gemaakt met Claude van Anthropic",
   "os_h2": "Open source",
   "os_nav": "Open source",
   "os_p": [
-   "Organizer is vrije software onder de licentie <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: gebruik, bestudeer, wijzig en deel het onder dezelfde voorwaarden. De broncode wordt op GitHub gepubliceerd.",
+   "Master Organizer is vrije software onder de licentie <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: gebruik, bestudeer, wijzig en deel het onder dezelfde voorwaarden. De broncode staat op <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
    "Het is geschreven met <strong>Claude</strong>, het AI-model van Anthropic.",
    "Gegevens van het tabblad Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Dit product gebruikt de TMDB-API maar wordt niet onderschreven of gecertificeerd door TMDB."
   ],
@@ -181,18 +181,24 @@
    "arm": "Macs met Apple-chip (M1 en nieuwer)",
    "intel": "Macs met Intel-processor"
   },
-  "m_req": "Vereist macOS 12 Monterey of nieuwer. Open het .dmg-bestand en sleep Organizer naar de map Apps.",
+  "m_req": "Vereist macOS 12 Monterey of nieuwer. Open het .dmg-bestand en sleep Master Organizer naar de map Apps.",
   "m_avv_t": "Bij de eerste start kan macOS melden dat de ontwikkelaar niet kan worden geverifieerd.",
   "m_avv": "Dit gebeurt bij apps die niet door Apple zijn ondertekend. Controleer of de SHA-256-vingerafdruk overeenkomt met die hierboven (in Terminal: <code>shasum -a 256 {f}</code>), open dan Systeeminstellingen, Privacy en beveiliging, en kies “Open toch”."
  },
  "novita": {
+  "0.13.0": [
+   "Video converteren: de videokaart (NVIDIA, Intel, AMD, Apple) codeert in plaats van de processor, en als dat niet lukt, neemt de processor het weer over; nieuw formaat MP4 AV1; gelijkmatig volume (EBU R128); automatische kwaliteit met VMAF (ab-av1); «MKV zonder hercoderen» met mkvmerge als MKVToolNix aanwezig is.",
+   "Schijven, zoals HandBrake: dvd's (VIDEO_TS) en Blu-rays (BDMV) worden bestanden, alleen zonder beveiliging. En andersom: van een bestand een Blu-ray (map of ISO, met tsMuxer) of een DVD-Video (op Linux en Mac, met dvdauthor).",
+   "Audio-cd's: tracks importeren (cyanrip, op Windows en Linux; op de Mac volstaat het de AIFF-bestanden van de cd te converteren), een audio-cd voorbereiden (WAV + CUE, tot 80 minuten) en ISO's en cd's branden.",
+   "Knoppen Voorvertoning, Openen en Info: een frame van de video, de speler van het systeem en alle gegevens van het bestand (formaat, tracks, codecs, bitrate, talen, HDR), klaar om te kopiëren."
+  ],
   "0.12.0": [
    "Nieuwe sectie «Geïnstalleerde programma's»: alle programma's op de computer, met de nieuwe versie als die er is. De aangevinkte worden bijgewerkt, of alle met één klik (winget op Windows, apt of pacman op Linux, Homebrew op de Mac).",
    "Linux: updates met apt behouden de bestaande configuratiebestanden in plaats van te stoppen bij een vraag.",
    "De broncode staat op GitHub: de link staat onderaan de pagina."
   ],
   "0.11.0": [
-   "Organizer is volledig opnieuw geschreven in Rust: dezelfde functies, hetzelfde venster, kleinere bestanden (installatieprogramma voor Windows van 27 naar 10 MB, AppImage van 50 naar 13 MB).",
+   "Master Organizer is volledig opnieuw geschreven in Rust: dezelfde functies, hetzelfde venster, kleinere bestanden (installatieprogramma voor Windows van 27 naar 10 MB, AppImage van 50 naar 13 MB).",
    "Instellingen, voorinstellingen, profielen en het logboek van bewerkingen uit de vorige versie blijven geldig: er hoeft niets opnieuw te worden gedaan.",
    "Linux: één programma voor alle distributies met glibc 2.28 of nieuwer (Debian 10, Ubuntu 20.04, AlmaLinux 8 en later), getest op elf systemen.",
    "Opdrachtregel: \"organizer --version\" toont de geïnstalleerde versie."
@@ -207,7 +213,7 @@
    "Controlesommen: bewaart de SHA-256-som van elk bestand in een map en vindt later de bestanden die de schijf heeft beschadigd.",
    "Apps: zoekt naar updates en werkt alleen bij wat je aanvinkt. Foto's: sorteren in mappen Jaar/Maand op de opnamedatum.",
    "Opgeslagen instellingen: benoemde voorinstellingen voor elk onderdeel, profielen met de waarden van alle onderdelen, laatste waarden worden bij het afsluiten onthouden.",
-   "Handig: een map naar een veld slepen, “Openen met Organizer” in het rechtsklikmenu van mappen, “CSV exporteren” in elke lijst, een melding als er een nieuwe versie is (uit te zetten in Instellingen).",
+   "Handig: een map naar een veld slepen, “Openen met Master Organizer” in het rechtsklikmenu van mappen, “CSV exporteren” in elke lijst, een melding als er een nieuwe versie is (uit te zetten in Instellingen).",
    "Nieuw uiterlijk: zijmenu verdeeld in onderdelen, afgeronde knoppen, licht en donker thema. Het menu scrolt met het muiswiel en werkt met het toetsenbord (pijlen, Enter).",
    "Veiliger: namen die op een punt of spatie eindigen (gemaakt door Linux of netwerkshares) worden nooit aangeraakt, want Windows zou ze verwarren met het bestand zonder punt. De app vertelt hoeveel er zijn overgeslagen.",
    "Integriteit: een bestand dat door een ander programma is vergrendeld of geen leesrechten heeft, wordt niet langer als kapot gemarkeerd.",
@@ -250,7 +256,7 @@
   "0.3.0": [
    "Tabblad Media: films, series, muziek, luisterboeken, boeken, strips en manga, foto's. Mappen opruimen, controle op ontbrekende onderdelen, technische info.",
    "Details en hoesafbeeldingen van TMDB (met je eigen sleutel), MusicBrainz, Open Library en AniList.",
-   "Organizer is open source onder de licentie GPL-3.0, geschreven met Claude."
+   "Master Organizer is open source onder de licentie GPL-3.0, geschreven met Claude."
   ],
   "0.2.1": [
    "Veiligere duplicaten op naam: “Dune (1984)” en “Dune (2021)” zijn geen kopieën, kopieën met andere inhoud blijven uitgevinkt.",
@@ -306,7 +312,7 @@
     ]
    ],
    [
-    "Het programma Organizer",
+    "Het programma Master Organizer",
     [
      "Het programma werkt op je computer: geen account, geen telemetrie, niets wordt naar de verwerkingsverantwoordelijke gestuurd. Logboeken voor ongedaan maken en instellingen (ook je TMDB-sleutel) blijven in je gebruikersmap. Het maakt alleen in deze gevallen verbinding met internet:",
      [
@@ -335,7 +341,7 @@
    [
     "Softwarelicentie",
     [
-     "Organizer is vrije software: GNU General Public License, versie 3 of later (<a href=\"/download/LICENSE.txt\">volledige tekst</a>). Meegeleverde bibliotheken behouden hun eigen licenties: mutagen (GPL-2.0-or-later), pypdf en send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). De broncode wordt op GitHub gepubliceerd; tot die tijd kan hij worden opgevraagd via het contact hierboven.",
+     "Master Organizer is vrije software: GNU General Public License, versie 3 of later (<a href=\"/download/LICENSE.txt\">volledige tekst</a>). Meegeleverde bibliotheken behouden hun eigen licenties: mutagen (GPL-2.0-or-later), pypdf en send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). De broncode staat op <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
      "Het programma is geschreven met Claude, het AI-model van Anthropic, onder leiding van de eigenaar."
     ]
    ],
@@ -343,13 +349,14 @@
     "Geen garantie en aansprakelijkheid",
     [
      "De software wordt geleverd “zoals ze is”, zonder uitdrukkelijke of impliciete garanties, waaronder geschiktheid voor een bepaald doel (secties 15 en 16 van de GPL-3.0). Ze hernoemt, verplaatst, herschrijft archieven en installeert programma's: <strong>maak eerst een back-up van belangrijke bestanden</strong> en controleer de voorvertoning.",
+     "Het gebruik van het programma is volledig op eigen risico en eigen verantwoordelijkheid: jij beslist wat je doet, met welke bestanden en met welke programma's. De eigenaar is niet aansprakelijk voor directe of indirecte schade, verlies van gegevens, inkomsten of tijd, noch voor het gebruik dat anderen van het programma maken, noch voor inbreuken op rechten of wetten door de gebruikers ervan (bijvoorbeeld het beheren of downloaden van inhoud zonder het recht daartoe). Door het te gebruiken aanvaard je deze voorwaarden; aanvaard je ze niet, gebruik het dan niet.",
      "Voor zover de wet het toestaat, is de eigenaar niet aansprakelijk voor gegevensverlies of schade door gebruik. Opzet, grove nalatigheid (art. 1229 van het Italiaanse Burgerlijk Wetboek) en dwingende consumentenrechten blijven onverlet."
     ]
    ],
    [
     "Inhoud, auteursrecht en merken",
     [
-     "Gebruik het programma alleen op bestanden die je mag bezitten en beheren. Organizer downloadt geen films, muziek, boeken of strips en omzeilt geen beveiliging. Gedownloade hoesafbeeldingen, samenvattingen en gegevens zijn eigendom van hun eigenaren en vallen onder de voorwaarden van elke bron.",
+     "Gebruik het programma alleen op bestanden die je mag bezitten en beheren. Master Organizer downloadt geen films, muziek, boeken of strips en omzeilt geen beveiliging. Gedownloade hoesafbeeldingen, samenvattingen en gegevens zijn eigendom van hun eigenaren en vallen onder de voorwaarden van elke bron.",
      "Dit product gebruikt de TMDB-API maar wordt niet onderschreven of gecertificeerd door TMDB.",
      "Windows en Microsoft Store zijn merken van Microsoft; andere namen en merken zijn eigendom van hun eigenaren. Er wordt geen verband of goedkeuring gesuggereerd."
     ]
@@ -357,7 +364,7 @@
    [
     "Downloads en beveiliging",
     [
-     "De uitvoerbare bestanden zijn niet digitaal ondertekend: vergelijk de SHA-256-vingerafdruk die naast elk bestand staat. Om een kwetsbaarheid te melden, schrijf je naar het contact hierboven met versie, stappen en gevolgen, en publiceer je geen details vóór een oplossing.",
+     "De uitvoerbare bestanden zijn niet digitaal ondertekend: vergelijk de SHA-256-vingerafdruk die naast elk bestand staat. Om een kwetsbaarheid te melden, gebruik je het privéformulier <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> van GitHub (tabblad Security van de repository) met versie, stappen en gevolgen, en publiceer je geen details vóór een oplossing.",
      "Als niet-commerciële vrije software is het geen product dat op de markt wordt gebracht in de zin van Verordening (EU) 2024/2847 (Cyberweerbaarheidsverordening)."
     ]
    ],

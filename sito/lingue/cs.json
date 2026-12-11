@@ -1,7 +1,7 @@
 {
  "pagina": {
-  "titolo": "Organizer: aplikace a soubory v pořádku",
-  "descr": "Organizer najednou nainstaluje aplikace, které používáte, a uklidí vaše soubory: hromadné přejmenování, duplikáty, třídění, úklid, PDF a komiksy. Jediný soubor, nic k instalaci.",
+  "titolo": "Master Organizer: aplikace a soubory v pořádku",
+  "descr": "Master Organizer najednou nainstaluje aplikace, které používáte, a uklidí vaše soubory: hromadné přejmenování, duplikáty, třídění, úklid, PDF a komiksy. Jediný soubor, nic k instalaci.",
   "nav": [
    "Funkce",
    "Bezpečnost",
@@ -9,8 +9,8 @@
   ],
   "tema": "Přepnout na tmavý motiv",
   "h1": "Vaše aplikace nainstalované najednou a soubory <em>konečně v pořádku</em>",
-  "intro": "Organizer nainstaluje aplikace, které pořád používáte, najednou a v jednom okně shromáždí nástroje na přejmenování, hledání duplikátů, třídění a úklid složek.",
-  "scarica": "Stáhnout Organizer {v}",
+  "intro": "Master Organizer nainstaluje aplikace, které pořád používáte, najednou a v jednom okně shromáždí nástroje na přejmenování, hledání duplikátů, třídění a úklid složek.",
+  "scarica": "Stáhnout Master Organizer {v}",
   "nota": "Windows 10 a 11, 64bitové · {p} · jediný soubor, bez instalace",
   "fin_titolo": "Přejmenovat",
   "fin_schede": [
@@ -122,8 +122,8 @@
    ]
   ],
   "v_h2": "Skutečné okno",
-  "v_sotto": "Takto vypadá Organizer ve Windows, ve světlém a tmavém motivu. Obrázek ukazuje italské rozhraní.",
-  "v_alt": "Okno Organizeru na kartě Rinomina s osmi fotografiemi v náhledu",
+  "v_sotto": "Takto vypadá Master Organizer ve Windows, ve světlém a tmavém motivu. Obrázek ukazuje italské rozhraní.",
+  "v_alt": "Okno Master Organizeru na kartě Rinomina s osmi fotografiemi v náhledu",
   "sezioni": "Sekce stránky",
   "d_h2": "Stažení",
   "d_sotto": "Jediný soubor: stáhnete ho a otevřete, klidně i z USB flash disku.",
@@ -151,7 +151,7 @@
    "bin": "jediný soubor, novější distribuce"
   },
   "l_cmd_t": "Instalace z terminálu, ve složce staženého souboru:",
-  "l_req": "AppImage je jediný soubor, který běží téměř na každé 64bitové distribuci, i starší: stačí mu glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 nebo novější). Balíčky vyžadují glibc 2.35 (Ubuntu 22.04, Debian 12, Arch nebo novější) a přidají Organizer do nabídky aplikací.",
+  "l_req": "AppImage je jediný soubor, který běží téměř na každé 64bitové distribuci, i starší: stačí mu glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 nebo novější). Balíčky vyžadují glibc 2.35 (Ubuntu 22.04, Debian 12, Arch nebo novější) a přidají Master Organizer do nabídky aplikací.",
   "req": "Vyžaduje Windows 10 (verze 1809 nebo novější) nebo Windows 11, 64bitové. Rozhraní je ve 27 jazycích, jazyk se vybírá v Nastavení. Zmenšování PDF používá Ghostscript, který se instaluje zvlášť: <code>winget install ArtifexSoftware.GhostScript</code>.",
   "avv_t": "Při prvním spuštění může Windows zobrazit „Systém Windows ochránil váš počítač“.",
   "avv": "Stává se to u nových programů bez digitálního podpisu. Zkontrolujte, že otisk SHA-256 staženého souboru odpovídá tomu výše (v PowerShellu: <code>Get-FileHash .\\{f}</code>), potom zvolte „Další informace“ a „Přesto spustit“.",
@@ -164,11 +164,11 @@
   ],
   "u_dopo": "Úklid souborů: vyberte kartu a složku, stiskněte <strong>Náhled</strong>, odškrtněte vše, čeho se nemá nikdo dotknout, a spusťte.",
   "n_h2": "Novinky",
-  "piede": "Organizer {v} · open source (GPL-3.0) · vytvořeno s Claude od Anthropic",
+  "piede": "Master Organizer {v} · open source (GPL-3.0) · vytvořeno s Claude od Anthropic",
   "os_h2": "Open source",
   "os_nav": "Open source",
   "os_p": [
-   "Organizer je svobodný software pod licencí <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: používejte, studujte, upravujte a sdílejte ho za stejných podmínek. Zdrojový kód bude zveřejněn na GitHubu.",
+   "Master Organizer je svobodný software pod licencí <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: používejte, studujte, upravujte a sdílejte ho za stejných podmínek. Zdrojový kód je na <a href=\"https://github.com/mawlll/organizer\">GitHubu</a>.",
    "Vznikl s pomocí <strong>Claude</strong>, AI modelu společnosti Anthropic.",
    "Data karty Média: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Tento produkt využívá API služby TMDB, ale není jí schválen ani certifikován."
   ],
@@ -181,18 +181,24 @@
    "arm": "Macy s čipem Apple (M1 a novější)",
    "intel": "Macy s procesorem Intel"
   },
-  "m_req": "Vyžaduje macOS 12 Monterey nebo novější. Otevřete soubor .dmg a přetáhněte Organizer do složky Aplikace.",
+  "m_req": "Vyžaduje macOS 12 Monterey nebo novější. Otevřete soubor .dmg a přetáhněte Master Organizer do složky Aplikace.",
   "m_avv_t": "Při prvním spuštění může macOS hlásit, že nemůže ověřit vývojáře.",
   "m_avv": "Stává se to u aplikací, které Apple nepodepsal. Zkontrolujte, že otisk SHA-256 odpovídá tomu výše (v Terminálu: <code>shasum -a 256 {f}</code>), pak otevřete Nastavení systému, Soukromí a zabezpečení, a zvolte „Přesto otevřít“."
  },
  "novita": {
+  "0.13.0": [
+   "Převod videa: místo procesoru kóduje grafická karta (NVIDIA, Intel, AMD, Apple), a když to nejde, vrátí se to k procesoru; nový formát MP4 AV1; vyrovnaná hlasitost (EBU R128); automatická kvalita s VMAF (ab-av1); „MKV bez překódování“ pomocí mkvmerge, když je k dispozici MKVToolNix.",
+   "Disky jako v HandBrake: DVD (VIDEO_TS) a Blu-ray (BDMV) se mění v soubory, jen pokud nejsou chráněné. A naopak: ze souboru Blu-ray (složka nebo ISO, s tsMuxer) nebo DVD-Video (v systémech Linux a Mac, s dvdauthor).",
+   "Zvuková CD: import stop (cyanrip, v systémech Windows a Linux; na počítači Mac stačí převést soubory AIFF z CD), příprava zvukového CD (WAV + CUE, až 80 minut) a vypalování ISO a CD.",
+   "Tlačítka Náhled, Otevřít a Info: snímek z videa, přehrávač systému a všechny údaje o souboru (formát, stopy, kodeky, datový tok, jazyky, HDR) ke zkopírování."
+  ],
   "0.12.0": [
    "Nová sekce „Nainstalované programy“: všechny programy v počítači s novou verzí, pokud existuje. Aktualizují se zaškrtnuté, nebo všechny jedním kliknutím (winget ve Windows, apt nebo pacman v Linuxu, Homebrew na Macu).",
    "Linux: aktualizace přes apt ponechají stávající konfigurační soubory, místo aby se zastavily na otázce.",
    "Zdrojový kód je na GitHubu: odkaz je dole na stránce."
   ],
   "0.11.0": [
-   "Organizer byl celý přepsán v jazyce Rust: stejné funkce, stejné okno, menší soubory (instalátor pro Windows z 27 na 10 MB, AppImage z 50 na 13 MB).",
+   "Master Organizer byl celý přepsán v jazyce Rust: stejné funkce, stejné okno, menší soubory (instalátor pro Windows z 27 na 10 MB, AppImage z 50 na 13 MB).",
    "Nastavení, předvolby, profily a záznam operací z předchozí verze zůstávají platné: není potřeba nic dělat znovu.",
    "Linux: jeden program pro všechny distribuce s glibc 2.28 nebo novější (Debian 10, Ubuntu 20.04, AlmaLinux 8 a novější), vyzkoušený na jedenácti systémech.",
    "Příkazový řádek: „organizer --version“ ukáže nainstalovanou verzi."
@@ -207,7 +213,7 @@
    "Kontrolní součty: uloží kontrolní součet SHA-256 každého souboru ve složce a později najde ty, které disk poškodil.",
    "Aplikace: hledá aktualizace a aktualizuje jen ty, které zaškrtnete. Fotografie: třídění do složek Rok/Měsíc podle data pořízení.",
    "Uložená nastavení: pojmenované předvolby pro každou sekci, profily s hodnotami všech sekcí, poslední hodnoty se při ukončení pamatují.",
-   "Pohodlí: přetažení složky do pole, „Otevřít v Organizeru“ v nabídce pravého tlačítka na složce, „Exportovat CSV“ v každém seznamu, upozornění na novou verzi (v Nastavení lze vypnout).",
+   "Pohodlí: přetažení složky do pole, „Otevřít v Master Organizeru“ v nabídce pravého tlačítka na složce, „Exportovat CSV“ v každém seznamu, upozornění na novou verzi (v Nastavení lze vypnout).",
    "Nový vzhled: boční nabídka rozdělená na sekce, zaoblená tlačítka, světlý a tmavý motiv. Nabídka se posouvá kolečkem myši a ovládá se z klávesnice (šipky, Enter).",
    "Bezpečněji: názvů končících tečkou nebo mezerou (vytvořených Linuxem nebo síťovými disky) se nikdy nedotkne, protože by je Windows zaměnily se souborem bez tečky. Aplikace řekne, kolik jich přeskočila.",
    "Integrita: soubor zamčený jiným programem nebo bez práva ke čtení se už nehlásí jako poškozený.",
@@ -250,7 +256,7 @@
   "0.3.0": [
    "Karta Média: filmy, seriály, hudba, audioknihy, knihy, komiksy a manga, fotografie. Úklid složek, kontrola chybějících položek, technické informace.",
    "Podrobnosti a obálky z TMDB (s vaším klíčem), MusicBrainz, Open Library a AniList.",
-   "Organizer je open source pod licencí GPL-3.0, vytvořený s Claude."
+   "Master Organizer je open source pod licencí GPL-3.0, vytvořený s Claude."
   ],
   "0.2.1": [
    "Bezpečnější duplikáty podle názvu: „Dune (1984)“ a „Dune (2021)“ nejsou kopie, kopie s jiným obsahem zůstávají nezaškrtnuté.",
@@ -306,7 +312,7 @@
     ]
    ],
    [
-    "Program Organizer",
+    "Program Master Organizer",
     [
      "Program pracuje na vašem počítači: žádný účet, žádná telemetrie, správci se nic neodesílá. Protokoly pro vrácení změn a nastavení (včetně vašeho klíče TMDB) zůstávají ve vaší uživatelské složce. K internetu se připojuje jen v těchto případech:",
      [
@@ -335,7 +341,7 @@
    [
     "Licence softwaru",
     [
-     "Organizer je svobodný software: GNU General Public License, verze 3 nebo novější (<a href=\"/download/LICENSE.txt\">plné znění</a>). Přibalené knihovny mají své vlastní licence: mutagen (GPL-2.0-or-later), pypdf a send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Zdrojový kód bude zveřejněn na GitHubu; do té doby si ho lze vyžádat na kontaktu výše.",
+     "Master Organizer je svobodný software: GNU General Public License, verze 3 nebo novější (<a href=\"/download/LICENSE.txt\">plné znění</a>). Přibalené knihovny mají své vlastní licence: mutagen (GPL-2.0-or-later), pypdf a send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Zdrojový kód je na <a href=\"https://github.com/mawlll/organizer\">GitHubu</a>.",
      "Program vznikl s pomocí Claude, AI modelu společnosti Anthropic, pod vedením majitele."
     ]
    ],
@@ -343,13 +349,14 @@
     "Bez záruky a odpovědnost",
     [
      "Software je poskytován „tak, jak je“, bez výslovných či předpokládaných záruk, včetně vhodnosti pro určitý účel (oddíly 15 a 16 GPL-3.0). Přejmenovává, přesouvá, přepisuje archivy a instaluje programy: <strong>důležité soubory si nejdřív zálohujte</strong> a zkontrolujte náhled.",
+     "Používání programu je výhradně na vaše riziko a na vaši odpovědnost: sami rozhodujete, co uděláte, s jakými soubory a s jakými programy. Majitel neodpovídá za přímé ani nepřímé škody, ztrátu údajů, výdělku ani času, ani za to, jak program používají jiní, ani za porušení práv či zákonů ze strany jeho uživatelů (například správu nebo stahování obsahu bez příslušného oprávnění). Používáním programu tyto podmínky přijímáte; pokud je nepřijímáte, program nepoužívejte.",
      "V rozsahu povoleném zákonem majitel neodpovídá za ztrátu údajů ani za škody vzniklé používáním. Úmysl, hrubá nedbalost (čl. 1229 italského občanského zákoníku) a závazná práva spotřebitelů zůstávají nedotčeny."
     ]
    ],
    [
     "Obsah, autorská práva a ochranné známky",
     [
-     "Program používejte jen na souborech, které smíte vlastnit a spravovat. Organizer nestahuje filmy, hudbu, knihy ani komiksy a neobchází žádnou ochranu. Obálky, obsahy a stažená data patří svým majitelům a podléhají podmínkám jednotlivých zdrojů.",
+     "Program používejte jen na souborech, které smíte vlastnit a spravovat. Master Organizer nestahuje filmy, hudbu, knihy ani komiksy a neobchází žádnou ochranu. Obálky, obsahy a stažená data patří svým majitelům a podléhají podmínkám jednotlivých zdrojů.",
      "Tento produkt využívá API služby TMDB, ale není jí schválen ani certifikován.",
      "Windows a Microsoft Store jsou ochranné známky společnosti Microsoft; ostatní názvy a značky patří jejich majitelům. Nenaznačuje se žádná spřízněnost ani schválení."
     ]
@@ -357,7 +364,7 @@
    [
     "Stahování a bezpečnost",
     [
-     "Spustitelné soubory nejsou digitálně podepsané: porovnejte otisk SHA-256 zveřejněný u každého souboru. Zranitelnost nahlaste na kontakt výše s uvedením verze, postupu a dopadu a nezveřejňujte podrobnosti před opravou.",
+     "Spustitelné soubory nejsou digitálně podepsané: porovnejte otisk SHA-256 zveřejněný u každého souboru. Zranitelnost nahlaste soukromě přes formulář <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> na GitHubu (karta Security repozitáře) s uvedením verze, postupu a dopadu a nezveřejňujte podrobnosti před opravou.",
      "Jako nekomerční svobodný software není produktem uvedeným na trh ve smyslu nařízení (EU) 2024/2847 (akt o kybernetické odolnosti)."
     ]
    ],

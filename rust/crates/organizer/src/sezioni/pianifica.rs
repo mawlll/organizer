@@ -75,7 +75,7 @@ impl Pianifica {
         match sel.as_slice() {
             [i] => self.tab.righe.get(*i).map(|r| r.ogg.clone()),
             _ => {
-                f.avviso("Organizer", t("Seleziona una riga sola."));
+                f.avviso("Master Organizer", t("Seleziona una riga sola."));
                 None
             }
         }

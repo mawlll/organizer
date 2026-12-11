@@ -130,7 +130,7 @@ pub fn apri(cartella: Option<PathBuf>) -> ExitCode {
         let cartella = cartella.clone();
         let esito = catch_unwind(AssertUnwindSafe(|| {
             eframe::run_native(
-                "Organizer",
+                "Master Organizer",
                 opzioni(motore),
                 Box::new(move |cc| {
                     segno.store(true, Ordering::SeqCst);
@@ -146,16 +146,16 @@ pub fn apri(cartella: Option<PathBuf>) -> ExitCode {
             Ok(Err(e)) => e.to_string(),
             Err(p) => format!("panic: {}", testo_panico(p.as_ref())),
         };
-        eprintln!("Organizer: grafica {} - {problema}", motore.nome());
+        eprintln!("Master Organizer: grafica {} - {problema}", motore.nome());
         if partita.load(Ordering::SeqCst) {
             // la finestra era aperta: non si riapre con l'altra grafica (si perderebbe il lavoro)
-            avvisa(&format!("Organizer: {problema}"));
+            avvisa(&format!("Master Organizer: {problema}"));
             return ExitCode::FAILURE;
         }
         problemi.push(format!("{}: {problema}", motore.nome()));
     }
     avvisa(&tf(
-        "Organizer non riesce ad aprire la finestra: la grafica di questo computer non risponde.\n\n{0}",
+        "Master Organizer non riesce ad aprire la finestra: la grafica di questo computer non risponde.\n\n{0}",
         &[&problemi.join("\n")],
     ));
     ExitCode::FAILURE
@@ -175,7 +175,7 @@ fn avvisa(testo: &str) {
     eprintln!("{testo}");
     let _ = rfd::MessageDialog::new()
         .set_level(rfd::MessageLevel::Error)
-        .set_title("Organizer")
+        .set_title("Master Organizer")
         .set_description(testo)
         .set_buttons(rfd::MessageButtons::Ok)
         .show();

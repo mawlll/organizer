@@ -156,6 +156,9 @@ pub const ICONE: &[(&str, &[Forma])] = &[
             L(&[(7., 10.), (12., 15.), (17., 10.)]),
         ],
     ),
+    // solo in Rust: «Converti video», schermo con il triangolo di play
+    ("vid", &[R(3., 5., 21., 19., 2.), L(&[(10., 9.), (10., 15.), (15., 12.), (10., 9.)])]),
+    ("aud", &[L(&[(9., 18.), (9., 5.), (19., 3.), (19., 16.)]), C(6.5, 18., 2.5), C(16.5, 16., 2.5)]),
 ];
 
 /// Le forme di un'icona; vuoto se il nome non c'e' (come `ICONE.get(nome, [])`).

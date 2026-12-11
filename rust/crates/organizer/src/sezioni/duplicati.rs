@@ -104,7 +104,7 @@ impl Duplicati {
         };
         let formati = lista_est(&self.campi.testo("formati"));
         if modo == 3 && formati.is_empty() {
-            f.attenzione("Organizer", t("Indica almeno un formato."));
+            f.attenzione("Master Organizer", t("Indica almeno un formato."));
             return;
         }
         let (fra, a_fondo) = (self.campi.spunta("fra_cartelle"), self.campi.spunta("a_fondo"));
@@ -115,7 +115,7 @@ impl Duplicati {
             match testo_soglia.parse::<i64>() {
                 Ok(n) => n.clamp(0, i64::from(u32::MAX)) as u32,
                 Err(_) => {
-                    f.attenzione("Organizer", t("La somiglianza è un numero da 0 a 12."));
+                    f.attenzione("Master Organizer", t("La somiglianza è un numero da 0 a 12."));
                     return;
                 }
             }
@@ -195,7 +195,7 @@ impl Duplicati {
     pub fn tieni_questo(&mut self, f: &mut Finestra) {
         let sel = self.tab.selezionate();
         let [i] = sel.as_slice() else {
-            f.avviso("Organizer", t("Seleziona una riga sola: il file da tenere del suo gruppo."));
+            f.avviso("Master Organizer", t("Seleziona una riga sola: il file da tenere del suo gruppo."));
             return;
         };
         let Some((gi, p)) = self.tab.righe.get(*i).map(|r| r.ogg.clone()) else { return };
@@ -229,11 +229,11 @@ impl Duplicati {
             _ => None,
         };
         let Some(g) = gruppo.and_then(|gi| self.gruppi.get(gi)) else {
-            f.avviso("Organizer", t("Seleziona una riga del gruppo da guardare."));
+            f.avviso("Master Organizer", t("Seleziona una riga del gruppo da guardare."));
             return;
         };
         if g.modo != Modo::Foto {
-            f.avviso("Organizer", t("Serve solo per le foto simili."));
+            f.avviso("Master Organizer", t("Serve solo per le foto simili."));
             return;
         }
         let titolo = tf("Foto simili: gruppo {0}", &[&g.chiave]);

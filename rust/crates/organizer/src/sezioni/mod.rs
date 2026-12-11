@@ -28,6 +28,7 @@ pub mod segnaposto;
 pub mod spazio;
 pub mod sposta;
 pub mod tag;
+pub mod video;
 
 #[cfg(any(test, feature = "diagnostica"))]
 pub mod prova;
@@ -56,6 +57,8 @@ pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
         ("Media", "Media"),
         ("Tag", "Tag"),
         ("Immagini", "Immagini"),
+        ("Converti video", "Video"),
+        ("Converti audio", "Audio"),
         ("Analisi", "Analisi"),
         ("Confronto", "Confronto"),
         ("Spazio", "Spazio"),
@@ -91,6 +94,8 @@ fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
         "Pdf" => Box::new(pdf::Pdf::default()),
         "Media" => Box::new(media::Media::default()),
         "Tag" => Box::new(tag::TagSezione::default()),
+        "Video" => Box::new(video::Video::default()),
+        "Audio" => Box::new(video::Video::audio()),
         _ => return None,
     })
 }

@@ -19,9 +19,9 @@ fn risorsa_windows() {
     }
     let mut r = winresource::WindowsResource::new();
     r.set_icon("risorse/icona.ico")
-        .set("ProductName", "Organizer")
-        .set("FileDescription", "Organizer")
-        .set("CompanyName", "Organizer contributors")
+        .set("ProductName", "Master Organizer")
+        .set("FileDescription", "Master Organizer")
+        .set("CompanyName", "Master Organizer contributors")
         .set("LegalCopyright", "GPL-3.0-or-later")
         .set("OriginalFilename", "Organizer.exe")
         .set("InternalName", "Organizer");

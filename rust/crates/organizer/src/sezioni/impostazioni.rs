@@ -62,7 +62,7 @@ impl Impostazioni {
     pub fn cambia_lingua(&mut self, f: &mut Finestra) {
         let codice = lingue().into_iter().find(|(_, n)| *n == self.lingua).map_or("", |(c, _)| c);
         match impostazioni::metti_generale("lingua", Value::from(codice)) {
-            Ok(()) => f.stato(t("Lingua salvata: vale dal prossimo avvio di Organizer.")),
+            Ok(()) => f.stato(t("Lingua salvata: vale dal prossimo avvio di Master Organizer.")),
             Err(e) => f.mostra_errore(&t("Impostazioni"), e),
         }
     }
@@ -177,7 +177,7 @@ impl Scheda for Impostazioni {
             if menu_voci(ui, "lingua", &t("Lingua"), &nomi, &mut self.lingua, 230.0) {
                 self.cambia_lingua(f);
             }
-            nota(ui, t("Vale dal prossimo avvio di Organizer."));
+            nota(ui, t("Vale dal prossimo avvio di Master Organizer."));
         });
         ui.horizontal_wrapped(|ui| {
             ui.add_sized([largo, 20.0], egui::Label::new(t("All'avvio")));
@@ -204,7 +204,7 @@ impl Scheda for Impostazioni {
         if let Some(mut si) = self.menu {
             ui.horizontal_wrapped(|ui| {
                 ui.add_sized([largo, 20.0], egui::Label::new(t("Esplora risorse")));
-                let scritta = t("voce «Apri con Organizer» nel menu delle cartelle (tasto destro)");
+                let scritta = t("voce «Apri con Master Organizer» nel menu delle cartelle (tasto destro)");
                 if ui.checkbox(&mut si, scritta).changed() {
                     self.menu = Some(si);
                     self.cambia_menu(f);

@@ -9,7 +9,7 @@
 //! .sha256 in pubblico/download), poi: organizer-sito && docker compose up -d --build
 //!
 //! I testi legali (informativa privacy e cookie, note legali) non sono un parere legale: se il sito
-//! diventa commerciale vanno rifatti. Compilare «titolare» e «contatto» prima di mettere il sito in rete.
+//! diventa commerciale vanno rifatti. Progetto anonimo: «titolare» e «contatto» sono lo pseudonimo e GitHub, mai dati personali.
 
 use std::collections::HashMap;
 use std::fs;
@@ -725,7 +725,7 @@ impl Sito {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{titolo_esc} · Organizer</title>
+<title>{titolo_esc} · Master Organizer</title>
 <link rel="stylesheet" href="/stile.css">
 <script src="/anima.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -734,7 +734,7 @@ impl Sito {
 
 <header>
   <div class="giro">
-    <a class="marchio" href="{casa}"><img src="/icona.png" alt="" width="24" height="24">Organizer</a>
+    <a class="marchio" href="{casa}"><img src="/icona.png" alt="" width="24" height="24">Master Organizer</a>
     <nav>
       {menu}
       <button class="tema" type="button" hidden aria-label="{tema}" title="{tema}">{LUNA}{SOLE}</button>
@@ -895,7 +895,7 @@ impl Sito {
 
 <header>
   <div class="giro">
-    <a class="marchio" href="{casa}"><img src="/icona.png" alt="" width="24" height="24">Organizer</a>
+    <a class="marchio" href="{casa}"><img src="/icona.png" alt="" width="24" height="24">Master Organizer</a>
     <nav>
       {menu}
       <button class="tema" type="button" hidden aria-label="{tema}" title="{tema}">{LUNA}{SOLE}</button>
@@ -926,7 +926,7 @@ impl Sito {
       </div>
       <div class="anteprima" role="img" aria-label="{fin_alt}">
         <div class="finestra">
-          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Organizer {v} · {fin_titolo}
+          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Master Organizer {v} · {fin_titolo}
             <span class="schede-finte"><span>{fs0}</span><span class="attiva">{fs1}</span><span>{fs2}</span></span>
           </div>
           <table>

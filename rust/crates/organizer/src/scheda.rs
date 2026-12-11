@@ -316,7 +316,7 @@ impl Finestra {
         R: Send + 'static,
     {
         if self.occupato() {
-            self.avviso("Organizer", t("Aspetta che finisca il lavoro in corso."));
+            self.avviso("Master Organizer", t("Aspetta che finisca il lavoro in corso."));
             return false;
         }
         let (manda, ricevi) = mpsc::channel();
@@ -412,7 +412,7 @@ impl Finestra {
                                 self.attiva = lavoro.scheda;
                                 let s: &mut dyn Scheda = s.as_mut();
                                 if let Err(p) = catch_unwind(AssertUnwindSafe(|| fine(s, r, self))) {
-                                    self.mostra_errore("Organizer", Problema::Panico(testo_panico(p.as_ref())));
+                                    self.mostra_errore("Master Organizer", Problema::Panico(testo_panico(p.as_ref())));
                                 }
                                 self.attiva = precedente;
                             }
@@ -573,7 +573,7 @@ impl Finestra {
             self.attiva = indice;
             let s: &mut dyn Scheda = s.as_mut();
             if let Err(p) = catch_unwind(AssertUnwindSafe(|| richiamo(s, self))) {
-                self.mostra_errore("Organizer", Problema::Panico(testo_panico(p.as_ref())));
+                self.mostra_errore("Master Organizer", Problema::Panico(testo_panico(p.as_ref())));
             }
             self.attiva = precedente;
         }

@@ -73,7 +73,9 @@ pub fn scarica(url: &str, corpo: Option<&Value>) -> Esito<Vec<u8>> {
         ErroreRete::Http(codice) => Errore::valore(tf("{0} ha risposto {1}", &[&host, &codice])),
         ErroreRete::TroppoGrande => Errore::valore(t("risposta troppo grande")),
         ErroreRete::IndirizzoNonValido => Errore::valore(t("indirizzo non consentito")),
-        ErroreRete::SenzaRete | ErroreRete::NonRaggiungibile => Errore::valore(tf("{0} non raggiungibile", &[&host])),
+        ErroreRete::SenzaRete | ErroreRete::NonRaggiungibile | ErroreRete::Fermato | ErroreRete::Scrittura => {
+            Errore::valore(tf("{0} non raggiungibile", &[&host]))
+        }
     })
 }
 

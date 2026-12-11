@@ -1,7 +1,7 @@
 {
  "pagina": {
-  "titolo": "Organizer: aplicații și fișiere în ordine",
-  "descr": "Organizer instalează dintr-odată aplicațiile pe care le folosești și îți pune fișierele în ordine: redenumire în masă, duplicate, sortare, curățenie, PDF-uri și benzi desenate. Un singur fișier, nimic de instalat.",
+  "titolo": "Master Organizer: aplicații și fișiere în ordine",
+  "descr": "Master Organizer instalează dintr-odată aplicațiile pe care le folosești și îți pune fișierele în ordine: redenumire în masă, duplicate, sortare, curățenie, PDF-uri și benzi desenate. Un singur fișier, nimic de instalat.",
   "nav": [
    "Funcții",
    "Siguranță",
@@ -9,8 +9,8 @@
   ],
   "tema": "Treci la tema întunecată",
   "h1": "Aplicațiile tale instalate dintr-odată, iar fișierele <em>în sfârșit în ordine</em>",
-  "intro": "Organizer instalează dintr-o dată aplicațiile pe care le folosești mereu și strânge într-o singură fereastră uneltele pentru redenumire, duplicate, sortare și curățarea dosarelor.",
-  "scarica": "Descarcă Organizer {v}",
+  "intro": "Master Organizer instalează dintr-o dată aplicațiile pe care le folosești mereu și strânge într-o singură fereastră uneltele pentru redenumire, duplicate, sortare și curățarea dosarelor.",
+  "scarica": "Descarcă Master Organizer {v}",
   "nota": "Windows 10 și 11, pe 64 de biți · {p} · un singur fișier, fără instalare",
   "fin_titolo": "Redenumește",
   "fin_schede": [
@@ -122,8 +122,8 @@
    ]
   ],
   "v_h2": "Fereastra adevărată",
-  "v_sotto": "Acesta este Organizer pe Windows, în tema luminoasă și întunecată. Imaginea arată interfața în italiană.",
-  "v_alt": "Fereastra Organizer pe fila Rinomina, cu opt fotografii în previzualizare",
+  "v_sotto": "Acesta este Master Organizer pe Windows, în tema luminoasă și întunecată. Imaginea arată interfața în italiană.",
+  "v_alt": "Fereastra Master Organizer pe fila Rinomina, cu opt fotografii în previzualizare",
   "sezioni": "Secțiunile paginii",
   "d_h2": "Descărcare",
   "d_sotto": "Un singur fișier: îl descarci și îl deschizi, chiar și de pe un stick USB.",
@@ -151,7 +151,7 @@
    "bin": "un singur fișier, distribuții recente"
   },
   "l_cmd_t": "Instalează din terminal, în dosarul fișierului descărcat:",
-  "l_req": "AppImage este un singur fișier care rulează pe aproape orice distribuție pe 64 de biți, chiar și mai veche: îi ajunge glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 sau mai noi). Pachetele necesită glibc 2.35 (Ubuntu 22.04, Debian 12, Arch sau mai noi) și adaugă Organizer în meniul aplicațiilor.",
+  "l_req": "AppImage este un singur fișier care rulează pe aproape orice distribuție pe 64 de biți, chiar și mai veche: îi ajunge glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 sau mai noi). Pachetele necesită glibc 2.35 (Ubuntu 22.04, Debian 12, Arch sau mai noi) și adaugă Master Organizer în meniul aplicațiilor.",
   "req": "Necesită Windows 10 (versiunea 1809 sau mai nouă) sau Windows 11, pe 64 de biți. Interfața este disponibilă în 27 de limbi, alese din Setări. Comprimarea PDF folosește Ghostscript, instalat separat: <code>winget install ArtifexSoftware.GhostScript</code>.",
   "avv_t": "La prima pornire Windows poate afișa „Windows ți-a protejat PC-ul”.",
   "avv": "Se întâmplă cu programele noi, fără semnătură digitală. Verifică dacă amprenta SHA-256 a fișierului descărcat se potrivește cu cea de mai sus (în PowerShell: <code>Get-FileHash .\\{f}</code>), apoi alege „Mai multe informații” și „Rulează oricum”.",
@@ -164,11 +164,11 @@
   ],
   "u_dopo": "Ca să pui în ordine fișiere: alege fila și dosarul, apasă <strong>Previzualizare</strong>, debifează ce nu vrei să fie atins, apoi pornește.",
   "n_h2": "Noutăți",
-  "piede": "Organizer {v} · open source (GPL-3.0) · făcut cu Claude de la Anthropic",
+  "piede": "Master Organizer {v} · open source (GPL-3.0) · făcut cu Claude de la Anthropic",
   "os_h2": "Open source",
   "os_nav": "Open source",
   "os_p": [
-   "Organizer este software liber sub licența <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: îl poți folosi, studia, modifica și distribui în aceiași termeni. Codul sursă va fi publicat pe GitHub.",
+   "Master Organizer este software liber sub licența <a href=\"/download/LICENSE.txt\">GPL-3.0</a>: îl poți folosi, studia, modifica și distribui în aceiași termeni. Codul sursă este pe <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
    "A fost scris cu <strong>Claude</strong>, modelul de IA al Anthropic.",
    "Date pentru fila Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Acest produs folosește API-ul TMDB, dar nu este susținut și nici certificat de TMDB."
   ],
@@ -181,18 +181,24 @@
    "arm": "Mac cu cip Apple (M1 și mai noi)",
    "intel": "Mac cu procesor Intel"
   },
-  "m_req": "Necesită macOS 12 Monterey sau mai nou. Deschide fișierul .dmg și trage Organizer în dosarul Aplicații.",
+  "m_req": "Necesită macOS 12 Monterey sau mai nou. Deschide fișierul .dmg și trage Master Organizer în dosarul Aplicații.",
   "m_avv_t": "La prima pornire, macOS poate spune că nu poate verifica dezvoltatorul.",
   "m_avv": "Se întâmplă cu aplicațiile nesemnate de Apple. Verifică dacă amprenta SHA-256 se potrivește cu cea de mai sus (în Terminal: <code>shasum -a 256 {f}</code>), apoi deschide Configurări sistem, Confidențialitate și securitate, și alege „Deschide oricum”."
  },
  "novita": {
+  "0.13.0": [
+   "Conversie video: placa video (NVIDIA, Intel, AMD, Apple) codifică în locul procesorului, iar dacă nu reușește se revine la procesor; format nou MP4 AV1; volum uniform (EBU R128); calitate automată cu VMAF (ab-av1); «MKV fără recodificare» cu mkvmerge când există MKVToolNix.",
+   "Discuri, ca HandBrake: DVD-urile (VIDEO_TS) și Blu-ray-urile (BDMV) devin fișiere, doar dacă nu sunt protejate. Și invers: dintr-un fișier, un Blu-ray (dosar sau ISO, cu tsMuxer) sau un DVD-Video (pe Linux și Mac, cu dvdauthor).",
+   "CD audio: importă piesele (cyanrip, pe Windows și Linux; pe Mac e de ajuns să convertești fișierele AIFF ale CD-ului), pregătește un CD audio (WAV + CUE, până la 80 de minute) și inscripționează ISO și CD-uri.",
+   "Butoanele Previzualizare, Deschide și Info: un cadru din video, playerul sistemului și toate datele fișierului (format, piste, codecuri, bitrate, limbi, HDR), gata de copiat."
+  ],
   "0.12.0": [
    "Secțiune nouă «Programe instalate»: toate programele din calculator, cu versiunea nouă când există. Se actualizează cele bifate sau toate cu un clic (winget pe Windows, apt sau pacman pe Linux, Homebrew pe Mac).",
    "Linux: actualizările cu apt păstrează fișierele de configurare existente în loc să se oprească la o întrebare.",
    "Codul sursă este pe GitHub: linkul este în partea de jos a paginii."
   ],
   "0.11.0": [
-   "Organizer a fost rescris complet în Rust: aceleași funcții, aceeași fereastră, fișiere mai mici (programul de instalare pentru Windows de la 27 la 10 MB, AppImage de la 50 la 13 MB).",
+   "Master Organizer a fost rescris complet în Rust: aceleași funcții, aceeași fereastră, fișiere mai mici (programul de instalare pentru Windows de la 27 la 10 MB, AppImage de la 50 la 13 MB).",
    "Setările, presetările, profilurile și jurnalul operațiunilor din versiunea anterioară rămân valabile: nu trebuie refăcut nimic.",
    "Linux: un singur program pentru toate distribuțiile cu glibc 2.28 sau mai nou (Debian 10, Ubuntu 20.04, AlmaLinux 8 și ulterioare), încercat pe unsprezece sisteme.",
    "Linie de comandă: „organizer --version” arată versiunea instalată."
@@ -207,7 +213,7 @@
    "Sume de control: salvează suma de control SHA-256 a fiecărui fișier dintr-un dosar și mai târziu le găsește pe cele stricate de disc.",
    "Aplicații: caută actualizări și le face doar pe cele bifate. Fotografii: sortare în dosare An/Lună după data la care au fost făcute.",
    "Setări salvate: presetări cu nume pentru fiecare secțiune, profiluri cu valorile tuturor secțiunilor, ultimele valori reținute la ieșire.",
-   "Comod: trage un dosar pe un câmp, „Deschide cu Organizer” în meniul clic dreapta al dosarului, „Exportă CSV” în fiecare listă, o notificare când apare o versiune nouă (se poate opri din Setări).",
+   "Comod: trage un dosar pe un câmp, „Deschide cu Master Organizer” în meniul clic dreapta al dosarului, „Exportă CSV” în fiecare listă, o notificare când apare o versiune nouă (se poate opri din Setări).",
    "Aspect nou: meniu lateral împărțit pe secțiuni, butoane rotunjite, temă deschisă și întunecată. Meniul se derulează cu rotița mouse-ului și merge de la tastatură (săgeți, Enter).",
    "Mai sigur: numele care se termină cu punct sau spațiu (create de Linux sau de resurse din rețea) nu sunt niciodată atinse, fiindcă Windows le-ar confunda cu fișierul fără punct. Aplicația spune câte a sărit.",
    "Integritate: un fișier blocat de alt program sau fără drept de citire nu mai este marcat ca defect.",
@@ -250,7 +256,7 @@
   "0.3.0": [
    "Fila Media: filme, seriale, muzică, cărți audio, cărți, benzi desenate și manga, fotografii. Ordonarea dosarelor, verificarea elementelor lipsă, informații tehnice.",
    "Detalii și coperți de la TMDB (cu cheia ta), MusicBrainz, Open Library și AniList.",
-   "Organizer este open source sub licența GPL-3.0, scris cu Claude."
+   "Master Organizer este open source sub licența GPL-3.0, scris cu Claude."
   ],
   "0.2.1": [
    "Duplicate după nume mai sigure: „Dune (1984)” și „Dune (2021)” nu sunt copii, copiile cu conținut diferit rămân nebifate.",
@@ -306,7 +312,7 @@
     ]
    ],
    [
-    "Programul Organizer",
+    "Programul Master Organizer",
     [
      "Programul lucrează pe calculatorul tău: fără cont, fără telemetrie, nimic nu este trimis operatorului. Jurnalele de anulare și setările (inclusiv cheia ta TMDB) rămân în dosarul tău de utilizator. Se conectează la internet doar în aceste cazuri:",
      [
@@ -335,7 +341,7 @@
    [
     "Licența software",
     [
-     "Organizer este software liber: Licența Publică Generală GNU, versiunea 3 sau ulterioară (<a href=\"/download/LICENSE.txt\">textul complet</a>). Bibliotecile incluse își păstrează licențele proprii: mutagen (GPL-2.0-or-later), pypdf și send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Codul sursă va fi publicat pe GitHub; până atunci poate fi cerut la contactul de mai sus.",
+     "Master Organizer este software liber: Licența Publică Generală GNU, versiunea 3 sau ulterioară (<a href=\"/download/LICENSE.txt\">textul complet</a>). Bibliotecile incluse își păstrează licențele proprii: mutagen (GPL-2.0-or-later), pypdf și send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Codul sursă este pe <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
      "Programul a fost scris cu Claude, modelul de IA al Anthropic, sub îndrumarea proprietarului."
     ]
    ],
@@ -343,13 +349,14 @@
     "Fără garanție și răspundere",
     [
      "Software-ul este oferit „ca atare”, fără garanții exprese sau implicite, inclusiv privind adecvarea pentru un anumit scop (secțiunile 15 și 16 din GPL-3.0). Redenumește, mută, rescrie arhive și instalează programe: <strong>fă mai întâi o copie de rezervă a fișierelor importante</strong> și verifică previzualizarea.",
+     "Utilizarea programului se face exclusiv pe riscul și pe răspunderea ta: tu decizi ce faci, cu ce fișiere și cu ce programe. Proprietarul nu răspunde pentru daune directe sau indirecte, pierderi de date, de câștiguri sau de timp, nici pentru modul în care alții folosesc programul, nici pentru încălcările de drepturi sau de legi comise de utilizatorii săi (de exemplu, gestionarea sau descărcarea de conținut fără a avea dreptul). Folosindu-l, accepți aceste condiții; dacă nu le accepți, nu-l folosi.",
      "În măsura permisă de lege, proprietarul nu răspunde pentru pierderea de date sau pentru daunele rezultate din utilizare. Nu sunt afectate dolul, culpa gravă (art. 1229 din Codul civil italian) și drepturile imperative ale consumatorilor."
     ]
    ],
    [
     "Conținut, drepturi de autor și mărci",
     [
-     "Folosește programul doar pe fișiere pe care ai dreptul să le deții și să le gestionezi. Organizer nu descarcă filme, muzică, cărți sau benzi desenate și nu ocolește nicio protecție. Coperțile, rezumatele și datele descărcate aparțin proprietarilor lor și sunt supuse condițiilor fiecărei surse.",
+     "Folosește programul doar pe fișiere pe care ai dreptul să le deții și să le gestionezi. Master Organizer nu descarcă filme, muzică, cărți sau benzi desenate și nu ocolește nicio protecție. Coperțile, rezumatele și datele descărcate aparțin proprietarilor lor și sunt supuse condițiilor fiecărei surse.",
      "Acest produs folosește API-ul TMDB, dar nu este susținut și nici certificat de TMDB.",
      "Windows și Microsoft Store sunt mărci ale Microsoft; celelalte nume și mărci aparțin proprietarilor lor. Nu se sugerează nicio afiliere sau susținere."
     ]
@@ -357,7 +364,7 @@
    [
     "Descărcări și securitate",
     [
-     "Executabilele nu sunt semnate digital: compară amprenta SHA-256 publicată lângă fiecare fișier. Pentru a raporta o vulnerabilitate, scrie la contactul de mai sus cu versiunea, pașii și impactul, și nu publica detalii înainte de remediere.",
+     "Executabilele nu sunt semnate digital: compară amprenta SHA-256 publicată lângă fiecare fișier. Pentru a raporta o vulnerabilitate, folosește formularul privat <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> de pe GitHub (fila Security a depozitului) cu versiunea, pașii și impactul, și nu publica detalii înainte de remediere.",
      "Fiind software liber necomercial, nu este un produs introdus pe piață în sensul Regulamentului (UE) 2024/2847 (Actul privind reziliența cibernetică)."
     ]
    ],

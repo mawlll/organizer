@@ -1,7 +1,7 @@
 {
  "pagina": {
-  "titolo": "Organizer : applications et fichiers en ordre",
-  "descr": "Organizer installe d'un coup les applications que vous utilisez et range vos fichiers : renommage en masse, doublons, tri, nettoyage, PDF et bandes dessinées. Un seul fichier, rien à installer.",
+  "titolo": "Master Organizer : applications et fichiers en ordre",
+  "descr": "Master Organizer installe d'un coup les applications que vous utilisez et range vos fichiers : renommage en masse, doublons, tri, nettoyage, PDF et bandes dessinées. Un seul fichier, rien à installer.",
   "nav": [
    "Fonctions",
    "Sécurité",
@@ -9,8 +9,8 @@
   ],
   "tema": "Passer au thème sombre",
   "h1": "Vos applications installées d'un coup, et enfin vos fichiers <em>bien rangés</em>",
-  "intro": "Organizer installe d'un coup les applications que vous utilisez toujours, et réunit dans une seule fenêtre les outils pour renommer, trouver les doublons, trier et nettoyer vos dossiers.",
-  "scarica": "Télécharger Organizer {v}",
+  "intro": "Master Organizer installe d'un coup les applications que vous utilisez toujours, et réunit dans une seule fenêtre les outils pour renommer, trouver les doublons, trier et nettoyer vos dossiers.",
+  "scarica": "Télécharger Master Organizer {v}",
   "nota": "Windows 10 et 11, 64 bits · {p} · un seul fichier, sans installation",
   "fin_titolo": "Renommer",
   "fin_schede": [
@@ -122,8 +122,8 @@
    ]
   ],
   "v_h2": "La vraie fenêtre",
-  "v_sotto": "Voici Organizer sous Windows, en thème clair et sombre. L'image montre l'interface en italien.",
-  "v_alt": "La fenêtre d'Organizer sur l'onglet Renommer avec huit photos dans l'aperçu",
+  "v_sotto": "Voici Master Organizer sous Windows, en thème clair et sombre. L'image montre l'interface en italien.",
+  "v_alt": "La fenêtre de Master Organizer sur l'onglet Renommer avec huit photos dans l'aperçu",
   "sezioni": "Sections de la page",
   "d_h2": "Téléchargement",
   "d_sotto": "Un seul fichier : téléchargez-le et ouvrez-le, même depuis une clé USB.",
@@ -151,7 +151,7 @@
    "bin": "fichier unique, distributions récentes"
   },
   "l_cmd_t": "Installation depuis le terminal, dans le dossier du fichier téléchargé :",
-  "l_req": "L'AppImage est un fichier unique qui fonctionne sur presque toute distribution 64 bits, même ancienne : il lui suffit de glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 ou ultérieures). Les paquets nécessitent glibc 2.35 (Ubuntu 22.04, Debian 12, Arch ou ultérieures) et ajoutent Organizer au menu des applications.",
+  "l_req": "L'AppImage est un fichier unique qui fonctionne sur presque toute distribution 64 bits, même ancienne : il lui suffit de glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 ou ultérieures). Les paquets nécessitent glibc 2.35 (Ubuntu 22.04, Debian 12, Arch ou ultérieures) et ajoutent Master Organizer au menu des applications.",
   "req": "Nécessite Windows 10 (version 1809 ou ultérieure) ou Windows 11, 64 bits. L'interface existe en 27 langues, à choisir dans les Paramètres. La compression des PDF utilise Ghostscript, installé à part : <code>winget install ArtifexSoftware.GhostScript</code>.",
   "avv_t": "Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur ».",
   "avv": "Cela arrive avec les programmes récents qui n'ont pas de signature numérique. Vérifiez que l'empreinte SHA-256 du fichier téléchargé correspond à celle indiquée ci-dessus (dans PowerShell : <code>Get-FileHash .\\{f}</code>), puis choisissez « Informations complémentaires » et « Exécuter quand même ».",
@@ -164,11 +164,11 @@
   ],
   "u_dopo": "Pour ranger des fichiers : choisissez l'onglet et le dossier, cliquez sur <strong>Aperçu</strong>, décochez ce que vous ne voulez pas toucher, puis lancez.",
   "n_h2": "Nouveautés",
-  "piede": "Organizer {v} · open source (GPL-3.0) · réalisé avec Claude d'Anthropic",
+  "piede": "Master Organizer {v} · open source (GPL-3.0) · réalisé avec Claude d'Anthropic",
   "os_h2": "Open source",
   "os_nav": "Open source",
   "os_p": [
-   "Organizer est un logiciel libre sous licence <a href=\"/download/LICENSE.txt\">GPL-3.0</a> : utilisez-le, étudiez-le, modifiez-le et partagez-le dans les mêmes conditions. Le code source sera publié sur GitHub.",
+   "Master Organizer est un logiciel libre sous licence <a href=\"/download/LICENSE.txt\">GPL-3.0</a> : utilisez-le, étudiez-le, modifiez-le et partagez-le dans les mêmes conditions. Le code source est sur <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
    "Il a été écrit avec <strong>Claude</strong>, le modèle d'IA d'Anthropic.",
    "Données de l'onglet Médias : TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Ce produit utilise l'API de TMDB mais n'est ni approuvé ni certifié par TMDB."
   ],
@@ -181,18 +181,24 @@
    "arm": "Mac avec puce Apple (M1 et ultérieurs)",
    "intel": "Mac avec processeur Intel"
   },
-  "m_req": "Nécessite macOS 12 Monterey ou ultérieur. Ouvrez le fichier .dmg et faites glisser Organizer dans le dossier Applications.",
+  "m_req": "Nécessite macOS 12 Monterey ou ultérieur. Ouvrez le fichier .dmg et faites glisser Master Organizer dans le dossier Applications.",
   "m_avv_t": "Au premier lancement, macOS peut indiquer qu'il ne peut pas vérifier le développeur.",
   "m_avv": "Cela arrive avec les applications non signées par Apple. Vérifiez que l'empreinte SHA-256 correspond à celle indiquée ci-dessus (dans le Terminal : <code>shasum -a 256 {f}</code>), puis ouvrez Réglages Système, Confidentialité et sécurité, et choisissez « Ouvrir quand même »."
  },
  "novita": {
+  "0.13.0": [
+   "Convertir des vidéos : la carte graphique (NVIDIA, Intel, AMD, Apple) encode à la place du processeur, et en cas d'échec on revient au processeur ; nouveau format MP4 AV1 ; volume uniforme (EBU R128) ; qualité automatique avec VMAF (ab-av1) ; «MKV sans réencodage» avec mkvmerge quand MKVToolNix est présent.",
+   "Disques, comme HandBrake : les DVD (VIDEO_TS) et Blu-ray (BDMV) deviennent des fichiers, seulement s'ils ne sont pas protégés. Et dans l'autre sens : d'un fichier, un Blu-ray (dossier ou ISO, avec tsMuxer) ou un DVD-Video (sous Linux et Mac, avec dvdauthor).",
+   "CD audio : importation des pistes (cyanrip, sous Windows et Linux ; sur Mac, il suffit de convertir les fichiers AIFF du CD), préparation d'un CD audio (WAV + CUE, jusqu'à 80 minutes) et gravure d'ISO et de CD.",
+   "Boutons Aperçu, Ouvrir et Infos : une image de la vidéo, le lecteur du système et toutes les données du fichier (format, pistes, codecs, débit, langues, HDR), à copier."
+  ],
   "0.12.0": [
    "Nouvelle section «Programmes installés» : tous les programmes de l'ordinateur, avec la nouvelle version quand il y en a une. On met à jour ceux qui sont cochés, ou tous en un clic (winget sous Windows, apt ou pacman sous Linux, Homebrew sur Mac).",
    "Linux : les mises à jour avec apt gardent les fichiers de configuration existants au lieu de s'arrêter sur une question.",
    "Le code source est sur GitHub : le lien se trouve en bas de la page."
   ],
   "0.11.0": [
-   "Organizer a été entièrement réécrit en Rust : mêmes fonctions, même fenêtre, fichiers plus légers (programme d'installation pour Windows de 27 à 10 Mo, AppImage de 50 à 13 Mo).",
+   "Master Organizer a été entièrement réécrit en Rust : mêmes fonctions, même fenêtre, fichiers plus légers (programme d'installation pour Windows de 27 à 10 Mo, AppImage de 50 à 13 Mo).",
    "Les réglages, les préréglages, les profils et le journal des opérations de la version précédente restent valables : rien à refaire.",
    "Linux : un seul programme pour toutes les distributions avec glibc 2.28 ou plus récente (Debian 10, Ubuntu 20.04, AlmaLinux 8 et suivantes), testé sur onze systèmes.",
    "Ligne de commande : « organizer --version » affiche la version installée."
@@ -207,7 +213,7 @@
    "Sommes de contrôle : enregistre la somme SHA-256 de chaque fichier d'un dossier et retrouve plus tard ceux que le disque a abîmés.",
    "Applications : cherche les mises à jour et ne met à jour que celles que vous cochez. Photos : tri dans des dossiers Année/Mois d'après la date de prise de vue.",
    "Réglages enregistrés : préréglages nommés pour chaque section, profils contenant les valeurs de toutes les sections, dernières valeurs mémorisées à la fermeture.",
-   "Pratique : glisser un dossier sur un champ, « Ouvrir avec Organizer » dans le menu contextuel des dossiers, « Exporter en CSV » dans chaque liste, un avertissement quand une nouvelle version sort (désactivable dans les Paramètres).",
+   "Pratique : glisser un dossier sur un champ, « Ouvrir avec Master Organizer » dans le menu contextuel des dossiers, « Exporter en CSV » dans chaque liste, un avertissement quand une nouvelle version sort (désactivable dans les Paramètres).",
    "Nouvel aspect : menu latéral divisé en sections, boutons arrondis, thème clair et sombre. Le menu défile avec la molette et se commande au clavier (flèches, Entrée).",
    "Plus sûr : les noms finissant par un point ou une espace (créés par Linux ou des partages réseau) ne sont jamais touchés, car Windows les confondrait avec le fichier sans le point. L'application indique combien elle en a ignorés.",
    "Intégrité : un fichier verrouillé par un autre programme ou sans droit de lecture n'est plus signalé comme corrompu.",
@@ -250,7 +256,7 @@
   "0.3.0": [
    "Onglet Médias : films, séries, musique, livres audio, livres, bandes dessinées et mangas, photos. Rangement des dossiers, contrôle des éléments manquants, informations techniques.",
    "Détails et visuels depuis TMDB (avec votre propre clé), MusicBrainz, Open Library et AniList.",
-   "Organizer est open source sous licence GPL-3.0, écrit avec Claude."
+   "Master Organizer est open source sous licence GPL-3.0, écrit avec Claude."
   ],
   "0.2.1": [
    "Doublons par nom plus sûrs : « Dune (1984) » et « Dune (2021) » ne sont pas des copies, les copies au contenu différent restent décochées.",
@@ -306,7 +312,7 @@
     ]
    ],
    [
-    "Le programme Organizer",
+    "Le programme Master Organizer",
     [
      "Le programme fonctionne sur votre ordinateur : pas de compte, pas de télémétrie, rien n'est envoyé au responsable du traitement. Les journaux d'annulation et les réglages (y compris votre clé TMDB) restent dans votre dossier utilisateur. Il ne se connecte à internet que dans ces cas :",
      [
@@ -335,7 +341,7 @@
    [
     "Licence du logiciel",
     [
-     "Organizer est un logiciel libre : licence publique générale GNU, version 3 ou ultérieure (<a href=\"/download/LICENSE.txt\">texte intégral</a>). Les bibliothèques incluses conservent leurs propres licences : mutagen (GPL-2.0-or-later), pypdf et send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Le code source sera publié sur GitHub ; d'ici là, il peut être demandé au contact indiqué plus haut.",
+     "Master Organizer est un logiciel libre : licence publique générale GNU, version 3 ou ultérieure (<a href=\"/download/LICENSE.txt\">texte intégral</a>). Les bibliothèques incluses conservent leurs propres licences : mutagen (GPL-2.0-or-later), pypdf et send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Le code source est sur <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
      "Le programme a été écrit avec Claude, le modèle d'IA d'Anthropic, sous la direction du propriétaire."
     ]
    ],
@@ -343,13 +349,14 @@
     "Absence de garantie et responsabilité",
     [
      "Le logiciel est fourni « en l'état », sans garantie expresse ou implicite, y compris d'adéquation à un usage particulier (sections 15 et 16 de la GPL-3.0). Il renomme, déplace, réécrit des archives et installe des programmes : <strong>sauvegardez d'abord les fichiers importants</strong> et vérifiez l'aperçu.",
+     "L'utilisation du programme se fait à vos seuls risques et sous votre responsabilité : c'est vous qui décidez quoi faire, sur quels fichiers et avec quels programmes. Le propriétaire n'est pas responsable des dommages directs ou indirects, des pertes de données, de gains ou de temps, ni de l'usage que d'autres font du programme, ni des violations de droits ou de lois commises par ses utilisateurs (par exemple gérer ou télécharger des contenus sans en avoir le droit). En l'utilisant, vous acceptez ces conditions ; si vous ne les acceptez pas, ne l'utilisez pas.",
      "Dans la mesure permise par la loi, le propriétaire n'est pas responsable des pertes de données ni des dommages découlant de l'utilisation. Le dol, la faute lourde (art. 1229 du Code civil italien) et les droits impératifs des consommateurs restent inchangés."
     ]
    ],
    [
     "Contenus, droit d'auteur et marques",
     [
-     "Utilisez le programme uniquement sur des fichiers que vous avez le droit de détenir et de gérer. Organizer ne télécharge ni films, ni musique, ni livres, ni bandes dessinées et ne contourne aucune protection. Les visuels, résumés et données téléchargés appartiennent à leurs propriétaires et sont soumis aux conditions de chaque source.",
+     "Utilisez le programme uniquement sur des fichiers que vous avez le droit de détenir et de gérer. Master Organizer ne télécharge ni films, ni musique, ni livres, ni bandes dessinées et ne contourne aucune protection. Les visuels, résumés et données téléchargés appartiennent à leurs propriétaires et sont soumis aux conditions de chaque source.",
      "Ce produit utilise l'API de TMDB mais n'est ni approuvé ni certifié par TMDB.",
      "Windows et Microsoft Store sont des marques de Microsoft ; les autres noms et marques appartiennent à leurs propriétaires. Aucun lien ni aval n'est sous-entendu."
     ]
@@ -357,7 +364,7 @@
    [
     "Téléchargements et sécurité",
     [
-     "Les exécutables ne sont pas signés numériquement : comparez l'empreinte SHA-256 publiée à côté de chaque fichier. Pour signaler une vulnérabilité, écrivez au contact indiqué plus haut en précisant la version, les étapes et l'impact, et ne publiez pas de détails avant un correctif.",
+     "Les exécutables ne sont pas signés numériquement : comparez l'empreinte SHA-256 publiée à côté de chaque fichier. Pour signaler une vulnérabilité, utilisez le formulaire privé <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> de GitHub (onglet Security du dépôt) en précisant la version, les étapes et l'impact, et ne publiez pas de détails avant un correctif.",
      "En tant que logiciel libre non commercial, il n'est pas un produit mis sur le marché au sens du règlement (UE) 2024/2847 (règlement sur la cyber-résilience)."
     ]
    ],

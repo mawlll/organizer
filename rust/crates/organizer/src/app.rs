@@ -41,7 +41,7 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
     ),
     ("Controllo", &[("Confronto", "cmp"), ("Spazio", "spc"), ("Analisi", "ana")]),
     ("Automatico", &[("Osserva", "eye"), ("Pianifica", "clk")]),
-    ("Media", &[("Media", "med"), ("Tag", "tag"), ("Immagini", "img"), ("PDF e fumetti", "pdf")]),
+    ("Media", &[("Media", "med"), ("Tag", "tag"), ("Immagini", "img"), ("Converti video", "vid"), ("Converti audio", "aud"), ("PDF e fumetti", "pdf")]),
     ("Sistema", &[("Programmi", "app"), ("Programmi installati", "upd"), ("Registro", "reg"), ("Impostazioni", "set")]),
 ];
 
@@ -66,13 +66,13 @@ pub fn gruppo_di(titolo: &str) -> Option<&'static str> {
 
 /// «Informazioni e licenza» (`INFORMAZIONI` di Python, stessa chiave del catalogo).
 pub const INFORMAZIONI: &str = concat!(
-    "Organizer {0} - open source, licenza GPL-3.0-or-later (file LICENSE).\n",
-    "Copyright (C) 2026 Organizer contributors. Scritto con Claude, di Anthropic.\n\n",
+    "Master Organizer {0} - open source, licenza GPL-3.0-or-later (file LICENSE).\n",
+    "Copyright (C) 2026 Master Organizer contributors. Scritto con Claude, di Anthropic.\n\n",
     "NESSUNA GARANZIA: fornito così com'è. Fai una copia dei file importanti e controlla l'anteprima.\n",
-    "Usalo solo su file che hai diritto di gestire.\n\n",
+    "Usalo solo su file che hai diritto di gestire. L'uso è a tuo rischio: chi ha scritto il programma non risponde di danni, perdite di dati o dell'uso che ne fai.\n\n",
     "PRIVACY: niente account né telemetria. Va in rete quando lo chiedi: winget/apt/pacman per installare, ",
     "e per dati e copertine TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList (ricevono il titolo ",
-    "cercato e il tuo indirizzo IP). Da solo, una volta al giorno, legge dal sito di Organizer il numero ",
+    "cercato e il tuo indirizzo IP). Da solo, una volta al giorno, legge dal sito di Master Organizer il numero ",
     "dell'ultima versione (il sito riceve il tuo indirizzo IP e la versione che usi); si spegne nelle ",
     "Impostazioni.\n\n",
     "This product uses the TMDB API but is not endorsed or certified by TMDB.\n",
@@ -81,7 +81,7 @@ pub const INFORMAZIONI: &str = concat!(
 
 /// Il titolo della finestra.
 pub fn titolo_finestra() -> String {
-    format!("Organizer {VERSIONE}")
+    format!("Master Organizer {VERSIONE}")
 }
 
 /// La finestra.
@@ -129,7 +129,7 @@ impl App {
         let tema = tema::leggi_scelta(&ambiente::cartella_dati());
         tema::applica(ctx, tema);
         let finestra = Finestra::new(ctx.clone(), tema);
-        let menu = Navigazione::new("Organizer", gruppi(&schede));
+        let menu = Navigazione::new("Master Organizer", gruppi(&schede));
         let guasti = vec![None; schede.len()];
         let mut app = App {
             schede,
@@ -207,7 +207,7 @@ impl App {
             let s: &mut dyn Scheda = s.as_mut();
             let finestra = &mut self.finestra;
             if let Err(p) = catch_unwind(AssertUnwindSafe(|| s.mostrata(finestra))) {
-                self.finestra.mostra_errore("Organizer", crate::scheda::Problema::Panico(testo_panico(p.as_ref())));
+                self.finestra.mostra_errore("Master Organizer", crate::scheda::Problema::Panico(testo_panico(p.as_ref())));
             }
         }
         self.elenca_preimpostate(None);
@@ -361,7 +361,7 @@ impl App {
     pub fn versione_trovata(&mut self, r: Option<Risposta>, forza: bool) {
         match r {
             None if forza => self.finestra.avviso(
-                "Organizer",
+                "Master Organizer",
                 tf("Nessuna versione più nuova della {0} (o sito non raggiungibile).", &[&VERSIONE]),
             ),
             None => {}
@@ -381,10 +381,10 @@ impl App {
         if let Some(sha) = r.sha256.get(versione::chiave_sistema()) {
             testo.push_str(&tf("Impronta SHA-256 del file:\n{0}\n\n", &[sha]));
         }
-        testo.push_str(&t("Aprire la pagina per scaricarla?\nOrganizer non scarica e non installa niente da solo."));
-        self.finestra.chiedi_per(self.corrente, "Organizer", testo, |_, f| {
+        testo.push_str(&t("Aprire la pagina per scaricarla?\nMaster Organizer non scarica e non installa niente da solo."));
+        self.finestra.chiedi_per(self.corrente, "Master Organizer", testo, |_, f| {
             if let Err(e) = processo::apri(Path::new(versione::PAGINA)) {
-                f.errore("Organizer", e.to_string());
+                f.errore("Master Organizer", e.to_string());
             }
         });
     }
@@ -480,7 +480,7 @@ impl App {
             let finestra = &mut self.finestra;
             if let Err(panico) = catch_unwind(AssertUnwindSafe(|| s.tic(finestra))) {
                 let testo = testo_panico(panico.as_ref());
-                eprintln!("Organizer: la sezione «{}» si e' rotta: {testo}", s.titolo());
+                eprintln!("Master Organizer: la sezione «{}» si e' rotta: {testo}", s.titolo());
                 if let Some(g) = self.guasti.get_mut(i) {
                     *g = Some(testo);
                 }
@@ -597,7 +597,7 @@ impl App {
             }));
             if let Err(panico) = esito {
                 let testo = testo_panico(panico.as_ref());
-                eprintln!("Organizer: la sezione «{titolo}» si e' rotta: {testo}");
+                eprintln!("Master Organizer: la sezione «{titolo}» si e' rotta: {testo}");
                 if let Some(g) = self.guasti.get_mut(i) {
                     *g = Some(testo);
                 }
@@ -687,7 +687,7 @@ impl App {
         let mut chiudi = false;
         let modale = egui::Modal::new(Id::unique("organizer.informazioni")).show(ctx, |ui| {
             ui.set_max_width(620.0);
-            ui.label(RichText::new(format!("Organizer {VERSIONE}")).font(egui::FontId::new(15.0, caratteri::forte())));
+            ui.label(RichText::new(format!("Master Organizer {VERSIONE}")).font(egui::FontId::new(15.0, caratteri::forte())));
             ui.add_space(6.0);
             ui.label(RichText::new(tf(INFORMAZIONI, &[&VERSIONE])).color(p.testo));
             ui.add_space(10.0);

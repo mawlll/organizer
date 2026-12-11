@@ -269,7 +269,7 @@ impl Campi {
         let pulito = testo.trim().trim_matches('"');
         let p = std::path::PathBuf::from(pulito);
         if pulito.is_empty() || !p.is_dir() {
-            f.attenzione("Organizer", organizer_core::tf("Scegli una {0} che esiste.", &[&t(descrizione)]));
+            f.attenzione("Master Organizer", organizer_core::tf("Scegli una {0} che esiste.", &[&t(descrizione)]));
             return None;
         }
         Some(p)

@@ -204,7 +204,7 @@ impl<T> Tabella<T> {
     /// Gli spuntati, solo se le opzioni sono ancora quelle dell'anteprima.
     pub fn scelti(&self, f: &mut Finestra, firma_ora: &Firma) -> Vec<&T> {
         if !self.righe.is_empty() && self.firma.as_ref() != Some(firma_ora) {
-            f.avviso("Organizer", t("Hai cambiato le opzioni dopo l'anteprima: rifalla prima di eseguire."));
+            f.avviso("Master Organizer", t("Hai cambiato le opzioni dopo l'anteprima: rifalla prima di eseguire."));
             return Vec::new();
         }
         self.righe.iter().filter(|r| r.attivo).map(|r| &r.ogg).collect()
@@ -213,7 +213,7 @@ impl<T> Tabella<T> {
     /// Gli indici degli spuntati (stessa regola di `scelti`).
     pub fn indici_scelti(&self, f: &mut Finestra, firma_ora: &Firma) -> Vec<usize> {
         if !self.righe.is_empty() && self.firma.as_ref() != Some(firma_ora) {
-            f.avviso("Organizer", t("Hai cambiato le opzioni dopo l'anteprima: rifalla prima di eseguire."));
+            f.avviso("Master Organizer", t("Hai cambiato le opzioni dopo l'anteprima: rifalla prima di eseguire."));
             return Vec::new();
         }
         self.righe.iter().enumerate().filter(|(_, r)| r.attivo).map(|(i, _)| i).collect()
@@ -383,7 +383,7 @@ impl<T> Tabella<T> {
     /// L'elenco che si vede, com'e', in un file CSV.
     pub fn esporta_csv(&self, f: &mut Finestra) {
         if self.righe.is_empty() {
-            f.avviso("Organizer", t("L'elenco è vuoto: niente da esportare."));
+            f.avviso("Master Organizer", t("L'elenco è vuoto: niente da esportare."));
             return;
         }
         let Some(file) = salva_file("organizer.csv", "CSV", "csv") else { return };

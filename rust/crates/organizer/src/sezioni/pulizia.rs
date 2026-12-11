@@ -48,7 +48,7 @@ impl Pulizia {
             match (data_it(&self.campi.testo("da")), data_it(&self.campi.testo("a"))) {
                 (Ok(da), Ok(a)) => Some((da, a)),
                 (Err(e), _) | (_, Err(e)) => {
-                    f.attenzione("Organizer", e.to_string());
+                    f.attenzione("Master Organizer", e.to_string());
                     return;
                 }
             }

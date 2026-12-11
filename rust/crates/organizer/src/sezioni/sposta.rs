@@ -46,7 +46,7 @@ impl Sposta {
         let Some(s) = self.campi.cartella_valida("sorg", f, "cartella di partenza") else { return };
         let dest = self.campi.testo("dest");
         if dest.is_empty() {
-            f.attenzione("Organizer", t("Scegli la cartella di destinazione."));
+            f.attenzione("Master Organizer", t("Scegli la cartella di destinazione."));
             return;
         }
         let d = PathBuf::from(dest.trim_matches('"'));

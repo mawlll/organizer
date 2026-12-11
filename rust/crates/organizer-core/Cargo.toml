@@ -27,7 +27,7 @@ tutto = [
     "sicuro", "impostazioni", "esporta", "rete", "versione", "aggiorna", "pacchetti_linux", "menu_esplora",
     "documenti", "copertina", "analisi", "spazio", "pulizia", "nomi", "impronte", "integrita", "archivi",
     "media", "tmdb", "immagini", "duplicati", "confronto", "rinomina", "sposta", "osserva", "tag",
-    "pdf_cbz", "raccolte", "online", "cli", "pianifica",
+    "pdf_cbz", "raccolte", "online", "cli", "pianifica", "ffmpeg", "video",
 ]
 prova = ["dep:tempfile"]                 # l'attrezzo dei collaudi, anche per gli altri crate
 
@@ -73,6 +73,8 @@ cli = [
     "pulizia", "sicuro", "sposta", "spazio", "x_hash", "dep:clap", "dep:ctrlc",
 ]
 pianifica = ["cli"]
+ffmpeg = ["impostazioni", "rete", "pacchetti_linux", "x_hash", "x_zip", "dep:tar", "dep:lzma-rust2"]
+video = ["sicuro", "ffmpeg", "rinomina", "analisi", "dep:ruzstd"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -102,6 +104,7 @@ tar = { version = "0.4", optional = true, default-features = false }            
 flate2 = { version = "1", optional = true, default-features = false, features = ["zlib-rs"] }  # archivi: .tar.gz (Rust puro)
 bzip2 = { version = "0.6", optional = true }                    # archivi: .tar.bz2 (libbz2-rs-sys, Rust puro)
 lzma-rust2 = { version = "0.25", optional = true, default-features = false, features = ["std", "xz"] }  # archivi: .tar.xz (Rust puro)
+ruzstd = { version = "0.9", optional = true, default-features = false, features = ["std"] }   # video: il .tar.zst di ab-av1 per Linux (Rust puro)
 webp = { version = "0.3", optional = true, default-features = false }   # immagini: WebP con perdita (libwebp; image scrive solo senza perdita)
 
 [target.'cfg(windows)'.dependencies]

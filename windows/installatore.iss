@@ -21,10 +21,10 @@
 [Setup]
 ; AppId non cambia mai: e' da questo che Windows riconosce un aggiornamento della stessa installazione
 AppId={{6F0E3C52-9D1B-4E6A-A1C7-3B5D2E8F4A90}
-AppName=Organizer
+AppName=Master Organizer
 AppVersion={#V}
-AppVerName=Organizer {#V}
-AppPublisher=Organizer contributors
+AppVerName=Master Organizer {#V}
+AppPublisher=Master Organizer contributors
 AppPublisherURL=https://organizer.multiutility.space
 AppSupportURL=https://organizer.multiutility.space
 DefaultDirName={localappdata}\Programs\Organizer
@@ -42,13 +42,13 @@ Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayIcon={app}\Organizer.exe
-UninstallDisplayName=Organizer {#V}
+UninstallDisplayName=Master Organizer {#V}
 CloseApplications=yes
 RestartApplications=no
 ShowLanguageDialog=auto
 VersionInfoVersion={#V}.0
-VersionInfoProductName=Organizer
-VersionInfoDescription=Organizer setup
+VersionInfoProductName=Master Organizer
+VersionInfoDescription=Master Organizer setup
 
 [Languages]
 ; le stesse 27 lingue del programma; l'installatore parte in quella di Windows
@@ -87,16 +87,19 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 ; dalla 0.11.0 il programma e' un exe solo (Rust): le librerie della versione Python resterebbero
 ; orfane nella cartella. Si tolgono prima di copiare i file nuovi (una build «a cartella» le rimette)
 Type: filesandordirs; Name: "{app}\_internal"
+; il nome visibile e' diventato «Master Organizer»: i collegamenti col nome vecchio resterebbero doppi
+Type: files; Name: "{autoprograms}\Organizer.lnk"
+Type: files; Name: "{autodesktop}\Organizer.lnk"
 
 [Files]
 Source: "{#Sorgente}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Organizer"; Filename: "{app}\Organizer.exe"
-Name: "{autodesktop}\Organizer"; Filename: "{app}\Organizer.exe"; Tasks: desktopicon
+Name: "{autoprograms}\Master Organizer"; Filename: "{app}\Organizer.exe"
+Name: "{autodesktop}\Master Organizer"; Filename: "{app}\Organizer.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\Organizer.exe"; Description: "{cm:LaunchProgram,Organizer}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Organizer.exe"; Description: "{cm:LaunchProgram,Master Organizer}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 // La voce «Apri con Organizer» del tasto destro la scrive il programma (Impostazioni), non

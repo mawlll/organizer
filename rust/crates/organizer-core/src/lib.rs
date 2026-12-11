@@ -17,7 +17,7 @@ pub mod prova;
 pub use base::{Avanzamento, Errore, Esito, Ferma};
 pub use lingua::{t, tf, tn};
 
-/// La versione del programma («0.12.0»).
+/// La versione del programma («0.13.0»).
 pub const VERSIONE: &str = env!("CARGO_PKG_VERSION");
 
 // --- fondamenta ---
@@ -97,3 +97,9 @@ pub mod tmdb;
 pub mod cli;
 #[cfg(feature = "pianifica")]
 pub mod pianifica;
+
+// --- video: ffmpeg gestito e convertitore ---
+#[cfg(feature = "ffmpeg")]
+pub mod ffmpeg;
+#[cfg(feature = "video")]
+pub mod video;

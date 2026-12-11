@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
 """Testi legali del sito (informativa privacy e cookie, note legali), IT e EN.
-Compilare TITOLARE e CONTATTO prima di mettere il sito in rete, poi: python genera.py
+Progetto anonimo, non commerciale e open source: solo lo pseudonimo e il contatto su GitHub.
 Non sono un parere legale: se il sito diventa commerciale vanno rifatti.
+Il sito vero si genera col generatore Rust (`organizer-sito genera`), da `testi.json`.
 """
-TITOLARE = "[DA COMPILARE: nome e cognome del titolare]"
-CONTATTO = "[DA COMPILARE: indirizzo email di contatto]"
+TITOLARE = "mawlll"
+CONTATTO = "https://github.com/mawlll/organizer/issues"
 AGGIORNATO = {"it": "10 dicembre 2026", "en": "10 December 2026"}
 AGGIORNATO_ISO = "2026-12-10"                      # per le lingue che non scrivono la data per esteso
 ETICHETTA_AGGIORNATO = {"it": "Aggiornato il", "en": "Last updated"}

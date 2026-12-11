@@ -6,7 +6,7 @@
 //! Nei collaudi nessun comando vero: `Prova::innesta("processo.esegui", finto)` e
 //! `Prova::innesta("processo.trova", finto)` mettono al loro posto due funzioni finte.
 
-use std::io::{self, Read, Write};
+use std::io::{self, BufRead, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::Arc;
@@ -157,6 +157,144 @@ pub fn esegui_con(comando: &[String], opzioni: &Opzioni) -> io::Result<Uscita> {
     Ok(Uscita { codice: stato.code(), out: decodifica(&out), err: decodifica(&err) })
 }
 
+/// Il comando lungo finto dei collaudi ([`esegui_a_righe`]): riceve il comando e restituisce
+/// le righe della sua uscita (che arrivano una per una a chi chiama) e come finisce. Puo'
+/// anche scrivere i file che il comando vero scriverebbe.
+pub type RigheFinto = Arc<dyn Fn(&[String]) -> io::Result<(Vec<String>, Uscita)> + Send + Sync>;
+
+/// Lancia un comando lungo (ffmpeg): ogni riga dell'uscita va subito a `riga`, l'errore si
+/// raccoglie (le ultime 64 KB). `fermato()` vero = il processo si chiude e l'errore e'
+/// `Interrupted`. Nessun tempo massimo: chi usa il programma puo' sempre fermare.
+pub fn esegui_a_righe(
+    comando: &[String],
+    fermato: &dyn Fn() -> bool,
+    riga: &mut dyn FnMut(&str),
+) -> io::Result<Uscita> {
+    esegui_a_righe_con(comando, &[], fermato, riga)
+}
+
+/// Come [`esegui_a_righe`], con variabili d'ambiente da aggiungere (`Some`) o togliere (`None`).
+pub fn esegui_a_righe_con(
+    comando: &[String],
+    ambiente: &[(String, Option<String>)],
+    fermato: &dyn Fn() -> bool,
+    riga: &mut dyn FnMut(&str),
+) -> io::Result<Uscita> {
+    esegui_a_righe_in(comando, ambiente, None, fermato, riga)
+}
+
+/// Come [`esegui_a_righe_con`], lanciato nella `cartella` (None = quella corrente).
+pub fn esegui_a_righe_in(
+    comando: &[String],
+    ambiente: &[(String, Option<String>)],
+    cartella: Option<&Path>,
+    fermato: &dyn Fn() -> bool,
+    riga: &mut dyn FnMut(&str),
+) -> io::Result<Uscita> {
+    if let Some(finto) = crate::innesto!("processo.righe", RigheFinto) {
+        let (righe, uscita) = finto(comando)?;
+        for r in &righe {
+            if fermato() {
+                return Err(io::Error::new(io::ErrorKind::Interrupted, "fermato"));
+            }
+            riga(r);
+        }
+        return Ok(uscita);
+    }
+    let Some((programma, argomenti)) = comando.split_first() else {
+        return Err(io::Error::new(io::ErrorKind::InvalidInput, "comando vuoto"));
+    };
+    let mut c = Command::new(programma);
+    c.args(argomenti).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+    for (nome, valore) in ambiente {
+        match valore {
+            Some(v) => c.env(nome, v),
+            None => c.env_remove(nome),
+        };
+    }
+    if let Some(dir) = cartella {
+        c.current_dir(dir);
+    }
+    senza_finestra(&mut c);
+    gruppo_proprio(&mut c);
+    let mut figlio = c.spawn()?;
+    let err = raccogli_coda(figlio.stderr.take(), 64 * 1024);
+    let (manda, righe) = mpsc::channel::<String>();
+    if let Some(out) = figlio.stdout.take() {
+        std::thread::spawn(move || {
+            // byte, non testo: una riga non UTF-8 (nomi di file nella codifica del sistema) non
+            // deve fermare la lettura, altrimenti il tubo si riempie e il programma si blocca;
+            // e una riga lunghissima si taglia (uscita di un programma esterno: non fidata)
+            const TETTO_RIGA: usize = 64 * 1024;
+            let mut lettore = io::BufReader::new(out);
+            let mut buf = Vec::new();
+            loop {
+                buf.clear();
+                match (&mut lettore).take(TETTO_RIGA as u64).read_until(b'\n', &mut buf) {
+                    Ok(0) | Err(_) => break,
+                    Ok(_) => {}
+                }
+                if buf.len() >= TETTO_RIGA && buf.last() != Some(&b'\n') {
+                    // il resto della riga troppo lunga si butta
+                    let mut scarto = Vec::new();
+                    if lettore.read_until(b'\n', &mut scarto).is_err() {
+                        break;
+                    }
+                }
+                let r = String::from_utf8_lossy(&buf);
+                if manda.send(r.trim_end_matches(['\n', '\r']).to_string()).is_err() {
+                    break;
+                }
+            }
+        });
+    }
+    let stato = loop {
+        while let Ok(r) = righe.try_recv() {
+            riga(&r);
+        }
+        if fermato() {
+            chiudi_albero(&figlio);
+            let _ = figlio.kill();
+            let _ = figlio.wait();
+            return Err(io::Error::new(io::ErrorKind::Interrupted, "fermato"));
+        }
+        match figlio.try_wait()? {
+            Some(stato) => break stato,
+            None => std::thread::sleep(Duration::from_millis(30)),
+        }
+    };
+    // le righe rimaste nel tubo dopo la fine
+    let tetto = Instant::now() + Duration::from_secs(5);
+    while let Ok(r) = righe.recv_timeout(tetto.saturating_duration_since(Instant::now())) {
+        riga(&r);
+    }
+    let err = err.recv_timeout(Duration::from_secs(5)).unwrap_or_default();
+    Ok(Uscita { codice: stato.code(), out: String::new(), err: decodifica(&err) })
+}
+
+/// Come [`raccogli`], ma tiene solo gli ultimi `tetto` byte (un errore lunghissimo non riempie la memoria).
+fn raccogli_coda<R: Read + Send + 'static>(flusso: Option<R>, tetto: usize) -> mpsc::Receiver<Vec<u8>> {
+    let (manda, ricevi) = mpsc::channel();
+    std::thread::spawn(move || {
+        let mut dati: Vec<u8> = Vec::new();
+        if let Some(mut f) = flusso {
+            let mut pezzo = [0u8; 8192];
+            while let Ok(n) = f.read(&mut pezzo) {
+                if n == 0 {
+                    break;
+                }
+                dati.extend_from_slice(pezzo.get(..n).unwrap_or_default());
+                if dati.len() > tetto {
+                    let via = dati.len() - tetto;
+                    dati.drain(..via);
+                }
+            }
+        }
+        let _ = manda.send(dati);
+    });
+    ricevi
+}
+
 fn raccogli<R: Read + Send + 'static>(flusso: Option<R>) -> mpsc::Receiver<Vec<u8>> {
     let (manda, ricevi) = mpsc::channel();
     std::thread::spawn(move || {
@@ -168,6 +306,40 @@ fn raccogli<R: Read + Send + 'static>(flusso: Option<R>) -> mpsc::Receiver<Vec<u
     });
     ricevi
 }
+
+/// Unix: il comando lungo in un gruppo di processi suo, cosi' fermandolo si chiudono anche i
+/// figli (ab-av1 lancia ffmpeg).
+#[cfg(unix)]
+fn gruppo_proprio(c: &mut Command) {
+    use std::os::unix::process::CommandExt;
+    c.process_group(0);
+}
+
+#[cfg(not(unix))]
+fn gruppo_proprio(_c: &mut Command) {}
+
+/// Chiude il processo con tutti i suoi figli (Windows: `taskkill /T`; Unix: il gruppo).
+#[cfg(windows)]
+fn chiudi_albero(figlio: &std::process::Child) {
+    let mut c = Command::new("taskkill");
+    c.args(["/T", "/F", "/PID", &figlio.id().to_string()]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+    senza_finestra(&mut c);
+    let _ = c.status();
+}
+
+#[cfg(unix)]
+fn chiudi_albero(figlio: &std::process::Child) {
+    // -pid = il gruppo creato da `gruppo_proprio`
+    let _ = Command::new("kill")
+        .args(["-KILL", "--", &format!("-{}", figlio.id())])
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status();
+}
+
+#[cfg(not(any(windows, unix)))]
+fn chiudi_albero(_figlio: &std::process::Child) {}
 
 #[cfg(windows)]
 fn senza_finestra(c: &mut Command) {
@@ -326,6 +498,31 @@ mod prove {
         let e = esegui(&comando, Some(Duration::from_millis(400))).unwrap_err();
         assert_eq!(e.kind(), io::ErrorKind::TimedOut);
         assert!(inizio.elapsed() < Duration::from_secs(15));
+    }
+
+    #[test]
+    fn righe_una_per_una_e_fermato_a_meta() {
+        let _p = Prova::nuova();
+        let comando: Vec<String> = if cfg!(windows) {
+            ["cmd", "/c", "echo uno& echo due& echo errore 1>&2& exit 3"].map(String::from).to_vec()
+        } else {
+            ["sh", "-c", "echo uno; echo due; echo errore >&2; exit 3"].map(String::from).to_vec()
+        };
+        let mut righe = Vec::new();
+        let u = esegui_a_righe(&comando, &|| false, &mut |r| righe.push(r.trim().to_string())).unwrap();
+        assert_eq!(righe, ["uno", "due"]);
+        assert_eq!(u.codice, Some(3));
+        assert_eq!(u.err.trim(), "errore");
+        let lungo: Vec<String> = if cfg!(windows) {
+            ["powershell", "-NoProfile", "-Command", "Start-Sleep -Seconds 20"].map(String::from).to_vec()
+        } else {
+            ["sh", "-c", "sleep 20"].map(String::from).to_vec()
+        };
+        let inizio = Instant::now();
+        let e = esegui_a_righe(&lungo, &|| inizio.elapsed() > Duration::from_millis(300), &mut |_| {}).unwrap_err();
+        assert_eq!(e.kind(), io::ErrorKind::Interrupted);
+        assert!(inizio.elapsed() < Duration::from_secs(15));
+        assert_eq!(esegui_a_righe(&["organizer-che-non-esiste-7f3a".to_string()], &|| false, &mut |_| {}).unwrap_err().kind(), io::ErrorKind::NotFound);
     }
 
     #[test]

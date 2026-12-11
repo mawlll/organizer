@@ -1,7 +1,7 @@
 {
  "pagina": {
-  "titolo": "Organizer: lietotnes un faili kārtībā",
-  "descr": "Organizer vienā piegājienā instalē jūsu izmantotās lietotnes un sakārto failus: masveida pārdēvēšana, dublikāti, kārtošana, tīrīšana, PDF un komiksi. Viens fails, nekas nav jāinstalē.",
+  "titolo": "Master Organizer: lietotnes un faili kārtībā",
+  "descr": "Master Organizer vienā piegājienā instalē jūsu izmantotās lietotnes un sakārto failus: masveida pārdēvēšana, dublikāti, kārtošana, tīrīšana, PDF un komiksi. Viens fails, nekas nav jāinstalē.",
   "nav": [
    "Iespējas",
    "Drošība",
@@ -9,8 +9,8 @@
   ],
   "tema": "Pārslēgt uz tumšo motīvu",
   "h1": "Jūsu lietotnes instalētas vienā piegājienā, un faili <em>beidzot kārtībā</em>",
-  "intro": "Organizer vienā piegājienā instalē lietotnes, ko izmantojat vienmēr, un vienā logā apvieno rīkus, ar kuriem pārdēvēt, atrast dublikātus, kārtot un tīrīt mapes.",
-  "scarica": "Lejupielādēt Organizer {v}",
+  "intro": "Master Organizer vienā piegājienā instalē lietotnes, ko izmantojat vienmēr, un vienā logā apvieno rīkus, ar kuriem pārdēvēt, atrast dublikātus, kārtot un tīrīt mapes.",
+  "scarica": "Lejupielādēt Master Organizer {v}",
   "nota": "Windows 10 un 11, 64 bitu · {p} · viens fails, bez instalēšanas",
   "fin_titolo": "Pārdēvēt",
   "fin_schede": [
@@ -122,8 +122,8 @@
    ]
   ],
   "v_h2": "Īstais logs",
-  "v_sotto": "Tāds ir Organizer sistēmā Windows, gaišajā un tumšajā motīvā. Attēlā redzama itāļu valodas saskarne.",
-  "v_alt": "Organizer logs cilnē Pārdēvēt ar astoņām fotogrāfijām priekšskatījumā",
+  "v_sotto": "Tāds ir Master Organizer sistēmā Windows, gaišajā un tumšajā motīvā. Attēlā redzama itāļu valodas saskarne.",
+  "v_alt": "Master Organizer logs cilnē Pārdēvēt ar astoņām fotogrāfijām priekšskatījumā",
   "sezioni": "Lapas sadaļas",
   "d_h2": "Lejupielāde",
   "d_sotto": "Viens fails: lejupielādējiet un atveriet to, pat no USB zibatmiņas.",
@@ -151,7 +151,7 @@
    "bin": "viens fails, jaunākiem izplatījumiem"
   },
   "l_cmd_t": "Instalēšana no termināļa, lejupielādētā faila mapē:",
-  "l_req": "AppImage ir viens fails, kas darbojas gandrīz jebkurā 64 bitu izplatījumā, arī vecākā: tam pietiek ar glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 vai jaunāks). Pakotnēm nepieciešams glibc 2.35 (Ubuntu 22.04, Debian 12, Arch vai jaunāks), un tās pievieno Organizer lietotņu izvēlnei.",
+  "l_req": "AppImage ir viens fails, kas darbojas gandrīz jebkurā 64 bitu izplatījumā, arī vecākā: tam pietiek ar glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 vai jaunāks). Pakotnēm nepieciešams glibc 2.35 (Ubuntu 22.04, Debian 12, Arch vai jaunāks), un tās pievieno Master Organizer lietotņu izvēlnei.",
   "req": "Nepieciešams Windows 10 (1809. versija vai jaunāka) vai Windows 11, 64 bitu. Saskarne pieejama 27 valodās, valodu izvēlas Iestatījumos. PDF saspiešanai izmanto Ghostscript, kas jāinstalē atsevišķi: <code>winget install ArtifexSoftware.GhostScript</code>.",
   "avv_t": "Pirmajā palaišanas reizē Windows var parādīt paziņojumu „Windows aizsargāja datoru”.",
   "avv": "Tā notiek ar jaunām programmām bez digitālā paraksta. Pārbaudiet, vai lejupielādētā faila SHA-256 pirkstu nospiedums sakrīt ar augstāk norādīto (PowerShell: <code>Get-FileHash .\\{f}</code>), pēc tam izvēlieties „Papildinformācija” un „Tāpat palaist”.",
@@ -164,11 +164,11 @@
   ],
   "u_dopo": "Failu sakārtošanai: izvēlieties cilni un mapi, nospiediet <strong>Priekšskatījums</strong>, noņemiet atzīmi visam, ko nevēlaties aizskart, un tad izpildiet.",
   "n_h2": "Kas jauns",
-  "piede": "Organizer {v} · atvērtā koda (GPL-3.0) · izveidots ar Claude no Anthropic",
+  "piede": "Master Organizer {v} · atvērtā koda (GPL-3.0) · izveidots ar Claude no Anthropic",
   "os_h2": "Atvērtais kods",
   "os_nav": "Atvērtais kods",
   "os_p": [
-   "Organizer ir brīvā programmatūra ar <a href=\"/download/LICENSE.txt\">GPL-3.0</a> licenci: lietojiet, pētiet, mainiet un daliet to ar tiem pašiem noteikumiem. Pirmkods tiks publicēts vietnē GitHub.",
+   "Master Organizer ir brīvā programmatūra ar <a href=\"/download/LICENSE.txt\">GPL-3.0</a> licenci: lietojiet, pētiet, mainiet un daliet to ar tiem pašiem noteikumiem. Pirmkods ir pieejams vietnē <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
    "To uzrakstīja ar <strong>Claude</strong>, Anthropic mākslīgā intelekta modeli.",
    "Cilnes Mediji dati: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Šis produkts izmanto TMDB API, taču TMDB to neapstiprina un nesertificē."
   ],
@@ -181,18 +181,24 @@
    "arm": "Mac ar Apple mikroshēmu (M1 un jaunāki)",
    "intel": "Mac ar Intel procesoru"
   },
-  "m_req": "Nepieciešama macOS 12 Monterey vai jaunāka. Atveriet .dmg failu un ievelciet Organizer mapē Lietotnes.",
+  "m_req": "Nepieciešama macOS 12 Monterey vai jaunāka. Atveriet .dmg failu un ievelciet Master Organizer mapē Lietotnes.",
   "m_avv_t": "Pirmajā palaišanas reizē macOS var paziņot, ka nevar pārbaudīt izstrādātāju.",
   "m_avv": "Tā notiek ar lietotnēm, kuras nav parakstījis Apple. Pārbaudiet, vai SHA-256 pirkstu nospiedums sakrīt ar augstāk norādīto (Terminālī: <code>shasum -a 256 {f}</code>), tad atveriet Sistēmas iestatījumi, Privātums un drošība, un izvēlieties „Tomēr atvērt”."
  },
  "novita": {
+  "0.13.0": [
+   "Video konvertēšana: procesora vietā kodē videokarte (NVIDIA, Intel, AMD, Apple), un, ja tas neizdodas, atgriežas pie procesora; jauns formāts MP4 AV1; vienmērīgs skaļums (EBU R128); automātiska kvalitāte ar VMAF (ab-av1); «MKV bez pārkodēšanas» ar mkvmerge, ja ir instalēts MKVToolNix.",
+   "Diski kā HandBrake: DVD (VIDEO_TS) un Blu-ray (BDMV) kļūst par failiem, tikai ja tiem nav aizsardzības. Un otrādi: no faila Blu-ray (mape vai ISO, ar tsMuxer) vai DVD-Video (Linux un Mac sistēmās, ar dvdauthor).",
+   "Audio CD: celiņu importēšana (cyanrip, Windows un Linux sistēmās; Mac datorā pietiek konvertēt CD AIFF failus), audio CD sagatavošana (WAV + CUE, līdz 80 minūtēm) un ISO un CD ierakstīšana.",
+   "Pogas Priekšskatījums, Atvērt un Info: video kadrs, sistēmas atskaņotājs un visi faila dati (formāts, celiņi, kodeki, bitu ātrums, valodas, HDR), gatavi kopēšanai."
+  ],
   "0.12.0": [
    "Jauna sadaļa «Instalētās programmas»: visas datora programmas ar jauno versiju, ja tāda ir. Atjaunina atzīmētās vai visas ar vienu klikšķi (Windows — winget, Linux — apt vai pacman, Mac — Homebrew).",
    "Linux: atjauninājumi ar apt saglabā esošos konfigurācijas failus, nevis apstājas pie jautājuma.",
    "Pirmkods ir GitHub: saite ir lapas apakšā."
   ],
   "0.11.0": [
-   "Organizer ir pilnībā pārrakstīts Rust valodā: tās pašas funkcijas, tas pats logs, mazāki faili (Windows instalētājs no 27 uz 10 MB, AppImage no 50 uz 13 MB).",
+   "Master Organizer ir pilnībā pārrakstīts Rust valodā: tās pašas funkcijas, tas pats logs, mazāki faili (Windows instalētājs no 27 uz 10 MB, AppImage no 50 uz 13 MB).",
    "Iepriekšējās versijas iestatījumi, priekšiestatījumi, profili un darbību žurnāls paliek spēkā: nekas nav jādara no jauna.",
    "Linux: viena programma visām distribūcijām ar glibc 2.28 vai jaunāku (Debian 10, Ubuntu 20.04, AlmaLinux 8 un jaunākas), pārbaudīta vienpadsmit sistēmās.",
    "Komandrinda: “organizer --version” parāda instalēto versiju."
@@ -207,7 +213,7 @@
    "Kontrolsummas: saglabā katra mapes faila SHA-256 kontrolsummu un vēlāk atrod failus, ko disks ir sabojājis.",
    "Programmas: meklē atjauninājumus un atjaunina tikai atzīmētās. Fotogrāfijas: kārtošana mapēs Gads/Mēnesis pēc uzņemšanas datuma.",
    "Saglabātie iestatījumi: nosaukti sagatavotie iestatījumi katrai sadaļai, profili ar visu sadaļu vērtībām, pēdējās vērtības tiek atcerētas, aizverot programmu.",
-   "Ērtāk: mapes vilkšana uz lauku, „Atvērt ar Organizer” mapes labā klikšķa izvēlnē, „Eksportēt CSV” katrā sarakstā, paziņojums par jaunu versiju (var izslēgt Iestatījumos).",
+   "Ērtāk: mapes vilkšana uz lauku, „Atvērt ar Master Organizer” mapes labā klikšķa izvēlnē, „Eksportēt CSV” katrā sarakstā, paziņojums par jaunu versiju (var izslēgt Iestatījumos).",
    "Jauns izskats: sānjoslas izvēlne sadalīta sadaļās, noapaļotas pogas, gaišais un tumšais motīvs. Izvēlni var ritināt ar peles ritenīti un lietot ar tastatūru (bultiņas, Enter).",
    "Drošāk: nosaukumi, kas beidzas ar punktu vai atstarpi (tos izveido Linux vai tīkla koplietojumi), netiek aizskarti, jo Windows tos sajauktu ar failu bez punkta. Lietotne pasaka, cik izlaista.",
    "Integritāte: fails, ko bloķējusi cita programma vai kam nav lasīšanas atļaujas, vairs netiek atzīmēts kā bojāts.",
@@ -250,7 +256,7 @@
   "0.3.0": [
    "Cilne Mediji: filmas, seriāli, mūzika, audiogrāmatas, grāmatas, komiksi un manga, fotogrāfijas. Mapju sakārtošana, trūkstošo elementu pārbaude, tehniskā informācija.",
    "Informācija un vāki no TMDB (ar jūsu atslēgu), MusicBrainz, Open Library un AniList.",
-   "Organizer ir atvērtā koda programma ar GPL-3.0 licenci, uzrakstīta ar Claude."
+   "Master Organizer ir atvērtā koda programma ar GPL-3.0 licenci, uzrakstīta ar Claude."
   ],
   "0.2.1": [
    "Drošāki dublikāti pēc nosaukuma: „Dune (1984)” un „Dune (2021)” nav kopijas, kopijas ar atšķirīgu saturu paliek neatzīmētas.",
@@ -306,7 +312,7 @@
     ]
    ],
    [
-    "Programma Organizer",
+    "Programma Master Organizer",
     [
      "Programma darbojas jūsu datorā: nav konta, nav telemetrijas, pārzinim netiek nosūtīts nekas. Atsaukšanas žurnāli un iestatījumi (arī jūsu TMDB atslēga) paliek jūsu lietotāja mapē. Uz internetu tā savienojas tikai šādos gadījumos:",
      [
@@ -335,7 +341,7 @@
    [
     "Programmatūras licence",
     [
-     "Organizer ir brīvā programmatūra: GNU Vispārējā publiskā licence, 3. versija vai jaunāka (<a href=\"/download/LICENSE.txt\">pilns teksts</a>). Iekļautās bibliotēkas saglabā savas licences: mutagen (GPL-2.0-or-later), pypdf un send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Pirmkods tiks publicēts vietnē GitHub; līdz tam to var pieprasīt iepriekš norādītajā kontaktā.",
+     "Master Organizer ir brīvā programmatūra: GNU Vispārējā publiskā licence, 3. versija vai jaunāka (<a href=\"/download/LICENSE.txt\">pilns teksts</a>). Iekļautās bibliotēkas saglabā savas licences: mutagen (GPL-2.0-or-later), pypdf un send2trash (BSD-3-Clause), Pillow (MIT-CMU), pymediainfo (MIT), MediaInfo (BSD-2-Clause). Pirmkods ir pieejams vietnē <a href=\"https://github.com/mawlll/organizer\">GitHub</a>.",
      "Programma tika uzrakstīta ar Claude, Anthropic mākslīgā intelekta modeli, īpašnieka vadībā."
     ]
    ],
@@ -343,13 +349,14 @@
     "Garantijas trūkums un atbildība",
     [
      "Programmatūra tiek sniegta „tāda, kāda tā ir”, bez tiešām vai netiešām garantijām, tostarp piemērotības konkrētam mērķim (GPL-3.0 15. un 16. sadaļa). Tā pārdēvē, pārvieto, pārraksta arhīvus un instalē programmas: <strong>vispirms izveidojiet svarīgo failu rezerves kopiju</strong> un pārbaudiet priekšskatījumu.",
+     "Programmas lietošana notiek tikai uz jūsu risku un atbildību: jūs izlemjat, ko darīt, ar kādiem failiem un ar kādām programmām. Īpašnieks neatbild par tiešiem vai netiešiem zaudējumiem, datu, ienākumu vai laika zudumu, ne par to, kā programmu izmanto citi, ne par tiesību vai likumu pārkāpumiem, ko izdara tās lietotāji (piemēram, satura pārvaldīšana vai lejupielāde bez tiesībām to darīt). Lietojot to, jūs piekrītat šiem noteikumiem; ja nepiekrītat, nelietojiet to.",
      "Likumā pieļautajā apmērā īpašnieks neatbild par datu zudumu vai zaudējumiem, kas rodas lietošanas rezultātā. Tīšs nodoms, rupja neuzmanība (Itālijas Civilkodeksa 1229. pants) un obligātās patērētāju tiesības netiek skartas."
     ]
    ],
    [
     "Saturs, autortiesības un preču zīmes",
     [
-     "Lietojiet programmu tikai ar failiem, kurus jums ir tiesības glabāt un pārvaldīt. Organizer nelejupielādē filmas, mūziku, grāmatas vai komiksus un neapiet nekādu aizsardzību. Lejupielādētie vāki, sižeti un dati pieder to īpašniekiem, un uz tiem attiecas katra avota noteikumi.",
+     "Lietojiet programmu tikai ar failiem, kurus jums ir tiesības glabāt un pārvaldīt. Master Organizer nelejupielādē filmas, mūziku, grāmatas vai komiksus un neapiet nekādu aizsardzību. Lejupielādētie vāki, sižeti un dati pieder to īpašniekiem, un uz tiem attiecas katra avota noteikumi.",
      "Šis produkts izmanto TMDB API, taču TMDB to neapstiprina un nesertificē.",
      "Windows un Microsoft Store ir Microsoft preču zīmes; citi nosaukumi un zīmes pieder to īpašniekiem. Nekāda saistība vai apstiprinājums netiek norādīts."
     ]
@@ -357,7 +364,7 @@
    [
     "Lejupielādes un drošība",
     [
-     "Izpildāmie faili nav digitāli parakstīti: salīdziniet SHA-256 pirkstu nospiedumu, kas publicēts blakus katram failam. Lai ziņotu par ievainojamību, rakstiet uz iepriekš norādīto kontaktu, norādot versiju, soļus un ietekmi, un nepublicējiet detaļas pirms labojuma.",
+     "Izpildāmie faili nav digitāli parakstīti: salīdziniet SHA-256 pirkstu nospiedumu, kas publicēts blakus katram failam. Lai ziņotu par ievainojamību, izmantojiet GitHub privāto veidlapu <a href=\"https://github.com/mawlll/organizer/security/advisories/new\">Report a vulnerability</a> (repozitorija cilne Security), norādot versiju, soļus un ietekmi, un nepublicējiet detaļas pirms labojuma.",
      "Kā nekomerciāla brīvā programmatūra tā nav produkts, kas tiek laists tirgū saskaņā ar Regulu (ES) 2024/2847 (Kiberizturības akts)."
     ]
    ],

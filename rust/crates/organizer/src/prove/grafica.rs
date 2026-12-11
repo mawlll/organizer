@@ -51,7 +51,7 @@ fn opzioni_della_finestra() {
             WgpuSetup::Existing(_) => panic!("atteso CreateNew"),
         }
     }
-    assert_eq!(app::titolo_finestra(), format!("Organizer {}", organizer_core::VERSIONE));
+    assert_eq!(app::titolo_finestra(), format!("Master Organizer {}", organizer_core::VERSIONE));
 }
 
 #[test]

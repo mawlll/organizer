@@ -102,6 +102,8 @@ fn test_finestra_e_schede() {
             "Media",
             "Tag",
             "Immagini",
+            "Converti video",
+            "Converti audio",
             "Analisi",
             "Confronto",
             "Spazio",
@@ -124,9 +126,9 @@ fn test_finestra_e_schede() {
         gruppi.iter().map(|(g, _)| g.as_str()).collect::<Vec<_>>(),
         ["Strumenti file", "Controllo", "Automatico", "Media", "Sistema", "Prova"]
     );
-    assert_eq!(app.menu.chiavi().len(), 22);
+    assert_eq!(app.menu.chiavi().len(), 24);
     assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Rinomina"));
-    h.get_by_label("Organizer");
+    h.get_by_label("Master Organizer");
     h.get_by_label("Pronto");
 }
 
@@ -448,7 +450,7 @@ fn informazioni_e_licenza() {
     premi(&mut h, "Informazioni e licenza");
     h.run_ok();
     let testo = organizer_core::tf(INFORMAZIONI, &[&organizer_core::VERSIONE]);
-    assert!(testo.starts_with(&format!("Organizer {} - open source", organizer_core::VERSIONE)));
+    assert!(testo.starts_with(&format!("Master Organizer {} - open source", organizer_core::VERSIONE)));
     h.get_by_label(&testo);
     premi(&mut h, "OK");
     h.run_ok();

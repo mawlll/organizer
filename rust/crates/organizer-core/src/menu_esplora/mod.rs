@@ -43,7 +43,7 @@ fn registro() -> Arc<dyn Registro> {
 
 /// Nella lingua di adesso: letta quando serve, non all'avvio.
 pub fn testo() -> String {
-    t("Apri con Organizer")
+    t("Apri con Master Organizer")
 }
 
 /// `str.strip()` di Python (spazi Unicode piu' i separatori \x1c-\x1f).

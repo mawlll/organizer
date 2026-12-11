@@ -94,12 +94,12 @@ impl Osserva {
         let Some(c) = self.campi.cartella_valida("cartella", f, "cartella da osservare") else { return };
         let dest = self.campi.testo("destinazione");
         if dest.trim().is_empty() {
-            f.attenzione("Organizer", t("Scegli la cartella da osservare e dove smistare."));
+            f.attenzione("Master Organizer", t("Scegli la cartella da osservare e dove smistare."));
             return;
         }
         let (Some(ogni), Some(stabile)) = (secondi(&self.campi.testo("ogni")), secondi(&self.campi.testo("stabile")))
         else {
-            f.attenzione("Organizer", t("I tempi sono numeri di secondi."));
+            f.attenzione("Master Organizer", t("I tempi sono numeri di secondi."));
             return;
         };
         let auto = self.campi.indice("modo") == 1;

@@ -99,7 +99,7 @@ impl Rinomina {
     pub fn anteprima(&mut self, f: &mut Finestra) {
         let Some(c) = self.campi.cartella_valida("cartella", f, "cartella") else { return };
         let Some(r) = self.regole() else {
-            f.attenzione("Organizer", t("Numerazione: da, passo e cifre devono essere numeri."));
+            f.attenzione("Master Organizer", t("Numerazione: da, passo e cifre devono essere numeri."));
             return;
         };
         let (sotto, est, ordine) =
@@ -143,7 +143,7 @@ impl Rinomina {
 
     pub fn esegui(&mut self, f: &mut Finestra) {
         if self.tab.spuntati() == 0 {
-            f.avviso("Organizer", t("Niente di spuntato: fai prima l'anteprima."));
+            f.avviso("Master Organizer", t("Niente di spuntato: fai prima l'anteprima."));
             return;
         }
         let firma = self.campi.firma();

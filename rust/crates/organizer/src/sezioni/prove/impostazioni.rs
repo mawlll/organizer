@@ -108,7 +108,7 @@ fn lingua_salvata_per_il_prossimo_avvio() {
         s.cambia_lingua(f);
     });
     assert_eq!(impostazioni::generale_testo("lingua"), "en");
-    assert_eq!(banco::stato(&mut h).trim_end(), t("Lingua salvata: vale dal prossimo avvio di Organizer."));
+    assert_eq!(banco::stato(&mut h).trim_end(), t("Lingua salvata: vale dal prossimo avvio di Master Organizer."));
     banco::usa::<Impostazioni, _>(&mut h, |s, f| {
         s.lingua = t("automatica (lingua del sistema)");
         s.cambia_lingua(f);

@@ -85,7 +85,7 @@ fn test_la_voce_del_menu_segue_la_lingua() {
     assert!(aggiorna_testo(BASE_PROVA).unwrap());
     assert!(!aggiorna_testo(BASE_PROVA).unwrap());
     for voce in VOCI {
-        assert_eq!(reg.leggi(&format!(r"{BASE_PROVA}\{voce}")).unwrap(), "Open with Organizer");
+        assert_eq!(reg.leggi(&format!(r"{BASE_PROVA}\{voce}")).unwrap(), "Open with Master Organizer");
     }
     togli(BASE_PROVA).unwrap();
 }
@@ -99,7 +99,7 @@ fn metti_scrive_testo_icona_e_comandi() {
     metti(&[r"C:\Py\python.exe", r"C:\Organizer\organizer.py"], r"C:\Organizer\icona.ico", BASE_PROVA).unwrap();
     for (voce, segnaposto) in VOCI.iter().zip(["%1", "%V"]) {
         let chiave = format!(r"{BASE_PROVA}\{voce}");
-        assert_eq!(reg.valore(&chiave, None).as_deref(), Some("Apri con Organizer"));
+        assert_eq!(reg.valore(&chiave, None).as_deref(), Some("Apri con Master Organizer"));
         assert_eq!(reg.valore(&chiave, Some("Icon")).as_deref(), Some(r"C:\Organizer\icona.ico"));
         assert_eq!(
             reg.valore(&format!(r"{chiave}\command"), None),
@@ -157,7 +157,7 @@ fn aggiorna_testo_senza_valore_predefinito() {
     reg.scrivi(&format!(r"{BASE_PROVA}\{}\command", VOCI[0]), None, "x").unwrap();
     reg.scrivi(&format!(r"{BASE_PROVA}\{}", VOCI[0]), None, "Vecchio").unwrap();
     assert!(aggiorna_testo(BASE_PROVA).unwrap());
-    assert_eq!(reg.valore(&format!(r"{BASE_PROVA}\{}", VOCI[0]), None).as_deref(), Some("Apri con Organizer"));
+    assert_eq!(reg.valore(&format!(r"{BASE_PROVA}\{}", VOCI[0]), None).as_deref(), Some("Apri con Master Organizer"));
     assert!(!reg.esiste(&format!(r"{BASE_PROVA}\{}", VOCI[1])));
 }
 

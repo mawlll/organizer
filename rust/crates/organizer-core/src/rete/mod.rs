@@ -47,7 +47,7 @@
 //! per la sua risposta.
 
 use std::fmt;
-use std::io::Read;
+use std::io::{Read, Write};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -166,6 +166,10 @@ pub enum ErroreRete {
     NonRaggiungibile,
     /// La risposta supera il tetto.
     TroppoGrande,
+    /// [`scarica_su`]: fermato da chi usa il programma.
+    Fermato,
+    /// [`scarica_su`]: il file su disco non si e' potuto scrivere (disco pieno, permessi).
+    Scrittura,
 }
 
 impl fmt::Display for ErroreRete {
@@ -176,6 +180,8 @@ impl fmt::Display for ErroreRete {
             ErroreRete::Http(codice) => write!(f, "HTTP {codice}"),
             ErroreRete::NonRaggiungibile => f.write_str("non raggiungibile"),
             ErroreRete::TroppoGrande => f.write_str("risposta troppo grande"),
+            ErroreRete::Fermato => f.write_str("fermato"),
+            ErroreRete::Scrittura => f.write_str("file non scrivibile"),
         }
     }
 }
@@ -280,6 +286,84 @@ fn errore_ureq(e: &ureq::Error) -> ErroreRete {
 const CODICI_RIMANDO: [u16; 5] = [301, 302, 303, 307, 308];
 
 fn scarica_davvero(richiesta: &Richiesta) -> Result<Vec<u8>, ErroreRete> {
+    let risposta = risposta_finale(richiesta)?;
+    let tetto = u64::try_from(richiesta.tetto).unwrap_or(u64::MAX).saturating_add(1);
+    let mut dati = Vec::new();
+    risposta
+        .into_body()
+        .into_reader()
+        .take(tetto)
+        .read_to_end(&mut dati)
+        .map_err(|_| ErroreRete::NonRaggiungibile)?;
+    if dati.len() > richiesta.tetto { Err(ErroreRete::TroppoGrande) } else { Ok(dati) }
+}
+
+/// Scarica `richiesta.url` scrivendo man mano su `uscita` (file grandi: niente in memoria).
+/// `avanza(fatti, totale)` a ogni pezzo: `false` = fermati ([`ErroreRete::Fermato`]). Il
+/// tetto di byte vale come in [`scarica`]. Nei collaudi l'innesto `"rete.scarica"` da' i byte.
+pub fn scarica_su(
+    richiesta: &Richiesta,
+    uscita: &mut dyn Write,
+    avanza: &mut dyn FnMut(u64, Option<u64>) -> bool,
+) -> Result<u64, ErroreRete> {
+    let scrivi = |uscita: &mut dyn Write, pezzo: &[u8]| uscita.write_all(pezzo).map_err(|_| ErroreRete::Scrittura);
+    if let Some(finto) = crate::innesto!("rete.scarica", ScaricaFinto) {
+        let dati = finto(richiesta)?;
+        if dati.len() > richiesta.tetto {
+            return Err(ErroreRete::TroppoGrande);
+        }
+        let n = dati.len() as u64;
+        if !avanza(0, Some(n)) {
+            return Err(ErroreRete::Fermato);
+        }
+        scrivi(uscita, &dati)?;
+        return if avanza(n, Some(n)) { Ok(n) } else { Err(ErroreRete::Fermato) };
+    }
+    if ambiente::senza_rete() {
+        return Err(ErroreRete::SenzaRete);
+    }
+    if schema(&richiesta.url).is_none() {
+        return Err(ErroreRete::IndirizzoNonValido);
+    }
+    let risposta = risposta_finale(richiesta)?;
+    let totale = risposta
+        .headers()
+        .get("content-length")
+        .and_then(|v| v.to_str().ok())
+        .and_then(|v| v.trim().parse::<u64>().ok());
+    let tetto = u64::try_from(richiesta.tetto).unwrap_or(u64::MAX);
+    if totale.is_some_and(|t| t > tetto) {
+        return Err(ErroreRete::TroppoGrande);
+    }
+    let mut lettore = risposta.into_body().into_reader();
+    let mut pezzo = vec![0u8; 256 * 1024];
+    let mut fatti: u64 = 0;
+    if !avanza(0, totale) {
+        return Err(ErroreRete::Fermato);
+    }
+    loop {
+        let n = lettore.read(&mut pezzo).map_err(|_| ErroreRete::NonRaggiungibile)?;
+        if n == 0 {
+            break;
+        }
+        fatti = fatti.saturating_add(n as u64);
+        if fatti > tetto {
+            return Err(ErroreRete::TroppoGrande);
+        }
+        scrivi(uscita, pezzo.get(..n).unwrap_or_default())?;
+        if !avanza(fatti, totale) {
+            return Err(ErroreRete::Fermato);
+        }
+    }
+    if totale.is_some_and(|t| t != fatti) {
+        // connessione caduta a meta': mai un file corto preso per buono
+        return Err(ErroreRete::NonRaggiungibile);
+    }
+    Ok(fatti)
+}
+
+/// Segue i rimandi e restituisce la risposta 2xx (`urlopen` di Python).
+fn risposta_finale(richiesta: &Richiesta) -> Result<ureq::http::Response<ureq::Body>, ErroreRete> {
     let agente = agente(richiesta.tempo_massimo);
     let mut url = richiesta.url.clone();
     let mut intestazioni = richiesta.intestazioni.clone();
@@ -308,15 +392,7 @@ fn scarica_davvero(richiesta: &Richiesta) -> Result<Vec<u8>, ErroreRete> {
         if !(200..300).contains(&codice) {
             return Err(ErroreRete::Http(codice));
         }
-        let tetto = u64::try_from(richiesta.tetto).unwrap_or(u64::MAX).saturating_add(1);
-        let mut dati = Vec::new();
-        risposta
-            .into_body()
-            .into_reader()
-            .take(tetto)
-            .read_to_end(&mut dati)
-            .map_err(|_| ErroreRete::NonRaggiungibile)?;
-        return if dati.len() > richiesta.tetto { Err(ErroreRete::TroppoGrande) } else { Ok(dati) };
+        return Ok(risposta);
     }
 }
 

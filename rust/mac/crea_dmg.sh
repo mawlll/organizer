@@ -41,8 +41,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>Organizer</string>
-  <key>CFBundleDisplayName</key><string>Organizer</string>
+  <key>CFBundleName</key><string>Master Organizer</string>
+  <key>CFBundleDisplayName</key><string>Master Organizer</string>
   <key>CFBundleIdentifier</key><string>space.multiutility.organizer</string>
   <key>CFBundleExecutable</key><string>Organizer</string>
   <key>CFBundleIconFile</key><string>Organizer</string>
@@ -85,7 +85,7 @@ cp -R "$APP" "$LAVORO/dmg/"
 ln -s /Applications "$LAVORO/dmg/Applications"
 F="Organizer-$V-macos-$ARCH.dmg"
 rm -f "$RADICE/rilascio/$F"
-hdiutil create -volname "Organizer $V" -srcfolder "$LAVORO/dmg" -fs HFS+ -format UDZO -ov "$RADICE/rilascio/$F" >/dev/null
+hdiutil create -volname "Master Organizer $V" -srcfolder "$LAVORO/dmg" -fs HFS+ -format UDZO -ov "$RADICE/rilascio/$F" >/dev/null
 
 # il .dmg si apre e dentro c'e' l'app che risponde
 MONTA="$LAVORO/monta"
