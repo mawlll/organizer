@@ -18,13 +18,16 @@ Since 0.11.0 Master Organizer is written in Rust (window: [egui](https://github.
 | Debian, Ubuntu | `organizer_<version>_amd64.deb` | `sudo apt install ./organizer_<version>_amd64.deb` |
 | Arch | `organizer-<version>-1-x86_64.pkg.tar.zst` | `sudo pacman -U organizer-<version>-1-x86_64.pkg.tar.zst` |
 | Linux, 64-bit | `Organizer-<version>-linux-x86_64` | The bare program, for those who package it themselves |
+| macOS 12 or newer, Apple chip | `Organizer-<version>-macos-arm64.dmg` | Open it and drag Master Organizer into Applications |
+| macOS 12 or newer, Intel | `Organizer-<version>-macos-x86_64.dmg` | Open it and drag Master Organizer into Applications |
 
 Every file has a `.sha256` next to it. Check it before opening the file:
 
-- Windows (PowerShell): `Get-FileHash .\Organizer-0.12.0.exe` and compare it with the `.sha256` file.
-- Linux: `sha256sum -c Organizer-0.12.0-x86_64.AppImage.sha256`
+- Windows (PowerShell): `Get-FileHash .\Organizer-0.13.0.exe` and compare it with the `.sha256` file.
+- Linux: `sha256sum -c Organizer-0.13.0-x86_64.AppImage.sha256`
+- macOS (Terminal): `shasum -a 256 -c Organizer-0.13.0-macos-arm64.dmg.sha256`
 
-The macOS version (dmg for Apple chips and Intel) is built by the `macOS Rust` workflow: see [Building](#building).
+The macOS files are built by the `macOS Rust` workflow on GitHub's Macs, the Windows files by the `Windows Rust` workflow: see [Building](#building).
 
 ## What it does
 
@@ -92,6 +95,7 @@ Releases are built by scripts, never by hand:
 - Windows: `rust\windows\rilascia_windows.ps1` (exe plus Inno Setup installer, built in a container).
 - Linux: `rust\linux\rilascia_linux.ps1` (binary built on AlmaLinux 8 for glibc 2.28, AppImage, deb, Arch package, then tested on eleven distributions).
 - macOS: the `macOS Rust` workflow (Actions tab, run by hand) builds and tests the dmg on Apple chip and Intel runners.
+- Windows on GitHub: the `Windows Rust` workflow (Actions tab, run by hand) tests twice, builds the exe and the installer, and has them signed by SignPath when the repository has the `SIGNPATH_*` variables and secret.
 
 Binaries are built with `cargo auditable`, so the list of crates they contain can be read back by vulnerability scanners. `rust/deny.toml` lists the accepted licenses and advisories (`cargo deny check`).
 
@@ -104,6 +108,16 @@ The interface is written in Italian; the other 26 languages are in `rust/lingue/
 **Open source, GPL-3.0-or-later** (see `LICENSE`). Copyright (C) 2026 Master Organizer contributors. No warranty.
 
 **Made with Claude**, Anthropic's AI model.
+
+## Code signing policy
+
+Windows releases are to be signed through the free code signing program for open source projects: free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Until the program accepts the project, the Windows files are published unsigned.
+
+- Signed files are built only by the `Windows Rust` workflow (`.github/workflows/windows-rust.yml`) on GitHub-hosted runners, from the source code in this repository, and each release is approved by hand before signing.
+- Committers and reviewers: the members of this repository ([mawlll](https://github.com/mawlll)).
+- Approvers: the owner of this repository ([mawlll](https://github.com/mawlll)).
+
+Privacy: Master Organizer does not send any information to other networked systems unless you ask it to, for example when you install programs, download a tool or look up details in an online database. The only automatic connection is the new-version check: at most once a day it reads a small file from the website (`versione.json`), sends no data or identifier, and can be turned off in Settings. The website's privacy policy is at https://organizer.multiutility.space/privacy.html.
 
 ## Third-party software
 

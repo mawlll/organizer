@@ -119,6 +119,12 @@ jobs:
           $dir = Join-Path $env:RUNNER_TEMP 'inno'
           Start-Process -FilePath $f -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', "/DIR=$dir" -Wait
           if (-not (Test-Path -LiteralPath "$dir/ISCC.exe")) { throw 'ISCC.exe non installato' }
+          # L'installatore ufficiale non ha tutte le lingue di windows/installatore.iss (rumeno, svedese,
+          # greco...): i file mancanti stanno in windows/lingue-inno, quelli gia' presenti non si toccano.
+          Get-ChildItem -LiteralPath windows/lingue-inno -Filter *.isl | ForEach-Object {
+            $dest = Join-Path "$dir/Languages" $_.Name
+            if (-not (Test-Path -LiteralPath $dest)) { Copy-Item -LiteralPath $_.FullName -Destination $dest }
+          }
           "ISCC=$dir/ISCC.exe" >> $env:GITHUB_ENV
 
       - name: Installatore
