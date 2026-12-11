@@ -97,7 +97,12 @@ fn winget_prova_e_installa_nella_finestra_nera() {
     assert_eq!(s.tab.righe[1].valori[0], "VideoLAN.VLC"); // senza nome: l'id
     s.tab.tutti(false);
     premi(&mut h, &t("Installa gli spuntati"));
-    assert!(banco::messaggio(&mut h).unwrap().contains(&t("Niente di spuntato.")));
+    let m = banco::messaggio(&mut h);
+    assert!(
+        m.as_deref().is_some_and(|m| m.contains(&t("Niente di spuntato."))),
+        "messaggio {m:?}, stato {:?}",
+        banco::stato(&mut h)
+    );
     banco::ok(&mut h);
     banco::sezione::<Programmi>(&mut h).tab.inverti(0);
     premi(&mut h, &t("Prova (non installa)"));
