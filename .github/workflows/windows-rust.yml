@@ -1,0 +1,184 @@
+# Organizer (Rust) per Windows, compilato su un Windows vero di GitHub, pronto per la firma gratuita
+# di SignPath Foundation (programma per i progetti open source: chiede che l'exe nasca qui, sulla CI,
+# dal sorgente pubblico, e non sul PC di chi lo pubblica).
+# Parte solo a mano (Actions > Windows Rust > Run workflow).
+# Passi: collaudi due volte, exe con cargo auditable (elenco delle librerie dentro, per Trivy e Grype),
+# firma dell'exe, installatore Inno Setup con dentro l'exe firmato, firma dell'installatore, impronte
+# SHA-256. Senza SignPath configurato i due file escono uguali ma senza firma.
+# Per accendere la firma, in Settings > Secrets and variables > Actions del repo:
+#   variabili  SIGNPATH_ORGANIZATION_ID, SIGNPATH_PROJECT_SLUG, SIGNPATH_POLICY_SLUG
+#   segreto    SIGNPATH_API_TOKEN
+# Ogni firma va poi approvata a mano sul sito di SignPath (regola del programma).
+name: Windows Rust
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+env:
+  INNO_URL: https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe
+  INNO_SHA256: 8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0
+
+jobs:
+  exe:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    env:
+      FIRMA: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Rust 1.100.1 e cargo-auditable 0.7.8
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
+          cargo install cargo-auditable --version 0.7.8 --locked
+
+      - name: Versione
+        id: versione
+        shell: pwsh
+        run: |
+          $v = (Select-String -LiteralPath rust/Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          if (-not $v) { throw 'Versione non trovata in rust/Cargo.toml' }
+          "v=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Collaudi, due volte
+        shell: pwsh
+        working-directory: rust
+        run: |
+          foreach ($giro in 1, 2) {
+            cargo test -q --locked -p organizer-core --features tutto
+            if ($LASTEXITCODE -ne 0) { throw "collaudi del nucleo falliti al giro $giro" }
+            cargo test -q --locked -p organizer --lib
+            if ($LASTEXITCODE -ne 0) { throw "collaudi della finestra falliti al giro $giro" }
+          }
+
+      - name: Exe
+        shell: pwsh
+        working-directory: rust
+        run: |
+          cargo auditable build --release --locked -p organizer
+          if ($LASTEXITCODE -ne 0) { throw "build fallita" }
+          New-Item -ItemType Directory -Force -Path ../rilascio/da-firmare | Out-Null
+          Copy-Item target/release/organizer.exe "../rilascio/da-firmare/Organizer-${{ steps.versione.outputs.v }}.exe"
+
+      - name: Exe da firmare
+        id: exe-da-firmare
+        if: env.FIRMA == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: exe-da-firmare
+          path: rilascio/da-firmare/Organizer-${{ steps.versione.outputs.v }}.exe
+          archive: false
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Firma dell'exe (SignPath)
+        if: env.FIRMA == 'true'
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.exe-da-firmare.outputs.artifact-id }}
+          skip-decompress: true
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 86400
+          output-artifact-directory: rilascio/firmato
+
+      - name: Exe finale
+        shell: pwsh
+        run: |
+          $v = '${{ steps.versione.outputs.v }}'
+          $nome = "Organizer-$v.exe"
+          $da = if ($env:FIRMA -eq 'true') { "rilascio/firmato/$nome" } else { "rilascio/da-firmare/$nome" }
+          if (-not (Test-Path -LiteralPath $da)) { throw "manca $da" }
+          Copy-Item -LiteralPath $da -Destination "rilascio/$nome"
+          if ($env:FIRMA -eq 'true') {
+            $firma = Get-AuthenticodeSignature -LiteralPath "rilascio/$nome"
+            if ($firma.Status -ne 'Valid') { throw "firma dell'exe non valida: $($firma.Status)" }
+          }
+          # cartella dell'installatore: dentro solo l'exe, come in rust/windows/rilascia_windows.ps1
+          New-Item -ItemType Directory -Force -Path rilascio/cartella-rust/Organizer | Out-Null
+          Copy-Item -LiteralPath "rilascio/$nome" -Destination rilascio/cartella-rust/Organizer/Organizer.exe
+
+      - name: Inno Setup 7.1.1 (impronta controllata)
+        shell: pwsh
+        run: |
+          $f = Join-Path $env:RUNNER_TEMP 'innosetup.exe'
+          Invoke-WebRequest -Uri $env:INNO_URL -OutFile $f
+          $sha = (Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLower()
+          if ($sha -ne $env:INNO_SHA256) { throw "impronta di Inno Setup diversa: $sha" }
+          $dir = Join-Path $env:RUNNER_TEMP 'inno'
+          Start-Process -FilePath $f -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', "/DIR=$dir" -Wait
+          if (-not (Test-Path -LiteralPath "$dir/ISCC.exe")) { throw 'ISCC.exe non installato' }
+          "ISCC=$dir/ISCC.exe" >> $env:GITHUB_ENV
+
+      - name: Installatore
+        shell: pwsh
+        run: |
+          $v = '${{ steps.versione.outputs.v }}'
+          $sorgente = (Resolve-Path rilascio/cartella-rust/Organizer).Path
+          New-Item -ItemType Directory -Force -Path rilascio/setup-da-firmare | Out-Null
+          $uscita = (Resolve-Path rilascio/setup-da-firmare).Path
+          & $env:ISCC "/DV=$v" "/DSorgente=$sorgente" "/DUscita=$uscita" windows/installatore.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup fallito (codice $LASTEXITCODE)" }
+          if (-not (Test-Path -LiteralPath "rilascio/setup-da-firmare/Organizer-$v-setup.exe")) { throw 'installatore non scritto' }
+
+      - name: Installatore da firmare
+        id: setup-da-firmare
+        if: env.FIRMA == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: setup-da-firmare
+          path: rilascio/setup-da-firmare/Organizer-${{ steps.versione.outputs.v }}-setup.exe
+          archive: false
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Firma dell'installatore (SignPath)
+        if: env.FIRMA == 'true'
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.setup-da-firmare.outputs.artifact-id }}
+          skip-decompress: true
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 86400
+          output-artifact-directory: rilascio/setup-firmato
+
+      - name: Installatore finale e impronte
+        shell: pwsh
+        run: |
+          $v = '${{ steps.versione.outputs.v }}'
+          $nome = "Organizer-$v-setup.exe"
+          $da = if ($env:FIRMA -eq 'true') { "rilascio/setup-firmato/$nome" } else { "rilascio/setup-da-firmare/$nome" }
+          Copy-Item -LiteralPath $da -Destination "rilascio/$nome"
+          if ($env:FIRMA -eq 'true') {
+            $firma = Get-AuthenticodeSignature -LiteralPath "rilascio/$nome"
+            if ($firma.Status -ne 'Valid') { throw "firma dell'installatore non valida: $($firma.Status)" }
+          }
+          foreach ($f in "Organizer-$v.exe", $nome) {
+            $sha = (Get-FileHash -LiteralPath "rilascio/$f" -Algorithm SHA256).Hash.ToLower()
+            [System.IO.File]::WriteAllText((Join-Path (Resolve-Path rilascio) "$f.sha256"), "$sha  $f`n", (New-Object System.Text.ASCIIEncoding))
+            '{0}  {1:N1} MB  {2}' -f $f, ((Get-Item -LiteralPath "rilascio/$f").Length / 1MB), $sha
+          }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: organizer-rust-windows
+          path: |
+            rilascio/Organizer-*.exe
+            rilascio/Organizer-*.exe.sha256
+          if-no-files-found: error
+          retention-days: 14
