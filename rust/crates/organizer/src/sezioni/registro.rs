@@ -239,7 +239,7 @@ impl Scheda for Registro {
             Some(1) => self.annulla(f),
             Some(2) => self.file_del_giro(f),
             Some(3) => {
-                let cartella = ambiente::cartella_dati().join("registro");
+                let cartella = ambiente::cartella_dati().join("history");
                 let esito = std::fs::create_dir_all(&cartella).and_then(|()| processo::apri(&cartella));
                 if let Err(e) = esito {
                     f.errore(&t("Registro"), e.to_string());

@@ -41,6 +41,20 @@ fn test_contenuto() {
 }
 
 #[test]
+fn togli_per_sempre_cancella_senza_cestino_e_tiene_il_file_da_tenere() {
+    let p = Prova::nuova();
+    p.file("a.txt", "uguale");
+    p.file("sub/b.txt", "uguale");
+    p.file("sub/c.txt", "uguale");
+    let g = contenuto(&p.d);
+    let tieni = g[0].tieni.clone();
+    let (fatti, errori) = togli_con(&g, &HashSet::new(), None, None, true);
+    assert_eq!((fatti, errori.len()), (2, 0));
+    assert!(tieni.exists());
+    assert_eq!(p.nomi(None).len(), 1);
+}
+
+#[test]
 fn test_stessa_dimensione_contenuto_diverso_non_doppione() {
     let p = Prova::nuova();
     p.file("a.txt", "AAAA");

@@ -95,7 +95,7 @@ pub fn distanza(a: u64, b: u64) -> u32 {
 }
 
 fn file_cache() -> PathBuf {
-    cartella_dati().join("foto_cache.json")
+    cartella_dati().join("photo_cache.json")
 }
 
 fn carica() -> Map<String, Value> {

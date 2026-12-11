@@ -188,7 +188,7 @@ fn installa_verifica_ed_estrae_solo_ffmpeg_e_ffprobe() {
     assert_eq!(fs::read(c.join("ffprobe.exe")).unwrap(), b"FFPROBE-FINTO");
     let mut nomi: Vec<String> = fs::read_dir(&c).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
     nomi.sort();
-    assert_eq!(nomi, ["ffmpeg.exe", "ffprobe.exe", "stato.json"]); // niente ffplay, niente archivio
+    assert_eq!(nomi, ["ffmpeg.exe", "ffprobe.exe", "state.json"]); // niente ffplay, niente archivio
     assert!(!avanzamenti.lock().unwrap().is_empty());
     assert_eq!(chiesti.lock().unwrap().len(), 3);
     match stato() {

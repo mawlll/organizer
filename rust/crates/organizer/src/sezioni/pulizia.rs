@@ -11,7 +11,7 @@ use organizer_core::{pulizia, t, tf};
 
 use crate::campi::{Campi, data_it, lista_est};
 use crate::scheda::{Finestra, Scheda};
-use crate::sezioni::integrita::stato_cestino;
+use crate::sezioni::integrita::{elimina_per_sempre, stato_cestino};
 use crate::tabella::{Come, Tabella};
 
 pub const MODI: [&str; 3] = ["tieni solo queste estensioni", "file modificati fra due date", "cartelle vuote"];
@@ -90,6 +90,12 @@ impl Pulizia {
         );
     }
 
+    pub fn elimina(&mut self, f: &mut Finestra) {
+        let firma = self.campi.firma();
+        let lista: Vec<PathBuf> = self.tab.scelti(f, &firma).into_iter().cloned().collect();
+        elimina_per_sempre::<Pulizia>(f, "Pulizia", lista, |s, f| s.anteprima(f));
+    }
+
     pub fn esegui(&mut self, f: &mut Finestra) {
         let firma = self.campi.firma();
         let lista: Vec<PathBuf> = self.tab.scelti(f, &firma).into_iter().cloned().collect();
@@ -133,7 +139,7 @@ impl Scheda for Pulizia {
         ui.horizontal_wrapped(|ui| {
             ui.label(t("Modo"));
             self.campi.tendina(ui, "modo", "", 250.0);
-            ui.label(RichText::new(t("Tutto va nel Cestino, niente cancellato per sempre")).color(p.muto));
+            ui.label(RichText::new(t("Di solito tutto va nel Cestino; «Elimina per sempre» non si può annullare")).color(p.muto));
         });
         self.campi.cartella(ui, p, "cartella", &t("Cartella"));
         ui.horizontal_wrapped(|ui| {
@@ -144,9 +150,10 @@ impl Scheda for Pulizia {
             self.campi.casella(ui, "sotto", &t("anche sottocartelle"));
         });
         ui.add_space(6.0);
-        match Tabella::<()>::pulsanti(ui, p, &["Anteprima", "Cestina gli spuntati"], true) {
+        match Tabella::<()>::pulsanti(ui, p, &["Anteprima", "Cestina gli spuntati", "Elimina per sempre gli spuntati"], true) {
             Some(0) => self.anteprima(f),
             Some(1) => self.esegui(f),
+            Some(2) => self.elimina(f),
             _ => {}
         }
         self.tab.disegna(ui, p, f);

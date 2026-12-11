@@ -109,9 +109,42 @@ pub fn cartella_dati() -> PathBuf {
             radice.join("organizer")
         }
     };
+    migra_nomi(&p);
     // se non si riesce a crearla lo dira' chi ci scrive, con il suo errore
-    let _ = std::fs::create_dir_all(p.join("registro"));
+    let _ = std::fs::create_dir_all(p.join("history"));
     p
+}
+
+/// Fino alla 0.13 i file dei dati avevano nomi italiani; da ora sono inglesi (il programma e' per
+/// tutti). Chi aggiorna non perde niente: il file vecchio si rinomina, solo se il nuovo non c'e'.
+pub fn migra_nomi(cartella: &Path) {
+    for (vecchio, nuovo) in [
+        ("impostazioni.json", "settings.json"),
+        ("impostazioni.rotto", "settings.broken"),
+        ("programmi_linux.json", "programs_linux.json"),
+        ("registro", "history"),
+        ("pianificazioni.json", "schedules.json"),
+        ("foto_cache.json", "photo_cache.json"),
+        ("anteprime", "previews"),
+        ("ffmpeg/stato.json", "ffmpeg/state.json"),
+    ] {
+        let (v, n) = (cartella.join(vecchio), cartella.join(nuovo));
+        if v.exists() && !n.exists() {
+            let _ = std::fs::rename(&v, &n);
+        }
+    }
+    // un file per cartella osservata: osserva_<impronta>.json diventa watch_<impronta>.json
+    if let Ok(voci) = std::fs::read_dir(cartella) {
+        for voce in voci.flatten() {
+            let nome = voce.file_name().to_string_lossy().into_owned();
+            if let Some(resto) = nome.strip_prefix("osserva_") {
+                let n = cartella.join(format!("watch_{resto}"));
+                if !n.exists() {
+                    let _ = std::fs::rename(voce.path(), n);
+                }
+            }
+        }
+    }
 }
 
 /// True se la rete e' vietata (`ORGANIZER_SENZA_RETE` con un valore): collaudi e compilazione.
@@ -198,4 +231,30 @@ macro_rules! innesto {
             None::<$tipo>
         }
     }};
+}
+
+#[cfg(test)]
+mod prove_nomi {
+    use super::*;
+    use crate::prova::Prova;
+
+    #[test]
+    fn i_file_con_il_nome_italiano_diventano_inglesi_senza_perdere_niente() {
+        let p = Prova::nuova();
+        let d = p.d.join("dati_vecchi");
+        std::fs::create_dir_all(d.join("registro")).unwrap();
+        std::fs::write(d.join("registro").join("giro.json"), "r").unwrap();
+        std::fs::write(d.join("impostazioni.json"), "{\"lingua\":\"it\"}").unwrap();
+        std::fs::write(d.join("programmi_linux.json"), "p").unwrap();
+        migra_nomi(&d);
+        assert_eq!(std::fs::read_to_string(d.join("settings.json")).unwrap(), "{\"lingua\":\"it\"}");
+        assert!(d.join("history").join("giro.json").is_file());
+        assert!(d.join("programs_linux.json").is_file());
+        assert!(!d.join("impostazioni.json").exists() && !d.join("registro").exists());
+        // un file nuovo gia' presente non si sovrascrive mai
+        std::fs::write(d.join("impostazioni.json"), "vecchio").unwrap();
+        migra_nomi(&d);
+        assert_eq!(std::fs::read_to_string(d.join("settings.json")).unwrap(), "{\"lingua\":\"it\"}");
+        assert!(d.join("impostazioni.json").exists());
+    }
 }

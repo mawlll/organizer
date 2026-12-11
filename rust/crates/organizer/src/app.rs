@@ -15,6 +15,7 @@ use organizer_core::{VERSIONE, ambiente, impostazioni, menu_esplora, processo, t
 use serde_json::{Map, Value};
 
 use crate::caratteri;
+use crate::guide::guida_di;
 use crate::navigazione::{self, Navigazione, Voce};
 use crate::pulsanti::{Pulsante, Stile};
 use crate::scheda::{Barra, Finestra, Richiesta, Scheda, TipoDialogo, testo_panico};
@@ -26,6 +27,7 @@ pub const DIMENSIONI_MINIME: [f32; 2] = [900.0, 560.0];
 
 /// Il menu laterale: gruppi e voci (titolo della sezione, icona), come `App.GRUPPI_MENU`.
 pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
+    ("Panoramica", &[("Inizio", "hom")]),
     (
         "Strumenti file",
         &[
@@ -46,7 +48,9 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
 ];
 
 // i testi qui sopra si traducono a video: segnati per chi controlla i cataloghi
-const _GRUPPI: [&str; 5] = [
+const _GRUPPI: [&str; 7] = [
+    organizer_core::lingua::segna("Panoramica"),
+    organizer_core::lingua::segna("Inizio"),
     organizer_core::lingua::segna("Strumenti file"),
     organizer_core::lingua::segna("Controllo"),
     organizer_core::lingua::segna("Automatico"),
@@ -126,6 +130,7 @@ impl App {
     /// Crea la finestra con queste sezioni; `cartella` = «Apri con Organizer» da una cartella.
     pub fn nuova(ctx: &egui::Context, schede: Vec<Box<dyn Scheda>>, cartella: Option<&Path>) -> App {
         caratteri::installa(ctx);
+        tema::metti_aspetto(tema::leggi_aspetto(&ambiente::cartella_dati()));
         let tema = tema::leggi_scelta(&ambiente::cartella_dati());
         tema::applica(ctx, tema);
         let finestra = Finestra::new(ctx.clone(), tema);
@@ -166,7 +171,9 @@ impl App {
                 s.apri_cartella(c);
             }
         }
-        if let Some(prima) = app.menu.chiavi().first().copied() {
+        // di norma si parte dalla Home; «Apri con Organizer» da una cartella va dritto al primo strumento
+        let posto = usize::from(cartella.is_some());
+        if let Some(prima) = app.menu.chiavi().get(posto).copied() {
             app.scegli(prima);
         }
         if cfg!(any(test, feature = "diagnostica"))
@@ -308,6 +315,12 @@ impl App {
                 Richiesta::Dimenticati => self.dimenticati = true,
                 Richiesta::ControllaVersione => self.controlla_versione(true),
                 Richiesta::ElencaPreimpostate(n) => self.elenca_preimpostate(n),
+                Richiesta::Vai(titolo) => {
+                    if let Some(i) = self.schede.iter().position(|s| s.titolo() == titolo) {
+                        self.scegli(i);
+                    }
+                }
+                Richiesta::Aspetto(nome) => self.cambia_aspetto(&nome),
             }
         }
     }
@@ -407,6 +420,18 @@ impl App {
         let _ = tema::salva_scelta(&ambiente::cartella_dati(), nuovo);
     }
 
+    /// Cambia l'aspetto (la grafica) e lo ricorda; nome sconosciuto: niente.
+    pub fn cambia_aspetto(&mut self, nome: &str) {
+        let Some(a) = tema::Aspetto::da_nome(nome) else { return };
+        tema::metti_aspetto(a);
+        let tema = self.finestra.tema();
+        tema::applica(self.finestra.ctx(), tema);
+        for s in &mut self.schede {
+            s.colora(tema.palette());
+        }
+        let _ = tema::salva_valore(&ambiente::cartella_dati(), "aspetto", a.nome());
+    }
+
     /// I valori di tutte le sezioni che ne hanno (`tutte_le_sezioni` di Python).
     pub fn tutte_le_sezioni(&self, ricordo: bool) -> Map<String, Value> {
         let mut out = Map::new();
@@ -446,8 +471,13 @@ impl App {
         self.versione(&ctx);
         let p = self.finestra.palette();
 
+        let fondo = if tema::vetro() { egui::Color32::TRANSPARENT } else { p.fondo };
+        if tema::vetro() {
+            tema::disegna_sfondo_vetro(ui.painter(), ui.max_rect(), self.finestra.tema() == Tema::Scuro);
+        }
+
         egui::Panel::bottom("organizer.stato")
-            .frame(Frame::NONE.fill(p.fondo).inner_margin(Margin::symmetric(6, 4)))
+            .frame(Frame::NONE.fill(fondo).inner_margin(Margin::symmetric(6, 4)))
             .show_separator_line(false)
             .show(ui, |ui| self.barra_di_stato(ui));
 
@@ -461,7 +491,7 @@ impl App {
                 }
             });
 
-        egui::CentralPanel::default().frame(Frame::NONE.fill(p.fondo)).show(ui, |ui| self.destra(ui));
+        egui::CentralPanel::default().frame(Frame::NONE.fill(fondo)).show(ui, |ui| self.destra(ui));
 
         self.dialogo(&ctx);
         self.finestra_informazioni(&ctx);
@@ -573,6 +603,11 @@ impl App {
                 }
             });
         });
+        if let Some(g) = guida_di(titolo) {
+            Frame::NONE.inner_margin(Margin { left: 18, right: 18, top: 0, bottom: 2 }).show(ui, |ui| {
+                ui.add(egui::Label::new(RichText::new(t(g)).color(p.tenue)).selectable(false));
+            });
+        }
         if applica {
             self.applica_preimpostata();
         }

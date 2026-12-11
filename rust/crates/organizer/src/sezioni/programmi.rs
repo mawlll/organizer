@@ -16,8 +16,8 @@ use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella, Tag};
 
 /// L'elenco iniziale e lo script d'installazione, dentro l'exe.
-const PROGRAMMI_JSON: &[u8] = include_bytes!("../../../../../programmi.json");
-const PROGRAMMI_LINUX_JSON: &[u8] = include_bytes!("../../../../../programmi_linux.json");
+const PROGRAMMI_JSON: &[u8] = include_bytes!("../../../../../programs.json");
+const PROGRAMMI_LINUX_JSON: &[u8] = include_bytes!("../../../../../programs_linux.json");
 const ORGANIZER_PS1: &[u8] = include_bytes!("../../../../../organizer.ps1");
 
 /// Cosa mostra l'elenco adesso.
@@ -79,7 +79,7 @@ pub(crate) fn esegui(cmd: &[String]) -> (i32, String) {
 
 impl Programmi {
     pub fn winget() -> Self {
-        Self::nuova(Modo::Winget, cartella_exe().join("programmi.json"))
+        Self::nuova(Modo::Winget, cartella_exe().join("programs.json"))
     }
 
     /// Linux o macOS: la famiglia e il nome letti dal sistema.
@@ -88,7 +88,7 @@ impl Programmi {
     }
 
     pub fn pacchetti(fam: Option<&'static str>, sistema: String) -> Self {
-        Self::nuova(Modo::Pacchetti { fam, sistema }, ambiente::cartella_dati().join("programmi_linux.json"))
+        Self::nuova(Modo::Pacchetti { fam, sistema }, ambiente::cartella_dati().join("programs_linux.json"))
     }
 
     fn nuova(modo: Modo, elenco: PathBuf) -> Self {
@@ -115,6 +115,13 @@ impl Programmi {
     fn assicura(&self) -> std::io::Result<PathBuf> {
         let scritto = if self.modo == Modo::Winget { self.campi.testo("elenco") } else { self.elenco.clone() };
         let f = PathBuf::from(scritto.trim().trim_matches('"'));
+        // fino alla 0.13 l'elenco accanto all'exe si chiamava programmi.json: si rinomina, mai perso
+        if !f.exists() && f.file_name().is_some_and(|n| n == "programs.json") {
+            let vecchio = f.with_file_name("programmi.json");
+            if vecchio.is_file() {
+                let _ = std::fs::rename(&vecchio, &f);
+            }
+        }
         if !f.exists() {
             if let Some(su) = f.parent().filter(|p| !p.as_os_str().is_empty()) {
                 std::fs::create_dir_all(su)?;

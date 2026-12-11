@@ -14,7 +14,7 @@ fn valori(v: Value) -> Valori {
 }
 
 fn file_impostazioni() -> PathBuf {
-    ambiente::cartella_dati().join("impostazioni.json")
+    ambiente::cartella_dati().join("settings.json")
 }
 
 // tests/test_nuove_010.py::TestImpostazioni
@@ -32,8 +32,8 @@ fn test_generali_e_valori_sbagliati() {
     fs::write(&f, "{ rotto").unwrap();
     assert_eq!(leggi(), Valori::new());
     metti_generale("ricorda", json!(false)).unwrap(); // riparte, e tiene la copia del rotto
-    assert!(f.with_extension("rotto").exists());
-    assert_eq!(fs::read_to_string(f.with_extension("rotto")).unwrap(), "{ rotto");
+    assert!(f.with_extension("broken").exists());
+    assert_eq!(fs::read_to_string(f.with_extension("broken")).unwrap(), "{ rotto");
 }
 
 // tests/test_nuove_010.py::TestImpostazioni
@@ -114,7 +114,7 @@ fn test_impostazioni_con_mille_parentesi_non_fermano_il_programma() {
 #[test]
 fn test_impostazioni_occupate_non_si_perdono() {
     let p = Prova::nuova();
-    let f = p.d.join("impostazioni.json");
+    let f = p.d.join("settings.json");
     fs::write(&f, r#"{"tmdb": "k", "tema": "chiaro"}"#).unwrap();
     p.innesta("impostazioni.errore_lettura", io::ErrorKind::PermissionDenied);
     let e = salva_valore_in(&p.d, "tema", "scuro").unwrap_err();
@@ -123,7 +123,7 @@ fn test_impostazioni_occupate_non_si_perdono() {
     assert!(fs::read_to_string(&f).unwrap().contains(r#""tmdb": "k""#));
     fs::write(&f, "{rotto").unwrap();
     salva_valore_in(&p.d, "tema", "scuro").unwrap();
-    assert!(p.d.join("impostazioni.rotto").exists());
+    assert!(p.d.join("settings.broken").exists());
     assert_eq!(leggi_valore_in(&p.d, "tema"), "scuro");
 }
 

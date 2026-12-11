@@ -18,7 +18,8 @@ pub enum Stile {
 }
 
 /// Le scritte dei pulsanti che tolgono (`PERICOLO` di organizer_file.pyw): in rosso tenue.
-pub const PERICOLO: [&str; 2] = ["Cestina gli spuntati", "Cestina i file spuntati"];
+pub const PERICOLO: [&str; 3] =
+    ["Cestina gli spuntati", "Cestina i file spuntati", "Elimina per sempre gli spuntati"];
 
 /// Lo stile di un pulsante in una barra (`Scheda.tabella` di Python): l'ultimo di piu' pulsanti
 /// e' l'accento, quelli che cestinano sono «pericolo». `testo` e' la scritta italiana.

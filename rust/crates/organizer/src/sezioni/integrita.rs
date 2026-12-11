@@ -59,6 +59,12 @@ impl Integrita {
         );
     }
 
+    pub fn elimina(&mut self, f: &mut Finestra) {
+        let firma = self.campi.firma();
+        let lista: Vec<PathBuf> = self.tab.scelti(f, &firma).into_iter().cloned().collect();
+        elimina_per_sempre::<Integrita>(f, "Integrità", lista, |s, f| s.controlla(f));
+    }
+
     pub fn esegui(&mut self, f: &mut Finestra) {
         let firma = self.campi.firma();
         let lista: Vec<PathBuf> = self.tab.scelti(f, &firma).into_iter().cloned().collect();
@@ -84,6 +90,47 @@ impl Integrita {
             },
         );
     }
+}
+
+/// «Elimina per sempre»: chiede (non si annulla, non passa dal Cestino) e cancella i percorsi.
+/// `dopo` rilegge l'elenco della sezione a lavoro finito. Una sola copia per tutte le sezioni.
+pub fn elimina_per_sempre<S: Scheda>(
+    f: &mut Finestra,
+    titolo: &'static str,
+    lista: Vec<PathBuf>,
+    dopo: fn(&mut S, &mut Finestra),
+) {
+    if lista.is_empty() {
+        return;
+    }
+    let domanda = tf(
+        "Eliminare PER SEMPRE {0} elementi?
+Non vanno nel Cestino e non si possono recuperare, nemmeno dal Registro.",
+        &[&lista.len()],
+    );
+    f.chiedi::<S>(&t(titolo), domanda, move |_, f| {
+        f.in_fondo::<S, (usize, Vec<String>)>(
+            &t("Elimina per sempre"),
+            true,
+            move |ferma, av| {
+                let g = av.come_fn();
+                Ok(pulizia::elimina_per_sempre(&lista, Some(ferma), Some(&g)))
+            },
+            move |s, (n, err), f| {
+                f.stato(stato_eliminati(n, &err));
+                dopo(s, f);
+            },
+        );
+    });
+}
+
+/// «Eliminati per sempre: {0}.» e gli errori.
+pub fn stato_eliminati(n: usize, err: &[String]) -> String {
+    let mut stato = tf("Eliminati per sempre: {0}.", &[&n]);
+    if !err.is_empty() {
+        stato.push_str(&tf(" Errori {0}.", &[&err.len()]));
+    }
+    stato
 }
 
 /// «Al Cestino: {0}.» e gli errori (`fine` dei giri al Cestino di Python).
@@ -123,9 +170,10 @@ impl Scheda for Integrita {
             );
         });
         ui.add_space(6.0);
-        match Tabella::<()>::pulsanti(ui, p, &["Controlla", "Cestina gli spuntati"], true) {
+        match Tabella::<()>::pulsanti(ui, p, &["Controlla", "Cestina gli spuntati", "Elimina per sempre gli spuntati"], true) {
             Some(0) => self.controlla(f),
             Some(1) => self.esegui(f),
+            Some(2) => self.elimina(f),
             _ => {}
         }
         self.tab.disegna(ui, p, f);

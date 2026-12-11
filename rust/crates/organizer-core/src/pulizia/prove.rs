@@ -83,6 +83,60 @@ fn test_ramo_vuoto_va_al_cestino_ma_non_se_ha_un_file() {
     assert!(p.d.join("m").join("n").join("nuovo.txt").exists());
 }
 
+#[test]
+fn elimina_per_sempre_toglie_senza_cestino_e_salta_cio_che_non_e_vuoto() {
+    let p = Prova::nuova();
+    p.file("a.txt", "x");
+    p.file("s/b.txt", "x");
+    p.file("sola.txt", "x");
+    let mut permessi = fs::metadata(p.d.join("sola.txt")).unwrap().permissions();
+    permessi.set_readonly(true);
+    fs::set_permissions(p.d.join("sola.txt"), permessi).unwrap();
+    fs::create_dir_all(p.d.join("v").join("w")).unwrap(); // ramo vuoto
+    fs::create_dir_all(p.d.join("m")).unwrap();
+    p.file("m/dentro.txt", "x"); // cartella non vuota: si salta
+    let lista = vec![
+        p.d.join("a.txt"),
+        p.d.join("s/b.txt"),
+        p.d.join("sola.txt"),
+        p.d.join("v"),
+        p.d.join("m"),
+        p.d.join("gia_sparito.txt"),
+    ];
+    let visti = std::sync::Mutex::new(Vec::new());
+    let (fatti, errori) = elimina_per_sempre(&lista, None, Some(&|i, n| visti.lock().unwrap().push((i, n))));
+    assert_eq!(fatti, 4); // a, b, sola, il ramo vuoto
+    assert_eq!(errori.len(), 1);
+    assert!(errori[0].contains("m"), "{errori:?}");
+    assert!(!p.d.join("a.txt").exists() && !p.d.join("s/b.txt").exists());
+    assert!(!p.d.join("sola.txt").exists() && !p.d.join("v").exists());
+    assert!(p.d.join("m").join("dentro.txt").exists());
+    assert_eq!(visti.lock().unwrap().last(), Some(&(6, 6)));
+}
+
+#[test]
+fn elimina_per_sempre_si_ferma_a_richiesta() {
+    let p = Prova::nuova();
+    p.file("a.txt", "x");
+    let ferma = Ferma::nuovo();
+    ferma.ferma();
+    let (fatti, errori) = elimina_per_sempre(&[p.d.join("a.txt")], Some(&ferma), None);
+    assert_eq!((fatti, errori.len()), (0, 0));
+    assert!(p.d.join("a.txt").exists());
+}
+
+#[cfg(unix)]
+#[test]
+fn elimina_per_sempre_non_segue_i_collegamenti() {
+    let p = Prova::nuova();
+    p.file("vero/tieni.txt", "x");
+    std::os::unix::fs::symlink(p.d.join("vero"), p.d.join("link")).unwrap();
+    let (fatti, errori) = elimina_per_sempre(&[p.d.join("link")], None, None);
+    assert_eq!((fatti, errori.len()), (1, 0));
+    assert!(!p.d.join("link").exists());
+    assert!(p.d.join("vero").join("tieni.txt").exists()); // il contenuto a cui puntava resta
+}
+
 // tests/test_debug_052.py::Altri
 #[test]
 fn test_data_impossibile() {

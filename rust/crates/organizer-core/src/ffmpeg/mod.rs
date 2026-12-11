@@ -43,7 +43,7 @@ pub const TETTO_PROGRAMMA: u64 = 400 * 1024 * 1024;
 pub const GIORNI_STESSO_RAMO: i64 = 7;
 /// Secondi fra un controllo automatico e l'altro.
 pub const OGNI: u64 = 24 * 3600;
-const FILE_STATO: &str = "stato.json";
+const FILE_STATO: &str = "state.json";
 /// Impostazione: true se l'ffmpeg di Homebrew l'ha installato Organizer.
 const CHIAVE_BREW: &str = "ffmpeg_brew_da_organizer";
 
@@ -70,7 +70,7 @@ pub struct Build {
     pub byte: u64,
 }
 
-/// La build installata da Organizer (il suo `stato.json`).
+/// La build installata da Organizer (il suo `state.json`).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Installata {
     pub ramo: String,
@@ -162,7 +162,7 @@ pub fn programmi() -> Option<(PathBuf, Option<PathBuf>)> {
 
 // --- stato ---------------------------------------------------------------------------------------
 
-/// La build gestita descritta in `stato.json`, se c'e' ed e' valida.
+/// La build gestita descritta in `state.json`, se c'e' ed e' valida.
 pub fn leggi_installata() -> Option<Installata> {
     let testo = fs::read(cartella().join(FILE_STATO)).ok()?;
     let v: Value = serde_json::from_slice(&testo).ok()?;
@@ -454,7 +454,7 @@ pub fn installa(ferma: &Ferma, av: &dyn Fn(u64, u64)) -> Result<String, String> 
     Ok(tf("{0} del {1}", &[&b.ramo, &b.data]))
 }
 
-/// Scarica `b`, controlla lo SHA-256, estrae ffmpeg e ffprobe e scrive `stato.json`. Il
+/// Scarica `b`, controlla lo SHA-256, estrae ffmpeg e ffprobe e scrive `state.json`. Il
 /// vecchio resta finche' il nuovo non e' pronto; a meta' non resta niente di rotto.
 pub fn installa_build(b: &Build, ferma: &Ferma, av: &dyn Fn(u64, u64)) -> Result<(), String> {
     if !b.url.starts_with(PREFISSO_DOWNLOAD) || !SHA_OK.is_match(&b.sha256) {
@@ -476,7 +476,7 @@ pub fn installa_build(b: &Build, ferma: &Ferma, av: &dyn Fn(u64, u64)) -> Result
         "fonte": FONTE, "url": b.url,
     });
     let testo = serde_json::to_vec_pretty(&stato).map_err(|e| e.to_string())?;
-    let provvisorio = c.join(".stato.json.nuovo");
+    let provvisorio = c.join(".state.json.new");
     fs::write(&provvisorio, testo).and_then(|()| fs::rename(&provvisorio, c.join(FILE_STATO))).map_err(|e| e.to_string())
 }
 

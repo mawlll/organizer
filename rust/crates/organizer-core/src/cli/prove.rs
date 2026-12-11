@@ -108,7 +108,7 @@ fn test_sposta_e_annulla() {
     assert!(!a.exists());
     assert!(dest.join("U/uno.txt").exists());
     let reg = json_di(&out)["registro"].as_str().unwrap().to_string();
-    assert!(Path::new(&reg).starts_with(p.dati.join("registro")));
+    assert!(Path::new(&reg).starts_with(p.dati.join("history")));
     let (codice, _, _) = esegui(&["annulla", &reg]);
     assert_eq!(codice, 0);
     assert!(a.exists());
@@ -205,7 +205,7 @@ fn test_osserva_stato_nella_cartella_dati() {
     let f = file_stato(&p.d);
     assert!(f.starts_with(&p.dati));
     let nome = f.file_name().unwrap().to_string_lossy().into_owned();
-    assert!(nome.starts_with("osserva_") && nome.ends_with(".json") && nome.len() == "osserva_".len() + 10 + 5);
+    assert!(nome.starts_with("watch_") && nome.ends_with(".json") && nome.len() == "watch_".len() + 10 + 5);
     fs::create_dir_all(&p.dati).unwrap();
     let (codice, _, _) = esegui(&["osserva", &s(&p.d), &s(&p.t.join("o")), "--una-volta"]);
     assert_eq!(codice, 0);

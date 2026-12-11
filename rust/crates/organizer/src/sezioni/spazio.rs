@@ -93,6 +93,12 @@ impl Spazio {
         }
     }
 
+    pub fn elimina(&mut self, f: &mut Finestra) {
+        let firma = self.campi.firma();
+        let lista: Vec<PathBuf> = self.tab.scelti(f, &firma).into_iter().flatten().cloned().collect();
+        crate::sezioni::integrita::elimina_per_sempre::<Spazio>(f, "Spazio", lista, |s, f| s.misura(f));
+    }
+
     pub fn esegui(&mut self, f: &mut Finestra) {
         let firma = self.campi.firma();
         let lista: Vec<PathBuf> = self.tab.scelti(f, &firma).into_iter().flatten().cloned().collect();
@@ -182,10 +188,16 @@ impl Scheda for Spazio {
         ui.add_space(6.0);
         self.disegna_riquadri(ui, f);
         ui.add_space(6.0);
-        match Tabella::<()>::pulsanti(ui, p, &["Misura", "Cartella superiore", "Cestina i file spuntati"], true) {
+        match Tabella::<()>::pulsanti(
+            ui,
+            p,
+            &["Misura", "Cartella superiore", "Cestina i file spuntati", "Elimina per sempre gli spuntati"],
+            true,
+        ) {
             Some(0) => self.misura(f),
             Some(1) => self.su(f),
             Some(2) => self.esegui(f),
+            Some(3) => self.elimina(f),
             _ => {}
         }
         self.tab.disegna(ui, p, f);

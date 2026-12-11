@@ -17,8 +17,8 @@ use serde_json::Value;
 
 /// codice (cartella del sito e file) -> (nome nella lingua stessa, valore dell'attributo lang)
 pub const LINGUE: &[(&str, (&str, &str))] = &[
-    ("it", ("Italiano", "it")),
     ("en", ("English", "en")),
+    ("it", ("Italiano", "it")),
     ("fr", ("Français", "fr")),
     ("de", ("Deutsch", "de")),
     ("es", ("Español", "es")),

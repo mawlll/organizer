@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
 //! `json.dumps(dati)` di Python, byte per byte: separatori «, » e «: », niente rientri, e gli
-//! stessi caratteri protetti con `\`. Cosi' `impostazioni.json` scritto da Rust e' identico a
+//! stessi caratteri protetti con `\`. Cosi' `settings.json` scritto da Rust e' identico a
 //! quello scritto da Python 0.10 (e i due si leggono a vicenda).
 
 use serde_json::{Number, Value};

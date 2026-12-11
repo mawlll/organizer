@@ -195,7 +195,7 @@ impl Scheda for Archivi {
         ui.horizontal_wrapped(|ui| {
             ui.label(t("Dopo"));
             self.campi.casella(ui, "cestina", &t("originale nel Cestino, solo se riuscito"));
-            let trovato = if self.sette { t(" (trovato)") } else { t(" (non trovato: winget install 7zip.7zip)") };
+            let trovato = if self.sette { t(" (trovato)") } else { tf(" (non trovato: {0})", &[&archivi::come_installare_sette_zip()]) };
             ui.label(RichText::new(t("zip e tar sempre; 7z e rar con 7-Zip") + &trovato).color(p.muto));
         });
         ui.add_space(6.0);

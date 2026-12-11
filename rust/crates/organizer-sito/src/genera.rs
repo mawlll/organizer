@@ -257,7 +257,7 @@ fn da_valore<T: for<'de> Deserialize<'de>>(v: &Value, cosa: &str) -> Result<T, S
 
 pub struct Sito {
     testi: Testi,
-    /// le lingue usate, nell'ordine di genera.T (it, en, poi quelle tradotte nell'ordine di LINGUE)
+    /// le lingue usate, nell'ordine di genera.T (en, it, poi quelle tradotte nell'ordine di LINGUE)
     pub lingue: Vec<Lingua>,
     /// {codice: motivo} delle lingue senza file o con un file sbagliato
     pub saltate: Vec<(String, String)>,
@@ -274,7 +274,7 @@ impl Sito {
     pub fn carica(cartella_lingue: &Path, download: &Path) -> Esito<Sito> {
         let testi: Testi = serde_json::from_str(TESTI).map_err(|e| format!("testi.json: {e}"))?;
         let mut sito = Sito { testi, lingue: Vec::new(), saltate: Vec::new(), download: download.to_path_buf() };
-        for codice in ["it", "en"] {
+        for codice in ["en", "it"] {
             let l = sito.lingua_scritta(codice)?;
             sito.lingue.push(l);
         }

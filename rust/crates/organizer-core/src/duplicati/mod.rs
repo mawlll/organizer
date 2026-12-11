@@ -808,11 +808,26 @@ pub fn togli(
     ferma: Option<&Ferma>,
     avanzamento: Avanzamento,
 ) -> (usize, Vec<String>) {
+    togli_con(gruppi, esclusi, ferma, avanzamento, false)
+}
+
+/// Come `togli`; con `per_sempre` i doppioni non vanno al Cestino ma si cancellano (solo su
+/// richiesta esplicita dell'utente: non si annulla e non resta nel Registro). Stessi ricontrolli.
+pub fn togli_con(
+    gruppi: &[Gruppo],
+    esclusi: &HashSet<PathBuf>,
+    ferma: Option<&Ferma>,
+    avanzamento: Avanzamento,
+    per_sempre: bool,
+) -> (usize, Vec<String>) {
     let lista: Vec<(&Gruppo, PathBuf)> = gruppi
         .iter()
         .flat_map(|g| g.da_togliere().into_iter().filter(|p| !esclusi.contains(p)).map(move |p| (g, p)))
         .collect();
-    giro_cestino(&t("Doppioni"), || {
+    let giro = |lavoro: &dyn Fn() -> (usize, Vec<String>)| {
+        if per_sempre { lavoro() } else { giro_cestino(&t("Doppioni"), lavoro) }
+    };
+    giro(&|| {
         let mut fatti = 0;
         let mut errori = Vec::new();
         for (i, (g, p)) in lista.iter().enumerate() {
@@ -827,10 +842,13 @@ pub fn togli(
                 Err(Lettura::Fermato) => break,
                 Err(Lettura::Io(e)) => errori.push(format!("{}: {e}", p.display())),
                 Ok(Some(motivo)) => errori.push(tf("saltato, {0}", &[&motivo])),
-                Ok(None) => match cestino(p, true) {
-                    Ok(()) => fatti += 1,
-                    Err(e) => errori.push(format!("{}: {e}", p.display())),
-                },
+                Ok(None) => {
+                    let tolto = if per_sempre { crate::pulizia::togli_file(p) } else { cestino(p, true) };
+                    match tolto {
+                        Ok(()) => fatti += 1,
+                        Err(e) => errori.push(format!("{}: {e}", p.display())),
+                    }
+                }
             }
         }
         (fatti, errori)

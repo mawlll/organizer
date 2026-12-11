@@ -65,10 +65,10 @@ fn ordine_della_scelta() {
     // 2. le impostazioni salvate
     p.ambiente("ORGANIZER_LINGUA", None);
     std::fs::create_dir_all(&p.dati).unwrap();
-    std::fs::write(p.dati.join("impostazioni.json"), r#"{"lingua": "es"}"#).unwrap();
+    std::fs::write(p.dati.join("settings.json"), r#"{"lingua": "es"}"#).unwrap();
     assert_eq!(scegli(), "es");
     // 3. il sistema (Linux: LC_ALL, LC_MESSAGES, LANG)
-    std::fs::write(p.dati.join("impostazioni.json"), "{rotto").unwrap();
+    std::fs::write(p.dati.join("settings.json"), "{rotto").unwrap();
     p.sistema(Sistema::Linux);
     p.ambiente("LC_ALL", None);
     p.ambiente("LC_MESSAGES", Some("pl_PL.UTF-8"));
@@ -234,9 +234,9 @@ fn test_codici_di_sistema() {
 #[test]
 fn test_ordine_ambiente_poi_impostazioni() {
     let p = Prova::nuova();
-    // impostazioni.metti_generale("lingua", "de"): la chiave «lingua» in cima a impostazioni.json
+    // impostazioni.metti_generale("lingua", "de"): la chiave «lingua» in cima a settings.json
     std::fs::create_dir_all(&p.dati).unwrap();
-    std::fs::write(p.dati.join("impostazioni.json"), r#"{"tema": "scuro", "lingua": "de"}"#).unwrap();
+    std::fs::write(p.dati.join("settings.json"), r#"{"tema": "scuro", "lingua": "de"}"#).unwrap();
     p.ambiente("ORGANIZER_LINGUA", Some("fr"));
     assert_eq!(scegli(), "fr");
     p.ambiente("ORGANIZER_LINGUA", Some(""));

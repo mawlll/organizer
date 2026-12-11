@@ -23,7 +23,7 @@ use crate::prova::Prova;
 
 /// I registri «cestino» scritti nel collaudo, in ordine.
 fn registri(p: &Prova) -> Vec<PathBuf> {
-    let mut r: Vec<PathBuf> = fs::read_dir(p.dati.join("registro"))
+    let mut r: Vec<PathBuf> = fs::read_dir(p.dati.join("history"))
         .map(|v| v.flatten().map(|x| x.path()).filter(|x| nome(x).contains("_cestino_")).collect())
         .unwrap_or_default();
     r.sort();
@@ -837,7 +837,7 @@ fn registro_scritto_da_python_si_annulla() {
         json!(testo(&a).replace('\\', "/")),
         json!(testo(&a2))
     );
-    let f = cartella_dati().join("registro").join("20261201_100000_rinomina_abcdef.json");
+    let f = cartella_dati().join("history").join("20261201_100000_rinomina_abcdef.json");
     fs::write(&f, da_python).unwrap();
     assert_eq!(annulla_registro(&f).unwrap(), (1, vec![]));
     assert_eq!(testo_di(&a), "A");
@@ -851,7 +851,7 @@ fn registro_scritto_da_python_si_annulla() {
 #[test]
 fn elenco_registri_dal_piu_recente_salta_i_rotti() {
     let p = Prova::nuova();
-    let r = cartella_dati().join("registro");
+    let r = cartella_dati().join("history");
     assert!(r.starts_with(&p.dati));
     fs::write(r.join("20260101_000000_x_aaaaaa.json"), r#"{"tipo": "vecchio"}"#).unwrap();
     fs::write(r.join("20270101_000000_x_aaaaaa.json"), r#"{"tipo": "nuovo"}"#).unwrap();
@@ -867,7 +867,7 @@ fn elenco_registri_dal_piu_recente_salta_i_rotti() {
 #[test]
 fn registri_rovinati_danno_un_errore_non_un_arresto() {
     let p = Prova::nuova();
-    let r = cartella_dati().join("registro");
+    let r = cartella_dati().join("history");
     assert!(r.starts_with(&p.dati));
     for (n, contenuto) in
         [("a", "{rotto"), ("b", "[]"), ("c", r#"{"tipo": "rinomina"}"#), ("d", r#"{"mosse": [["solo"]]}"#)]

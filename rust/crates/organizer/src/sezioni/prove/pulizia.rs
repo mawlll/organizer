@@ -33,6 +33,34 @@ fn tieni_solo_poi_cestina() {
 }
 
 #[test]
+fn elimina_per_sempre_chiede_e_non_usa_il_cestino() {
+    let p = Prova::nuova();
+    p.file("a.pdf", "a");
+    p.file("b.txt", "b");
+    let mut h = banco::apri("Pulizia");
+    let s = banco::sezione::<Pulizia>(&mut h);
+    s.campi.metti_testo("cartella", &p.d.display().to_string());
+    s.campi.metti_testo("est", "pdf");
+    premi(&mut h, &t("Anteprima"));
+    aspetta(&mut h);
+    // «No»: non si tocca niente
+    premi(&mut h, &t("Elimina per sempre gli spuntati"));
+    assert!(banco::messaggio(&mut h).unwrap().contains(&t("Eliminare PER SEMPRE {0} elementi?
+Non vanno nel Cestino e non si possono recuperare, nemmeno dal Registro.").replace("{0}", "1")));
+    premi(&mut h, &t("No"));
+    h.run_ok();
+    assert!(p.d.join("b.txt").exists());
+    // «Sì»: sparisce, e il Cestino di prova resta vuoto
+    premi(&mut h, &t("Elimina per sempre gli spuntati"));
+    banco::si(&mut h);
+    aspetta(&mut h);
+    aspetta(&mut h);
+    assert!(p.d.join("a.pdf").exists());
+    assert!(!p.d.join("b.txt").exists());
+    assert!(!p.cestino.exists() || std::fs::read_dir(&p.cestino).unwrap().next().is_none());
+}
+
+#[test]
 fn date_sbagliate_e_cartelle_vuote() {
     let p = Prova::nuova();
     std::fs::create_dir_all(p.d.join("vuota/dentro")).unwrap();

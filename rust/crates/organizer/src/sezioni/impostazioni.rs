@@ -23,6 +23,8 @@ pub struct Impostazioni {
     pub profili: Vec<String>,
     pub profilo: String,
     rileggi: bool,
+    /// L'aspetto scelto, col nome mostrato.
+    aspetto: String,
 }
 
 /// Le voci del menu delle lingue: (codice, nome); "" = la lingua del sistema.
@@ -44,6 +46,7 @@ impl Default for Impostazioni {
             profili: Vec::new(),
             profilo: String::new(),
             rileggi: false,
+            aspetto: t(crate::tema::aspetto().etichetta()),
         };
         s.elenca();
         s
@@ -178,6 +181,16 @@ impl Scheda for Impostazioni {
                 self.cambia_lingua(f);
             }
             nota(ui, t("Vale dal prossimo avvio di Master Organizer."));
+        });
+        ui.horizontal_wrapped(|ui| {
+            ui.add_sized([largo, 20.0], egui::Label::new(t("Aspetto")));
+            let nomi: Vec<String> = crate::tema::Aspetto::TUTTI.iter().map(|a| t(a.etichetta())).collect();
+            if menu_voci(ui, "aspetto", &t("Aspetto"), &nomi, &mut self.aspetto, 230.0)
+                && let Some(a) = crate::tema::Aspetto::TUTTI.iter().find(|a| t(a.etichetta()) == self.aspetto)
+            {
+                f.all_app(Richiesta::Aspetto(a.nome().to_string()));
+            }
+            nota(ui, t("Chiaro o scuro si cambia col pulsante in basso a destra."));
         });
         ui.horizontal_wrapped(|ui| {
             ui.add_sized([largo, 20.0], egui::Label::new(t("All'avvio")));

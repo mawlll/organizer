@@ -60,7 +60,7 @@ impl Analisi {
 
     pub fn esporta(&mut self, f: &mut Finestra) {
         let Some(r) = &self.risultato else { return };
-        let nome = format!("analisi_{}.csv", chrono::Local::now().format("%Y%m%d"));
+        let nome = format!("analysis_{}.csv", chrono::Local::now().format("%Y%m%d"));
         let Some(file) = salva_file(&nome, "CSV", "csv") else { return };
         match an::esporta_csv(r, &file) {
             Ok(_) => f.stato(tf("Salvato: {0}", &[&file.display()])),

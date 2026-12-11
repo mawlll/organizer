@@ -154,7 +154,7 @@ fn senza_rete_non_installa_e_dice_che_non_ha_potuto_controllare() {
     std::fs::create_dir_all(&c).unwrap();
     std::fs::write(c.join("ffmpeg.exe"), "x").unwrap();
     let stato = serde_json::json!({"ramo": "8.0", "data": "2026-12-10", "sha256": "a".repeat(64), "file": "f.zip"});
-    std::fs::write(c.join("stato.json"), stato.to_string()).unwrap();
+    std::fs::write(c.join("state.json"), stato.to_string()).unwrap();
     rileggi(&mut h);
     aspetta(&mut h);
     assert!(matches!(sezione(&mut h).ff, Some(Stato::Gestito { .. })));

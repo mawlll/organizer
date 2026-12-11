@@ -12,6 +12,7 @@ pub mod app;
 pub mod avvio;
 pub mod campi;
 pub mod caratteri;
+pub mod guide;
 pub mod icone;
 pub mod navigazione;
 pub mod pulsanti;

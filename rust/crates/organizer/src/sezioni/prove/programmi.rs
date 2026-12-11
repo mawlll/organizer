@@ -70,7 +70,7 @@ fn elenco_iniziale_accanto_all_exe() {
     let p = Prova::nuova();
     let mut h = winget(&p);
     let s = banco::sezione::<Programmi>(&mut h);
-    let iniziale = p.d.join("exe/programmi.json");
+    let iniziale = p.d.join("exe/programs.json");
     assert!(iniziale.is_file());
     assert_eq!(std::fs::read(&iniziale).unwrap(), PROGRAMMI_JSON);
     assert!(s.tab.is_empty()); // l'elenco di partenza e' vuoto: lo riempie l'utente
@@ -175,7 +175,7 @@ fn apt_controlla_installa_e_dice_cosa_manca() {
     });
     std::fs::create_dir_all(organizer_core::ambiente::cartella_dati()).unwrap();
     std::fs::write(
-        organizer_core::ambiente::cartella_dati().join("programmi_linux.json"),
+        organizer_core::ambiente::cartella_dati().join("programs_linux.json"),
         r#"{"programmi": [{"nome": "Git", "apt": "git"}, {"nome": "VLC", "apt": "vlc"}, {"nome": "Rotto", "apt": "a;b"}]}"#,
     )
     .unwrap();
@@ -213,7 +213,7 @@ fn apt_senza_pkexec_e_sistema_non_supportato() {
     let _ = comandi(&p, |_| (1, ""));
     std::fs::create_dir_all(organizer_core::ambiente::cartella_dati()).unwrap();
     std::fs::write(
-        organizer_core::ambiente::cartella_dati().join("programmi_linux.json"),
+        organizer_core::ambiente::cartella_dati().join("programs_linux.json"),
         r#"{"programmi": [{"nome": "VLC", "apt": "vlc"}]}"#,
     )
     .unwrap();

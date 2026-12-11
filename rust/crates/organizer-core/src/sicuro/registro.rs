@@ -41,7 +41,7 @@ pub(crate) fn json_testo(d: &Value) -> io::Result<String> {
 /// Scrive un registro NUOVO (mai sopra un altro: il nome ha una parte a caso, e se esistesse
 /// gia' se ne sceglie un'altra).
 pub(crate) fn scrivi_nuovo(tipo: &str, d: &Value) -> io::Result<PathBuf> {
-    let cartella = cartella_dati().join("registro");
+    let cartella = cartella_dati().join("history");
     fs::create_dir_all(&cartella)?;
     let contenuto = json_testo(d)?;
     let mut tentativi = 0;
@@ -98,7 +98,7 @@ pub fn scrivi_registro(tipo: &str, mosse: &[(PathBuf, PathBuf)], descrizione: &s
 /// Tutti i registri, dal piu' recente; ognuno con la chiave `file` (dove sta). Quelli illeggibili
 /// si saltano.
 pub fn elenco_registri() -> Vec<Map<String, Value>> {
-    let cartella = cartella_dati().join("registro");
+    let cartella = cartella_dati().join("history");
     let Ok(voci) = fs::read_dir(&cartella) else {
         return Vec::new();
     };

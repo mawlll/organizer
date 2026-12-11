@@ -80,10 +80,15 @@ fn rifiutato(messaggio: String) -> Errore {
     Errore::Valore(messaggio)
 }
 
+/// Il comando per installare 7-Zip nel modo del sistema in uso (winget, Homebrew, apt, pacman).
+pub fn come_installare_sette_zip() -> String {
+    processo::comando_installa("7zip.7zip", "sevenzip", "p7zip-full", "p7zip")
+}
+
 /// Percorso di 7-Zip (7z, 7zz, 7za) se c'è.
 pub fn sette_zip() -> Option<PathBuf> {
     for nome in ["7z", "7zz", "7za"] {
-        if let Some(p) = processo::trova(nome) {
+        if let Some(p) = processo::trova_o_sistema(nome) {
             return Some(p);
         }
     }
@@ -217,7 +222,7 @@ fn tetto(dichiarato: u64, cartella: &Path) -> Esito<u64> {
 
 fn sette(argomenti: &[&str], attesa: Option<Duration>) -> Esito<processo::Uscita> {
     let Some(exe) = sette_zip() else {
-        return Err(rifiutato(t("serve 7-Zip (winget install 7zip.7zip)")));
+        return Err(rifiutato(tf("serve 7-Zip ({0})", &[&come_installare_sette_zip()])));
     };
     let mut comando = vec![exe.to_string_lossy().into_owned()];
     comando.extend(argomenti.iter().map(|a| a.to_string()));

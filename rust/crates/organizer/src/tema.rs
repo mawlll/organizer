@@ -4,10 +4,11 @@
 //! accento menta come i neon del sito. Porta di `strumenti/tema.py`.
 //!
 //! Scelta del tema come in Python: l'impostazione salvata «tema» («chiaro»/«scuro» in
-//! `impostazioni.json`), altrimenti quello del sistema (registro su Windows, aspetto del Mac,
+//! `settings.json`), altrimenti quello del sistema (registro su Windows, aspetto del Mac,
 //! GNOME/GTK su Linux); nel dubbio chiaro.
 
 use std::path::Path;
+use std::sync::atomic::{AtomicU8, Ordering};
 use std::time::Duration;
 
 use egui::{Color32, CornerRadius, FontFamily, FontId, Stroke, TextStyle};
@@ -46,12 +47,101 @@ impl Tema {
         }
     }
 
+    /// I colori: quelli dell'aspetto scelto, nella versione chiara o scura.
     pub fn palette(self) -> &'static Palette {
-        match self {
-            Tema::Chiaro => &CHIARO,
-            Tema::Scuro => &SCURO,
+        match (aspetto(), self) {
+            (Aspetto::Standard, Tema::Chiaro) => &CHIARO,
+            (Aspetto::Standard, Tema::Scuro) => &SCURO,
+            (Aspetto::Vetro, Tema::Chiaro) => &VETRO_CHIARO,
+            (Aspetto::Vetro, Tema::Scuro) => &VETRO_SCURO,
+            (Aspetto::Oceano, Tema::Chiaro) => &OCEANO_CHIARO,
+            (Aspetto::Oceano, Tema::Scuro) => &OCEANO_SCURO,
+            (Aspetto::Tramonto, Tema::Chiaro) => &TRAMONTO_CHIARO,
+            (Aspetto::Tramonto, Tema::Scuro) => &TRAMONTO_SCURO,
+            (Aspetto::Bosco, Tema::Chiaro) => &BOSCO_CHIARO,
+            (Aspetto::Bosco, Tema::Scuro) => &BOSCO_SCURO,
+            (Aspetto::Lavanda, Tema::Chiaro) => &LAVANDA_CHIARO,
+            (Aspetto::Lavanda, Tema::Scuro) => &LAVANDA_SCURO,
         }
     }
+}
+
+/// L'aspetto (la grafica) della finestra, a parte chiaro/scuro: colori e, per il vetro, sfondo
+/// sfumato con pannelli semitrasparenti. Si sceglie nelle Impostazioni.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Aspetto {
+    Standard,
+    Vetro,
+    Oceano,
+    Tramonto,
+    Bosco,
+    Lavanda,
+}
+
+impl Aspetto {
+    pub const TUTTI: [Aspetto; 6] =
+        [Aspetto::Vetro, Aspetto::Standard, Aspetto::Oceano, Aspetto::Tramonto, Aspetto::Bosco, Aspetto::Lavanda];
+
+    /// Il nome salvato in `settings.json`.
+    pub fn nome(self) -> &'static str {
+        match self {
+            Aspetto::Standard => "standard",
+            Aspetto::Vetro => "vetro",
+            Aspetto::Oceano => "oceano",
+            Aspetto::Tramonto => "tramonto",
+            Aspetto::Bosco => "bosco",
+            Aspetto::Lavanda => "lavanda",
+        }
+    }
+
+    /// Il testo da mostrare (chiave del catalogo, si traduce con `t`).
+    pub fn etichetta(self) -> &'static str {
+        match self {
+            Aspetto::Standard => "Classico",
+            Aspetto::Vetro => "Vetro liquido",
+            Aspetto::Oceano => "Oceano",
+            Aspetto::Tramonto => "Tramonto",
+            Aspetto::Bosco => "Bosco",
+            Aspetto::Lavanda => "Lavanda",
+        }
+    }
+
+    pub fn da_nome(nome: &str) -> Option<Aspetto> {
+        Aspetto::TUTTI.into_iter().find(|a| a.nome() == nome)
+    }
+}
+
+// le etichette si traducono a video: segnate per chi controlla i cataloghi
+const _ASPETTI: [&str; 6] = [
+    organizer_core::lingua::segna("Classico"),
+    organizer_core::lingua::segna("Vetro liquido"),
+    organizer_core::lingua::segna("Oceano"),
+    organizer_core::lingua::segna("Tramonto"),
+    organizer_core::lingua::segna("Bosco"),
+    organizer_core::lingua::segna("Lavanda"),
+];
+
+// 0 = il primo di `Aspetto::TUTTI`: il vetro, quello di chi non ha ancora scelto
+static ASPETTO: AtomicU8 = AtomicU8::new(0);
+
+/// L'aspetto in uso (uno solo per tutta la finestra).
+pub fn aspetto() -> Aspetto {
+    Aspetto::TUTTI.get(ASPETTO.load(Ordering::Relaxed) as usize).copied().unwrap_or(Aspetto::Standard)
+}
+
+pub fn metti_aspetto(a: Aspetto) {
+    let i = Aspetto::TUTTI.iter().position(|x| *x == a).unwrap_or(1);
+    ASPETTO.store(i as u8, Ordering::Relaxed);
+}
+
+/// Vero con l'aspetto «vetro»: sfondo sfumato e pannelli semitrasparenti.
+pub fn vetro() -> bool {
+    aspetto() == Aspetto::Vetro
+}
+
+/// L'aspetto salvato (`aspetto` in `settings.json`); se manca o non e' valido, il vetro.
+pub fn leggi_aspetto(cartella: &Path) -> Aspetto {
+    Aspetto::da_nome(&leggi_valore(cartella, "aspetto")).unwrap_or(Aspetto::Vetro)
 }
 
 /// I colori di un tema: stessi nomi e stessi valori di `PALETTE` in tema.py.
@@ -173,6 +263,148 @@ pub const SCURO: Palette = Palette {
     fascia: esa("#20262d"),
 };
 
+/// «#rrggbb» con trasparenza (alfa 0-255), per i pannelli di vetro.
+pub const fn esa_a(testo: &str, alfa: u8) -> Color32 {
+    let c = esa(testo);
+    let a = alfa as u16;
+    Color32::from_rgba_premultiplied(
+        (c.r() as u16 * a / 255) as u8,
+        (c.g() as u16 * a / 255) as u8,
+        (c.b() as u16 * a / 255) as u8,
+        alfa,
+    )
+}
+
+pub const VETRO_CHIARO: Palette = Palette {
+    fondo: esa("#e6edf8"),
+    carta: esa_a("#ffffff", 150),
+    campo: esa_a("#ffffff", 190),
+    testo: esa("#14202e"),
+    tenue: esa("#4a5766"),
+    muto: esa("#566272"),
+    linea: esa_a("#ffffff", 210),
+    accento: esa("#0a63e0"),
+    accento_testo: esa("#ffffff"),
+    accento_su: esa("#0850b8"),
+    selezione: esa_a("#0a63e0", 52),
+    premuto: esa_a("#ffffff", 235),
+    errore: esa("#b42318"),
+    ok: esa("#0f7a5e"),
+    bordo: esa_a("#5a6b82", 110),
+    barra: esa_a("#5a6b82", 110),
+    barra_su: esa_a("#3d4d63", 170),
+    pulsante: esa_a("#ffffff", 170),
+    testata: esa_a("#ffffff", 120),
+    fascia: esa_a("#ffffff", 95),
+};
+
+pub const VETRO_SCURO: Palette = Palette {
+    fondo: esa("#0a1020"),
+    carta: esa_a("#1c2440", 150),
+    campo: esa_a("#262f50", 170),
+    testo: esa("#e9eefc"),
+    tenue: esa("#a9b4d0"),
+    muto: esa("#939fbf"),
+    linea: esa_a("#ffffff", 40),
+    accento: esa("#7aa8ff"),
+    accento_testo: esa("#06122b"),
+    accento_su: esa("#a3c2ff"),
+    selezione: esa_a("#7aa8ff", 70),
+    premuto: esa_a("#ffffff", 40),
+    errore: esa("#ff8a80"),
+    ok: esa("#5ee6b0"),
+    bordo: esa_a("#ffffff", 70),
+    barra: esa_a("#ffffff", 60),
+    barra_su: esa_a("#ffffff", 110),
+    pulsante: esa_a("#ffffff", 26),
+    testata: esa_a("#ffffff", 20),
+    fascia: esa_a("#ffffff", 14),
+};
+
+pub const OCEANO_CHIARO: Palette = Palette {
+    fondo: esa("#f1f6fa"),
+    accento: esa("#0a6aa8"),
+    accento_su: esa("#085489"),
+    selezione: esa("#d3e8f6"),
+    ok: esa("#0a6aa8"),
+    ..CHIARO
+};
+
+pub const OCEANO_SCURO: Palette = Palette {
+    fondo: esa("#0b1218"),
+    carta: esa("#121a22"),
+    campo: esa("#17212b"),
+    accento: esa("#4cc2ff"),
+    accento_testo: esa("#04141f"),
+    accento_su: esa("#8ad8ff"),
+    selezione: esa("#17405a"),
+    ok: esa("#4cc2ff"),
+    ..SCURO
+};
+
+pub const TRAMONTO_CHIARO: Palette = Palette {
+    fondo: esa("#faf5f1"),
+    accento: esa("#b8461a"),
+    accento_su: esa("#983a15"),
+    selezione: esa("#fbe0d2"),
+    ok: esa("#b8461a"),
+    ..CHIARO
+};
+
+pub const TRAMONTO_SCURO: Palette = Palette {
+    fondo: esa("#14100e"),
+    carta: esa("#1c1612"),
+    campo: esa("#241c17"),
+    accento: esa("#ff9a62"),
+    accento_testo: esa("#1a0b04"),
+    accento_su: esa("#ffb386"),
+    selezione: esa("#5a2c16"),
+    ok: esa("#ff9a62"),
+    ..SCURO
+};
+
+pub const BOSCO_CHIARO: Palette = Palette {
+    fondo: esa("#f4f6f1"),
+    accento: esa("#3d7a1f"),
+    accento_su: esa("#2f6317"),
+    selezione: esa("#dcebd0"),
+    ok: esa("#3d7a1f"),
+    ..CHIARO
+};
+
+pub const BOSCO_SCURO: Palette = Palette {
+    fondo: esa("#0f130d"),
+    carta: esa("#161b13"),
+    campo: esa("#1c2218"),
+    accento: esa("#9ad968"),
+    accento_testo: esa("#0b1705"),
+    accento_su: esa("#b4e88a"),
+    selezione: esa("#2f4a1b"),
+    ok: esa("#9ad968"),
+    ..SCURO
+};
+
+pub const LAVANDA_CHIARO: Palette = Palette {
+    fondo: esa("#f6f4fa"),
+    accento: esa("#6a4bc4"),
+    accento_su: esa("#5638a6"),
+    selezione: esa("#e4dcf8"),
+    ok: esa("#6a4bc4"),
+    ..CHIARO
+};
+
+pub const LAVANDA_SCURO: Palette = Palette {
+    fondo: esa("#100e16"),
+    carta: esa("#181521"),
+    campo: esa("#1f1b2b"),
+    accento: esa("#b69cff"),
+    accento_testo: esa("#120a24"),
+    accento_su: esa("#cdbaff"),
+    selezione: esa("#3b2c6b"),
+    ok: esa("#b69cff"),
+    ..SCURO
+};
+
 // --- tema del sistema -------------------------------------------------------------------------
 
 /// Tema del sistema: registro su Windows, aspetto del Mac, GNOME/GTK su Linux. Nel dubbio chiaro.
@@ -241,9 +473,9 @@ fn tema_linux() -> Tema {
     Tema::Chiaro
 }
 
-// --- impostazioni.json --------------------------------------------------------------------------
+// --- settings.json --------------------------------------------------------------------------
 
-/// Il testo di `impostazioni.json` (punto d'innesto dei collaudi: «file occupato»).
+/// Il testo di `settings.json` (punto d'innesto dei collaudi: «file occupato»).
 fn leggi_testo(f: &Path) -> std::io::Result<String> {
     if let Some(finto) = organizer_core::innesto!("tema.leggi_testo", std::io::ErrorKind) {
         return Err(std::io::Error::from(finto));
@@ -252,7 +484,7 @@ fn leggi_testo(f: &Path) -> std::io::Result<String> {
 }
 
 fn leggi_impostazioni(cartella: &Path) -> Option<serde_json::Value> {
-    let testo = leggi_testo(&cartella.join("impostazioni.json")).ok()?;
+    let testo = leggi_testo(&cartella.join("settings.json")).ok()?;
     serde_json::from_str(&testo).ok()
 }
 
@@ -287,25 +519,25 @@ pub fn salva_scelta(cartella: &Path, tema: Tema) -> std::io::Result<()> {
     salva_valore(cartella, "tema", tema.nome())
 }
 
-/// Scrive una chiave in `impostazioni.json` senza perdere le altre (chiave TMDB e altro).
-/// File rotto: se ne tiene una copia (`impostazioni.rotto`) e si riparte; file che non si legge
+/// Scrive una chiave in `settings.json` senza perdere le altre (chiave TMDB e altro).
+/// File rotto: se ne tiene una copia (`settings.broken`) e si riparte; file che non si legge
 /// per altri motivi (occupato): errore, mai sovrascrivere. Scrittura atomica (file temporaneo +
 /// sostituzione, come `os.replace`): un file nostro, mai uno di chi usa il programma.
 pub fn salva_valore(cartella: &Path, chiave: &str, valore: &str) -> std::io::Result<()> {
-    let f = cartella.join("impostazioni.json");
+    let f = cartella.join("settings.json");
     let mut dati = match leggi_testo(&f) {
         Ok(testo) => match serde_json::from_str::<serde_json::Value>(&testo) {
             Ok(serde_json::Value::Object(d)) => d,
             Ok(_) => serde_json::Map::new(),
             Err(_) => {
-                std::fs::rename(&f, f.with_extension("rotto"))?;
+                std::fs::rename(&f, f.with_extension("broken"))?;
                 serde_json::Map::new()
             }
         },
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => serde_json::Map::new(),
         Err(e) if e.kind() == std::io::ErrorKind::InvalidData => {
             // non e' UTF-8: per Python e' un ValueError, quindi un file rotto
-            std::fs::rename(&f, f.with_extension("rotto"))?;
+            std::fs::rename(&f, f.with_extension("broken"))?;
             serde_json::Map::new()
         }
         Err(e) => return Err(e),
@@ -347,6 +579,14 @@ pub fn applica(ctx: &egui::Context, tema: Tema) {
     ctx.style_mut_of(egui_tema, |s| stile(s, p, tema == Tema::Scuro));
 }
 
+/// `c` (anche semitrasparente) disteso su `base`: il colore pieno che si vede.
+pub fn sopra(c: Color32, base: Color32) -> Color32 {
+    let a = c.a() as u16;
+    // c e' premoltiplicato: x e' gia' moltiplicato per a
+    let mix_pre = |x: u8, y: u8| (x as u16 + y as u16 * (255 - a) / 255).min(255) as u8;
+    Color32::from_rgb(mix_pre(c.r(), base.r()), mix_pre(c.g(), base.g()), mix_pre(c.b(), base.b()))
+}
+
 /// Lo stile di egui con i colori della palette.
 pub fn stile(s: &mut egui::Style, p: &Palette, scuro: bool) {
     let corpo = dimensione_testo();
@@ -373,15 +613,15 @@ pub fn stile(s: &mut egui::Style, p: &Palette, scuro: bool) {
     v.error_fg_color = p.errore;
     v.warn_fg_color = p.errore;
     v.panel_fill = p.fondo;
-    v.window_fill = p.carta;
+    v.window_fill = if vetro() { sopra(p.carta, p.fondo) } else { p.carta };
     v.window_stroke = Stroke::new(1.0, p.linea);
-    v.window_corner_radius = CornerRadius::same(10);
+    v.window_corner_radius = CornerRadius::same(if vetro() { 16 } else { 10 });
     v.menu_corner_radius = CornerRadius::same(8);
     v.selection.bg_fill = p.selezione;
     v.selection.stroke = Stroke::new(1.5, p.accento); // campo col fuoco: bordo accento
     v.text_cursor.stroke = Stroke::new(1.5, p.testo);
 
-    let raggio = CornerRadius::same(6);
+    let raggio = CornerRadius::same(if vetro() { 10 } else { 6 });
     let w = &mut v.widgets;
     w.noninteractive.bg_fill = p.fondo;
     w.noninteractive.weak_bg_fill = p.fondo;
@@ -410,7 +650,7 @@ pub fn stile(s: &mut egui::Style, p: &Palette, scuro: bool) {
     w.active.corner_radius = raggio;
     w.active.expansion = 0.0;
 
-    w.open.bg_fill = p.carta;
+    w.open.bg_fill = if vetro() { sopra(p.carta, p.fondo) } else { p.carta };
     w.open.weak_bg_fill = p.premuto;
     w.open.bg_stroke = Stroke::new(1.0, p.accento);
     w.open.fg_stroke = Stroke::new(1.0, p.testo);
@@ -434,3 +674,58 @@ pub fn barra_titolo(ctx: &egui::Context, tema: Tema) {
 #[cfg(test)]
 #[path = "prove/tema.rs"]
 mod prove;
+
+/// Lo sfondo dell'aspetto «vetro»: un fondo sfumato con tre macchie di colore morbide, che i
+/// pannelli semitrasparenti lasciano intravedere.
+pub fn disegna_sfondo_vetro(painter: &egui::Painter, area: egui::Rect, scuro: bool) {
+    use egui::{Mesh, Shape, pos2};
+    // (x, y, raggio rispetto al lato lungo, colore): posizioni in frazione dell'area
+    type Macchia = (f32, f32, f32, Color32);
+    let (alto, basso, macchie): (Color32, Color32, [Macchia; 3]) = if scuro {
+        (
+            esa("#0b1124"),
+            esa("#06091a"),
+            [
+                (0.12, 0.10, 0.60, esa_a("#2f5cff", 120)),
+                (0.92, 0.35, 0.55, esa_a("#9b3dff", 95)),
+                (0.45, 1.00, 0.65, esa_a("#00b3b3", 85)),
+            ],
+        )
+    } else {
+        (
+            esa("#eef3fb"),
+            esa("#dfe8f6"),
+            [
+                (0.10, 0.08, 0.60, esa_a("#7fb2ff", 150)),
+                (0.95, 0.30, 0.55, esa_a("#ffb3e1", 140)),
+                (0.50, 1.00, 0.65, esa_a("#a6f0d2", 150)),
+            ],
+        )
+    };
+    // fondo: sfumatura verticale
+    let mut m = Mesh::default();
+    m.colored_vertex(area.left_top(), alto);
+    m.colored_vertex(area.right_top(), alto);
+    m.colored_vertex(area.right_bottom(), basso);
+    m.colored_vertex(area.left_bottom(), basso);
+    m.add_triangle(0, 1, 2);
+    m.add_triangle(0, 2, 3);
+    painter.add(Shape::mesh(m));
+    // macchie: centro colorato, bordo trasparente
+    let lato = area.width().max(area.height());
+    for (x, y, raggio, colore) in macchie {
+        let centro = pos2(area.left() + area.width() * x, area.top() + area.height() * y);
+        let r = lato * raggio;
+        let mut m = Mesh::default();
+        m.colored_vertex(centro, colore);
+        const PUNTI: u32 = 40;
+        for i in 0..PUNTI {
+            let ang = i as f32 / PUNTI as f32 * std::f32::consts::TAU;
+            m.colored_vertex(pos2(centro.x + r * ang.cos(), centro.y + r * ang.sin()), Color32::TRANSPARENT);
+        }
+        for i in 0..PUNTI {
+            m.add_triangle(0, 1 + i, 1 + (i + 1) % PUNTI);
+        }
+        painter.with_clip_rect(area).add(Shape::mesh(m));
+    }
+}

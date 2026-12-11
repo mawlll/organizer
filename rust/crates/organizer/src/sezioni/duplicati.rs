@@ -266,6 +266,15 @@ impl Duplicati {
     }
 
     pub fn esegui(&mut self, f: &mut Finestra) {
+        self.togli_doppioni(f, false);
+    }
+
+    /// «Elimina per sempre gli spuntati»: gli stessi doppioni, cancellati e non nel Cestino.
+    pub fn elimina(&mut self, f: &mut Finestra) {
+        self.togli_doppioni(f, true);
+    }
+
+    fn togli_doppioni(&mut self, f: &mut Finestra, per_sempre: bool) {
         let firma = self.campi.firma();
         let scelti: Vec<(usize, PathBuf)> = self.tab.scelti(f, &firma).into_iter().cloned().collect();
         if scelti.is_empty() {
@@ -279,18 +288,25 @@ impl Duplicati {
         let esclusi: HashSet<PathBuf> =
             self.gruppi.iter().flat_map(Gruppo::da_togliere).filter(|p| !da_togliere.contains(p)).collect();
         let gruppi = self.gruppi.clone();
-        let domanda =
-            tf("Mandare al Cestino {0} doppioni?\nPer ogni gruppo resta il file in verde.", &[&da_togliere.len()]);
+        let domanda = if per_sempre {
+            tf(
+                "Eliminare PER SEMPRE {0} doppioni?\nPer ogni gruppo resta il file in verde. Gli altri non vanno nel Cestino e non si possono recuperare.",
+                &[&da_togliere.len()],
+            )
+        } else {
+            tf("Mandare al Cestino {0} doppioni?\nPer ogni gruppo resta il file in verde.", &[&da_togliere.len()])
+        };
         f.chiedi::<Duplicati>(&t("Duplicati"), domanda, move |_, f| {
             f.in_fondo::<Duplicati, (usize, Vec<String>)>(
-                &t("Cestino"),
+                &t(if per_sempre { "Elimina per sempre" } else { "Cestino" }),
                 true,
                 move |ferma, av| {
                     let g = av.come_fn();
-                    Ok(duplicati::togli(&gruppi, &esclusi, Some(ferma), Some(&g)))
+                    Ok(duplicati::togli_con(&gruppi, &esclusi, Some(ferma), Some(&g), per_sempre))
                 },
-                |s, (n, err), f| {
-                    let mut stato = tf("Al Cestino: {0}.", &[&n]);
+                move |s, (n, err), f| {
+                    let mut stato =
+                        if per_sempre { tf("Eliminati per sempre: {0}.", &[&n]) } else { tf("Al Cestino: {0}.", &[&n]) };
                     if !err.is_empty() {
                         stato.push_str(&tf(" Errori: {0}", &[&err.len()]));
                     }
@@ -371,7 +387,10 @@ impl Scheda for Duplicati {
             ui.label(t("File"));
             self.campi.casella(ui, "sotto", &t("anche sottocartelle"));
             self.campi.campo(ui, "est", &t("solo estensioni"), 140.0);
-            ui.label(RichText::new(t("Gli spuntati vanno al Cestino, in verde il file da tenere")).color(p.muto));
+            ui.label(
+                RichText::new(t("Gli spuntati vanno al Cestino (o si eliminano per sempre), in verde il file da tenere"))
+                    .color(p.muto),
+            );
         });
         ui.horizontal_wrapped(|ui| {
             ui.label(t("Ebook"));
@@ -385,12 +404,19 @@ impl Scheda for Duplicati {
             ui.label(RichText::new(t("Guarda le foto affiancate prima di cestinare")).color(p.muto));
         });
         ui.add_space(6.0);
-        let voci = ["Cerca", "Tieni il selezionato", "Vedi le foto del gruppo", "Cestina gli spuntati"];
+        let voci = [
+            "Cerca",
+            "Tieni il selezionato",
+            "Vedi le foto del gruppo",
+            "Cestina gli spuntati",
+            "Elimina per sempre gli spuntati",
+        ];
         match Tabella::<()>::pulsanti(ui, p, &voci, true) {
             Some(0) => self.cerca(f),
             Some(1) => self.tieni_questo(f),
             Some(2) => self.vedi_foto(f),
             Some(3) => self.esegui(f),
+            Some(4) => self.elimina(f),
             _ => {}
         }
         self.tab.disegna(ui, p, f);

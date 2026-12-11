@@ -21,8 +21,8 @@ include!(concat!(env!("OUT_DIR"), "/cataloghi.rs"));
 
 /// (codice, nome della lingua nella lingua stessa), nell'ordine in cui si mostrano.
 pub const LINGUE: &[(&str, &str)] = &[
-    ("it", "Italiano"),
     ("en", "English"),
+    ("it", "Italiano"),
     ("fr", "Français"),
     ("de", "Deutsch"),
     ("es", "Español"),
@@ -151,9 +151,9 @@ fn lingua_di_windows() -> Option<&'static str> {
     crate::innesto!("lingua.di_windows", String).as_deref().and_then(codice_valido)
 }
 
-/// La lingua salvata nelle impostazioni (`impostazioni.json`, chiave «lingua»).
+/// La lingua salvata nelle impostazioni (`settings.json`, chiave «lingua»).
 fn dalle_impostazioni() -> Option<&'static str> {
-    let testo = std::fs::read_to_string(ambiente::cartella_dati().join("impostazioni.json")).ok()?;
+    let testo = std::fs::read_to_string(ambiente::cartella_dati().join("settings.json")).ok()?;
     let d: serde_json::Value = serde_json::from_str(&testo).ok()?;
     codice_valido(d.get("lingua")?.as_str()?)
 }

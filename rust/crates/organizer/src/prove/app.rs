@@ -88,6 +88,7 @@ fn test_finestra_e_schede() {
     assert_eq!(
         titoli,
         [
+            "Inizio",
             "Programmi",
             "Programmi installati",
             "Rinomina",
@@ -119,15 +120,15 @@ fn test_finestra_e_schede() {
     let gruppi: Vec<(String, Vec<String>)> =
         app.menu.gruppi.iter().map(|(g, v)| (g.clone(), v.iter().map(|x| x.testo.clone()).collect())).collect();
     assert_eq!(
-        gruppi[0],
-        ("Strumenti file".to_string(), GRUPPI_MENU[0].1.iter().map(|(t, _)| t.to_string()).collect())
+        gruppi[1],
+        ("Strumenti file".to_string(), GRUPPI_MENU[1].1.iter().map(|(t, _)| t.to_string()).collect())
     );
     assert_eq!(
         gruppi.iter().map(|(g, _)| g.as_str()).collect::<Vec<_>>(),
-        ["Strumenti file", "Controllo", "Automatico", "Media", "Sistema", "Prova"]
+        ["Panoramica", "Strumenti file", "Controllo", "Automatico", "Media", "Sistema", "Prova"]
     );
-    assert_eq!(app.menu.chiavi().len(), 24);
-    assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Rinomina"));
+    assert_eq!(app.menu.chiavi().len(), 25);
+    assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Inizio"));
     h.get_by_label("Master Organizer");
     h.get_by_label("Pronto");
 }
@@ -139,7 +140,8 @@ fn titolo_e_nomi_delle_sezioni() {
     let nomi: Vec<&str> = schede.iter().map(|s| s.sezione()).collect();
     assert!(nomi.contains(&"Sposta") && nomi.contains(&"Impostazioni") && nomi.contains(&"Pdf"));
     let programmi = if organizer_core::ambiente::windows() { "Programmi" } else { "ProgrammiLinux" };
-    assert_eq!(nomi[0], programmi);
+    assert_eq!(nomi[0], "Home");
+    assert_eq!(nomi[1], programmi);
     for s in &schede {
         assert!(!s.icona().is_empty(), "{} senza icona", s.titolo());
         assert!(s.gruppo().is_some(), "{} fuori dal menu", s.titolo());
@@ -296,7 +298,7 @@ fn apri_cartella_arriva_alle_sezioni() {
     let app = h.state_mut().app();
     assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Rinomina")); // prima voce del menu
     assert_eq!(prova_di(app).cartella, organizer_core::base::testo(&p.d));
-    let s: &mut dyn Any = app.schede[2].as_mut();
+    let s: &mut dyn Any = app.schede[3].as_mut();
     let rinomina = s.downcast_mut::<sezioni::rinomina::Rinomina>().unwrap();
     assert_eq!(rinomina.campi.testo("cartella"), p.d.display().to_string());
     // senza cartella: niente
@@ -475,4 +477,48 @@ fn campo_cartella_con_sfoglia() {
     let s = prova_di(h.state_mut().app());
     assert_eq!(s.cartella, organizer_core::base::testo(&p.d));
     assert_eq!(s.risultati, ["cartella cambiata"]);
+}
+
+#[test]
+fn si_parte_dalla_home_e_le_tessere_aprono_le_sezioni() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    assert_eq!(h.state_mut().app().scheda_corrente().map(|s| s.titolo()), Some("Inizio"));
+    // la tessera si chiama «titolo: aiuto»: e' diversa dalla voce del menu
+    let guida = crate::guide::guida_di("Duplicati").unwrap();
+    premi(&mut h, &format!("{}: {}", t("Duplicati"), t(guida)));
+    assert_eq!(h.state_mut().app().scheda_corrente().map(|s| s.titolo()), Some("Duplicati"));
+    let (voce, ora) = {
+        let app = h.state_mut().app();
+        (app.menu.corrente, app.corrente())
+    };
+    assert_eq!(voce, Some(ora));
+    // sotto il titolo di ogni sezione c'e' il suo aiuto
+    h.get_by_label(&t(guida));
+    // e dal menu si torna all'inizio
+    premi(&mut h, &t("Inizio"));
+    assert_eq!(h.state_mut().app().scheda_corrente().map(|s| s.titolo()), Some("Inizio"));
+}
+
+#[test]
+fn spazio_e_analisi_si_distinguono_nell_aiuto() {
+    let spazio = crate::guide::guida_di("Spazio").unwrap();
+    let analisi = crate::guide::guida_di("Analisi").unwrap();
+    assert!(spazio.contains("DOVE") && analisi.contains("COSA"));
+}
+
+#[test]
+fn l_aspetto_cambia_e_si_ricorda() {
+    let p = Prova::nuova();
+    let mut h = finestra(None);
+    let app = h.state_mut().app();
+    // (l'aspetto in uso e' uno solo per tutto il processo: qui si guarda solo cosa si ricorda)
+    app.cambia_aspetto("oceano");
+    assert_eq!(crate::tema::leggi_aspetto(&p.dati), crate::tema::Aspetto::Oceano);
+    app.cambia_aspetto("sconosciuto"); // niente
+    assert_eq!(crate::tema::leggi_aspetto(&p.dati), crate::tema::Aspetto::Oceano);
+    app.cambia_aspetto("vetro");
+    assert_eq!(crate::tema::leggi_aspetto(&p.dati), crate::tema::Aspetto::Vetro);
+    // chiaro/scuro resta quello che era
+    assert_eq!(crate::tema::leggi_scelta(&p.dati), app.tema());
 }

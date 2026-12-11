@@ -141,5 +141,66 @@ pub fn al_cestino(
     })
 }
 
+/// Cancella per sempre i percorsi: NON passa dal Cestino e non si può annullare (solo su richiesta
+/// esplicita dell'utente, dopo una domanda chiara). Ritorna (fatti, errori).
+/// - un file o un collegamento si toglie da solo (un collegamento mai seguito: sparisce lui, non
+///   quello a cui punta);
+/// - una cartella si toglie solo se è vuota (anche di sole cartelle vuote): se nel frattempo ha un
+///   file si salta, come per il Cestino;
+/// - un file di sola lettura perde l'attributo e si riprova una volta.
+pub fn elimina_per_sempre(
+    percorsi: &[PathBuf],
+    ferma: Option<&Ferma>,
+    avanzamento: Avanzamento,
+) -> (usize, Vec<String>) {
+    let mut fatti = 0usize;
+    let mut errori = Vec::new();
+    let totale = percorsi.len();
+    for (i, p) in percorsi.iter().enumerate() {
+        if ferma.is_some_and(Ferma::richiesto) {
+            break;
+        }
+        match std::fs::symlink_metadata(p) {
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {} // già sparito: niente da fare
+            Err(e) => errori.push(format!("{}: {e}", testo(p))),
+            Ok(m) if m.is_dir() => {
+                if ha_contenuto(p) {
+                    errori.push(tf("saltata, non è più vuota: {0}", &[&testo(p)]));
+                } else {
+                    match std::fs::remove_dir_all(p) {
+                        Ok(()) => fatti += 1,
+                        Err(e) => errori.push(format!("{}: {e}", testo(p))),
+                    }
+                }
+            }
+            Ok(_) => match togli_file(p) {
+                Ok(()) => fatti += 1,
+                Err(e) => errori.push(format!("{}: {e}", testo(p))),
+            },
+        }
+        if let Some(a) = avanzamento {
+            a(i + 1, totale);
+        }
+    }
+    (fatti, errori)
+}
+
+/// `remove_file`; se è di sola lettura (Windows) si toglie l'attributo e si riprova.
+pub(crate) fn togli_file(p: &Path) -> std::io::Result<()> {
+    match std::fs::remove_file(p) {
+        Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
+            let mut permessi = std::fs::metadata(p)?.permissions();
+            if !permessi.readonly() {
+                return Err(e);
+            }
+            #[allow(clippy::permissions_set_readonly_false)]
+            permessi.set_readonly(false);
+            std::fs::set_permissions(p, permessi)?;
+            std::fs::remove_file(p)
+        }
+        altro => altro,
+    }
+}
+
 #[cfg(test)]
 mod prove;

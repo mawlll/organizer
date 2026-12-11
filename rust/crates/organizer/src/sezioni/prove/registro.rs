@@ -88,7 +88,7 @@ fn apre_la_cartella_del_registro_col_sistema() {
     );
     let mut h = banco::apri("Registro");
     premi(&mut h, &t("Apri cartella registro"));
-    let cartella = ambiente::cartella_dati().join("registro");
+    let cartella = ambiente::cartella_dati().join("history");
     assert_eq!(*aperti.lock().unwrap(), vec![cartella.clone()]);
     assert!(cartella.is_dir());
 }

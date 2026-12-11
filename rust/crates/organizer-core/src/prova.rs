@@ -175,7 +175,7 @@ mod prove {
         let p = Prova::nuova();
         assert!(p.d.is_dir());
         assert_eq!(ambiente::cartella_dati(), p.dati);
-        assert!(p.dati.join("registro").is_dir());
+        assert!(p.dati.join("history").is_dir());
         assert!(ambiente::senza_rete());
         assert_eq!(lingua::attuale(), "it");
         let f = p.file("sotto/a.txt", "x");

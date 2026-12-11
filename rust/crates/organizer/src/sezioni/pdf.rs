@@ -97,7 +97,7 @@ impl Pdf {
         let pdf = modo == 0;
         let gs = self.gs.clone();
         if pdf && gs.is_none() {
-            f.attenzione("PDF", t("Serve Ghostscript: winget install ArtifexSoftware.GhostScript"));
+            f.attenzione("PDF", tf("Serve Ghostscript: {0}", &[&pdf_cbz::come_installare_ghostscript()]));
             return;
         }
         let sostituisci = self.campi.indice("modo_pdf") == 1;
@@ -190,7 +190,7 @@ impl Scheda for Pdf {
             match &self.gs {
                 Some(gs) => ui.label(RichText::new(tf("Ghostscript: {0}", &[&gs.display()])).color(p.ok)),
                 None => ui.label(
-                    RichText::new(t("Ghostscript non trovato: winget install ArtifexSoftware.GhostScript"))
+                    RichText::new(tf("Ghostscript non trovato: {0}", &[&pdf_cbz::come_installare_ghostscript()]))
                         .color(p.errore),
                 ),
             };

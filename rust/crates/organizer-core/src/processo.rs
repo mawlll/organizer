@@ -407,6 +407,42 @@ pub fn trova(nome: &str) -> Option<PathBuf> {
         .find(|p| eseguibile(p))
 }
 
+/// Come `trova`, ma su Mac e Linux guarda anche i posti dove si mettono di solito i programmi
+/// installati a mano o con Homebrew: un'app aperta dal Finder o dal menu ha un PATH corto
+/// (/usr/bin:/bin...) e non vedrebbe `gs`, `7z` e simili (Ghostscript «non funziona su Mac»).
+/// Nei collaudi i posti veri non si guardano, salvo l'innesto `processo.cartelle_extra`.
+pub fn trova_o_sistema(nome: &str) -> Option<PathBuf> {
+    if let Some(p) = trova(nome) {
+        return Some(p);
+    }
+    if nome.is_empty() || Path::new(nome).components().count() > 1 {
+        return None;
+    }
+    let extra: Vec<PathBuf> = match crate::innesto!("processo.cartelle_extra", Vec<PathBuf>) {
+        Some(v) => v,
+        None if cfg!(windows) || cfg!(test) => Vec::new(),
+        None => ["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin", "/usr/bin", "/snap/bin"]
+            .iter()
+            .map(PathBuf::from)
+            .collect(),
+    };
+    extra.iter().map(|c| c.join(nome)).find(|p| eseguibile(p))
+}
+
+/// Il comando per installare un programma dal terminale, nel modo del sistema in uso: winget su
+/// Windows, Homebrew sul Mac, apt o pacman su Linux (pacman se c'e', altrimenti apt).
+pub fn comando_installa(winget: &str, brew: &str, apt: &str, pacman: &str) -> String {
+    if ambiente::windows() {
+        format!("winget install {winget}")
+    } else if ambiente::mac() {
+        format!("brew install {brew}")
+    } else if Path::new("/usr/bin/pacman").exists() && !Path::new("/usr/bin/apt").exists() {
+        format!("sudo pacman -S {pacman}")
+    } else {
+        format!("sudo apt install {apt}")
+    }
+}
+
 /// Su Windows un nome senza estensione si prova con quelle di PATHEXT (.exe, .cmd...).
 fn candidati(p: &Path) -> Vec<PathBuf> {
     if !cfg!(windows) {
@@ -441,6 +477,32 @@ fn eseguibile(p: &Path) -> bool {
 mod prove {
     use super::*;
     use crate::prova::Prova;
+
+    #[test]
+    fn trova_o_sistema_guarda_anche_le_cartelle_di_sistema() {
+        let p = Prova::nuova();
+        p.file("homebrew/bin/gs", "x");
+        p.ambiente("PATH", Some("/non/esiste"));
+        assert_eq!(trova_o_sistema("gs"), None); // nei collaudi i posti veri non si guardano
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let f = p.d.join("homebrew/bin/gs");
+            std::fs::set_permissions(&f, std::fs::Permissions::from_mode(0o755)).unwrap();
+            p.innesta("processo.cartelle_extra", vec![p.d.join("homebrew/bin")]);
+            assert_eq!(trova_o_sistema("gs"), Some(f));
+            assert_eq!(trova_o_sistema("assente"), None);
+        }
+    }
+
+    #[test]
+    fn il_comando_per_installare_dipende_dal_sistema() {
+        let p = Prova::nuova();
+        p.sistema(crate::ambiente::Sistema::Windows);
+        assert_eq!(comando_installa("A.B", "b", "ba", "bp"), "winget install A.B");
+        p.sistema(crate::ambiente::Sistema::Mac);
+        assert_eq!(comando_installa("A.B", "b", "ba", "bp"), "brew install b");
+    }
 
     #[test]
     fn comando_finto_al_posto_di_quello_vero() {

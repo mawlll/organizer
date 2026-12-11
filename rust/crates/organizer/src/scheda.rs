@@ -129,6 +129,10 @@ pub enum Richiesta {
     ControllaVersione,
     /// Rilegge le preimpostazioni della sezione mostrata; con un nome, sceglie quella.
     ElencaPreimpostate(Option<String>),
+    /// Apre la sezione con questo titolo (le tessere della Home).
+    Vai(String),
+    /// Cambia l'aspetto (nome salvato) e lo ricorda.
+    Aspetto(String),
 }
 
 type Richiamo = Box<dyn FnOnce(&mut dyn Scheda, &mut Finestra)>;

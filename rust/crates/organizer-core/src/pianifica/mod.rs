@@ -65,7 +65,7 @@ pub type TogliFinto = Arc<dyn Fn(&str) + Send + Sync>;
 pub type AvvioFinto = Vec<String>;
 
 fn file() -> PathBuf {
-    cartella_dati().join("pianificazioni.json")
+    cartella_dati().join("schedules.json")
 }
 
 /// Una voce scritta a mano o rovinata (senza nome, ora o comando) non entra: chi la usa non deve
@@ -392,7 +392,7 @@ pub fn togli(job_id: &str) -> Esito<bool> {
 }
 
 fn anteprime() -> PathBuf {
-    let d = cartella_dati().join("anteprime");
+    let d = cartella_dati().join("previews");
     let _ = fs::create_dir_all(&d);
     d
 }

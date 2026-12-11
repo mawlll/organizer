@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
-//! Impostazioni salvate, in `impostazioni.json` nella cartella dei dati (lo stesso file di tema
+//! Impostazioni salvate, in `settings.json` nella cartella dei dati (lo stesso file di tema
 //! e chiave TMDB). Tre livelli:
 //! - generali: scelte che valgono per tutto il programma (lingua, avviso di versione, ricorda...);
 //! - per sezione: preimpostazioni con un nome («foto delle vacanze») e gli ultimi valori usati;
@@ -67,7 +67,7 @@ fn di_fabbrica(chiave: &str) -> Option<Generale> {
 }
 
 fn file() -> PathBuf {
-    ambiente::cartella_dati().join("impostazioni.json")
+    ambiente::cartella_dati().join("settings.json")
 }
 
 /// Il contenuto del file, se e' un dizionario JSON. `Err` = file rovinato (testo non UTF-8, JSON
@@ -113,7 +113,7 @@ fn scrivi_chiave(f: &Path, chiave: &str, valore: Value, solo_ascii: bool) -> io:
             Ok(v) => v,
             Err(()) => {
                 // rotto: se ne tiene una copia (os.replace: una copia vecchia si sostituisce), poi si riparte
-                fs::rename(f, f.with_extension("rotto"))?;
+                fs::rename(f, f.with_extension("broken"))?;
                 Value::Object(Map::new())
             }
         },
@@ -315,7 +315,7 @@ pub fn togli_profilo(nome: &str) -> Esito<()> {
 
 // --- la parte «file» di tema.py ----------------------------------------------------------------
 
-/// Una chiave in cima a `impostazioni.json` come testo ("" se manca, e' vuota o il file e' rotto):
+/// Una chiave in cima a `settings.json` come testo ("" se manca, e' vuota o il file e' rotto):
 /// `str(d.get(chiave) or "")` di `tema.leggi_valore`.
 pub fn leggi_valore(chiave: &str) -> String {
     leggi_valore_in(&ambiente::cartella_dati(), chiave)
@@ -323,7 +323,7 @@ pub fn leggi_valore(chiave: &str) -> String {
 
 /// [`leggi_valore`] con la cartella dei dati data (`tema.leggi_valore(cartella, chiave)`).
 pub fn leggi_valore_in(cartella: &Path, chiave: &str) -> String {
-    match leggi_da(&cartella.join("impostazioni.json")).get(chiave) {
+    match leggi_da(&cartella.join("settings.json")).get(chiave) {
         None | Some(Value::Null) | Some(Value::Bool(false)) => String::new(),
         Some(Value::Bool(true)) => "True".to_string(),
         Some(Value::String(s)) => s.clone(),
@@ -340,14 +340,14 @@ pub fn leggi_valore_in(cartella: &Path, chiave: &str) -> String {
     }
 }
 
-/// Scrive una chiave in cima a `impostazioni.json` senza perdere le altre (`tema.salva_valore`).
+/// Scrive una chiave in cima a `settings.json` senza perdere le altre (`tema.salva_valore`).
 pub fn salva_valore(chiave: &str, valore: &str) -> Esito<()> {
     salva_valore_in(&ambiente::cartella_dati(), chiave, valore)
 }
 
 /// [`salva_valore`] con la cartella dei dati data (`tema.salva_valore(cartella, chiave, valore)`).
 pub fn salva_valore_in(cartella: &Path, chiave: &str, valore: &str) -> Esito<()> {
-    scrivi_chiave(&cartella.join("impostazioni.json"), chiave, Value::String(valore.to_string()), true)?;
+    scrivi_chiave(&cartella.join("settings.json"), chiave, Value::String(valore.to_string()), true)?;
     Ok(())
 }
 

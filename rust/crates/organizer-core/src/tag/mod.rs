@@ -764,7 +764,7 @@ fn sha(p: &Path) -> io::Result<String> {
 }
 
 fn cartella_registro(sotto: &str) -> io::Result<PathBuf> {
-    let c = cartella_dati().join("registro").join(sotto);
+    let c = cartella_dati().join("history").join(sotto);
     fs::create_dir_all(&c)?;
     Ok(c)
 }

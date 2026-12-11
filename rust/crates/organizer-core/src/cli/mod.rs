@@ -1011,7 +1011,7 @@ fn cmd_spazio(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> i32 {
     OK
 }
 
-/// Il file dove `osserva` ricorda i file visti: `osserva_<sha1 del percorso vero>.json`, lo stesso
+/// Il file dove `osserva` ricorda i file visti: `watch_<sha1 del percorso vero>.json`, lo stesso
 /// nome di Python (`Path.resolve()`), cosi' lo stato di prima non si perde.
 fn file_stato(cartella: &Path) -> PathBuf {
     use sha1::{Digest, Sha1};
@@ -1020,7 +1020,7 @@ fn file_stato(cartella: &Path) -> PathBuf {
     let impronta = Sha1::digest(testo(&vero).as_bytes());
     let esa: String = impronta.iter().map(|b| format!("{b:02x}")).collect();
     let corta: String = esa.chars().take(10).collect();
-    cartella_dati().join(format!("osserva_{corta}.json"))
+    cartella_dati().join(format!("watch_{corta}.json"))
 }
 
 fn cmd_osserva(u: &mut Uscita, c: &Contesto, m: &ArgMatches, err: &mut dyn Write) -> i32 {
