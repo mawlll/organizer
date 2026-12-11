@@ -223,6 +223,7 @@ pub fn vmaf_minimo(q: usize) -> &'static str {
 
 /// Il comando di `ab-av1 crf-search`. Campioni temporanei in `temp` (mai accanto all'originale),
 /// niente cache, risposta in JSON una riga per evento.
+#[allow(clippy::too_many_arguments)]
 pub fn comando(
     abav1: &Path,
     entrata: &Path,
@@ -230,6 +231,7 @@ pub fn comando(
     preset: &str,
     filtro: &str,
     q: usize,
+    massimo: Option<u8>,
     temp: &Path,
 ) -> Vec<String> {
     [
@@ -255,6 +257,9 @@ pub fn comando(
         "json".to_string(),
     ]
     .into_iter()
+    // dimensione massima: il file compresso non supera questa percentuale dell'originale (un
+    // po' di margine: ab-av1 misura spezzoni, il file intero puo' uscire appena piu' grande)
+    .chain(massimo.map(|m| ["--max-encoded-percent".to_string(), m.saturating_sub(2).max(1).to_string()]).into_iter().flatten())
     // VP9 e SVT-AV1 hanno il CRF intero: si cerca a passi di 1, come si usera'
     .chain(
         matches!(codificatore, "libvpx-vp9" | "libsvtav1")
@@ -286,6 +291,7 @@ pub fn testo_crf(crf: f32) -> String {
 }
 
 /// Cerca il CRF. Ok(None) = non trovato (si usa quello solito); Err solo se fermato.
+/// `massimo`: dimensione massima in percento dell'originale (None = il solito 80 di ab-av1).
 /// `campione()` a ogni spezzone provato.
 #[allow(clippy::too_many_arguments)]
 pub fn cerca_crf(
@@ -296,6 +302,7 @@ pub fn cerca_crf(
     preset: &str,
     filtro: &str,
     q: usize,
+    massimo: Option<u8>,
     ferma: &Ferma,
     campione: &dyn Fn(),
 ) -> Result<Option<f32>, String> {
@@ -311,7 +318,7 @@ pub fn cerca_crf(
     let ambiente = vec![("PATH".to_string(), Some(path.to_string_lossy().into_owned()))];
     let mut trovato = None;
     let esito = processo::esegui_a_righe_con(
-        &comando(abav1, entrata, codificatore, preset, filtro, q, &temp),
+        &comando(abav1, entrata, codificatore, preset, filtro, q, massimo, &temp),
         &ambiente,
         &|| ferma.richiesto(),
         &mut |riga| {

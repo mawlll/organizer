@@ -476,3 +476,24 @@ fn dischi_info_cd_e_masterizza() {
     let m = banco::messaggio(&mut h);
     assert!(m.as_deref().is_some_and(|m| m.contains("cyanrip")), "{m:?}");
 }
+
+#[test]
+fn dimensione_massima_in_percento_o_in_gb() {
+    use organizer_core::video::GB;
+    let _p = Prova::nuova();
+    let mut v = Video::default();
+    assert_eq!(v.opzioni().limite, None);
+    v.campi.metti_spunta("scheda", true);
+    v.campi.metti_indice("limite", 3);
+    // con la dimensione massima sempre il processore
+    assert_eq!((v.opzioni().limite, v.opzioni().scheda), (Some(Limite::Percento(40)), false));
+    v.campi.metti_indice("limite", LIMITI.len() - 1);
+    v.campi.metti_testo("limite_gb", "2,5");
+    assert_eq!(v.opzioni().limite, Some(Limite::Byte(5 * GB / 2)));
+    v.campi.metti_testo("limite_gb", "tre");
+    assert_eq!(v.opzioni().limite, None);
+    // la copia senza ricodificare non ha dimensione massima
+    v.campi.metti_testo("limite_gb", "3");
+    v.campi.metti_indice("formato", FORMATI.iter().position(|(f, _)| *f == Formato::MkvCopia).unwrap());
+    assert_eq!(v.opzioni().limite, None);
+}

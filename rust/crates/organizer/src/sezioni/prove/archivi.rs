@@ -28,6 +28,8 @@ fn comprime_le_cartelle_poi_le_estrae() {
     assert!(s.tab.righe[0].attivo && !s.tab.righe[1].attivo && s.tab.righe[1].bloccato);
     assert_eq!(banco::stato(&mut h), tf("{0} pronti, {1} da non toccare.", &[&1, &1]));
     premi(&mut h, &t("Esegui sugli spuntati"));
+    // una cartella sola: al singolare
+    assert!(banco::messaggio(&mut h).unwrap().starts_with(&t("Chiudere la cartella in uno zip accanto?")));
     banco::si(&mut h);
     aspetta(&mut h);
     aspetta(&mut h);
@@ -102,6 +104,8 @@ fn su_linux_niente_winrar_e_installazione_fallita_detta_una_volta() {
     p.sistema(Sistema::Linux);
     p.innesta("pacchetti_linux.os_release", "ID=debian\nVERSION_ID=\"12\"\n".to_string());
     p.innesta("pacchetti_linux.root", true); // niente pkexec: il comando parte com'e'
+    // nessun 7-Zip vero (sul Mac della CI c'e'): l'installazione finta deve risultare fallita
+    p.innesta("processo.trova", Arc::new(|_: &str| None) as organizer_core::processo::TrovaFinto);
     p.innesta(
         "processo.righe",
         Arc::new(|_: &[String]| {
@@ -120,4 +124,12 @@ fn su_linux_niente_winrar_e_installazione_fallita_detta_una_volta() {
     let m = banco::messaggio(&mut h).unwrap();
     assert_eq!(m, tf("Installazione non riuscita: {0}", &[&"E: Package 'p7zip-full' has no installation candidate"]));
     assert_eq!(banco::stato(&mut h), t("Pronto"));
+}
+
+#[test]
+fn il_tipo_dei_rar_e_la_loro_estensione() {
+    use std::path::Path;
+    assert_eq!(etichetta(Path::new("film.RAR"), archivi::Tipo::Sette), "rar");
+    assert_eq!(etichetta(Path::new("fumetto.cbr"), archivi::Tipo::Sette), "cbr");
+    assert_eq!(etichetta(Path::new("a.zip"), archivi::Tipo::Zip), "zip");
 }

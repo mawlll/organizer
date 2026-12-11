@@ -167,6 +167,12 @@ impl Formato {
         }
     }
 
+    /// True se si puo' chiedere una dimensione massima: i video H.264, H.265 e AV1 e l'audio con
+    /// perdita (il bitrate si calcola dalla durata).
+    pub fn limite_possibile(self) -> bool {
+        self.codec().is_some() || matches!(self, Formato::Mp3 | Formato::M4a | Formato::Opus | Formato::Ogg)
+    }
+
     /// True se il volume si puo' uniformare (serve ricodificare l'audio).
     pub fn volume_possibile(self) -> bool {
         !matches!(self, Formato::MkvCopia | Formato::Gif) && !self.disco()
@@ -207,7 +213,55 @@ pub struct Opzioni {
     pub vmaf: bool,
     /// DVD in NTSC (America, Giappone) invece di PAL (Europa)
     pub ntsc: bool,
+    /// dimensione massima del file nuovo (None = nessun limite)
+    pub limite: Option<Limite>,
 }
+
+/// La dimensione massima del file nuovo.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Limite {
+    /// percento dell'originale
+    Percento(u8),
+    /// byte, uguale per ogni file (es. 3 GB)
+    Byte(u64),
+}
+
+impl Limite {
+    /// Il limite in percento di un originale di `byte`: da 1 a 100 (un traguardo piu' grande del
+    /// file non lo fa crescere).
+    pub fn percento(self, byte: u64) -> u8 {
+        match self {
+            Limite::Percento(p) => p.clamp(1, 100),
+            Limite::Byte(_) if byte == 0 => 100,
+            Limite::Byte(b) => (b as f64 * 100.0 / byte as f64).floor().clamp(1.0, 100.0) as u8,
+        }
+    }
+}
+
+/// Un GB come lo mostrano Esplora file e il Finder dei dischi: 1024^3 byte.
+pub const GB: u64 = 1 << 30;
+
+/// Le dimensioni massime nell'ordine del menu (None = nessun limite). `Byte(0)` = la dimensione
+/// scritta a mano, in GB.
+pub const LIMITI: [(Option<Limite>, &str); 8] = [
+    (None, segna("nessun limite")),
+    (Some(Limite::Percento(70)), segna("70% dell'originale")),
+    (Some(Limite::Percento(50)), segna("50% dell'originale")),
+    (Some(Limite::Percento(40)), segna("40% dell'originale")),
+    (Some(Limite::Percento(30)), segna("30% dell'originale")),
+    (Some(Limite::Percento(25)), segna("25% dell'originale")),
+    (Some(Limite::Percento(20)), segna("20% dell'originale")),
+    (Some(Limite::Byte(0)), segna("dimensione scelta, in GB")),
+];
+
+/// I GB scritti a mano («3», «2,5», «0.7») in byte; None se non e' un numero positivo sensato.
+pub fn leggi_gb(testo: &str) -> Option<u64> {
+    let gb: f64 = testo.trim().replace(',', ".").parse().ok()?;
+    (gb.is_finite() && gb > 0.0 && gb <= 100_000.0).then_some((gb * GB as f64) as u64).filter(|b| *b > 0)
+}
+
+/// Il bitrate audio (kbit/s) per qualita' nei video MP4/MKV.
+const AUDIO_VIDEO: [u32; 3] = [192, 160, 128];
 
 /// Quello che si decide file per file, oltre alle opzioni.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -218,6 +272,12 @@ pub struct Extra {
     pub volume: Option<String>,
     /// il CRF trovato da ab-av1, al posto di quello della qualita'
     pub crf: Option<f32>,
+    /// bitrate video (kbit/s) calcolato dalla dimensione massima, al posto del CRF
+    pub bitrate: Option<u32>,
+    /// bitrate audio (kbit/s) calcolato dalla dimensione massima
+    pub audio: Option<u32>,
+    /// H.264 in due passaggi: (1 o 2, file del registro del primo passaggio)
+    pub passo: Option<(u8, PathBuf)>,
 }
 
 fn s(v: &[&str]) -> Vec<String> {
@@ -262,6 +322,22 @@ fn codifica_video(o: &Opzioni, x: &Extra, a: &mut Vec<String>) {
         return;
     }
     let enc = o.formato.codificatore_cpu().map_or("", |(e, _)| e);
+    if let Some(b) = x.bitrate {
+        // dimensione massima: bitrate fisso calcolato dalla durata
+        let b = format!("{b}k");
+        match codec {
+            Codec::H264 => {
+                a.extend(s(&["-c:v", "libx264", "-preset", "medium", "-b:v", &b]));
+                if let Some((n, log)) = &x.passo {
+                    a.extend(["-pass".to_string(), n.to_string(), "-passlogfile".to_string(), log.display().to_string()]);
+                }
+                a.extend(s(&["-pix_fmt", "yuv420p"]));
+            }
+            Codec::Hevc => a.extend(s(&["-c:v", "libx265", "-preset", "medium", "-b:v", &b, "-pix_fmt", "yuv420p", "-tag:v", "hvc1"])),
+            Codec::Av1 => a.extend(s(&["-c:v", "libsvtav1", "-preset", "6", "-b:v", &b, "-pix_fmt", "yuv420p"])),
+        }
+        return;
+    }
     let crf = |v: [&'static str; 3]| x.crf.map_or_else(|| tre(v), |c| abav1::crf_per(enc, c));
     match codec {
         Codec::H264 => {
@@ -311,6 +387,8 @@ pub fn argomenti_con(entrata: &Path, uscita: &Path, o: &Opzioni, x: &Extra) -> V
     a.push("-i".to_string());
     a.push(entrata.display().to_string());
     let tre = |v: [&'static str; 3]| v.get(q).copied().unwrap_or(v[1]);
+    // il bitrate audio della qualita', o quello calcolato dalla dimensione massima
+    let ba = |v: [&'static str; 3]| x.audio.map_or_else(|| tre(v).to_string(), |k| format!("{k}k"));
     let video_scala = |a: &mut Vec<String>| a.extend(["-vf".to_string(), scala(o.altezza)]);
     match o.formato {
         Formato::Mp4H264 | Formato::MkvH264 | Formato::Mp4H265 | Formato::Mp4Av1 => {
@@ -323,7 +401,7 @@ pub fn argomenti_con(entrata: &Path, uscita: &Path, o: &Opzioni, x: &Extra) -> V
             codifica_video(o, x, &mut a);
             video_scala(&mut a);
             filtri_audio(x, false, true, &mut a);
-            a.extend(s(&["-c:a", "aac", "-b:a", tre(["192k", "160k", "128k"])]));
+            a.extend(["-c:a".to_string(), "aac".to_string(), "-b:a".to_string(), ba(["192k", "160k", "128k"])]);
             if o.formato != Formato::MkvH264 {
                 a.extend(s(&["-movflags", "+faststart"]));
             }
@@ -346,22 +424,29 @@ pub fn argomenti_con(entrata: &Path, uscita: &Path, o: &Opzioni, x: &Extra) -> V
             solo_audio_args(entrata, true, &mut a);
             filtri_audio(x, false, false, &mut a);
             // ID3 v2.3: i tag li legge anche Esplora file di Windows
-            a.extend(s(&["-c:a", "libmp3lame", "-q:a", tre(["0", "2", "5"]), "-id3v2_version", "3"]));
+            match x.audio {
+                Some(k) => a.extend(["-c:a".to_string(), "libmp3lame".to_string(), "-b:a".to_string(), format!("{k}k")]),
+                None => a.extend(s(&["-c:a", "libmp3lame", "-q:a", tre(["0", "2", "5"])])),
+            }
+            a.extend(s(&["-id3v2_version", "3"]));
         }
         Formato::M4a => {
             solo_audio_args(entrata, true, &mut a);
             filtri_audio(x, false, false, &mut a);
-            a.extend(s(&["-c:a", "aac", "-b:a", tre(["256k", "192k", "128k"])]));
+            a.extend(["-c:a".to_string(), "aac".to_string(), "-b:a".to_string(), ba(["256k", "192k", "128k"])]);
         }
         Formato::Opus => {
             solo_audio_args(entrata, false, &mut a);
             filtri_audio(x, true, false, &mut a);
-            a.extend(s(&["-c:a", "libopus", "-b:a", tre(["192k", "128k", "96k"])]));
+            a.extend(["-c:a".to_string(), "libopus".to_string(), "-b:a".to_string(), ba(["192k", "128k", "96k"])]);
         }
         Formato::Ogg => {
             solo_audio_args(entrata, false, &mut a);
             filtri_audio(x, false, false, &mut a);
-            a.extend(s(&["-c:a", "libvorbis", "-q:a", tre(["8", "5", "3"])]));
+            match x.audio {
+                Some(k) => a.extend(["-c:a".to_string(), "libvorbis".to_string(), "-b:a".to_string(), format!("{k}k")]),
+                None => a.extend(s(&["-c:a", "libvorbis", "-q:a", tre(["8", "5", "3"])])),
+            }
         }
         Formato::Flac => {
             solo_audio_args(entrata, true, &mut a);
@@ -388,8 +473,54 @@ pub fn argomenti_con(entrata: &Path, uscita: &Path, o: &Opzioni, x: &Extra) -> V
         // i dischi hanno i loro argomenti (masterizza.rs)
         Formato::BluRay | Formato::BluRayIso | Formato::Dvd | Formato::DvdIso => {}
     }
+    if matches!(x.passo, Some((1, _))) {
+        // primo passaggio di H.264: serve solo il registro, niente audio e niente file
+        a.extend(s(&["-an", "-f", "null", if crate::ambiente::windows() { "NUL" } else { "/dev/null" }]));
+        return a;
+    }
     a.push(uscita.display().to_string());
     a
+}
+
+/// Il bitrate (kbit/s) per stare in `percento` dell'originale di `byte` lungo `secondi`, con un
+/// po' di margine per il contenitore. None se i dati non bastano.
+pub fn bitrate_per(byte: u64, percento: u8, secondi: f64) -> Option<u32> {
+    if byte == 0 || !secondi.is_finite() || secondi <= 0.0 {
+        return None;
+    }
+    let k = byte as f64 * 8.0 * f64::from(percento) / 100.0 / secondi / 1000.0 * 0.97;
+    // un risultato minuscolo resta (0): lo rifiuta dividi_bitrate col messaggio giusto
+    k.is_finite().then(|| k.clamp(0.0, f64::from(u32::MAX)) as u32)
+}
+
+/// Divide il bitrate totale fra video e audio (`tracce` tracce audio). L'audio scende da quello
+/// della qualita' fino a 96 kbit/s se il video resterebbe sotto i 300; Err se nemmeno cosi' il
+/// video arriva a 100 kbit/s (limite troppo piccolo per quel file).
+pub fn dividi_bitrate(totale: u32, tracce: u32, q: usize) -> Result<(u32, Option<u32>), String> {
+    let solito = AUDIO_VIDEO.get(q).copied().unwrap_or(AUDIO_VIDEO[1]);
+    for (audio, cambiato) in [(solito, false), (96, true)] {
+        let video = totale.saturating_sub(audio * tracce);
+        if video >= 300 || (cambiato && video >= 100) {
+            return Ok((video, cambiato.then_some(audio)));
+        }
+    }
+    Err(t("Dimensione massima troppo piccola per questo file: scegli una percentuale più alta."))
+}
+
+/// Toglie i registri del primo passaggio di x264 (`<log>-0.log` e simili) anche se il giro si
+/// rompe a meta'.
+struct Registri(Option<PathBuf>);
+
+impl Drop for Registri {
+    fn drop(&mut self) {
+        let Some(log) = &self.0 else { return };
+        let (Some(dir), Some(nome)) = (log.parent(), log.file_name().map(|n| n.to_string_lossy().into_owned())) else { return };
+        for voce in fs::read_dir(dir).into_iter().flatten().flatten() {
+            if voce.file_name().to_string_lossy().starts_with(&nome) {
+                let _ = fs::remove_file(voce.path());
+            }
+        }
+    }
 }
 
 /// La durata in secondi letta da ffprobe; None se non si sa.
@@ -452,6 +583,9 @@ pub struct Esito {
     pub volume: bool,
     /// copiato da mkvmerge (non da ffmpeg)
     pub mkvmerge: bool,
+    /// dimensione massima rispettata col bitrate calcolato: la qualita' non e' stata misurata
+    /// (ab-av1 assente, o nessun CRF senza perdita visibile stava nel limite)
+    pub limite_forzato: bool,
 }
 
 /// Quante tracce audio ha il file secondo ffprobe; None = non si sa.
@@ -583,7 +717,12 @@ pub fn converti_con(
     }
     let durata = p.ffprobe.as_deref().and_then(|f| durata(f, entrata));
     let mut esito = Esito::default();
-    let mut x = Extra { scheda: scheda.filter(|_| o.formato.codec().is_some()), ..Extra::default() };
+    // la dimensione massima diventa un percento di QUESTO originale
+    let byte_originale = fs::metadata(originale).map(|m| m.len()).unwrap_or(0);
+    let limite = o.limite.filter(|_| o.formato.limite_possibile()).map(|l| l.percento(byte_originale));
+    // con la dimensione massima conta la precisione: sempre il processore
+    let mut x =
+        Extra { scheda: scheda.filter(|_| o.formato.codec().is_some() && limite.is_none()), ..Extra::default() };
     // le fasi prima della conversione prendono un pezzo della barra
     let mut inizio = 0.0;
     if o.volume && o.formato.volume_possibile() {
@@ -600,7 +739,7 @@ pub fn converti_con(
         }
         inizio = 0.3;
     }
-    if o.vmaf
+    if (o.vmaf || limite.is_some())
         && x.scheda.is_none()
         && !unito
         && let (Some(ab), Some((enc, preset))) = (p.abav1.as_deref(), o.formato.codificatore_cpu())
@@ -613,10 +752,42 @@ pub fn converti_con(
             let k = f64::from(fatti.get());
             parte(base + 0.3 * (k / (k + 4.0)));
         };
-        x.crf = abav1::cerca_crf(ab, &p.ffmpeg, entrata, enc, preset, &scala(o.altezza), o.qualita.min(2), ferma, &campione)?;
+        // con la dimensione massima: il CRF senza perdita visibile che ci sta dentro
+        x.crf = abav1::cerca_crf(ab, &p.ffmpeg, entrata, enc, preset, &scala(o.altezza), o.qualita.min(2), limite, ferma, &campione)?;
         esito.crf = x.crf;
-        esito.vmaf_mancato = x.crf.is_none();
+        esito.vmaf_mancato = x.crf.is_none() && limite.is_none();
         inizio += 0.3;
+    }
+    // dimensione massima senza un CRF trovato: bitrate calcolato dalla durata
+    if let Some(percento) = limite
+        && x.crf.is_none()
+    {
+        let Some(totale) = durata.and_then(|d| bitrate_per(byte_originale, percento, d)) else {
+            return Err(t("Per la dimensione massima serve la durata del file (ffprobe)."));
+        };
+        if o.formato.solo_audio() {
+            x.audio = Some(totale.clamp(32, 320));
+        } else {
+            let tracce = p.ffprobe.as_deref().and_then(|f| tracce_audio(f, entrata)).unwrap_or(1) as u32;
+            let (video, audio) = dividi_bitrate(totale, tracce, o.qualita.min(2))?;
+            x.bitrate = Some(video);
+            x.audio = audio;
+        }
+        esito.limite_forzato = true;
+    }
+    // H.264 a bitrate fisso: primo passaggio (solo il registro), poi il file vero
+    let _registri;
+    if x.bitrate.is_some() && o.formato.codec() == Some(Codec::H264) {
+        let log = nome_provvisorio(&std::env::temp_dir(), "-x264");
+        _registri = Registri(Some(log.clone()));
+        x.passo = Some((1, log.clone()));
+        let mut comando = vec![p.ffmpeg.display().to_string()];
+        comando.extend(argomenti_con(entrata, Path::new(""), o, &x));
+        let base = inizio;
+        // il «provvisorio» e' il nome del registro: esegui_ffmpeg non tocca mai /dev/null
+        esegui_ffmpeg(&comando, &log, durata, ferma, &|f| parte(base + f * (1.0 - base) * 0.5))?;
+        inizio += (1.0 - inizio) * 0.5;
+        x.passo = Some((2, log));
     }
     // la barra non torna mai indietro (un secondo tentativo riparte da zero)
     let massimo = std::cell::Cell::new(inizio);
@@ -704,6 +875,8 @@ pub struct Rapporto {
     pub volume: usize,
     /// copia fatta con mkvmerge
     pub con_mkvmerge: bool,
+    /// file stretti nella dimensione massima col bitrate calcolato (qualita' non misurata)
+    pub limite_forzati: usize,
 }
 
 /// La scheda video da usare per il giro, se chiesta e se una funziona davvero.
@@ -731,7 +904,7 @@ pub fn converti_tutti(
     let scheda = if lista.is_empty() { None } else { scheda_per(p, o) };
     r.scheda = scheda;
     r.senza_scheda = o.scheda && o.formato.codec().is_some() && scheda.is_none() && !lista.is_empty();
-    r.senza_abav1 = o.vmaf && p.abav1.is_none() && o.formato.codificatore_cpu().is_some() && scheda.is_none();
+    r.senza_abav1 = (o.vmaf || o.limite.is_some()) && p.abav1.is_none() && o.formato.codificatore_cpu().is_some() && scheda.is_none();
     if o.formato == Formato::Mp4Av1 && scheda.is_none() && !lista.is_empty() {
         // un ffmpeg vecchio o ridotto non ha SVT-AV1: meglio dirlo chiaro che «Encoder not found»
         let elenco = scheda::codificatori(&p.ffmpeg);
@@ -757,6 +930,7 @@ pub fn converti_tutti(
                 r.vmaf_mancati += usize::from(e.vmaf_mancato);
                 r.volume += usize::from(e.volume);
                 r.con_mkvmerge |= e.mkvmerge;
+                r.limite_forzati += usize::from(e.limite_forzato);
                 r.fatti.push((v.clone(), e.file));
             }
             Err(e) => {

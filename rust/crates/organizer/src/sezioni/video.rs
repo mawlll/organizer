@@ -14,7 +14,7 @@ use organizer_core::analisi::misura;
 use organizer_core::ffmpeg::{self, Controllo, Stato};
 use organizer_core::lingua::segna;
 use organizer_core::video::{
-    self, FORMATI, FORMATI_AUDIO, Formato, Opzioni, Programmi, QUALITA, RISOLUZIONI, Rapporto, abav1, anteprima, cd, disco, info,
+    self, FORMATI, FORMATI_AUDIO, Formato, LIMITI, Limite, Opzioni, Programmi, QUALITA, RISOLUZIONI, Rapporto, abav1, anteprima, cd, disco, info,
     mkvmerge, strumento,
 };
 use organizer_core::video::strumento::Strumento;
@@ -89,6 +89,7 @@ impl Video {
         let voci_formato: Vec<&'static str> =
             if audio { FORMATI_AUDIO.iter().map(|(_, n)| *n).collect() } else { FORMATI.iter().map(|(_, n)| *n).collect() };
         let voci_ris: Vec<&'static str> = RISOLUZIONI.iter().map(|(_, n)| *n).collect();
+        let voci_limite: Vec<&'static str> = LIMITI.iter().map(|(_, n)| *n).collect();
         let campi = Campi::nuovi()
             .con_testo("cartella", "")
             .con_spunta("sotto", true)
@@ -96,6 +97,8 @@ impl Video {
             .con_scelta("formato", &voci_formato)
             .con_scelta("qualita", &QUALITA)
             .con_scelta("risoluzione", &voci_ris)
+            .con_scelta("limite", &voci_limite)
+            .con_testo("limite_gb", "")
             .con_testo("arrivo", "")
             .con_spunta("elimina", false)
             .con_spunta("scheda", false)
@@ -108,7 +111,7 @@ impl Video {
             .non_ricordare(&["da_masterizzare"])
             // l'elenco dipende solo da cartella, sottocartelle e (audio) «anche i video»
             .fuori_firma(&[
-                "formato", "qualita", "risoluzione", "arrivo", "elimina", "scheda", "volume", "vmaf", "ntsc", "unita", "in_rete",
+                "formato", "qualita", "risoluzione", "limite", "limite_gb", "arrivo", "elimina", "scheda", "volume", "vmaf", "ntsc", "unita", "in_rete",
                 "da_masterizzare",
             ]);
         let automatico =
@@ -133,13 +136,17 @@ impl Video {
     pub fn opzioni(&self) -> Opzioni {
         let i = self.campi.indice("formato");
         let qualita = self.campi.indice("qualita");
+        let limite_scelto = self.limite_scelto();
         if self.audio {
             let formato = FORMATI_AUDIO.get(i).map_or(Formato::Mp3, |(f, _)| *f);
-            return Opzioni { formato, qualita, volume: self.campi.spunta("volume"), ..Default::default() };
+            let limite = limite_scelto.filter(|_| formato.limite_possibile());
+            return Opzioni { formato, qualita, volume: self.campi.spunta("volume"), limite, ..Default::default() };
         }
         let formato = FORMATI.get(i).map_or(Formato::Mp4H264, |(f, _)| *f);
         let altezza = RISOLUZIONI.get(self.campi.indice("risoluzione")).and_then(|(h, _)| *h);
-        let scheda = self.campi.spunta("scheda") && formato.codec().is_some();
+        let limite = limite_scelto.filter(|_| formato.limite_possibile());
+        // con la dimensione massima conta la precisione: sempre il processore
+        let scheda = self.campi.spunta("scheda") && formato.codec().is_some() && limite.is_none();
         Opzioni {
             formato,
             qualita,
@@ -149,6 +156,20 @@ impl Video {
             // la qualita' automatica e' del processore: con la scheda non si usa
             vmaf: self.campi.spunta("vmaf") && !scheda && formato.codificatore_cpu().is_some(),
             ntsc: self.campi.spunta("ntsc") && formato.dvd(),
+            limite,
+        }
+    }
+
+    /// True se nel menu c'e' «dimensione scelta, in GB».
+    fn limite_in_gb(&self) -> bool {
+        LIMITI.get(self.campi.indice("limite")).and_then(|(l, _)| *l) == Some(Limite::Byte(0))
+    }
+
+    /// La dimensione massima scelta; in GB solo se il numero scritto e' valido.
+    fn limite_scelto(&self) -> Option<Limite> {
+        match LIMITI.get(self.campi.indice("limite")).and_then(|(l, _)| *l) {
+            Some(Limite::Byte(0)) => video::leggi_gb(&self.campi.testo("limite_gb")).map(Limite::Byte),
+            altro => altro,
         }
     }
 
@@ -388,6 +409,10 @@ impl Video {
             }
             return;
         }
+        if self.limite_in_gb() && self.opzioni().formato.limite_possibile() && self.limite_scelto().is_none() {
+            f.avviso(&titolo, t("Scrivi la dimensione in GB, per esempio 3 oppure 2,5."));
+            return;
+        }
         let Some((ffmpeg, ffprobe)) = ffmpeg::programmi() else {
             f.avviso(&titolo, t("Prima installa FFmpeg (in cima a questa sezione)."));
             return;
@@ -499,6 +524,9 @@ pub fn note_rapporto(r: &Rapporto) -> Vec<String> {
     }
     if r.senza_abav1 {
         n.push(t("Qualità automatica saltata: ab-av1 non è installato."));
+    }
+    if r.limite_forzati > 0 {
+        n.push(tf("{0} portati alla dimensione massima col bitrate calcolato (qualità non misurata).", &[&r.limite_forzati]));
     }
     if r.volume > 0 {
         n.push(tf("Volume uniformato su {0}.", &[&r.volume]));
@@ -1005,7 +1033,21 @@ impl Scheda for Video {
                     self.campi.tendina(ui, "risoluzione", &t("Risoluzione massima"), 140.0);
                 });
             }
+            ui.add_enabled_ui(o.formato.limite_possibile(), |ui| {
+                self.campi.tendina(ui, "limite", &t("Dimensione massima"), 190.0);
+                if self.limite_in_gb() {
+                    self.campi.campo(ui, "limite_gb", &t("GB per file"), 60.0);
+                }
+            });
         });
+        if o.limite.is_some() {
+            let nota = if self.audio {
+                t("Il bitrate si calcola dalla durata di ogni file per stare nel limite.")
+            } else {
+                t("Prima si cerca la compressione più forte senza perdita visibile (VMAF, con ab-av1) che stia nel limite; se non c'è, il video si porta al limite e la qualità può calare. Sempre col processore.")
+            };
+            ui.label(RichText::new(nota).small().color(p.muto));
+        }
         ui.horizontal_wrapped(|ui| {
             if !self.audio {
                 ui.add_enabled_ui(o.formato.codec().is_some(), |ui| {

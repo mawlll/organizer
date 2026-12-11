@@ -462,6 +462,131 @@ fn qualita_automatica_con_ab_av1() {
 }
 
 #[test]
+fn dimensione_massima_conti() {
+    // 10 GB, 40%, due ore: ~4,4 Mbit/s in tutto
+    assert_eq!(bitrate_per(10_000_000_000, 40, 7200.0), Some(4311));
+    assert_eq!(bitrate_per(0, 40, 10.0), None);
+    assert_eq!(bitrate_per(1000, 40, 0.0), None);
+    // audio della qualita' finche' il video resta sopra 300, poi 96, poi errore
+    assert_eq!(dividi_bitrate(4311, 2, 1).unwrap(), (3991, None));
+    assert_eq!(dividi_bitrate(600, 2, 0).unwrap(), (408, Some(96)));
+    assert!(dividi_bitrate(250, 2, 0).is_err());
+    // il menu: prima voce senza limite, poi percentuali che scendono
+    assert_eq!(LIMITI[0].0, None);
+    // in GB: 3 GB di un file da 10 GB = 30%; piu' grande del file = 100; da testo con la virgola
+    assert_eq!(Limite::Byte(3 * GB).percento(10 * GB), 30);
+    assert_eq!(Limite::Byte(20 * GB).percento(10 * GB), 100);
+    assert_eq!(Limite::Byte(1).percento(10 * GB), 1);
+    assert_eq!(Limite::Percento(40).percento(0), 40);
+    assert_eq!(leggi_gb("2,5"), Some(5 * GB / 2));
+    assert_eq!(leggi_gb(" 3 "), Some(3 * GB));
+    assert_eq!((leggi_gb("0"), leggi_gb("-1"), leggi_gb("tre"), leggi_gb("")), (None, None, None, None));
+    let percenti: Vec<u8> = LIMITI.iter().filter_map(|(l, _)| match l { Some(Limite::Percento(p)) => Some(*p), _ => None }).collect();
+    assert!(percenti.windows(2).all(|w| w[0] > w[1]));
+    assert_eq!(LIMITI.last().unwrap().0, Some(Limite::Byte(0)));
+    assert!(Formato::Mp4H265.limite_possibile() && Formato::Opus.limite_possibile());
+    assert!(!Formato::Flac.limite_possibile() && !Formato::MkvCopia.limite_possibile() && !Formato::Webm.limite_possibile());
+}
+
+#[test]
+fn dimensione_massima_argomenti() {
+    let (e, u) = (Path::new("a.mkv"), Path::new("b.mp4"));
+    let op = o(Formato::Mp4H264, 1, None);
+    let log = PathBuf::from("registro");
+    let primo = argomenti_con(e, u, &op, &Extra { bitrate: Some(3000), passo: Some((1, log.clone())), ..Extra::default() });
+    assert_eq!(dopo(&primo, "-b:v"), Some("3000k"));
+    assert_eq!(dopo(&primo, "-pass"), Some("1"));
+    assert!(primo.ends_with(&["-an".to_string(), "-f".into(), "null".into(), if cfg!(windows) { "NUL" } else { "/dev/null" }.into()]));
+    assert!(!primo.contains(&"-crf".to_string()));
+    let secondo = argomenti_con(e, u, &op, &Extra { bitrate: Some(3000), audio: Some(96), passo: Some((2, log)), ..Extra::default() });
+    assert_eq!((dopo(&secondo, "-pass"), dopo(&secondo, "-b:a")), (Some("2"), Some("96k")));
+    assert_eq!(secondo.last().map(String::as_str), Some("b.mp4"));
+    let hevc = argomenti_con(e, u, &o(Formato::Mp4H265, 1, None), &Extra { bitrate: Some(2000), ..Extra::default() });
+    assert_eq!((dopo(&hevc, "-c:v"), dopo(&hevc, "-b:v")), (Some("libx265"), Some("2000k")));
+    assert!(!hevc.contains(&"-pass".to_string()));
+    let mp3 = argomenti_con(e, Path::new("b.mp3"), &o(Formato::Mp3, 1, None), &Extra { audio: Some(128), ..Extra::default() });
+    assert_eq!(dopo(&mp3, "-b:a"), Some("128k"));
+    assert!(!mp3.contains(&"-q:a".to_string()));
+    let ab = abav1::comando(Path::new("ab-av1"), e, "libx265", "medium", "scale", 0, Some(40), Path::new("t"));
+    assert_eq!(dopo(&ab, "--max-encoded-percent"), Some("38"));
+    assert!(!abav1::comando(Path::new("ab-av1"), e, "libx265", "medium", "scale", 0, None, Path::new("t")).contains(&"--max-encoded-percent".to_string()));
+}
+
+#[test]
+fn dimensione_massima_cerca_poi_bitrate() {
+    let p = Prova::nuova();
+    let visti = Arc::new(Mutex::new(Vec::<Vec<String>>::new()));
+    let (v, trova) = (visti.clone(), Arc::new(Mutex::new(true)));
+    let tr = trova.clone();
+    let righe: RigheFinto = Arc::new(move |c| {
+        v.lock().unwrap().push(c.to_vec());
+        if c.get(1).map(String::as_str) == Some("crf-search") {
+            if *tr.lock().unwrap() {
+                let r = vec![r#"{"crf":30.0,"type":"crf-search-done","vmaf":95.2}"#.to_string()];
+                return Ok((r, Uscita { codice: Some(0), ..Default::default() }));
+            }
+            return Ok((vec![], Uscita { codice: Some(1), ..Default::default() }));
+        }
+        let ultimo = c.last().unwrap();
+        if ultimo != "NUL" && ultimo != "/dev/null" {
+            std::fs::write(ultimo, b"V").unwrap();
+        }
+        Ok((vec![], Uscita { codice: Some(0), ..Default::default() }))
+    });
+    p.innesta("processo.righe", righe);
+    // ffprobe: 10 secondi, una traccia audio
+    let probe: EseguiFinto = Arc::new(|_, _| Ok(Uscita { codice: Some(0), out: "10.0\n".into(), err: String::new() }));
+    p.innesta("processo.esegui", probe);
+    let film = p.d.join("film.mkv");
+    std::fs::write(&film, vec![0u8; 4_000_000]).unwrap();
+    let pr = Programmi { abav1: Some(PathBuf::from("ab-av1")), ..prog() };
+    let op = Opzioni { limite: Some(Limite::Percento(40)), scheda: true, ..o(Formato::Mp4H264, 0, None) };
+    // ab-av1 trova un CRF senza perdita visibile dentro il 40%: si usa quello
+    let r = converti_tutti(&pr, std::slice::from_ref(&film), None, &op, false, &Ferma::nuovo(), &|_, _| {});
+    assert_eq!((r.fatti.len(), r.con_vmaf, r.vmaf_mancati, r.limite_forzati), (1, 1, 0, 0));
+    let c = visti.lock().unwrap().clone();
+    assert_eq!(dopo(&c[0], "--max-encoded-percent"), Some("38"));
+    assert_eq!(dopo(&c[0], "--min-vmaf"), Some("95"));
+    assert_eq!(dopo(&c[1], "-crf"), Some("30"));
+    // in byte: 1,6 MB di un file da 4 MB = 40%, come sopra
+    visti.lock().unwrap().clear();
+    let in_byte = Opzioni { limite: Some(Limite::Byte(1_600_000)), ..op };
+    converti_tutti(&pr, std::slice::from_ref(&film), None, &in_byte, false, &Ferma::nuovo(), &|_, _| {});
+    assert_eq!(dopo(&visti.lock().unwrap()[0], "--max-encoded-percent"), Some("38"));
+    // non ci sta: bitrate calcolato, H.264 in due passaggi, registri tolti
+    *trova.lock().unwrap() = false;
+    visti.lock().unwrap().clear();
+    let r = converti_tutti(&pr, std::slice::from_ref(&film), None, &op, false, &Ferma::nuovo(), &|_, _| {});
+    assert_eq!((r.fatti.len(), r.con_vmaf, r.vmaf_mancati, r.limite_forzati), (1, 0, 0, 1));
+    let c = visti.lock().unwrap().clone();
+    // 4 MB * 8 * 40% / 10 s * 0,97 = 1241 kbit/s, meno 192 di audio
+    assert_eq!((dopo(&c[1], "-pass"), dopo(&c[1], "-b:v")), (Some("1"), Some("1049k")));
+    assert_eq!((dopo(&c[2], "-pass"), dopo(&c[2], "-b:v")), (Some("2"), Some("1049k")));
+    let log = PathBuf::from(dopo(&c[2], "-passlogfile").unwrap());
+    let nome = log.file_name().unwrap().to_string_lossy().into_owned();
+    let resti = std::fs::read_dir(log.parent().unwrap()).unwrap().flatten().filter(|v| v.file_name().to_string_lossy().starts_with(&nome)).count();
+    assert_eq!(resti, 0, "registri del primo passaggio rimasti");
+    // senza ab-av1 si va diretti al bitrate; audio: solo bitrate, mai ab-av1
+    visti.lock().unwrap().clear();
+    let r = converti_tutti(&prog(), std::slice::from_ref(&film), None, &op, false, &Ferma::nuovo(), &|_, _| {});
+    assert_eq!((r.limite_forzati, r.senza_abav1), (1, true));
+    let audio = p.d.join("brano.flac");
+    std::fs::write(&audio, vec![0u8; 400_000]).unwrap();
+    visti.lock().unwrap().clear();
+    let r = converti_tutti(&pr, &[audio], None, &Opzioni { limite: Some(Limite::Percento(50)), ..o(Formato::Opus, 1, None) }, false, &Ferma::nuovo(), &|_, _| {});
+    assert_eq!(r.limite_forzati, 1);
+    let c = visti.lock().unwrap().clone();
+    assert!(c.iter().all(|x| x.get(1).map(String::as_str) != Some("crf-search")));
+    // 400 kB * 8 * 50% / 10 s * 0,97 = 155 kbit/s
+    assert_eq!(dopo(c.last().unwrap(), "-b:a"), Some("155k"));
+    // un file troppo piccolo per il limite: errore chiaro, niente file
+    let corto = p.file("corto.mkv", "F");
+    let r = converti_tutti(&prog(), &[corto], None, &op, false, &Ferma::nuovo(), &|_, _| {});
+    assert_eq!(r.errori.len(), 1);
+    assert!(r.errori[0].1.contains(&t("Dimensione massima troppo piccola per questo file: scegli una percentuale più alta.")));
+}
+
+#[test]
 fn copia_mkv_con_mkvmerge() {
     assert_eq!(mkvmerge::parte_da_riga("#GUI#progress 45%"), Some(0.45));
     assert_eq!(mkvmerge::parte_da_riga("#GUI#progress 450%"), None);
@@ -571,6 +696,43 @@ fn dal_vero() {
         println!("{:?} -> fatti {:?} errori {:?} scheda {:?} rip {} vmaf {} vol {}", op.formato, r.fatti.iter().map(|f| f.1.clone()).collect::<Vec<_>>(), r.errori, r.scheda, r.ripieghi, r.con_vmaf, r.volume);
     }
     println!("anteprima: {:?}", anteprima::png(&ff, pr.ffprobe.as_deref(), &video).map(|v| v.len()));
+}
+
+/// Prova a mano della dimensione massima, con la qualita' misurata sul risultato (VMAF di ffmpeg):
+/// `ORG_FFMPEG=... ORG_VIDEO=... [ORG_ABAV1=...] cargo test -- --ignored dal_vero_limite --nocapture`.
+#[test]
+#[ignore = "programmi veri"]
+fn dal_vero_limite() {
+    let ff = PathBuf::from(crate::ambiente::variabile("ORG_FFMPEG").unwrap());
+    let probe = ff.with_file_name(if cfg!(windows) { "ffprobe.exe" } else { "ffprobe" });
+    let video = PathBuf::from(crate::ambiente::variabile("ORG_VIDEO").unwrap());
+    let prima = std::fs::metadata(&video).unwrap().len();
+    let pr = Programmi { ffmpeg: ff.clone(), ffprobe: Some(probe), abav1: crate::ambiente::variabile("ORG_ABAV1").map(PathBuf::from), ..Default::default() };
+    for (formato, limite) in [(Formato::Mp4H265, 40), (Formato::Mp4Av1, 20), (Formato::Mp4H264, 25)] {
+        let arrivo = video.parent().unwrap().join(format!("fuori_{limite}"));
+        let op = Opzioni { limite: Some(Limite::Percento(limite)), ..o(formato, 0, None) };
+        let r = converti_tutti(&pr, std::slice::from_ref(&video), Some(&arrivo), &op, false, &Ferma::nuovo(), &|_, _| {});
+        let Some((_, fatto)) = r.fatti.first() else {
+            println!("{formato:?} {limite}%: errori {:?}", r.errori);
+            continue;
+        };
+        let dopo = std::fs::metadata(fatto).unwrap().len();
+        // VMAF del risultato contro l'originale, un fotogramma su 5
+        let filtro = "[0:v]setpts=PTS-STARTPTS[a];[1:v]scale=1920:1080:flags=bicubic,setpts=PTS-STARTPTS[b];[b][a]libvmaf=n_subsample=5";
+        let u = crate::processo::esegui_con(
+            &[ff.display().to_string(), "-hide_banner".into(), "-i".into(), video.display().to_string(), "-i".into(), fatto.display().to_string(), "-lavfi".into(), filtro.into(), "-f".into(), "null".into(), "-".into()],
+            &crate::processo::Opzioni { attesa: Some(std::time::Duration::from_secs(1800)), ..Default::default() },
+        )
+        .unwrap();
+        // l'avanzamento di ffmpeg va a capo con \r: si cerca la riga per pezzi
+        let vmaf = u.err.split(['\r', '\n']).find(|r| r.contains("VMAF score")).map_or("VMAF ?", |r| r.rsplit("] ").next().unwrap_or(r)).to_string();
+        println!(
+            "{formato:?} limite {limite}%: {:.1}% dell'originale, CRF ab-av1 {}, bitrate forzato {}, {vmaf}",
+            dopo as f64 * 100.0 / prima as f64,
+            r.con_vmaf,
+            r.limite_forzati
+        );
+    }
 }
 
 /// Prova a mano su una cartella di copie di file veri: `ORG_FFMPEG=... ORG_DIR=... cargo test -- --ignored dal_vero_cartella`.

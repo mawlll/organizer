@@ -19,6 +19,18 @@ use crate::tabella::{Come, Tabella, Tag};
 pub const MODI: [&str; 2] =
     ["estrai ogni archivio in una cartella col suo nome", "chiudi ogni sottocartella in uno zip"];
 
+/// Il tipo mostrato: quelli aperti da 7-Zip (rar, cbr, 7z...) con la loro estensione, non «7z».
+fn etichetta(p: &Path, tipo: archivi::Tipo) -> String {
+    match tipo {
+        archivi::Tipo::Sette => p
+            .extension()
+            .map(|e| e.to_string_lossy().to_lowercase())
+            .filter(|e| !e.is_empty() && e.len() <= 8)
+            .unwrap_or_else(|| tipo.nome().to_string()),
+        _ => tipo.nome().to_string(),
+    }
+}
+
 /// Una riga dell'anteprima: (percorso, tipo, file dentro, byte, problema).
 pub type Voce = (PathBuf, String, String, Option<u64>, String);
 
@@ -84,10 +96,10 @@ pub fn anteprima_di(
             break;
         }
         match archivi::controlla(p) {
-            Ok(r) => out.push((p.clone(), r.tipo.nome().to_string(), r.file.to_string(), Some(r.byte), String::new())),
+            Ok(r) => out.push((p.clone(), etichetta(p, r.tipo), r.file.to_string(), Some(r.byte), String::new())),
             Err(e) => out.push((
                 p.clone(),
-                archivi::tipo(p).map(|x| x.nome().to_string()).unwrap_or_default(),
+                archivi::tipo(p).map(|x| etichetta(p, x)).unwrap_or_default(),
                 String::new(),
                 None,
                 e.to_string(),
@@ -170,10 +182,11 @@ impl Archivi {
             return;
         }
         let (estrae, cestina) = (self.estrae(), self.campi.spunta("cestina"));
-        let mut domanda = if estrae {
-            tf("Estrarre {0} archivi, ognuno in una cartella col suo nome?", &[&scelti.len()])
-        } else {
-            tf("Chiudere {0} cartelle, ognuna in uno zip accanto?", &[&scelti.len()])
+        let mut domanda = match (estrae, scelti.len()) {
+            (true, 1) => t("Estrarre l'archivio in una cartella col suo nome?"),
+            (true, n) => tf("Estrarre {0} archivi, ognuno in una cartella col suo nome?", &[&n]),
+            (false, 1) => t("Chiudere la cartella in uno zip accanto?"),
+            (false, n) => tf("Chiudere {0} cartelle, ognuna in uno zip accanto?", &[&n]),
         };
         domanda.push_str(&if cestina {
             t("\n\nGli originali riusciti vanno nel Cestino.")
