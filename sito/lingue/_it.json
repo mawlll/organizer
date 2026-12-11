@@ -186,6 +186,11 @@
   "l_vecchia": "Per Linux è disponibile la versione {v}: la scheda Media arriverà in seguito."
  },
  "novita": {
+  "0.12.0": [
+   "Nuova sezione «Programmi installati»: tutti i programmi del computer, con la versione nuova quando c'è. Si aggiornano quelli spuntati, o tutti in un clic (winget su Windows, apt o pacman su Linux, Homebrew su Mac).",
+   "Linux: gli aggiornamenti con apt tengono i file di configurazione già presenti invece di fermarsi su una domanda.",
+   "Il codice sorgente è su GitHub: il link è in fondo alla pagina."
+  ],
   "0.11.0": [
    "Organizer è stato riscritto da capo in Rust: stesse funzioni, stessa finestra, file più leggeri (installatore per Windows da 27 a 10 MB, AppImage da 50 a 13 MB).",
    "Impostazioni, preimpostazioni, profili e registro delle operazioni della versione precedente restano validi: non c'è niente da rifare.",

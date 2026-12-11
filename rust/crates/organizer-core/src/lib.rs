@@ -17,7 +17,7 @@ pub mod prova;
 pub use base::{Avanzamento, Errore, Esito, Ferma};
 pub use lingua::{t, tf, tn};
 
-/// La versione del programma («0.11.0»).
+/// La versione del programma («0.12.0»).
 pub const VERSIONE: &str = env!("CARGO_PKG_VERSION");
 
 // --- fondamenta ---

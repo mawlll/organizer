@@ -46,6 +46,7 @@ fn elenco_winget() -> String {
         ["Microsoft Visual Studio C\u{2026}", "Microsoft.VisualStudioCode.Ins\u{2026}", "1.95.0", "1.96.0", "winget"],
         ["\u{8bb0}\u{4e8b}\u{672c} Pro", "ARP\\Machine\\X64\\Blocco", "1.0", "", ""],
         ["Vecchio", "Ditta.Vecchio", "< 2.0", "", "winget"],
+        ["AMD Software", "ARP\\Machine\\X64\\AMD Catalyst", "26.11", "", ""],
     ]);
     s.push_str("\nAltre righe dopo la tabella non contano 1 2 3 4\n");
     s
@@ -73,9 +74,12 @@ fn r(nome: &str, id: &str, versione: &str, resto: &[&str]) -> RigaWinget {
 #[test]
 fn tabella_di_winget_letta_per_colonne() {
     let righe = tabelle_winget(&elenco_winget());
-    assert_eq!(righe.len(), 5);
+    assert_eq!(righe.len(), 6);
+    // un id con spazi (programmi fuori da winget) resta intero
+    assert_eq!(righe[5], r("AMD Software", "ARP\\Machine\\X64\\AMD Catalyst", "26.11", &[]));
     assert_eq!(righe[0], r("7-Zip 26.03 (x64)", "7zip.7zip", "26.03", &["26.06", "winget"]));
-    assert_eq!(righe[1], r("Git", "Git.Git", "2.40.0", &["winget"]));
+    // colonna «Disponibile» vuota: resta vuota, «winget» non le scivola dentro
+    assert_eq!(righe[1], r("Git", "Git.Git", "2.40.0", &["", "winget"]));
     assert_eq!(righe[2].id, "Microsoft.VisualStudioCode.Ins\u{2026}");
     // il nome cinese occupa due colonne a carattere: l'id comincia comunque al posto giusto
     assert_eq!(righe[3], r("\u{8bb0}\u{4e8b}\u{672c} Pro", "ARP\\Machine\\X64\\Blocco", "1.0", &[]));
@@ -93,7 +97,7 @@ fn tabelle_di_winget_casi_limite() {
     // versione mancante: il programma c'e' lo stesso
     assert_eq!(tabelle_winget("Nome ID\n-----------\nA    a.b\n"), [r("A", "a.b", "", &[])]);
     // riga vuota = fine tabella; un'altra tabella dopo si legge con la SUA intestazione
-    let due = "Nome ID   V\n-----------\nA    a.b 1\n\nfine\nN  ID  V\n-----------\nB  c.d 2\n";
+    let due = "Nome ID   V\n-----------\nA    a.b  1\n\nfine\nN  ID  V\n-----------\nB  c.d 2\n";
     assert_eq!(tabelle_winget(due), [r("A", "a.b", "1", &[]), r("B", "c.d", "2", &[])]);
     // caratteri di controllo tolti
     assert_eq!(tabelle_winget("Nome ID\n-----------\nA\u{7}b  x.y 1\n")[0].nome, "Ab");
@@ -138,6 +142,7 @@ fn winget_unito() {
             ("7zip.7zip", true),
             ("Microsoft.VisualStudioCode.Insiders", true),
             ("Ditta.Nuovo", true),
+            ("ARP\\Machine\\X64\\AMD Catalyst", false),
             ("Git.Git", false),
             ("Ditta.Vecchio", false),
             ("ARP\\Machine\\X64\\Blocco", false),
@@ -145,7 +150,7 @@ fn winget_unito() {
     );
     assert_eq!(v[1].nuova.as_deref(), Some("1.96.0"));
     assert_eq!(v[2].nome, "Solo negli aggiornamenti");
-    assert_eq!(v[3].nuova, None);
+    assert_eq!(v[4].nuova, None);
     // senza export l'id tagliato si mostra, con la versione nuova, ma non si aggiorna
     let v = unisci_winget(&elenco, &agg, &[]);
     let code = v.iter().find(|x| x.id.starts_with("Microsoft")).unwrap();
@@ -289,4 +294,25 @@ fn comandi_per_aggiornare_tutto() {
     p.innesta("pacchetti_linux.brew", Some("/usr/local/bin/brew".to_string()));
     assert_eq!(comando_tutto("brew", None).unwrap(), ["/usr/local/bin/brew", "upgrade"]);
     assert_eq!(comando_tutto("dnf", None).unwrap_err().to_string(), "sistema non supportato");
+}
+
+/// Prova sul campo, a mano: le uscite vere di `winget list` e `winget upgrade` salvate in due
+/// file (`ORGANIZER_WINGET_ELENCO`, `ORGANIZER_WINGET_AGGIORNAMENTI`). Non lancia niente.
+#[test]
+#[ignore = "a mano, con le uscite vere di winget"]
+fn sul_campo_winget() {
+    let leggi = |v: &str| std::fs::read_to_string(crate::ambiente::variabile(v).unwrap()).unwrap();
+    let elenco = tabelle_winget(&leggi("ORGANIZER_WINGET_ELENCO"));
+    let agg_testo = leggi("ORGANIZER_WINGET_AGGIORNAMENTI");
+    let agg = tabelle_winget(&agg_testo);
+    let v = unisci_winget(&elenco, &agg, &[]);
+    let da_fare = v.iter().filter(|x| x.nuova.is_some()).count();
+    let aggiornabili = v.iter().filter(|x| x.aggiornabile).count();
+    println!("righe elenco {} aggiornamenti {} voci {} con nuova {} aggiornabili {}", elenco.len(), agg.len(), v.len(), da_fare, aggiornabili);
+    for x in v.iter().filter(|x| x.nuova.is_some() && !x.aggiornabile) {
+        println!("NON aggiornabile: {:?}", x);
+    }
+    for x in &agg {
+        assert!(versione_ok(x.resto.first().map(String::as_str).unwrap_or_default()), "{x:?}");
+    }
 }

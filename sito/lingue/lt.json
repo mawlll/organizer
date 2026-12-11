@@ -186,6 +186,11 @@
   "m_avv": "Taip nutinka su programomis, kurių nepasirašė Apple. Patikrinkite, ar SHA-256 kontrolinė suma sutampa su pateikta aukščiau (Terminale: <code>shasum -a 256 {f}</code>), tada atidarykite Sistemos nustatymai, Privatumas ir sauga, ir pasirinkite „Vis tiek atidaryti“."
  },
  "novita": {
+  "0.12.0": [
+   "Nauja skiltis «Įdiegtos programos»: visos kompiuterio programos su nauja versija, jei ji yra. Atnaujinamos pažymėtos arba visos vienu spustelėjimu (winget Windows, apt arba pacman Linux, Homebrew Mac).",
+   "Linux: atnaujinimai su apt palieka esamus konfigūracijos failus, užuot sustoję ties klausimu.",
+   "Pirminis kodas yra GitHub: nuoroda puslapio apačioje."
+  ],
   "0.11.0": [
    "Organizer buvo visiškai perrašytas Rust kalba: tos pačios funkcijos, tas pats langas, mažesni failai (Windows diegimo programa nuo 27 iki 10 MB, AppImage nuo 50 iki 13 MB).",
    "Ankstesnės versijos nustatymai, išankstiniai nustatymai, profiliai ir operacijų žurnalas lieka galioti: nieko nereikia daryti iš naujo.",

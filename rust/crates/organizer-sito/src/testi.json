@@ -34,6 +34,20 @@
  },
  "versioni": [
   {
+   "versione": "0.12.0",
+   "data": "2026-12-11",
+   "it": [
+    "Nuova sezione «Programmi installati»: tutti i programmi del computer, con la versione nuova quando c'è. Si aggiornano quelli spuntati, o tutti in un clic (winget su Windows, apt o pacman su Linux, Homebrew su Mac).",
+    "Linux: gli aggiornamenti con apt tengono i file di configurazione già presenti invece di fermarsi su una domanda.",
+    "Il codice sorgente è su GitHub: il link è in fondo alla pagina."
+   ],
+   "en": [
+    "New «Installed programs» section: every program on the computer, with its new version when there is one. Update the ticked ones, or all of them with one click (winget on Windows, apt or pacman on Linux, Homebrew on a Mac).",
+    "Linux: updates with apt keep the existing configuration files instead of stopping on a question.",
+    "The source code is on GitHub: the link is at the bottom of the page."
+   ]
+  },
+  {
    "versione": "0.11.0",
    "data": "2026-12-11",
    "it": [

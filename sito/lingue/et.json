@@ -186,6 +186,11 @@
   "m_avv": "Nii juhtub rakendustega, mida Apple pole allkirjastanud. Kontrolli, et SHA-256 sõrmejälg ühtib ülal olevaga (Terminalis: <code>shasum -a 256 {f}</code>), seejärel ava Süsteemiseaded, Privaatsus ja turvalisus, ja vali „Ava ikkagi”."
  },
  "novita": {
+  "0.12.0": [
+   "Uus jaotis «Paigaldatud programmid»: kõik arvuti programmid koos uue versiooniga, kui see on olemas. Uuendatakse märgitud või kõik ühe klõpsuga (Windowsis winget, Linuxis apt või pacman, Macis Homebrew).",
+   "Linux: apt-i uuendused jätavad olemasolevad seadistusfailid alles, selle asemel et küsimuse juures peatuda.",
+   "Lähtekood on GitHubis: link on lehe allosas."
+  ],
   "0.11.0": [
    "Organizer on täielikult ümber kirjutatud Rustis: samad funktsioonid, sama aken, väiksemad failid (Windowsi paigaldaja 27 MB asemel 10 MB, AppImage 50 MB asemel 13 MB).",
    "Eelmise versiooni seaded, eelseadistused, profiilid ja toimingute logi jäävad kehtima: midagi ei pea uuesti tegema.",

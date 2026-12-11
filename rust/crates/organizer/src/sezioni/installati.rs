@@ -23,6 +23,8 @@ pub struct Installati {
     pub voci: Vec<Installato>,
     /// Il filtro con cui e' stata riempita la tabella (cerca, solo con aggiornamenti).
     filtro: (String, bool),
+    /// Gli id spuntati, anche quelli che il filtro adesso nasconde.
+    spuntati: HashSet<String>,
     caricato: bool,
 }
 
@@ -40,7 +42,7 @@ impl Installati {
             .non_ricordare(&["cerca"])
             .fuori_firma(&["cerca", "solo_nuovi"]);
         let tab = Tabella::new(&["programma", "id", "versione", "disponibile"], &[300.0, 320.0, 130.0, 130.0]);
-        Installati { campi, tab, fam, voci: Vec::new(), filtro: (String::new(), false), caricato: false }
+        Installati { campi, tab, fam, voci: Vec::new(), filtro: (String::new(), false), spuntati: HashSet::new(), caricato: false }
     }
 
     fn filtro_ora(&self) -> (String, bool) {
@@ -49,7 +51,15 @@ impl Installati {
 
     /// Rimette in tabella le voci che passano il filtro; le spunte restano.
     pub fn riempi(&mut self) {
-        let spuntati: HashSet<String> = self.tab.righe.iter().filter(|r| r.attivo).map(|r| r.ogg.clone()).collect();
+        // le righe visibili dicono com'e' adesso la loro spunta; quelle nascoste restano com'erano
+        for r in &self.tab.righe {
+            if r.attivo {
+                self.spuntati.insert(r.ogg.clone());
+            } else {
+                self.spuntati.remove(&r.ogg);
+            }
+        }
+        let spuntati = &self.spuntati;
         self.filtro = self.filtro_ora();
         let (cerca, solo_nuovi) = self.filtro.clone();
         self.tab.svuota_tenendo_firma();

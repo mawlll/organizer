@@ -108,6 +108,11 @@ fn winget_elenco_filtro_e_aggiornamenti_in_un_clic() {
     let s = banco::sezione::<Installati>(&mut h);
     assert_eq!(s.tab.len(), 1);
     assert_eq!(s.tab.spuntati(), 1);
+    // un filtro che la nasconde non la perde
+    s.campi.metti_testo("cerca", "zip");
+    h.run_ok();
+    assert_eq!(banco::sezione::<Installati>(&mut h).tab.spuntati(), 0);
+    let s = banco::sezione::<Installati>(&mut h);
     s.campi.metti_testo("cerca", "");
     s.campi.metti_spunta("solo_nuovi", true);
     h.run_ok();

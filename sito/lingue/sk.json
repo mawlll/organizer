@@ -186,6 +186,11 @@
   "m_avv": "Stáva sa to pri aplikáciách, ktoré Apple nepodpísal. Skontrolujte, či odtlačok SHA-256 zodpovedá tomu vyššie (v Termináli: <code>shasum -a 256 {f}</code>), potom otvorte Systémové nastavenia, Súkromie a bezpečnosť, a zvoľte „Napriek tomu otvoriť“."
  },
  "novita": {
+  "0.12.0": [
+   "Nová sekcia «Nainštalované programy»: všetky programy v počítači s novou verziou, ak existuje. Aktualizujú sa zaškrtnuté alebo všetky jedným kliknutím (winget vo Windows, apt alebo pacman v Linuxe, Homebrew na Macu).",
+   "Linux: aktualizácie cez apt ponechajú existujúce konfiguračné súbory namiesto toho, aby sa zastavili na otázke.",
+   "Zdrojový kód je na GitHube: odkaz je dole na stránke."
+  ],
   "0.11.0": [
    "Organizer bol celý prepísaný v jazyku Rust: rovnaké funkcie, rovnaké okno, menšie súbory (inštalátor pre Windows z 27 na 10 MB, AppImage z 50 na 13 MB).",
    "Nastavenia, predvoľby, profily a záznam operácií z predchádzajúcej verzie zostávajú platné: netreba nič robiť znova.",

@@ -186,6 +186,11 @@
   "m_avv": "Se întâmplă cu aplicațiile nesemnate de Apple. Verifică dacă amprenta SHA-256 se potrivește cu cea de mai sus (în Terminal: <code>shasum -a 256 {f}</code>), apoi deschide Configurări sistem, Confidențialitate și securitate, și alege „Deschide oricum”."
  },
  "novita": {
+  "0.12.0": [
+   "Secțiune nouă «Programe instalate»: toate programele din calculator, cu versiunea nouă când există. Se actualizează cele bifate sau toate cu un clic (winget pe Windows, apt sau pacman pe Linux, Homebrew pe Mac).",
+   "Linux: actualizările cu apt păstrează fișierele de configurare existente în loc să se oprească la o întrebare.",
+   "Codul sursă este pe GitHub: linkul este în partea de jos a paginii."
+  ],
   "0.11.0": [
    "Organizer a fost rescris complet în Rust: aceleași funcții, aceeași fereastră, fișiere mai mici (programul de instalare pentru Windows de la 27 la 10 MB, AppImage de la 50 la 13 MB).",
    "Setările, presetările, profilurile și jurnalul operațiunilor din versiunea anterioară rămân valabile: nu trebuie refăcut nimic.",

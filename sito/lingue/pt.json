@@ -186,6 +186,11 @@
   "m_avv": "Isto acontece com aplicações não assinadas pela Apple. Verifique que a impressão digital SHA-256 coincide com a indicada acima (no Terminal: <code>shasum -a 256 {f}</code>), depois abra Definições do Sistema, Privacidade e segurança, e escolha «Abrir na mesma»."
  },
  "novita": {
+  "0.12.0": [
+   "Nova secção «Programas instalados»: todos os programas do computador, com a versão nova quando existe. Atualizam-se os marcados, ou todos com um clique (winget no Windows, apt ou pacman no Linux, Homebrew no Mac).",
+   "Linux: as atualizações com apt mantêm os ficheiros de configuração existentes em vez de pararem numa pergunta.",
+   "O código-fonte está no GitHub: a ligação está no fundo da página."
+  ],
   "0.11.0": [
    "O Organizer foi totalmente reescrito em Rust: as mesmas funções, a mesma janela, ficheiros mais leves (instalador para Windows de 27 para 10 MB, AppImage de 50 para 13 MB).",
    "As definições, as predefinições, os perfis e o registo de operações da versão anterior continuam válidos: não há nada a refazer.",

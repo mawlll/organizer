@@ -186,6 +186,11 @@
   "m_avv": "To se događa s aplikacijama koje Apple nije potpisao. Provjerite da SHA-256 otisak odgovara gornjem (u Terminalu: <code>shasum -a 256 {f}</code>), zatim otvorite Postavke sustava, Privatnost i sigurnost, i odaberite „Ipak otvori”."
  },
  "novita": {
+  "0.12.0": [
+   "Novi odjeljak «Instalirani programi»: svi programi na računalu, s novom verzijom kad postoji. Ažuriraju se označeni ili svi jednim klikom (winget na Windowsu, apt ili pacman na Linuxu, Homebrew na Macu).",
+   "Linux: ažuriranja s apt zadržavaju postojeće konfiguracijske datoteke umjesto da stanu na pitanju.",
+   "Izvorni kod je na GitHubu: poveznica je na dnu stranice."
+  ],
   "0.11.0": [
    "Organizer je u potpunosti iznova napisan u Rustu: iste funkcije, isti prozor, manje datoteke (instalacijski program za Windows s 27 na 10 MB, AppImage s 50 na 13 MB).",
    "Postavke, predlošci postavki, profili i zapisnik radnji iz prethodne verzije ostaju valjani: ništa ne treba ponovno raditi.",

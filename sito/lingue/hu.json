@@ -186,6 +186,11 @@
   "m_avv": "Ez az Apple által nem aláírt appoknál fordul elő. Ellenőrizd, hogy az SHA-256 ujjlenyomat egyezik a fentivel (a Terminálban: <code>shasum -a 256 {f}</code>), majd nyisd meg a Rendszerbeállítások, Adatvédelem és biztonság részt, és válaszd a „Megnyitás mindenképp” lehetőséget."
  },
  "novita": {
+  "0.12.0": [
+   "Új rész: «Telepített programok»: a számítógép összes programja, az új verzióval, ha van. A bejelöltek frissülnek, vagy mind egy kattintással (Windowson winget, Linuxon apt vagy pacman, Macen Homebrew).",
+   "Linux: az apt-frissítések megtartják a meglévő beállítófájlokat, ahelyett hogy egy kérdésnél megállnának.",
+   "A forráskód a GitHubon van: a hivatkozás az oldal alján található."
+  ],
   "0.11.0": [
    "Az Organizert teljesen újraírtuk Rust nyelven: ugyanazok a funkciók, ugyanaz az ablak, kisebb fájlok (a Windows telepítő 27 MB helyett 10 MB, az AppImage 50 MB helyett 13 MB).",
    "Az előző verzió beállításai, előbeállításai, profiljai és műveletnaplója érvényben maradnak: semmit sem kell újracsinálni.",

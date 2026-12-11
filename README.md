@@ -21,8 +21,8 @@ Since 0.11.0 Organizer is written in Rust (window: [egui](https://github.com/emi
 
 Every file has a `.sha256` next to it. Check it before opening the file:
 
-- Windows (PowerShell): `Get-FileHash .\Organizer-0.11.0.exe` and compare it with the `.sha256` file.
-- Linux: `sha256sum -c Organizer-0.11.0-x86_64.AppImage.sha256`
+- Windows (PowerShell): `Get-FileHash .\Organizer-0.12.0.exe` and compare it with the `.sha256` file.
+- Linux: `sha256sum -c Organizer-0.12.0-x86_64.AppImage.sha256`
 
 The macOS version (dmg for Apple chips and Intel) is built by the `macOS Rust` workflow: see [Building](#building).
 

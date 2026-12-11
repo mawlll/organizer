@@ -142,6 +142,8 @@ fn test_pagine_di_ogni_lingua() {
         assert_eq!(pg.matches("rel=\"alternate\" hreflang=").count(), 28); // 27 lingue + x-default
         assert_eq!(pg.matches("<li><a href=\"/").count(), 27); // il menu delle lingue
         assert!(pg.contains(&format!("aria-current=\"page\">{nome}</a>")));
+        // il codice sorgente, nel piede di ogni lingua
+        assert!(pg.contains("<a href=\"https://github.com/mawlll/organizer\" rel=\"noopener\">GitHub</a>"), "{codice}");
         for resto in ["{v}", "{p}", "{f}", "[[", "None"] {
             assert!(!pg.contains(resto), "{codice}: {resto}");
         }

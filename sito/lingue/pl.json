@@ -186,6 +186,11 @@
   "m_avv": "Tak bywa z aplikacjami niepodpisanymi przez Apple. Sprawdź, czy odcisk SHA-256 zgadza się z podanym powyżej (w Terminalu: <code>shasum -a 256 {f}</code>), a potem otwórz Ustawienia systemowe, Prywatność i ochrona, i wybierz „Otwórz mimo to”."
  },
  "novita": {
+  "0.12.0": [
+   "Nowa sekcja «Zainstalowane programy»: wszystkie programy na komputerze, z nową wersją, jeśli jest. Aktualizuje się zaznaczone albo wszystkie jednym kliknięciem (winget w Windows, apt lub pacman w Linuksie, Homebrew na Macu).",
+   "Linux: aktualizacje przez apt zachowują istniejące pliki konfiguracyjne, zamiast zatrzymywać się na pytaniu.",
+   "Kod źródłowy jest na GitHubie: link jest na dole strony."
+  ],
   "0.11.0": [
    "Organizer został napisany od nowa w języku Rust: te same funkcje, to samo okno, mniejsze pliki (instalator dla Windows z 27 do 10 MB, AppImage z 50 do 13 MB).",
    "Ustawienia, ustawienia wstępne, profile i dziennik operacji z poprzedniej wersji pozostają ważne: nie trzeba niczego robić od nowa.",

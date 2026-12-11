@@ -186,6 +186,11 @@
   "m_avv": "Näin käy apeille, joita Apple ei ole allekirjoittanut. Tarkista, että SHA-256-sormenjälki täsmää yllä olevan kanssa (Päätteessä: <code>shasum -a 256 {f}</code>), avaa sitten Järjestelmäasetukset, Tietosuoja ja turvallisuus, ja valitse ”Avaa silti”."
  },
  "novita": {
+  "0.12.0": [
+   "Uusi osio «Asennetut ohjelmat»: kaikki tietokoneen ohjelmat ja uusi versio, kun sellainen on. Valitut päivitetään, tai kaikki yhdellä napsautuksella (Windowsissa winget, Linuxissa apt tai pacman, Macissa Homebrew).",
+   "Linux: apt-päivitykset säilyttävät nykyiset asetustiedostot sen sijaan, että pysähtyisivät kysymykseen.",
+   "Lähdekoodi on GitHubissa: linkki on sivun alalaidassa."
+  ],
   "0.11.0": [
    "Organizer on kirjoitettu kokonaan uudelleen Rustilla: samat toiminnot, sama ikkuna, pienemmät tiedostot (Windowsin asennusohjelma 27 megatavusta 10:een, AppImage 50 megatavusta 13:een).",
    "Edellisen version asetukset, esiasetukset, profiilit ja toimintoloki pysyvät voimassa: mitään ei tarvitse tehdä uudelleen.",

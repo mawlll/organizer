@@ -186,6 +186,11 @@
   "m_avv": "Esto ocurre con las apps no firmadas por Apple. Comprueba que la huella SHA-256 coincide con la de arriba (en Terminal: <code>shasum -a 256 {f}</code>), luego abre Ajustes del Sistema, Privacidad y seguridad, y elige «Abrir igualmente»."
  },
  "novita": {
+  "0.12.0": [
+   "Nueva sección «Programas instalados»: todos los programas del equipo, con la versión nueva cuando la hay. Se actualizan los marcados, o todos con un clic (winget en Windows, apt o pacman en Linux, Homebrew en Mac).",
+   "Linux: las actualizaciones con apt conservan los archivos de configuración existentes en lugar de detenerse en una pregunta.",
+   "El código fuente está en GitHub: el enlace está al final de la página."
+  ],
   "0.11.0": [
    "Organizer se ha reescrito desde cero en Rust: las mismas funciones, la misma ventana, archivos más ligeros (instalador para Windows de 27 a 10 MB, AppImage de 50 a 13 MB).",
    "Los ajustes, los ajustes predefinidos, los perfiles y el registro de operaciones de la versión anterior siguen siendo válidos: no hay nada que rehacer.",

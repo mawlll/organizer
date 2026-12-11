@@ -51,8 +51,8 @@ tua (niente attese sul lucchetto di cargo):
 
 ```bash
 export PATH="$HOME/.cargo/bin:$PATH"
-cd /c/_docker/_Windows/organizer/rust
-export CARGO_TARGET_DIR=C:/_docker/_Windows/organizer/rust/target-<tuo-gruppo>
+cd rust
+export CARGO_TARGET_DIR=target-<tuo-gruppo>
 cargo test   -p organizer-core --no-default-features --features <tuoi,feature> 2>&1 | tail -40
 cargo clippy -p organizer-core --no-default-features --features <tuoi,feature> --all-targets 2>&1 | grep -E "^(warning|error)" -A6
 rustfmt --edition 2024 crates/organizer-core/src/<modulo>/*.rs      # SOLO i tuoi file (mai `cargo fmt`)
@@ -165,7 +165,7 @@ rustfmt --edition 2024 crates/organizer-core/src/<modulo>/*.rs      # SOLO i tuo
 Per sapere esattamente cosa fa Python (un messaggio, un ordine, un caso limite) eseguilo:
 
 ```bash
-cd /c/_docker/_Windows/organizer/strumenti
+cd strumenti
 ORGANIZER_LINGUA=it ORGANIZER_SENZA_RETE=1 ORGANIZER_DATI=<cartella temporanea> ORGANIZER_CESTINO_PROVA=<cartella temporanea> \
   .venv/Scripts/python.exe -c "from core import x; print(x.funzione(...))"
 .venv/Scripts/python.exe -m unittest tests.test_core -k test_nome -v     # un collaudo

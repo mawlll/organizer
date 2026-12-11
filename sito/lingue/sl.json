@@ -186,6 +186,11 @@
   "m_avv": "To se zgodi z aplikacijami, ki jih Apple ni podpisal. Preverite, ali se prstni odtis SHA-256 ujema z zgornjim (v Terminalu: <code>shasum -a 256 {f}</code>), nato odprite Sistemske nastavitve, Zasebnost in varnost, in izberite „Vseeno odpri“."
  },
  "novita": {
+  "0.12.0": [
+   "Nov razdelek «Nameščeni programi»: vsi programi v računalniku, z novo različico, kadar obstaja. Posodobijo se označeni ali vsi z enim klikom (winget v Windows, apt ali pacman v Linuxu, Homebrew na Macu).",
+   "Linux: posodobitve z apt obdržijo obstoječe nastavitvene datoteke, namesto da bi se ustavile pri vprašanju.",
+   "Izvorna koda je na GitHubu: povezava je na dnu strani."
+  ],
   "0.11.0": [
    "Organizer je bil v celoti na novo napisan v jeziku Rust: iste funkcije, isto okno, manjše datoteke (namestitveni program za Windows s 27 na 10 MB, AppImage s 50 na 13 MB).",
    "Nastavitve, prednastavitve, profili in dnevnik opravil iz prejšnje različice ostanejo veljavni: ničesar ni treba ponoviti.",

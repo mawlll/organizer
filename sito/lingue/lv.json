@@ -186,6 +186,11 @@
   "m_avv": "Tā notiek ar lietotnēm, kuras nav parakstījis Apple. Pārbaudiet, vai SHA-256 pirkstu nospiedums sakrīt ar augstāk norādīto (Terminālī: <code>shasum -a 256 {f}</code>), tad atveriet Sistēmas iestatījumi, Privātums un drošība, un izvēlieties „Tomēr atvērt”."
  },
  "novita": {
+  "0.12.0": [
+   "Jauna sadaļa «Instalētās programmas»: visas datora programmas ar jauno versiju, ja tāda ir. Atjaunina atzīmētās vai visas ar vienu klikšķi (Windows — winget, Linux — apt vai pacman, Mac — Homebrew).",
+   "Linux: atjauninājumi ar apt saglabā esošos konfigurācijas failus, nevis apstājas pie jautājuma.",
+   "Pirmkods ir GitHub: saite ir lapas apakšā."
+  ],
   "0.11.0": [
    "Organizer ir pilnībā pārrakstīts Rust valodā: tās pašas funkcijas, tas pats logs, mazāki faili (Windows instalētājs no 27 uz 10 MB, AppImage no 50 uz 13 MB).",
    "Iepriekšējās versijas iestatījumi, priekšiestatījumi, profili un darbību žurnāls paliek spēkā: nekas nav jādara no jauna.",

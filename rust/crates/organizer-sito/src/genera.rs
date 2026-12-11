@@ -22,6 +22,8 @@ use serde_json::{Map, Value, json};
 use crate::lingue_sito::{self, LINGUE, PUNTO_DECIMALE, SEGNA_CONTATTO, SEGNA_TITOLARE};
 
 pub const SITO: &str = "https://organizer.multiutility.space";
+/// Il codice sorgente, nel piede di ogni pagina.
+pub const REPO_GITHUB: &str = "https://github.com/mawlll/organizer";
 
 /// I testi scritti nel programma: italiano, inglese, versioni, dati legali.
 const TESTI: &str = include_str!("testi.json");
@@ -669,8 +671,10 @@ impl Sito {
 
     fn piede(&self, l: &Lingua, v: &str) -> String {
         let base = format!("/{}", l.dir);
-        let legali: Vec<String> =
+        let mut legali: Vec<String> =
             QUALI.iter().map(|q| l.legale.nome(*q)).map(|(f, n)| format!("<a href=\"{base}{f}\">{n}</a>")).collect();
+        // il codice sorgente: nome proprio, uguale in ogni lingua
+        legali.push(format!("<a href=\"{REPO_GITHUB}\" rel=\"noopener\">GitHub</a>"));
         [
             "<footer>".to_string(),
             format!("  <div class=\"giro\">{}", formatta(&l.pagina.piede, &[("v", v)])),

@@ -186,6 +186,11 @@
   "m_avv": "Det sker med apps, der ikke er signeret af Apple. Tjek, at SHA-256-fingeraftrykket svarer til det ovenfor (i Terminal: <code>shasum -a 256 {f}</code>), åbn derefter Systemindstillinger, Anonymitet &amp; sikkerhed, og vælg »Åbn alligevel«."
  },
  "novita": {
+  "0.12.0": [
+   "Ny sektion «Installerede programmer»: alle programmer på computeren med den nye version, når der er en. De afkrydsede opdateres, eller alle med ét klik (winget på Windows, apt eller pacman på Linux, Homebrew på Mac).",
+   "Linux: opdateringer med apt beholder de eksisterende konfigurationsfiler i stedet for at stoppe ved et spørgsmål.",
+   "Kildekoden ligger på GitHub: linket er nederst på siden."
+  ],
   "0.11.0": [
    "Organizer er skrevet helt om i Rust: samme funktioner, samme vindue, mindre filer (installationsprogram til Windows fra 27 til 10 MB, AppImage fra 50 til 13 MB).",
    "Indstillinger, forudindstillinger, profiler og handlingsloggen fra den tidligere version gælder stadig: der er intet at gøre om.",

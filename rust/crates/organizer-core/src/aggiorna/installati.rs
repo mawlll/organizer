@@ -120,42 +120,57 @@ pub fn tabelle_winget(testo: &str) -> Vec<RigaWinget> {
         .map(|r| r.rsplit('\r').next().unwrap_or_default().trim_end_matches(spazio))
         .collect();
     let mut out = Vec::new();
-    let mut inizio_id: Option<usize> = None;
+    let mut colonne_ora: Option<Vec<usize>> = None;
     for (i, r) in linee.iter().enumerate() {
         if trattini(r) {
             let intestazione = linee.get(..i).unwrap_or_default().iter().rev().find(|x| !togli_spazi(x).is_empty());
-            inizio_id = intestazione.map(|h| inizi(h)).and_then(|v| v.get(1).copied());
+            colonne_ora = intestazione.map(|h| inizi(h)).filter(|v| v.len() >= 2);
             continue;
         }
-        let Some(da) = inizio_id else { continue };
+        let Some(inizi_col) = &colonne_ora else { continue };
         if togli_spazi(r).is_empty() {
-            inizio_id = None;
+            colonne_ora = None;
             continue;
         }
-        let (grezzo, dopo) = taglia(r, da);
-        let nome = pulito(grezzo);
-        // winget lascia sempre uno spazio fra le colonne: una riga che non e' allineata con
-        // l'intestazione (o una frase sotto la tabella) si salta, meglio che leggerla storta
-        let allineata = grezzo.chars().last().is_some_and(spazio) && dopo.chars().next().is_some_and(|c| !spazio(c));
-        if nome.is_empty() || !allineata {
-            continue;
+        if let Some(celle) = celle(r, inizi_col) {
+            let mut celle = celle.into_iter();
+            let nome = celle.next().unwrap_or_default();
+            let id = celle.next().unwrap_or_default();
+            let versione = celle.next().unwrap_or_default();
+            let mut resto: Vec<String> = celle.collect();
+            while resto.last().is_some_and(String::is_empty) {
+                resto.pop();
+            }
+            if !nome.is_empty() && !id.is_empty() {
+                out.push(RigaWinget { nome, id, versione, resto });
+            }
         }
-        let parole: Vec<&str> = dopo.split(spazio).filter(|s| !s.is_empty()).collect();
-        let Some((&id, dopo_id)) = parole.split_first() else { continue };
-        let (versione, resto) = match dopo_id {
-            [segno @ ("<" | ">"), v, resto @ ..] => (format!("{segno} {v}"), resto),
-            [v, resto @ ..] => ((*v).to_string(), resto),
-            // versione vuota: il programma c'e' lo stesso
-            [] => (String::new(), dopo_id),
-        };
-        out.push(RigaWinget {
-            nome,
-            id: pulito(id),
-            versione: pulito(&versione),
-            resto: resto.iter().map(|s| pulito(s)).collect(),
-        });
     }
     out
+}
+
+/// Le celle di una riga, tagliata alle colonne dell'intestazione (un id puo' contenere spazi:
+/// «ARP\Machine\X64\AMD Catalyst Install Manager»). `None` se la riga non e' allineata: winget
+/// lascia sempre uno spazio prima di ogni colonna, e una cella piena che finisce dentro la
+/// colonna dopo vuol dire riga storta (o una frase sotto la tabella): meglio saltarla.
+fn celle(riga: &str, inizi_col: &[usize]) -> Option<Vec<String>> {
+    let mut out = Vec::new();
+    let mut resto = riga;
+    let mut fatto = 0; // colonne della console gia' consumate
+    for (k, &inizio) in inizi_col.iter().enumerate().skip(1) {
+        let (prima, dopo) = taglia(resto, inizio.saturating_sub(fatto));
+        if !dopo.is_empty() && !prima.chars().last().is_some_and(spazio) {
+            return None;
+        }
+        if k == 1 && dopo.is_empty() {
+            return None; // niente id: non e' una riga della tabella
+        }
+        fatto += prima.chars().map(colonne).sum::<usize>();
+        out.push(pulito(prima));
+        resto = dopo;
+    }
+    out.push(pulito(resto));
+    Some(out)
 }
 
 /// Gli id completi del file di `winget export` (`Sources[].Packages[].PackageIdentifier`).

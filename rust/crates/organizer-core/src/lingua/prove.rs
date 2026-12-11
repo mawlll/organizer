@@ -86,6 +86,9 @@ fn sul_mac_vale_la_lingua_del_mac() {
     let p = Prova::nuova();
     p.ambiente("ORGANIZER_LINGUA", None);
     p.sistema(Sistema::Mac);
+    // i Mac di GitHub hanno LC_ALL impostata: vincerebbe su LANG
+    p.ambiente("LC_ALL", None);
+    p.ambiente("LC_MESSAGES", None);
     p.ambiente("LANG", Some("de_DE.UTF-8"));
     let finto: EseguiFinto = Arc::new(|comando, _| {
         assert_eq!(comando, ["defaults", "read", "-g", "AppleLanguages"]);
