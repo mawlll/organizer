@@ -50,6 +50,13 @@ fn winget(p: &Prova) -> banco::Finestra {
         return banco::apri("Programmi");
     }
     let mut h = banco::apri("ProgrammiLinux");
+    aspetta(&mut h); // la lettura partita da sola all'apertura (sul Mac: Homebrew)
+    if banco::messaggio(&mut h).is_some() {
+        banco::ok(&mut h); // il suo errore (programma che manca)
+    }
+    // Dopo l'apertura (i caratteri restano quelli del sistema vero): si fa finta di Linux,
+    // così sul Mac i collaudi apt chiedono pkexec come su Linux.
+    p.sistema(organizer_core::ambiente::Sistema::Linux);
     *banco::sezione::<Programmi>(&mut h) = Programmi::winget();
     let app = h.state_mut().app();
     let i = app.indice_di("Programmi").unwrap();

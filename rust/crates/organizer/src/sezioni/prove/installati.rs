@@ -170,6 +170,8 @@ fn apt_senza_pkexec_non_parte() {
     p.innesta("processo.trova", Arc::new(|_: &str| None) as TrovaFinto);
     let visti = comandi(&p, apt_finto);
     let mut h = apri(Some("apt"));
+    // Dopo l'apertura (i caratteri restano quelli del sistema vero): sul Mac pkexec non serve mai.
+    p.sistema(organizer_core::ambiente::Sistema::Linux);
     premi(&mut h, &t("Aggiorna tutto"));
     assert!(
         banco::messaggio(&mut h)
