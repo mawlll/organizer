@@ -1258,6 +1258,7 @@
 "{0} trovati.": "{0} pronađeno.",
 "{0} trovati. Spuntati solo gli abbinamenti col titolo identico: controlla gli altri.": "{0} pronađeno. Označena su samo podudaranja s identičnim naslovom: provjeri ostala.",
 "{0} uguali, {1} solo in A, {2} solo in B": "{0} jednakih, {1} samo u A, {2} samo u B",
+"{0} un po' sopra la dimensione massima: riprova con un valore più basso.": "Malo iznad najveće veličine: {0}. Pokušajte ponovno s nižom vrijednošću.",
 "{0} video trovati.": "Pronađeno videozapisa: {0}.",
 "{0}% in comune ({1} uguali), {2} solo in A, {3} solo in B, {4} diversi.": "{0}% zajedničkog ({1} jednakih), {2} samo u A, {3} samo u B, {4} različitih.",
 "{0}. {1} file non sono tornati al loro nome: annullabili dalla scheda Registro (recupero). {2}": "{0}. {1} datoteka nije vraćeno na svoje ime: mogu se poništiti na kartici Dnevnik (oporavak). {2}",

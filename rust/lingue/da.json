@@ -1258,6 +1258,7 @@
 "{0} trovati.": "{0} fundet.",
 "{0} trovati. Spuntati solo gli abbinamenti col titolo identico: controlla gli altri.": "{0} fundet. Kun matchningerne med identisk titel er afkrydset: tjek de andre.",
 "{0} uguali, {1} solo in A, {2} solo in B": "{0} ens, {1} kun i A, {2} kun i B",
+"{0} un po' sopra la dimensione massima: riprova con un valore più basso.": "{0} lidt over den maksimale størrelse: prøv igen med en lavere værdi.",
 "{0} video trovati.": "{0} videoer fundet.",
 "{0}% in comune ({1} uguali), {2} solo in A, {3} solo in B, {4} diversi.": "{0}% til fælles ({1} ens), {2} kun i A, {3} kun i B, {4} forskellige.",
 "{0}. {1} file non sono tornati al loro nome: annullabili dalla scheda Registro (recupero). {2}": "{0}. {1} filer er ikke kommet tilbage til deres navn: kan fortrydes fra fanen Log (gendannelse). {2}",

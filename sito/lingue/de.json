@@ -189,6 +189,14 @@
   "m_avv": "Das passiert bei Apps, die nicht von Apple signiert sind. Prüfe, ob der SHA-256-Fingerabdruck mit dem oben genannten übereinstimmt (im Terminal: <code>shasum -a 256 {f}</code>), öffne dann Systemeinstellungen, Datenschutz &amp; Sicherheit, und wähle „Dennoch öffnen“."
  },
  "novita": {
+  "0.14.0": [
+   "Maximale Größe für Video und Audio: ein Prozentsatz des Originals oder eine Anzahl GB (zum Beispiel von 10 auf 3 GB). Zuerst wird die stärkste Kompression ohne sichtbaren Verlust (VMAF, mit ab-av1) gesucht, die in die Grenze passt; gibt es keine, wird die Datei trotzdem auf die Grenze gebracht, und die Zusammenfassung sagt es.",
+   "Neue Home mit allen Bereichen, Schnellsuche mit Ctrl+K (Cmd+K auf dem Mac), Hilfe in jedem Bereich, neue Designs, darunter Hoher Kontrast, und Größe, um Text und Schaltflächen zu vergrößern.",
+   "Windows: Neben dem Installationsprogramm gibt es eine portable exe, die Einstellungen und Verlauf im Ordner data neben sich speichert.",
+   "Nur-Cloud-Dateien (OneDrive, iCloud): Sie werden nicht gelesen und daher nicht heruntergeladen; der Bereich sagt, wie viele übersprungen wurden. Das lässt sich in den Einstellungen ändern.",
+   "Archive: rar-Dateien öffnen sich auch mit WinRAR, wenn 7-Zip fehlt; Schaltflächen Installieren und Aktualisieren für 7-Zip, WinRAR und Ghostscript (winget, Homebrew, apt, pacman).",
+   "Einen Ordner auf das Fenster ziehen, um ihn auszuwählen; eine Meldung, wenn eine lange Aufgabe endet; Lizenzen von Drittprogrammen unter Info und Lizenz; Korrekturen aus Tests unter Debian."
+  ],
   "0.13.0": [
    "Video konvertieren: Die Grafikkarte (NVIDIA, Intel, AMD, Apple) kodiert statt des Prozessors, und wenn das nicht klappt, übernimmt wieder der Prozessor; neues Format MP4 AV1; gleichmäßige Lautstärke (EBU R128); automatische Qualität mit VMAF (ab-av1); «MKV ohne Neukodierung» mit mkvmerge, wenn MKVToolNix vorhanden ist.",
    "Discs wie bei HandBrake: DVDs (VIDEO_TS) und Blu-rays (BDMV) werden zu Dateien, nur ohne Kopierschutz. Und umgekehrt: aus einer Datei eine Blu-ray (Ordner oder ISO, mit tsMuxer) oder eine DVD-Video (unter Linux und Mac, mit dvdauthor).",

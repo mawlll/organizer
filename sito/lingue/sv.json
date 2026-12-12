@@ -189,6 +189,14 @@
   "m_avv": "Det händer med appar som inte är signerade av Apple. Kontrollera att SHA-256-fingeravtrycket stämmer med det ovan (i Terminal: <code>shasum -a 256 {f}</code>), öppna sedan Systeminställningar, Integritet och säkerhet, och välj ”Öppna ändå”."
  },
  "novita": {
+  "0.14.0": [
+   "Maximal storlek för video och ljud: en procentandel av originalet eller ett antal GB (till exempel från 10 till 3 GB). Först söks den starkaste komprimeringen utan synlig förlust (VMAF, med ab-av1) som ryms inom gränsen; finns ingen förs filen ändå ner till gränsen, och sammanfattningen säger det.",
+   "Ny Home med alla avsnitt, snabbsökning med Ctrl+K (Cmd+K på Mac), hjälp i varje avsnitt, nya utseenden, bland dem Hög kontrast, och Storlek för att göra text och knappar större.",
+   "Windows: förutom installationsprogrammet finns en portabel exe, som sparar inställningar och historik i mappen data bredvid sig.",
+   "Filer som bara finns i molnet (OneDrive, iCloud): de läses inte, så de laddas inte ner; avsnittet säger hur många som hoppades över. Det ändras i Inställningar.",
+   "Arkiv: rar-filer öppnas också med WinRAR när 7-Zip saknas; knapparna Installera och Uppdatera för 7-Zip, WinRAR och Ghostscript (winget, Homebrew, apt, pacman).",
+   "Dra en mapp till fönstret för att välja den; ett meddelande när ett långt jobb är klart; licenser för tredjepartsprogram under Information; rättelser hittade vid test på Debian."
+  ],
   "0.13.0": [
    "Konvertera video: grafikkortet (NVIDIA, Intel, AMD, Apple) kodar i stället för processorn, och om det inte går tar processorn över igen; nytt format MP4 AV1; jämn ljudnivå (EBU R128); automatisk kvalitet med VMAF (ab-av1); «MKV utan omkodning» med mkvmerge när MKVToolNix finns.",
    "Skivor, som HandBrake: dvd (VIDEO_TS) och Blu-ray (BDMV) blir filer, bara utan kopieringsskydd. Och tvärtom: av en fil blir en Blu-ray (mapp eller ISO, med tsMuxer) eller en DVD-Video (på Linux och Mac, med dvdauthor).",

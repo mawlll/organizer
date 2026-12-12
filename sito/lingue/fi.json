@@ -189,6 +189,14 @@
   "m_avv": "Näin käy apeille, joita Apple ei ole allekirjoittanut. Tarkista, että SHA-256-sormenjälki täsmää yllä olevan kanssa (Päätteessä: <code>shasum -a 256 {f}</code>), avaa sitten Järjestelmäasetukset, Tietosuoja ja turvallisuus, ja valitse ”Avaa silti”."
  },
  "novita": {
+  "0.14.0": [
+   "Videon ja äänen enimmäiskoko: prosenttiosuus alkuperäisestä tai määrä gigatavuina (esimerkiksi 10:stä 3 GB:hen). Ensin etsitään vahvin pakkaus ilman näkyvää laatuhäviötä (VMAF, ab-av1:llä), joka mahtuu rajaan; jos sellaista ei ole, tiedosto tuodaan silti rajaan ja yhteenveto kertoo sen.",
+   "Uusi Home kaikkine osioineen, pikahaku Ctrl+K:lla (Macissa Cmd+K), ohje jokaisessa osiossa, uusia ulkoasuja, muun muassa Korkea kontrasti, ja Koko tekstin ja painikkeiden suurentamiseen.",
+   "Windows: asennusohjelman lisäksi on siirrettävä exe, joka säilyttää asetukset ja historian vieressään olevassa data-kansiossa.",
+   "Vain pilvessä olevat tiedostot (OneDrive, iCloud): niitä ei lueta, joten niitä ei ladata; osio kertoo, montako ohitettiin. Tätä voi muuttaa Asetuksissa.",
+   "Arkistot: rar-tiedostot avautuvat myös WinRARilla, kun 7-Zip puuttuu; Asenna- ja Päivitä-painikkeet 7-Zipille, WinRARille ja Ghostscriptille (winget, Homebrew, apt, pacman).",
+   "Valitse kansio vetämällä se ikkunaan; ilmoitus, kun pitkä työ päättyy; kolmansien osapuolten ohjelmien lisenssit kohdassa Tietoja; korjauksia, jotka löytyivät testattaessa Debianilla."
+  ],
   "0.13.0": [
    "Videon muunto: näytönohjain (NVIDIA, Intel, AMD, Apple) koodaa suorittimen sijaan, ja jos se ei onnistu, palataan suorittimeen; uusi muoto MP4 AV1; tasainen äänenvoimakkuus (EBU R128); automaattinen laatu VMAF-mittarilla (ab-av1); «MKV ilman uudelleenkoodausta» mkvmerge-ohjelmalla, kun MKVToolNix on asennettu.",
    "Levyt HandBrake-ohjelman tapaan: DVD (VIDEO_TS) ja Blu-ray (BDMV) muuttuvat tiedostoiksi, vain jos niissä ei ole suojausta. Ja toisin päin: tiedostosta Blu-ray (kansio tai ISO, tsMuxer-ohjelmalla) tai DVD-Video (Linux- ja Mac-koneissa, dvdauthor-ohjelmalla).",

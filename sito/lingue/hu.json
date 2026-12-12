@@ -189,6 +189,14 @@
   "m_avv": "Ez az Apple által nem aláírt appoknál fordul elő. Ellenőrizd, hogy az SHA-256 ujjlenyomat egyezik a fentivel (a Terminálban: <code>shasum -a 256 {f}</code>), majd nyisd meg a Rendszerbeállítások, Adatvédelem és biztonság részt, és válaszd a „Megnyitás mindenképp” lehetőséget."
  },
  "novita": {
+  "0.14.0": [
+   "Videó és hang legnagyobb mérete: az eredeti százaléka vagy GB-ban megadva (például 10-ről 3 GB-ra). Először a legerősebb, látható veszteség nélküli tömörítést keresi (VMAF, ab-av1-gyel), amely belefér a korlátba; ha nincs ilyen, a fájlt akkor is a korlátra viszi, és az összegzés ezt jelzi.",
+   "Új Home az összes szakasszal, gyorskeresés Ctrl+K-val (Macen Cmd+K), súgó minden szakaszban, új megjelenések, köztük Magas kontraszt, és Méret a szöveg és a gombok nagyításához.",
+   "Windows: a telepítő mellett van hordozható exe is, amely a beállításokat és az előzményeket a mellette lévő data mappában tartja.",
+   "Csak felhőben lévő fájlok (OneDrive, iCloud): nem olvassa be őket, így nem töltődnek le; a szakasz megmondja, hányat hagyott ki. Ez a Beállításokban módosítható.",
+   "Archívumok: a rar fájlok WinRAR-ral is megnyílnak, ha nincs 7-Zip; Telepítés és Frissítés gombok a 7-Zip, a WinRAR és a Ghostscript számára (winget, Homebrew, apt, pacman).",
+   "Húzzon egy mappát az ablakra a kiválasztásához; értesítés, amikor egy hosszú munka véget ér; harmadik féltől származó programok licencei a Névjegyben; javítások, amelyek Debianon tesztelve kerültek elő."
+  ],
   "0.13.0": [
    "Videó átalakítása: a processzor helyett a videokártya (NVIDIA, Intel, AMD, Apple) kódol, és ha nem sikerül, visszavált a processzorra; új MP4 AV1 formátum; egyenletes hangerő (EBU R128); automatikus minőség VMAF segítségével (ab-av1); «MKV újrakódolás nélkül» az mkvmerge programmal, ha telepítve van az MKVToolNix.",
    "Lemezek, mint a HandBrake programban: a DVD (VIDEO_TS) és a Blu-ray (BDMV) lemezekből fájl lesz, csak ha nincs rajtuk védelem. És fordítva: egy fájlból Blu-ray (mappa vagy ISO, tsMuxer segítségével) vagy DVD-Video (Linux és Mac rendszeren, dvdauthor segítségével).",

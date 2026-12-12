@@ -189,6 +189,14 @@
   "m_avv": "Isto acontece com aplicações não assinadas pela Apple. Verifique que a impressão digital SHA-256 coincide com a indicada acima (no Terminal: <code>shasum -a 256 {f}</code>), depois abra Definições do Sistema, Privacidade e segurança, e escolha «Abrir na mesma»."
  },
  "novita": {
+  "0.14.0": [
+   "Tamanho máximo para vídeo e áudio: uma percentagem do original ou um número de GB (por exemplo de 10 para 3 GB). Primeiro procura-se a compressão mais forte sem perda visível (VMAF, com ab-av1) que caiba no limite; se não houver, o ficheiro é levado ao limite na mesma e o resumo indica-o.",
+   "Nova Home com todas as secções, pesquisa rápida com Ctrl+K (Cmd+K no Mac), ajuda em cada secção, aspetos novos, entre eles Contraste elevado, e Tamanho para aumentar texto e botões.",
+   "Windows: além do instalador há o exe portátil, que guarda definições e histórico na pasta data ao lado dele.",
+   "Ficheiros só na nuvem (OneDrive, iCloud): não são lidos, para não serem descarregados; a secção diz quantos ignorou. Altera-se nas Definições.",
+   "Arquivos: os rar abrem também com o WinRAR quando falta o 7-Zip; botões Instalar e Atualizar para 7-Zip, WinRAR e Ghostscript (winget, Homebrew, apt, pacman).",
+   "Arraste uma pasta para a janela para a escolher; aviso quando termina um trabalho longo; licenças de programas de terceiros em Informações; correções encontradas a testar em Debian."
+  ],
   "0.13.0": [
    "Converter vídeo: a placa gráfica (NVIDIA, Intel, AMD, Apple) codifica em vez do processador e, se não conseguir, volta-se ao processador; novo formato MP4 AV1; volume uniforme (EBU R128); qualidade automática com VMAF (ab-av1); «MKV sem recodificar» com o mkvmerge quando o MKVToolNix está instalado.",
    "Discos, como o HandBrake: DVD (VIDEO_TS) e Blu-ray (BDMV) tornam-se ficheiros, apenas se não tiverem proteção. E ao contrário: de um ficheiro, um Blu-ray (pasta ou ISO, com tsMuxer) ou um DVD-Video (em Linux e Mac, com dvdauthor).",

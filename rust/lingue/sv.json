@@ -1258,6 +1258,7 @@
 "{0} trovati.": "{0} hittades.",
 "{0} trovati. Spuntati solo gli abbinamenti col titolo identico: controlla gli altri.": "{0} hittades. Bara matchningarna med identisk titel är markerade: kontrollera de andra.",
 "{0} uguali, {1} solo in A, {2} solo in B": "{0} lika, {1} bara i A, {2} bara i B",
+"{0} un po' sopra la dimensione massima: riprova con un valore più basso.": "{0} något över maximal storlek: försök igen med ett lägre värde.",
 "{0} video trovati.": "{0} videor hittades.",
 "{0}% in comune ({1} uguali), {2} solo in A, {3} solo in B, {4} diversi.": "{0}% gemensamt ({1} lika), {2} bara i A, {3} bara i B, {4} olika.",
 "{0}. {1} file non sono tornati al loro nome: annullabili dalla scheda Registro (recupero). {2}": "{0}. {1} filer kom inte tillbaka till sitt namn: kan ångras från fliken Logg (återställning). {2}",

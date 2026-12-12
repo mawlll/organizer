@@ -189,6 +189,14 @@
   "m_avv": "Dette skjer med apper som ikke er signert av Apple. Sjekk at SHA-256-fingeravtrykket stemmer med det ovenfor (i Terminal: <code>shasum -a 256 {f}</code>), åpne deretter Systeminnstillinger, Personvern og sikkerhet, og velg «Åpne likevel»."
  },
  "novita": {
+  "0.14.0": [
+   "Maksimal størrelse for video og lyd: en prosentandel av originalen eller et antall GB (for eksempel fra 10 til 3 GB). Først letes det etter den sterkeste komprimeringen uten synlig tap (VMAF, med ab-av1) som holder seg innenfor grensen; finnes ingen, bringes filen likevel ned til grensen, og sammendraget sier det.",
+   "Ny Home med alle seksjoner, hurtigsøk med Ctrl+K (Cmd+K på Mac), hjelp i hver seksjon, nye utseender, blant dem Høy kontrast, og Størrelse for å gjøre tekst og knapper større.",
+   "Windows: i tillegg til installasjonsprogrammet finnes en bærbar exe, som lagrer innstillinger og historikk i mappen data ved siden av seg.",
+   "Filer bare i skyen (OneDrive, iCloud): de leses ikke, så de lastes ikke ned; seksjonen sier hvor mange den hoppet over. Det endres i Innstillinger.",
+   "Arkiver: rar-filer åpnes også med WinRAR når 7-Zip mangler; knappene Installer og Oppdater for 7-Zip, WinRAR og Ghostscript (winget, Homebrew, apt, pacman).",
+   "Dra en mappe til vinduet for å velge den; et varsel når en lang jobb er ferdig; lisenser for tredjepartsprogrammer under Informasjon; rettelser funnet ved testing på Debian."
+  ],
   "0.13.0": [
    "Konverter video: skjermkortet (NVIDIA, Intel, AMD, Apple) koder i stedet for prosessoren, og hvis det ikke går, tar prosessoren over igjen; nytt format MP4 AV1; jevnt lydnivå (EBU R128); automatisk kvalitet med VMAF (ab-av1); «MKV uten omkoding» med mkvmerge når MKVToolNix er installert.",
    "Plater, som HandBrake: DVD-er (VIDEO_TS) og Blu-ray (BDMV) blir filer, bare uten kopibeskyttelse. Og omvendt: fra en fil en Blu-ray (mappe eller ISO, med tsMuxer) eller en DVD-Video (på Linux og Mac, med dvdauthor).",

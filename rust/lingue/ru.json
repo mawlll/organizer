@@ -1258,6 +1258,7 @@
 "{0} trovati.": "Найдено: {0}.",
 "{0} trovati. Spuntati solo gli abbinamenti col titolo identico: controlla gli altri.": "Найдено: {0}. Отмечены только совпадения с идентичным названием: проверьте остальные.",
 "{0} uguali, {1} solo in A, {2} solo in B": "Одинаковых: {0}, только в A: {1}, только в B: {2}",
+"{0} un po' sopra la dimensione massima: riprova con un valore più basso.": "Немного больше максимального размера: {0}. Повторите с меньшим значением.",
 "{0} video trovati.": "Найдено видео: {0}.",
 "{0}% in comune ({1} uguali), {2} solo in A, {3} solo in B, {4} diversi.": "{0}% общего ({1} одинаковых), только в A: {2}, только в B: {3}, различающихся: {4}.",
 "{0}. {1} file non sono tornati al loro nome: annullabili dalla scheda Registro (recupero). {2}": "{0}. Файлов, не вернувшихся к своему имени: {1}. Их можно отменить на вкладке Журнал (восстановление). {2}",

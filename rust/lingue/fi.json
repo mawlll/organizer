@@ -1258,6 +1258,7 @@
 "{0} trovati.": "{0} löytyi.",
 "{0} trovati. Spuntati solo gli abbinamenti col titolo identico: controlla gli altri.": "{0} löytyi. Vain nimikkeeltään identtiset vastaavuudet on valittu: tarkista muut.",
 "{0} uguali, {1} solo in A, {2} solo in B": "{0} samaa, {1} vain A:ssa, {2} vain B:ssä",
+"{0} un po' sopra la dimensione massima: riprova con un valore più basso.": "Hieman yli enimmäiskoon: {0}. Yritä uudelleen pienemmällä arvolla.",
 "{0} video trovati.": "Löytyi {0} videota.",
 "{0}% in comune ({1} uguali), {2} solo in A, {3} solo in B, {4} diversi.": "{0} % yhteistä ({1} samaa), {2} vain A:ssa, {3} vain B:ssä, {4} erilaista.",
 "{0}. {1} file non sono tornati al loro nome: annullabili dalla scheda Registro (recupero). {2}": "{0}. {1} tiedostoa ei palannut nimelleen: voi kumota Loki-välilehdeltä (palautus). {2}",

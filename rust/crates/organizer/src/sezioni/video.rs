@@ -528,6 +528,9 @@ pub fn note_rapporto(r: &Rapporto) -> Vec<String> {
     if r.limite_forzati > 0 {
         n.push(tf("{0} portati alla dimensione massima col bitrate calcolato (qualità non misurata).", &[&r.limite_forzati]));
     }
+    if r.limite_superati > 0 {
+        n.push(tf("{0} un po' sopra la dimensione massima: riprova con un valore più basso.", &[&r.limite_superati]));
+    }
     if r.volume > 0 {
         n.push(tf("Volume uniformato su {0}.", &[&r.volume]));
     }

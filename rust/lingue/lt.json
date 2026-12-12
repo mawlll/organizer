@@ -1258,6 +1258,7 @@
 "{0} trovati.": "Rasta: {0}.",
 "{0} trovati. Spuntati solo gli abbinamenti col titolo identico: controlla gli altri.": "Rasta: {0}. Pažymėti tik atitikmenys su identišku pavadinimu: patikrinkite kitus.",
 "{0} uguali, {1} solo in A, {2} solo in B": "Vienodi: {0}, tik A: {1}, tik B: {2}",
+"{0} un po' sopra la dimensione massima: riprova con un valore più basso.": "Šiek tiek viršija didžiausią dydį: {0}. Bandykite dar kartą su mažesne verte.",
 "{0} video trovati.": "Rasta vaizdo įrašų: {0}.",
 "{0}% in comune ({1} uguali), {2} solo in A, {3} solo in B, {4} diversi.": "{0}% bendra ({1} vienodi), tik A: {2}, tik B: {3}, skirtingi: {4}.",
 "{0}. {1} file non sono tornati al loro nome: annullabili dalla scheda Registro (recupero). {2}": "{0}. {1} failų nesugrįžo į savo pavadinimą: atšaukiami kortelėje Žurnalas (atkūrimas). {2}",

@@ -34,6 +34,26 @@
  },
  "versioni": [
   {
+   "versione": "0.14.0",
+   "data": "2026-12-12",
+   "it": [
+    "Dimensione massima per video e audio: una percentuale dell'originale o quanti GB (per esempio da 10 a 3 GB). Prima si cerca la compressione più forte senza perdita visibile (VMAF, con ab-av1) che stia nel limite; se non c'è, il file si porta comunque al limite e il riepilogo lo dice.",
+    "Nuova Home con tutte le sezioni, ricerca rapida con Ctrl+K (Cmd+K sul Mac), aiuto in ogni sezione, aspetti nuovi tra cui Contrasto alto, e Dimensione per ingrandire testo e pulsanti.",
+    "Windows: oltre all'installatore c'è l'exe portatile, che tiene impostazioni e storico nella cartella data accanto a sé.",
+    "File solo cloud (OneDrive, iCloud): non si leggono, così non si scaricano; la sezione dice quanti ne ha saltati. Si cambia nelle Impostazioni.",
+    "Archivi: i rar si aprono anche con WinRAR quando manca 7-Zip; pulsanti Installa e Aggiorna per 7-Zip, WinRAR e Ghostscript (winget, Homebrew, apt, pacman).",
+    "Trascina una cartella sulla finestra per sceglierla; avviso quando finisce un lavoro lungo; licenze dei programmi di terzi in Informazioni; correzioni trovate provando su Debian."
+   ],
+   "en": [
+    "Maximum size for video and audio: a percentage of the original or a number of GB (for example from 10 to 3 GB). First it looks for the strongest compression with no visible loss (VMAF, with ab-av1) that fits the limit; if there is none, the file is still brought to the limit and the summary says so.",
+    "New Home with every section, quick search with Ctrl+K (Cmd+K on a Mac), help in each section, new looks including High contrast, and Size to make text and buttons bigger.",
+    "Windows: besides the installer there is a portable exe, which keeps settings and history in the data folder next to it.",
+    "Cloud-only files (OneDrive, iCloud): they are not read, so they are not downloaded; the section says how many it skipped. You can change this in Settings.",
+    "Archives: rar files also open with WinRAR when 7-Zip is missing; Install and Update buttons for 7-Zip, WinRAR and Ghostscript (winget, Homebrew, apt, pacman).",
+    "Drag a folder onto the window to choose it; a notice when a long job ends; third-party licences in About; fixes found by testing on Debian."
+   ]
+  },
+  {
    "versione": "0.13.0",
    "data": "2026-12-11",
    "it": [

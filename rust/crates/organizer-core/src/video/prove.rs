@@ -518,6 +518,9 @@ fn dimensione_massima_cerca_poi_bitrate() {
     let visti = Arc::new(Mutex::new(Vec::<Vec<String>>::new()));
     let (v, trova) = (visti.clone(), Arc::new(Mutex::new(true)));
     let tr = trova.clone();
+    // pesante: il convertito finto pesa 2 MB, sopra il 40% di 4 MB
+    let pesante = Arc::new(Mutex::new(false));
+    let pe = pesante.clone();
     let righe: RigheFinto = Arc::new(move |c| {
         v.lock().unwrap().push(c.to_vec());
         if c.get(1).map(String::as_str) == Some("crf-search") {
@@ -529,7 +532,8 @@ fn dimensione_massima_cerca_poi_bitrate() {
         }
         let ultimo = c.last().unwrap();
         if ultimo != "NUL" && ultimo != "/dev/null" {
-            std::fs::write(ultimo, b"V").unwrap();
+            let dati = if *pe.lock().unwrap() { vec![0u8; 2_000_000] } else { b"V".to_vec() };
+            std::fs::write(ultimo, dati).unwrap();
         }
         Ok((vec![], Uscita { codice: Some(0), ..Default::default() }))
     });
@@ -543,7 +547,7 @@ fn dimensione_massima_cerca_poi_bitrate() {
     let op = Opzioni { limite: Some(Limite::Percento(40)), scheda: true, ..o(Formato::Mp4H264, 0, None) };
     // ab-av1 trova un CRF senza perdita visibile dentro il 40%: si usa quello
     let r = converti_tutti(&pr, std::slice::from_ref(&film), None, &op, false, &Ferma::nuovo(), &|_, _| {});
-    assert_eq!((r.fatti.len(), r.con_vmaf, r.vmaf_mancati, r.limite_forzati), (1, 1, 0, 0));
+    assert_eq!((r.fatti.len(), r.con_vmaf, r.vmaf_mancati, r.limite_forzati, r.limite_superati), (1, 1, 0, 0, 0));
     let c = visti.lock().unwrap().clone();
     assert_eq!(dopo(&c[0], "--max-encoded-percent"), Some("38"));
     assert_eq!(dopo(&c[0], "--min-vmaf"), Some("95"));
@@ -553,6 +557,11 @@ fn dimensione_massima_cerca_poi_bitrate() {
     let in_byte = Opzioni { limite: Some(Limite::Byte(1_600_000)), ..op };
     converti_tutti(&pr, std::slice::from_ref(&film), None, &in_byte, false, &Ferma::nuovo(), &|_, _| {});
     assert_eq!(dopo(&visti.lock().unwrap()[0], "--max-encoded-percent"), Some("38"));
+    // il file vero sfora (2 MB su 1,6): lo dice il rapporto
+    *pesante.lock().unwrap() = true;
+    let r = converti_tutti(&pr, std::slice::from_ref(&film), None, &op, false, &Ferma::nuovo(), &|_, _| {});
+    assert_eq!((r.fatti.len(), r.limite_superati), (1, 1));
+    *pesante.lock().unwrap() = false;
     // non ci sta: bitrate calcolato, H.264 in due passaggi, registri tolti
     *trova.lock().unwrap() = false;
     visti.lock().unwrap().clear();

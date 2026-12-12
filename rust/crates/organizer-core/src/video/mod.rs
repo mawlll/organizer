@@ -586,6 +586,8 @@ pub struct Esito {
     /// dimensione massima rispettata col bitrate calcolato: la qualita' non e' stata misurata
     /// (ab-av1 assente, o nessun CRF senza perdita visibile stava nel limite)
     pub limite_forzato: bool,
+    /// il file finito pesa piu' della dimensione massima (CRF misurato su spezzoni, bitrate medio)
+    pub limite_superato: bool,
 }
 
 /// Quante tracce audio ha il file secondo ffprobe; None = non si sa.
@@ -718,7 +720,12 @@ pub fn converti_con(
     let durata = p.ffprobe.as_deref().and_then(|f| durata(f, entrata));
     let mut esito = Esito::default();
     // la dimensione massima diventa un percento di QUESTO originale
-    let byte_originale = fs::metadata(originale).map(|m| m.len()).unwrap_or(0);
+    // un titolo DVD in piu' parti pesa quanto tutte le parti, non solo la prima
+    let peso = |p: &Path| fs::metadata(p).map(|m| m.len()).unwrap_or(0);
+    let byte_originale = match disco::parti_dvd(originale).filter(|_| unito) {
+        Some(parti) => parti.iter().map(|p| peso(p)).sum(),
+        None => peso(originale),
+    };
     let limite = o.limite.filter(|_| o.formato.limite_possibile()).map(|l| l.percento(byte_originale));
     // con la dimensione massima conta la precisione: sempre il processore
     let mut x =
@@ -834,10 +841,13 @@ pub fn converti_con(
     let togli = || {
         let _ = fs::remove_file(&provvisorio);
     };
-    if fs::metadata(&provvisorio).map(|m| m.len()).unwrap_or(0) == 0 {
+    let scritti = fs::metadata(&provvisorio).map(|m| m.len()).unwrap_or(0);
+    if scritti == 0 {
         togli();
         return Err(t("ffmpeg non ha scritto niente"));
     }
+    // il limite si controlla sul file vero: la stima puo' sforare di qualche punto
+    esito.limite_superato = limite.is_some_and(|pc| u128::from(scritti) * 100 > u128::from(byte_originale) * u128::from(pc));
     let nome = disco::nome_uscita(originale);
     let finale = sicuro::nome_libero(&cartella.join(format!("{nome}.{ext}")), None);
     fs::rename(&provvisorio, &finale).map_err(|e| {
@@ -877,6 +887,8 @@ pub struct Rapporto {
     pub con_mkvmerge: bool,
     /// file stretti nella dimensione massima col bitrate calcolato (qualita' non misurata)
     pub limite_forzati: usize,
+    /// file finiti sopra la dimensione massima
+    pub limite_superati: usize,
 }
 
 /// La scheda video da usare per il giro, se chiesta e se una funziona davvero.
@@ -931,6 +943,7 @@ pub fn converti_tutti(
                 r.volume += usize::from(e.volume);
                 r.con_mkvmerge |= e.mkvmerge;
                 r.limite_forzati += usize::from(e.limite_forzato);
+                r.limite_superati += usize::from(e.limite_superato);
                 r.fatti.push((v.clone(), e.file));
             }
             Err(e) => {

@@ -189,6 +189,14 @@
   "m_avv": "Nii juhtub rakendustega, mida Apple pole allkirjastanud. Kontrolli, et SHA-256 sõrmejälg ühtib ülal olevaga (Terminalis: <code>shasum -a 256 {f}</code>), seejärel ava Süsteemiseaded, Privaatsus ja turvalisus, ja vali „Ava ikkagi”."
  },
  "novita": {
+  "0.14.0": [
+   "Video ja heli suurim maht: protsent originaalist või arv GB-des (näiteks 10-lt 3 GB-le). Kõigepealt otsitakse tugevaim tihendus ilma nähtava kaota (VMAF, ab-av1-ga), mis mahub piiri sisse; kui sellist pole, viiakse fail ikkagi piirini ja kokkuvõte ütleb seda.",
+   "Uus Home kõigi jaotistega, kiirotsing Ctrl+K-ga (Macis Cmd+K), abi igas jaotises, uued välimused, nende seas Kõrge kontrast, ning Suurus teksti ja nuppude suurendamiseks.",
+   "Windows: lisaks paigaldajale on olemas kaasaskantav exe, mis hoiab seadeid ja ajalugu enda kõrval olevas kaustas data.",
+   "Ainult pilves olevad failid (OneDrive, iCloud): neid ei loeta, seega neid ei laadita alla; jaotis ütleb, mitu jäeti vahele. Seda saab muuta Seadetes.",
+   "Arhiivid: rar-failid avanevad ka WinRAR-iga, kui 7-Zip puudub; nupud Paigalda ja Uuenda 7-Zipi, WinRAR-i ja Ghostscripti jaoks (winget, Homebrew, apt, pacman).",
+   "Lohista kaust aknasse, et see valida; teade, kui pikk töö lõpeb; kolmandate osapoolte programmide litsentsid jaotises Teave; parandused, mis leiti Debianis testides."
+  ],
   "0.13.0": [
    "Video teisendamine: protsessori asemel kodeerib videokaart (NVIDIA, Intel, AMD, Apple) ja kui see ei õnnestu, minnakse tagasi protsessorile; uus vorming MP4 AV1; ühtlane helitugevus (EBU R128); automaatne kvaliteet mõõdikuga VMAF (ab-av1); «MKV ilma ümberkodeerimata» programmiga mkvmerge, kui MKVToolNix on olemas.",
    "Plaadid nagu programmis HandBrake: DVD-d (VIDEO_TS) ja Blu-ray plaadid (BDMV) muutuvad failideks, ainult kui neil pole kaitset. Ja vastupidi: failist Blu-ray (kaust või ISO, programmiga tsMuxer) või DVD-Video (Linux- ja Mac-arvutis, programmiga dvdauthor).",

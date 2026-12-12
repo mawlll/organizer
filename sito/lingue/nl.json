@@ -189,6 +189,14 @@
   "m_avv": "Dit gebeurt bij apps die niet door Apple zijn ondertekend. Controleer of de SHA-256-vingerafdruk overeenkomt met die hierboven (in Terminal: <code>shasum -a 256 {f}</code>), open dan Systeeminstellingen, Privacy en beveiliging, en kies “Open toch”."
  },
  "novita": {
+  "0.14.0": [
+   "Maximale grootte voor video en audio: een percentage van het origineel of een aantal GB (bijvoorbeeld van 10 naar 3 GB). Eerst wordt de sterkste compressie zonder zichtbaar verlies (VMAF, met ab-av1) gezocht die binnen de grens past; is die er niet, dan wordt het bestand toch tot de grens teruggebracht en zegt de samenvatting dat.",
+   "Nieuwe Home met alle onderdelen, snel zoeken met Ctrl+K (Cmd+K op de Mac), hulp in elk onderdeel, nieuwe weergaven waaronder Hoog contrast, en Grootte om tekst en knoppen groter te maken.",
+   "Windows: naast het installatieprogramma is er een draagbare exe, die instellingen en geschiedenis bewaart in de map data ernaast.",
+   "Bestanden die alleen in de cloud staan (OneDrive, iCloud): ze worden niet gelezen, zodat ze niet worden gedownload; het onderdeel zegt hoeveel er zijn overgeslagen. Te wijzigen in Instellingen.",
+   "Archieven: rar-bestanden gaan ook open met WinRAR als 7-Zip ontbreekt; knoppen Installeren en Bijwerken voor 7-Zip, WinRAR en Ghostscript (winget, Homebrew, apt, pacman).",
+   "Sleep een map naar het venster om hem te kiezen; een melding als een lange taak klaar is; licenties van programma's van derden in Info; correcties gevonden door te testen op Debian."
+  ],
   "0.13.0": [
    "Video converteren: de videokaart (NVIDIA, Intel, AMD, Apple) codeert in plaats van de processor, en als dat niet lukt, neemt de processor het weer over; nieuw formaat MP4 AV1; gelijkmatig volume (EBU R128); automatische kwaliteit met VMAF (ab-av1); «MKV zonder hercoderen» met mkvmerge als MKVToolNix aanwezig is.",
    "Schijven, zoals HandBrake: dvd's (VIDEO_TS) en Blu-rays (BDMV) worden bestanden, alleen zonder beveiliging. En andersom: van een bestand een Blu-ray (map of ISO, met tsMuxer) of een DVD-Video (op Linux en Mac, met dvdauthor).",

@@ -189,6 +189,14 @@
   "l_vecchia": "Linux is currently at version {v}: the Media tab will follow."
  },
  "novita": {
+  "0.14.0": [
+   "Maximum size for video and audio: a percentage of the original or a number of GB (for example from 10 to 3 GB). First it looks for the strongest compression with no visible loss (VMAF, with ab-av1) that fits the limit; if there is none, the file is still brought to the limit and the summary says so.",
+   "New Home with every section, quick search with Ctrl+K (Cmd+K on a Mac), help in each section, new looks including High contrast, and Size to make text and buttons bigger.",
+   "Windows: besides the installer there is a portable exe, which keeps settings and history in the data folder next to it.",
+   "Cloud-only files (OneDrive, iCloud): they are not read, so they are not downloaded; the section says how many it skipped. You can change this in Settings.",
+   "Archives: rar files also open with WinRAR when 7-Zip is missing; Install and Update buttons for 7-Zip, WinRAR and Ghostscript (winget, Homebrew, apt, pacman).",
+   "Drag a folder onto the window to choose it; a notice when a long job ends; third-party licences in About; fixes found by testing on Debian."
+  ],
   "0.13.0": [
    "Convert video: the graphics card (NVIDIA, Intel, AMD, Apple) encodes instead of the processor, falling back to the processor when it can't; new MP4 AV1 format; even volume (EBU R128); automatic quality with VMAF (ab-av1); «MKV without re-encoding» uses mkvmerge when MKVToolNix is installed.",
    "Discs, like HandBrake: DVDs (VIDEO_TS) and Blu-rays (BDMV) become files, only when unprotected. And the other way round: a file becomes a Blu-ray (folder or ISO, with tsMuxer) or a DVD-Video (on Linux and Mac, with dvdauthor).",

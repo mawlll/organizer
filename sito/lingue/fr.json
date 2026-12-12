@@ -189,6 +189,14 @@
   "m_avv": "Cela arrive avec les applications non signées par Apple. Vérifiez que l'empreinte SHA-256 correspond à celle indiquée ci-dessus (dans le Terminal : <code>shasum -a 256 {f}</code>), puis ouvrez Réglages Système, Confidentialité et sécurité, et choisissez « Ouvrir quand même »."
  },
  "novita": {
+  "0.14.0": [
+   "Taille maximale pour la vidéo et l'audio : un pourcentage de l'original ou un nombre de GB (par exemple de 10 à 3 GB). On cherche d'abord la compression la plus forte sans perte visible (VMAF, avec ab-av1) qui tient dans la limite ; s'il n'y en a pas, le fichier est quand même ramené à la limite et le récapitulatif l'indique.",
+   "Nouvelle Home avec toutes les sections, recherche rapide avec Ctrl+K (Cmd+K sur Mac), aide dans chaque section, nouveaux thèmes dont Contraste élevé, et Taille pour agrandir le texte et les boutons.",
+   "Windows : en plus de l'installateur, il y a l'exe portable, qui garde paramètres et historique dans le dossier data à côté de lui.",
+   "Fichiers uniquement dans le cloud (OneDrive, iCloud) : ils ne sont pas lus, donc pas téléchargés ; la section indique combien ont été ignorés. Cela se change dans les Paramètres.",
+   "Archives : les rar s'ouvrent aussi avec WinRAR quand 7-Zip manque ; boutons Installer et Mettre à jour pour 7-Zip, WinRAR et Ghostscript (winget, Homebrew, apt, pacman).",
+   "Glissez un dossier sur la fenêtre pour le choisir ; un avis à la fin d'un long travail ; licences des programmes tiers dans Informations ; corrections trouvées en testant sous Debian."
+  ],
   "0.13.0": [
    "Convertir des vidéos : la carte graphique (NVIDIA, Intel, AMD, Apple) encode à la place du processeur, et en cas d'échec on revient au processeur ; nouveau format MP4 AV1 ; volume uniforme (EBU R128) ; qualité automatique avec VMAF (ab-av1) ; «MKV sans réencodage» avec mkvmerge quand MKVToolNix est présent.",
    "Disques, comme HandBrake : les DVD (VIDEO_TS) et Blu-ray (BDMV) deviennent des fichiers, seulement s'ils ne sont pas protégés. Et dans l'autre sens : d'un fichier, un Blu-ray (dossier ou ISO, avec tsMuxer) ou un DVD-Video (sous Linux et Mac, avec dvdauthor).",

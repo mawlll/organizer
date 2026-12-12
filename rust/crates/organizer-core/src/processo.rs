@@ -420,7 +420,8 @@ pub fn trova_o_sistema(nome: &str) -> Option<PathBuf> {
     }
     let extra: Vec<PathBuf> = match crate::innesto!("processo.cartelle_extra", Vec<PathBuf>) {
         Some(v) => v,
-        None if cfg!(windows) || cfg!(test) => Vec::new(),
+        // cfg!(test) vale solo per i collaudi di questo crate: quelli dell'app innestano `processo.trova`
+        None if cfg!(windows) || cfg!(test) || crate::innesto!("processo.trova", TrovaFinto).is_some() => Vec::new(),
         None => ["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin", "/usr/bin", "/snap/bin"]
             .iter()
             .map(PathBuf::from)

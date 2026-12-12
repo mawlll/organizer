@@ -189,6 +189,14 @@
   "l_vecchia": "Per Linux è disponibile la versione {v}: la scheda Media arriverà in seguito."
  },
  "novita": {
+  "0.14.0": [
+   "Dimensione massima per video e audio: una percentuale dell'originale o quanti GB (per esempio da 10 a 3 GB). Prima si cerca la compressione più forte senza perdita visibile (VMAF, con ab-av1) che stia nel limite; se non c'è, il file si porta comunque al limite e il riepilogo lo dice.",
+   "Nuova Home con tutte le sezioni, ricerca rapida con Ctrl+K (Cmd+K sul Mac), aiuto in ogni sezione, aspetti nuovi tra cui Contrasto alto, e Dimensione per ingrandire testo e pulsanti.",
+   "Windows: oltre all'installatore c'è l'exe portatile, che tiene impostazioni e storico nella cartella data accanto a sé.",
+   "File solo cloud (OneDrive, iCloud): non si leggono, così non si scaricano; la sezione dice quanti ne ha saltati. Si cambia nelle Impostazioni.",
+   "Archivi: i rar si aprono anche con WinRAR quando manca 7-Zip; pulsanti Installa e Aggiorna per 7-Zip, WinRAR e Ghostscript (winget, Homebrew, apt, pacman).",
+   "Trascina una cartella sulla finestra per sceglierla; avviso quando finisce un lavoro lungo; licenze dei programmi di terzi in Informazioni; correzioni trovate provando su Debian."
+  ],
   "0.13.0": [
    "Converti video: la scheda video (NVIDIA, Intel, AMD, Apple) codifica al posto del processore, e se non riesce si torna al processore; nuovo formato MP4 AV1; volume uniforme (EBU R128); qualità automatica con VMAF (ab-av1); «MKV senza ricodificare» con mkvmerge quando c'è MKVToolNix.",
    "Dischi, come HandBrake: DVD (VIDEO_TS) e Blu-ray (BDMV) diventano file, solo se senza protezione. E al contrario: da un file un Blu-ray (cartella o ISO, con tsMuxer) o un DVD-Video (su Linux e Mac, con dvdauthor).",

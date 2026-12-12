@@ -189,6 +189,14 @@
   "m_avv": "未经 Apple 签名的应用都会这样。请核对 SHA-256 指纹与上面列出的一致（在终端中：<code>shasum -a 256 {f}</code>），然后打开“系统设置”中的“隐私与安全性”，选择“仍要打开”。"
  },
  "novita": {
+  "0.14.0": [
+   "视频和音频的最大大小：原文件的百分比或 GB 数（例如从 10 GB 压到 3 GB）。先寻找在限制内、无可见损失的最强压缩（VMAF，使用 ab-av1）；若找不到，文件仍会压到限制大小，摘要会说明这一点。",
+   "全新 Home 主页，包含所有板块；Ctrl+K（Mac 上为 Cmd+K）快速搜索；每个板块都有帮助；新外观，包括高对比度；以及可放大文字和按钮的“大小”。",
+   "Windows：除安装程序外，还有便携版 exe，它把设置和历史记录保存在旁边的 data 文件夹中。",
+   "仅在云端的文件（OneDrive、iCloud）：不会读取，因此不会被下载；板块会显示跳过了多少个。可在设置中更改。",
+   "压缩包：缺少 7-Zip 时，rar 也可用 WinRAR 打开；为 7-Zip、WinRAR 和 Ghostscript 提供“安装”和“更新”按钮（winget、Homebrew、apt、pacman）。",
+   "把文件夹拖到窗口上即可选择；长时间任务结束时会提醒；第三方程序的许可证位于“信息”中；在 Debian 上测试时发现的问题已修复。"
+  ],
   "0.13.0": [
    "视频转换：由显卡（NVIDIA、Intel、AMD、Apple）代替处理器编码，失败时自动改回处理器；新增 MP4 AV1 格式；统一音量（EBU R128）；用 VMAF（ab-av1）自动选择画质；装有 MKVToolNix 时，「MKV，不重新编码」使用 mkvmerge。",
    "光盘，就像 HandBrake：DVD（VIDEO_TS）和 Blu-ray（BDMV）可转为文件，仅限无保护的光盘。反过来也行：用一个文件制作 Blu-ray（文件夹或 ISO，使用 tsMuxer）或 DVD-Video（在 Linux 和 Mac 上，使用 dvdauthor）。",

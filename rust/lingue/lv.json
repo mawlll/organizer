@@ -1258,6 +1258,7 @@
 "{0} trovati.": "Atrasti: {0}.",
 "{0} trovati. Spuntati solo gli abbinamenti col titolo identico: controlla gli altri.": "Atrasti: {0}. Atzīmētas tikai atbilstības ar identisku nosaukumu: pārbaudiet pārējās.",
 "{0} uguali, {1} solo in A, {2} solo in B": "Vienādi: {0}, tikai A: {1}, tikai B: {2}",
+"{0} un po' sopra la dimensione massima: riprova con un valore più basso.": "Nedaudz virs maksimālā izmēra: {0}. Mēģiniet vēlreiz ar mazāku vērtību.",
 "{0} video trovati.": "Atrasti video: {0}.",
 "{0}% in comune ({1} uguali), {2} solo in A, {3} solo in B, {4} diversi.": "{0}% kopīgi (vienādi: {1}), tikai A: {2}, tikai B: {3}, atšķirīgi: {4}.",
 "{0}. {1} file non sono tornati al loro nome: annullabili dalla scheda Registro (recupero). {2}": "{0}. Faili, kas neatgriezās pie sava nosaukuma: {1}. Atsaucami cilnē Žurnāls (atjaunošana). {2}",

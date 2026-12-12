@@ -84,17 +84,18 @@ impl Esterno {
     }
 
     /// Lancia il comando. Puo' chiedere la password o il permesso di amministratore. Riuscito =
-    /// il comando e' finito bene, o il programma adesso si trova (`trova`: anche se il gestore ha
-    /// dato un avviso).
+    /// il comando e' finito bene, o (solo installando) il programma adesso si trova (`trova`: anche
+    /// se il gestore ha dato un avviso). Aggiornando il programma c'era gia': conta solo l'esito.
     pub fn installa(&self, aggiorna: bool, ferma: &Ferma, trova: &dyn Fn() -> Option<PathBuf>) -> Result<(), String> {
         let comando = self.comando(aggiorna)?;
         let u = processo::esegui_a_righe(&comando, &|| ferma.richiesto(), &mut |_| {}).map_err(|e| {
             if e.kind() == io::ErrorKind::Interrupted { t("fermato dall'utente") } else { e.to_string() }
         })?;
-        if u.riuscito() || trova().is_some() {
+        if u.riuscito() || (!aggiorna && trova().is_some()) {
             return Ok(());
         }
-        Err(motivo(&u.err, &comando))
+        // winget scrive i suoi errori sull'uscita normale, non su quella degli errori
+        Err(motivo(if u.err.trim().is_empty() { &u.out } else { &u.err }, &comando))
     }
 }
 
@@ -154,6 +155,10 @@ mod prove {
         );
         let e = GHOSTSCRIPT.installa(false, &Ferma::default(), &|| None).unwrap_err();
         assert!(e.contains("boom"), "{e}");
+        // aggiornare un programma che c'e' gia' non e' «riuscito» se il comando fallisce
+        let c = || Some(PathBuf::from("/opt/homebrew/bin/gs"));
+        assert!(GHOSTSCRIPT.installa(true, &Ferma::default(), &c).is_err());
+        assert!(GHOSTSCRIPT.installa(false, &Ferma::default(), &c).is_ok());
         assert_eq!(visti.lock().unwrap()[0], ["/opt/homebrew/bin/brew", "install", "ghostscript"]);
     }
 }

@@ -1258,6 +1258,7 @@
 "{0} trovati.": "找到 {0} 个。",
 "{0} trovati. Spuntati solo gli abbinamenti col titolo identico: controlla gli altri.": "找到 {0} 个。仅勾选了标题完全相同的匹配项：请检查其余的。",
 "{0} uguali, {1} solo in A, {2} solo in B": "{0} 个相同，{1} 个仅在 A，{2} 个仅在 B",
+"{0} un po' sopra la dimensione massima: riprova con un valore più basso.": "{0} 个文件略超最大大小：请用更低的值重试。",
 "{0} video trovati.": "找到 {0} 个视频。",
 "{0}% in comune ({1} uguali), {2} solo in A, {3} solo in B, {4} diversi.": "{0}% 相同（{1} 个相同），{2} 个仅在 A，{3} 个仅在 B，{4} 个不同。",
 "{0}. {1} file non sono tornati al loro nome: annullabili dalla scheda Registro (recupero). {2}": "{0}。有 {1} 个文件没有恢复原名：可在“日志”标签页中撤销（恢复）。{2}",

@@ -189,6 +189,14 @@
   "m_avv": "Tak bywa z aplikacjami niepodpisanymi przez Apple. Sprawdź, czy odcisk SHA-256 zgadza się z podanym powyżej (w Terminalu: <code>shasum -a 256 {f}</code>), a potem otwórz Ustawienia systemowe, Prywatność i ochrona, i wybierz „Otwórz mimo to”."
  },
  "novita": {
+  "0.14.0": [
+   "Maksymalny rozmiar wideo i audio: procent oryginału albo liczba GB (na przykład z 10 do 3 GB). Najpierw szukana jest najsilniejsza kompresja bez widocznej straty (VMAF, z ab-av1), która mieści się w limicie; jeśli jej nie ma, plik i tak jest sprowadzany do limitu, a podsumowanie o tym mówi.",
+   "Nowa Home ze wszystkimi sekcjami, szybkie wyszukiwanie przez Ctrl+K (Cmd+K na Macu), pomoc w każdej sekcji, nowe wyglądy, w tym Wysoki kontrast, oraz Rozmiar do powiększania tekstu i przycisków.",
+   "Windows: oprócz instalatora jest przenośny exe, który trzyma ustawienia i historię w folderze data obok siebie.",
+   "Pliki tylko w chmurze (OneDrive, iCloud): nie są odczytywane, więc nie są pobierane; sekcja mówi, ile pominęła. Można to zmienić w Ustawieniach.",
+   "Archiwa: pliki rar otwierają się także przez WinRAR, gdy brakuje 7-Zip; przyciski Zainstaluj i Zaktualizuj dla 7-Zip, WinRAR i Ghostscript (winget, Homebrew, apt, pacman).",
+   "Przeciągnij folder na okno, aby go wybrać; powiadomienie, gdy kończy się długie zadanie; licencje programów innych firm w Informacjach; poprawki znalezione podczas testów na Debianie."
+  ],
   "0.13.0": [
    "Konwersja wideo: karta graficzna (NVIDIA, Intel, AMD, Apple) koduje zamiast procesora, a jeśli się nie uda, wraca do procesora; nowy format MP4 AV1; wyrównana głośność (EBU R128); automatyczna jakość z VMAF (ab-av1); «MKV bez ponownego kodowania» przez mkvmerge, gdy jest MKVToolNix.",
    "Płyty, jak w HandBrake: DVD (VIDEO_TS) i Blu-ray (BDMV) stają się plikami, tylko bez zabezpieczeń. I odwrotnie: z pliku Blu-ray (folder lub ISO, z tsMuxer) albo DVD-Video (w systemach Linux i Mac, z dvdauthor).",

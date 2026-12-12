@@ -189,6 +189,14 @@
   "m_avv": "Stáva sa to pri aplikáciách, ktoré Apple nepodpísal. Skontrolujte, či odtlačok SHA-256 zodpovedá tomu vyššie (v Termináli: <code>shasum -a 256 {f}</code>), potom otvorte Systémové nastavenia, Súkromie a bezpečnosť, a zvoľte „Napriek tomu otvoriť“."
  },
  "novita": {
+  "0.14.0": [
+   "Maximálna veľkosť pre video a zvuk: percento originálu alebo počet GB (napríklad z 10 na 3 GB). Najprv sa hľadá najsilnejšia kompresia bez viditeľnej straty (VMAF, s ab-av1), ktorá sa zmestí do limitu; ak žiadna nie je, súbor sa aj tak zmenší na limit a súhrn to uvedie.",
+   "Nová Home so všetkými sekciami, rýchle hľadanie cez Ctrl+K (Cmd+K na Macu), pomocník v každej sekcii, nové vzhľady, medzi nimi Vysoký kontrast, a Veľkosť na zväčšenie textu a tlačidiel.",
+   "Windows: okrem inštalátora je k dispozícii prenosný exe, ktorý ukladá nastavenia a históriu do priečinka data vedľa seba.",
+   "Súbory len v cloude (OneDrive, iCloud): nečítajú sa, takže sa nesťahujú; sekcia uvedie, koľko ich preskočila. Mení sa to v Nastaveniach.",
+   "Archívy: rar sa otvárajú aj pomocou WinRAR, keď chýba 7-Zip; tlačidlá Nainštalovať a Aktualizovať pre 7-Zip, WinRAR a Ghostscript (winget, Homebrew, apt, pacman).",
+   "Pretiahnite priečinok do okna a vyberiete ho; upozornenie, keď sa skončí dlhá úloha; licencie programov tretích strán v Informáciách; opravy nájdené pri testovaní na Debiane."
+  ],
   "0.13.0": [
    "Prevod videa: namiesto procesora kóduje grafická karta (NVIDIA, Intel, AMD, Apple), a keď to nejde, vráti sa to k procesoru; nový formát MP4 AV1; vyrovnaná hlasitosť (EBU R128); automatická kvalita s VMAF (ab-av1); «MKV bez prekódovania» pomocou mkvmerge, keď je k dispozícii MKVToolNix.",
    "Disky ako v HandBrake: DVD (VIDEO_TS) a Blu-ray (BDMV) sa menia na súbory, len ak nie sú chránené. A naopak: zo súboru Blu-ray (priečinok alebo ISO, s tsMuxer) alebo DVD-Video (v systémoch Linux a Mac, s dvdauthor).",

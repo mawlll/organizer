@@ -189,6 +189,14 @@
   "m_avv": "Tā notiek ar lietotnēm, kuras nav parakstījis Apple. Pārbaudiet, vai SHA-256 pirkstu nospiedums sakrīt ar augstāk norādīto (Terminālī: <code>shasum -a 256 {f}</code>), tad atveriet Sistēmas iestatījumi, Privātums un drošība, un izvēlieties „Tomēr atvērt”."
  },
  "novita": {
+  "0.14.0": [
+   "Maksimālais video un audio izmērs: procents no oriģināla vai GB skaits (piemēram, no 10 uz 3 GB). Vispirms tiek meklēta spēcīgākā saspiešana bez redzama zuduma (VMAF, ar ab-av1), kas iekļaujas robežā; ja tādas nav, fails tik un tā tiek novests līdz robežai, un kopsavilkums to pasaka.",
+   "Jauns Home ar visām sadaļām, ātrā meklēšana ar Ctrl+K (Mac datorā Cmd+K), palīdzība katrā sadaļā, jauni izskati, tostarp Augsts kontrasts, un Izmērs teksta un pogu palielināšanai.",
+   "Windows: papildus instalētājam ir pārnēsājams exe, kas iestatījumus un vēsturi glabā blakus esošajā mapē data.",
+   "Tikai mākonī esoši faili (OneDrive, iCloud): tie netiek lasīti, tāpēc netiek lejupielādēti; sadaļa pasaka, cik izlaida. To var mainīt Iestatījumos.",
+   "Arhīvi: rar faili atveras arī ar WinRAR, ja trūkst 7-Zip; pogas Instalēt un Atjaunināt priekš 7-Zip, WinRAR un Ghostscript (winget, Homebrew, apt, pacman).",
+   "Ievelciet mapi logā, lai to izvēlētos; paziņojums, kad beidzas ilgs darbs; trešo pušu programmu licences sadaļā Informācija; labojumi, kas atrasti, testējot uz Debian."
+  ],
   "0.13.0": [
    "Video konvertēšana: procesora vietā kodē videokarte (NVIDIA, Intel, AMD, Apple), un, ja tas neizdodas, atgriežas pie procesora; jauns formāts MP4 AV1; vienmērīgs skaļums (EBU R128); automātiska kvalitāte ar VMAF (ab-av1); «MKV bez pārkodēšanas» ar mkvmerge, ja ir instalēts MKVToolNix.",
    "Diski kā HandBrake: DVD (VIDEO_TS) un Blu-ray (BDMV) kļūst par failiem, tikai ja tiem nav aizsardzības. Un otrādi: no faila Blu-ray (mape vai ISO, ar tsMuxer) vai DVD-Video (Linux un Mac sistēmās, ar dvdauthor).",

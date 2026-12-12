@@ -189,6 +189,14 @@
   "m_avv": "Taip nutinka su programomis, kurių nepasirašė Apple. Patikrinkite, ar SHA-256 kontrolinė suma sutampa su pateikta aukščiau (Terminale: <code>shasum -a 256 {f}</code>), tada atidarykite Sistemos nustatymai, Privatumas ir sauga, ir pasirinkite „Vis tiek atidaryti“."
  },
  "novita": {
+  "0.14.0": [
+   "Didžiausias vaizdo ir garso dydis: originalo procentas arba GB skaičius (pavyzdžiui, nuo 10 iki 3 GB). Pirmiausia ieškoma stipriausio glaudinimo be matomo praradimo (VMAF, su ab-av1), kuris telpa į ribą; jei tokio nėra, failas vis tiek sumažinamas iki ribos ir santrauka tai nurodo.",
+   "Naujas Home su visais skyriais, greita paieška su Ctrl+K (Mac kompiuteryje Cmd+K), pagalba kiekviename skyriuje, nauji vaizdai, tarp jų Didelis kontrastas, ir Dydis tekstui bei mygtukams padidinti.",
+   "Windows: be diegimo programos yra ir nešiojamas exe, kuris nustatymus ir istoriją laiko šalia esančiame aplanke data.",
+   "Tik debesyje esantys failai (OneDrive, iCloud): jie neskaitomi, todėl neatsisiunčiami; skyrius nurodo, kiek praleido. Tai keičiama Nustatymuose.",
+   "Archyvai: rar failai atsidaro ir su WinRAR, kai trūksta 7-Zip; mygtukai Įdiegti ir Atnaujinti 7-Zip, WinRAR ir Ghostscript (winget, Homebrew, apt, pacman).",
+   "Nutempkite aplanką į langą, kad jį pasirinktumėte; pranešimas, kai baigiasi ilgas darbas; trečiųjų šalių programų licencijos skiltyje Informacija; pataisymai, rasti bandant su Debian."
+  ],
   "0.13.0": [
    "Vaizdo konvertavimas: vietoj procesoriaus koduoja vaizdo plokštė (NVIDIA, Intel, AMD, Apple), o jei nepavyksta, grįžtama prie procesoriaus; naujas formatas MP4 AV1; tolygus garsumas (EBU R128); automatinė kokybė su VMAF (ab-av1); «MKV be perkodavimo» su mkvmerge, kai įdiegtas MKVToolNix.",
    "Diskai, kaip HandBrake: DVD (VIDEO_TS) ir Blu-ray (BDMV) tampa failais, tik jei neapsaugoti. Ir atvirkščiai: iš failo Blu-ray (aplankas arba ISO, su tsMuxer) arba DVD-Video (Linux ir Mac sistemose, su dvdauthor).",

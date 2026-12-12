@@ -189,6 +189,14 @@
   "m_avv": "Se întâmplă cu aplicațiile nesemnate de Apple. Verifică dacă amprenta SHA-256 se potrivește cu cea de mai sus (în Terminal: <code>shasum -a 256 {f}</code>), apoi deschide Configurări sistem, Confidențialitate și securitate, și alege „Deschide oricum”."
  },
  "novita": {
+  "0.14.0": [
+   "Dimensiune maximă pentru video și audio: un procent din original sau un număr de GB (de exemplu de la 10 la 3 GB). Mai întâi se caută cea mai puternică compresie fără pierdere vizibilă (VMAF, cu ab-av1) care încape în limită; dacă nu există, fișierul este adus oricum la limită, iar rezumatul spune asta.",
+   "Home nou cu toate secțiunile, căutare rapidă cu Ctrl+K (Cmd+K pe Mac), ajutor în fiecare secțiune, aspecte noi, printre care Contrast ridicat, și Dimensiune pentru a mări textul și butoanele.",
+   "Windows: pe lângă programul de instalare există un exe portabil, care păstrează setările și istoricul în folderul data de lângă el.",
+   "Fișiere doar în cloud (OneDrive, iCloud): nu sunt citite, deci nu sunt descărcate; secțiunea spune câte a sărit. Se schimbă din Setări.",
+   "Arhive: fișierele rar se deschid și cu WinRAR când lipsește 7-Zip; butoane Instalează și Actualizează pentru 7-Zip, WinRAR și Ghostscript (winget, Homebrew, apt, pacman).",
+   "Trageți un folder pe fereastră pentru a-l alege; o notificare când se termină o lucrare lungă; licențele programelor terțe în Informații; corecturi găsite testând pe Debian."
+  ],
   "0.13.0": [
    "Conversie video: placa video (NVIDIA, Intel, AMD, Apple) codifică în locul procesorului, iar dacă nu reușește se revine la procesor; format nou MP4 AV1; volum uniform (EBU R128); calitate automată cu VMAF (ab-av1); «MKV fără recodificare» cu mkvmerge când există MKVToolNix.",
    "Discuri, ca HandBrake: DVD-urile (VIDEO_TS) și Blu-ray-urile (BDMV) devin fișiere, doar dacă nu sunt protejate. Și invers: dintr-un fișier, un Blu-ray (dosar sau ISO, cu tsMuxer) sau un DVD-Video (pe Linux și Mac, cu dvdauthor).",

@@ -189,6 +189,14 @@
   "m_avv": "Esto ocurre con las apps no firmadas por Apple. Comprueba que la huella SHA-256 coincide con la de arriba (en Terminal: <code>shasum -a 256 {f}</code>), luego abre Ajustes del Sistema, Privacidad y seguridad, y elige «Abrir igualmente»."
  },
  "novita": {
+  "0.14.0": [
+   "Tamaño máximo para vídeo y audio: un porcentaje del original o una cantidad de GB (por ejemplo de 10 a 3 GB). Primero se busca la compresión más fuerte sin pérdida visible (VMAF, con ab-av1) que quepa en el límite; si no la hay, el archivo se lleva igualmente al límite y el resumen lo indica.",
+   "Nueva Home con todas las secciones, búsqueda rápida con Ctrl+K (Cmd+K en el Mac), ayuda en cada sección, aspectos nuevos, entre ellos Contraste alto, y Tamaño para agrandar texto y botones.",
+   "Windows: además del instalador está el exe portátil, que guarda ajustes e historial en la carpeta data junto a él.",
+   "Archivos solo en la nube (OneDrive, iCloud): no se leen, así no se descargan; la sección dice cuántos ha omitido. Se cambia en Ajustes.",
+   "Archivos comprimidos: los rar se abren también con WinRAR cuando falta 7-Zip; botones Instalar y Actualizar para 7-Zip, WinRAR y Ghostscript (winget, Homebrew, apt, pacman).",
+   "Arrastra una carpeta a la ventana para elegirla; aviso cuando termina un trabajo largo; licencias de programas de terceros en Información; correcciones encontradas probando en Debian."
+  ],
   "0.13.0": [
    "Convertir vídeo: la tarjeta gráfica (NVIDIA, Intel, AMD, Apple) codifica en lugar del procesador y, si no lo consigue, se vuelve al procesador; nuevo formato MP4 AV1; volumen uniforme (EBU R128); calidad automática con VMAF (ab-av1); «MKV sin recodificar» con mkvmerge cuando está MKVToolNix.",
    "Discos, como HandBrake: los DVD (VIDEO_TS) y Blu-ray (BDMV) se convierten en archivos, solo si no tienen protección. Y al revés: de un archivo, un Blu-ray (carpeta o ISO, con tsMuxer) o un DVD-Video (en Linux y Mac, con dvdauthor).",

@@ -1258,6 +1258,7 @@
 "{0} trovati.": "{0} találat.",
 "{0} trovati. Spuntati solo gli abbinamenti col titolo identico: controlla gli altri.": "{0} találat. Csak az azonos címmel párosítottak vannak bejelölve: a többit ellenőrizd.",
 "{0} uguali, {1} solo in A, {2} solo in B": "{0} azonos, {1} csak A-ban, {2} csak B-ben",
+"{0} un po' sopra la dimensione massima: riprova con un valore più basso.": "{0} kicsivel a legnagyobb méret felett: próbálja újra kisebb értékkel.",
 "{0} video trovati.": "{0} videó található.",
 "{0}% in comune ({1} uguali), {2} solo in A, {3} solo in B, {4} diversi.": "{0}% közös ({1} azonos), {2} csak A-ban, {3} csak B-ben, {4} eltérő.",
 "{0}. {1} file non sono tornati al loro nome: annullabili dalla scheda Registro (recupero). {2}": "{0}. {1} fájl nem tért vissza az eredeti nevére: visszavonható a Napló lapról (helyreállítás). {2}",

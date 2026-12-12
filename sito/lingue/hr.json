@@ -189,6 +189,14 @@
   "m_avv": "To se događa s aplikacijama koje Apple nije potpisao. Provjerite da SHA-256 otisak odgovara gornjem (u Terminalu: <code>shasum -a 256 {f}</code>), zatim otvorite Postavke sustava, Privatnost i sigurnost, i odaberite „Ipak otvori”."
  },
  "novita": {
+  "0.14.0": [
+   "Najveća veličina za video i zvuk: postotak izvornika ili broj GB (na primjer s 10 na 3 GB). Najprije se traži najjača kompresija bez vidljivog gubitka (VMAF, s ab-av1) koja stane u granicu; ako je nema, datoteka se svejedno svede na granicu i sažetak to kaže.",
+   "Nova Home sa svim odjeljcima, brzo pretraživanje s Ctrl+K (Cmd+K na Macu), pomoć u svakom odjeljku, novi izgledi, među njima Visoki kontrast, i Veličina za povećanje teksta i gumba.",
+   "Windows: osim instalacijskog programa postoji prijenosni exe, koji postavke i povijest drži u mapi data pokraj sebe.",
+   "Datoteke samo u oblaku (OneDrive, iCloud): ne čitaju se, pa se ne preuzimaju; odjeljak kaže koliko ih je preskočio. To se mijenja u Postavkama.",
+   "Arhive: rar se otvaraju i s WinRAR-om kad nema 7-Zipa; gumbi Instaliraj i Ažuriraj za 7-Zip, WinRAR i Ghostscript (winget, Homebrew, apt, pacman).",
+   "Povucite mapu na prozor da je odaberete; obavijest kad završi dugi posao; licence programa trećih strana u Informacijama; ispravci pronađeni testiranjem na Debianu."
+  ],
   "0.13.0": [
    "Pretvorba videa: umjesto procesora kodira grafička kartica (NVIDIA, Intel, AMD, Apple), a ako ne uspije, vraća se na procesor; novi format MP4 AV1; ujednačena glasnoća (EBU R128); automatska kvaliteta s VMAF (ab-av1); «MKV bez ponovnog kodiranja» s mkvmerge kad je instaliran MKVToolNix.",
    "Diskovi, kao u programu HandBrake: DVD (VIDEO_TS) i Blu-ray (BDMV) postaju datoteke, samo bez zaštite. I obrnuto: od datoteke Blu-ray (mapa ili ISO, s tsMuxer) ili DVD-Video (u sustavima Linux i Mac, s dvdauthor).",

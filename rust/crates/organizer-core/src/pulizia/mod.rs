@@ -167,7 +167,7 @@ pub fn elimina_per_sempre(
                 if ha_contenuto(p) {
                     errori.push(tf("saltata, non è più vuota: {0}", &[&testo(p)]));
                 } else {
-                    match std::fs::remove_dir_all(p) {
+                    match togli_cartella_vuota(p) {
                         Ok(()) => fatti += 1,
                         Err(e) => errori.push(format!("{}: {e}", testo(p))),
                     }
@@ -185,12 +185,28 @@ pub fn elimina_per_sempre(
     (fatti, errori)
 }
 
-/// `remove_file`; se è di sola lettura (Windows) si toglie l'attributo e si riprova.
+/// Toglie una cartella vuota e le sue sottocartelle vuote, dal basso, con `remove_dir`: se nel
+/// frattempo e' comparso un file, `remove_dir` fallisce da solo e il file resta (mai `remove_dir_all`).
+fn togli_cartella_vuota(p: &Path) -> std::io::Result<()> {
+    for voce in std::fs::read_dir(p)? {
+        let voce = voce?;
+        if voce.file_type()?.is_dir() {
+            togli_cartella_vuota(&voce.path())?;
+        }
+    }
+    std::fs::remove_dir(p)
+}
+
+/// `remove_file`; su Windows, se il file e' di sola lettura, si toglie l'attributo e si riprova.
+/// Su Mac e Linux no: li' cancellare dipende dalla cartella, e togliere la sola lettura renderebbe
+/// il file scrivibile da tutti. Mai su un collegamento (cambierebbe il file a cui punta).
 pub(crate) fn togli_file(p: &Path) -> std::io::Result<()> {
     match std::fs::remove_file(p) {
+        #[cfg(windows)]
         Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
-            let mut permessi = std::fs::metadata(p)?.permissions();
-            if !permessi.readonly() {
+            let m = std::fs::symlink_metadata(p)?;
+            let mut permessi = m.permissions();
+            if m.file_type().is_symlink() || !permessi.readonly() {
                 return Err(e);
             }
             #[allow(clippy::permissions_set_readonly_false)]

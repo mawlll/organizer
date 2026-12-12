@@ -1258,6 +1258,7 @@
 "{0} trovati.": "{0} trouvés.",
 "{0} trovati. Spuntati solo gli abbinamenti col titolo identico: controlla gli altri.": "{0} trouvés. Seules les correspondances au titre identique sont cochées : vérifiez les autres.",
 "{0} uguali, {1} solo in A, {2} solo in B": "{0} identiques, {1} seulement dans A, {2} seulement dans B",
+"{0} un po' sopra la dimensione massima: riprova con un valore più basso.": "{0} fichiers légèrement au-dessus de la taille maximale : réessayez avec une valeur plus basse.",
 "{0} video trovati.": "{0} vidéos trouvées.",
 "{0}% in comune ({1} uguali), {2} solo in A, {3} solo in B, {4} diversi.": "{0} % en commun ({1} identiques), {2} seulement dans A, {3} seulement dans B, {4} différents.",
 "{0}. {1} file non sono tornati al loro nome: annullabili dalla scheda Registro (recupero). {2}": "{0}. {1} fichiers ne sont pas revenus à leur nom : annulables depuis l'onglet Journal (récupération). {2}",
