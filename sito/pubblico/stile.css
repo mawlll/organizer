@@ -143,7 +143,7 @@ nav a:hover { color: var(--testo); }
 /* --- apertura ------------------------------------------------------------------------- */
 .apertura {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center;
-  padding: 72px 0 80px;
+  padding: 40px 0 48px;
 }
 .apertura h1 { font-size: 44px; line-height: 1.12; margin: 0 0 16px; letter-spacing: -0.015em; }
 .apertura h1 em {
@@ -201,7 +201,7 @@ nav a:hover { color: var(--testo); }
 .piede-finestra .finto-bottone { padding: 4px 12px; border-radius: 6px; background: var(--accento); color: var(--accento-testo); font-weight: 600; }
 
 /* --- sezioni -------------------------------------------------------------------------- */
-section { padding: 72px 0; border-top: 1px solid var(--linea); }
+section { padding: 40px 0; border-top: 1px solid var(--linea); }
 h2 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; display: flex; align-items: center; gap: 12px; }
 h2::before {
   content: ""; width: 4px; height: 24px; border-radius: 2px;
@@ -211,9 +211,9 @@ h2::before {
 .sotto { color: var(--tenue); margin: 0 0 32px; max-width: 640px; }
 .sotto.dopo { margin-top: 24px; }
 
-.schede { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.schede { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
 .scheda {
-  background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 24px;
+  background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 16px 18px;
   transition: border-color .25s, box-shadow .25s;
 }
 .scheda:hover { border-color: color-mix(in srgb, var(--accento) 60%, var(--linea)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accento) 25%, transparent), 0 8px 32px var(--bagliore); }
@@ -260,9 +260,9 @@ h3.linux { font-size: 22px; font-weight: 600; margin: 56px 0 4px; }
 .avviso { background: var(--avviso-fondo); border: 1px solid var(--avviso-linea); border-radius: 12px; padding: 20px 24px; margin-top: 24px; font-size: 15px; }
 .avviso strong { display: block; margin-bottom: 4px; }
 
-ol.passi { padding-left: 20px; margin: 0; max-width: 720px; }
-ol.passi li { margin-bottom: 12px; }
-ol.passi li::marker { color: var(--accento); font-weight: 600; }
+ol.passi { margin: 0; padding: 0; list-style: none; counter-reset: passo; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+ol.passi li { counter-increment: passo; background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+ol.passi li::before { content: counter(passo); display: block; color: var(--accento); font-weight: 600; margin-bottom: 4px; }
 code { font-size: 14px; background: var(--campo); padding: 2px 6px; border-radius: 4px; }
 
 .novita h3 { font-size: 17px; margin: 0 0 8px; }
@@ -322,7 +322,7 @@ body { transition: filter .18s ease; }
 @media (max-width: 640px) {
   nav { gap: 12px; }
   .lingue ul { grid-template-columns: repeat(2, max-content); max-height: 70vh; overflow-y: auto; }
-  section { padding: 48px 0; }
+  section { padding: 28px 0; }
   .finestra td, .finestra th { padding-left: 12px; padding-right: 12px; }
   .finestra table { table-layout: fixed; font-size: 12px; }
   .finestra td:first-child, .finestra th:first-child { width: 28px; }
@@ -356,3 +356,45 @@ footer p { margin: 8px 0 0; max-width: 80ch; }
 .doc .indice li { margin: 2px 0; break-inside: avoid; }
 .doc kbd { font: 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 2px 6px; border: 1px solid var(--linea); border-bottom-width: 2px; border-radius: 6px; background: var(--campo); color: var(--testo); }
 .doc strong { color: var(--testo); font-weight: 600; }
+
+/* download: griglia di schede, una per sistema (come le risorse di una release su GitHub) */
+.griglia-os { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; margin-top: 24px; }
+.os-scheda { background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 20px; scroll-margin-top: 88px; }
+.os-scheda h3 { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+.os-scheda > .sotto { font-size: 14px; margin: 0 0 16px; }
+.voci { list-style: none; margin: 0; padding: 0; }
+.voce { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--linea); }
+.v-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.v-info strong { font-weight: 500; font-size: 14px; line-height: 1.4; }
+.v-info .file { align-self: flex-start; max-width: 100%; overflow-wrap: anywhere; }
+.v-peso { font-size: 13px; color: var(--muto); font-variant-numeric: tabular-nums; }
+.voce .bottone { padding: 8px 16px; font-size: 14px; box-shadow: none; }
+.v-sha { grid-column: 1 / -1; font-size: 12px; color: var(--muto); }
+.v-sha summary { cursor: pointer; width: max-content; }
+.v-sha .impronta { display: block; min-width: 0; margin-top: 6px; }
+@media (max-width: 330px) { .voce { grid-template-columns: 1fr; } .voce .bottone { justify-self: start; } }
+
+/* novita: una voce per versione, la prima aperta; le altre in riga sotto */
+.novita .giro { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 24px; align-items: start; }
+.novita .giro > h2, .novita .giro > p { grid-column: 1 / -1; }
+details.ver { background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 12px 16px; }
+details.ver summary { cursor: pointer; list-style-position: inside; }
+details.ver summary h3 { display: inline; margin: 0; }
+details.ver ul { margin: 10px 0 0; font-size: 15px; }
+.voce .bottone { animation: none; }
+.sotto { margin-bottom: 16px; }
+
+/* compattezza: Linux a due colonne, novita' aperta a tutta larghezza, finestra piu' stretta */
+.griglia-os { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+#linux { grid-column: span 2; }
+#linux .voci { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+@media (max-width: 760px) { #linux { grid-column: auto; } #linux .voci { display: block; } }
+details.ver[open] { grid-column: 1 / -1; }
+.vera { max-width: 960px; margin: 0 auto; }
+.regole { gap: 16px 24px; }
+.scheda p { font-size: 14px; }
+.v-info .file { white-space: normal; overflow-wrap: anywhere; word-break: break-all; }
+.comandi { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 8px 12px; }
+.comandi li { margin: 0; }
+@media (max-width: 480px) { .comandi { grid-template-columns: minmax(0, 1fr); } }
+.v-info .file { font-size: 12px; }

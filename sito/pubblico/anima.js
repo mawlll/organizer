@@ -77,9 +77,7 @@
   }
   function pulsanteGiusto() {
     var os = sistemaVisitatore(), b = document.querySelector(".azioni .bottone");
-    if (!os || !b || !b.dataset[os]) return;
-    b.href = b.dataset[os];
-    if (os === "mac") b.removeAttribute("download");
+    if (!os || !b) return;
     document.querySelectorAll(".azioni .nota[data-os]").forEach(function (n) { n.hidden = n.dataset.os !== os; });
   }
 

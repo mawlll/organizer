@@ -524,67 +524,64 @@ impl Sito {
             return Ok(None);
         }
         let sha = leggi_sha(&self.file(&format!("{nome}.sha256")))?;
-        Ok(Some(format!(
-            "            <tr><td></td><td></td><td><a href=\"/download/{nome}\" download><span class=\"file\">{nome}</span></a><span class=\"per\">{}</span></td><td>{}</td><td class=\"impronta\">{sha}</td></tr>",
-            l.pagina.d_per.setup,
-            l.peso(megabyte(&f)?)
-        )))
+        Ok(Some(self.voce(l, &nome, &l.pagina.d_per.setup, megabyte(&f)?, &sha)))
     }
 
-    fn blocco_mac(&self, l: &Lingua, v: &str) -> Esito<String> {
+    /// Una riga della griglia dei download: cosa e', nome del file e peso, pulsante, impronta a richiesta.
+    fn voce(&self, l: &Lingua, nome: &str, per: &str, mb: f64, sha: &str) -> String {
+        format!(
+            "          <li class=\"voce\"><div class=\"v-info\"><strong>{per}</strong><span class=\"file\">{nome}</span><span class=\"v-peso\">{}</span></div><a class=\"bottone\" href=\"/download/{nome}\" download>{}</a><details class=\"v-sha\"><summary>SHA-256</summary><code class=\"impronta\">{sha}</code></details></li>\n",
+            l.peso(mb),
+            l.pagina.d_h2
+        )
+    }
+
+    /// Scheda di un sistema nella griglia: titolo, frase breve e righe dei file.
+    fn scheda_os(id: &str, titolo: &str, sotto: &str, voci: &str) -> String {
+        format!(
+            "        <article class=\"os-scheda\" id=\"{id}\">\n          <h3>{titolo}</h3>\n          <p class=\"sotto\">{sotto}</p>\n          <ul class=\"voci\">\n{voci}          </ul>\n        </article>\n"
+        )
+    }
+
+    /// Scheda macOS della griglia + note sotto la griglia (vuote se non ci sono .dmg).
+    fn blocco_mac(&self, l: &Lingua, v: &str) -> Esito<(String, String)> {
         let fm = self.file_mac(v)?;
         let Some(primo) = fm.first() else {
-            return Ok(String::new());
+            return Ok((String::new(), String::new()));
         };
         let t = &l.pagina;
         let righe: String = fm
             .iter()
             .map(|(tipo, n, mb, sha)| {
                 let per = if *tipo == "arm" { &t.m_per.arm } else { &t.m_per.intel };
-                format!(
-                    "            <tr><td><a href=\"/download/{n}\" download><span class=\"file\">{n}</span></a></td><td>{per}</td><td>{}</td><td class=\"impronta\">{sha}</td></tr>\n",
-                    l.peso(*mb)
-                )
+                self.voce(l, n, per, *mb, sha)
             })
             .collect();
-        let intestazione: String = t.l_col.iter().map(|c| format!("<th>{c}</th>")).collect();
-        let m_sotto = &t.m_sotto;
         let m_req = &t.m_req;
         let m_avv_t = &t.m_avv_t;
         let m_avv = formatta(&t.m_avv, &[("f", &primo.1)]);
-        Ok(format!(
-            r#"      <h3 class="linux" id="macos">macOS</h3>
-      <p class="sotto">{m_sotto}</p>
-      <div class="scarica">
-        <table class="versioni">
-          <thead>
-            <tr>{intestazione}</tr>
-          </thead>
-          <tbody>
-{righe}          </tbody>
-        </table>
-      </div>
-      <p class="requisiti">{m_req}</p>
+        let scheda = Self::scheda_os("macos", "macOS", &t.m_sotto, &righe);
+        let note = format!(
+            r#"      <p class="requisiti">{m_req}</p>
       <div class="avviso">
         <strong>{m_avv_t}</strong>
         {m_avv}
       </div>
 "#
-        ))
+        );
+        Ok((scheda, note))
     }
 
-    /// Pulsante di download: Windows senza JavaScript; anima.js lo gira sul file del sistema di chi
-    /// visita (Linux: AppImage; Mac: la sezione macOS, perche' i .dmg sono due). Sotto, gli altri sistemi.
-    fn azioni(&self, l: &Lingua, v: &str, f: &str, peso: &str) -> Esito<String> {
+    /// Pulsante di download: porta alla sezione «Download», dove si sceglie il file (mai un download
+    /// diretto: owner 12/12). anima.js mostra sotto la nota del sistema di chi visita.
+    fn azioni(&self, l: &Lingua, v: &str, peso: &str) -> Esito<String> {
         let t = &l.pagina;
         let fl = self.file_linux(v)?;
         let fm = self.file_mac(v)?;
-        let mut dati = String::new();
         let mut note =
             vec![format!("<span class=\"nota\" data-os=\"win\">{}</span>", formatta(&t.nota, &[("p", peso)]))];
         let mut altri: Vec<&str> = Vec::new();
-        if let Some((_, n, mb, _)) = fl.iter().find(|(tipo, ..)| *tipo == "appimage") {
-            dati.push_str(&format!(" data-linux=\"/download/{n}\""));
+        if let Some((_, _, mb, _)) = fl.iter().find(|(tipo, ..)| *tipo == "appimage") {
             note.push(format!(
                 "<span class=\"nota\" data-os=\"linux\" hidden>{}</span>",
                 formatta(&t.nota_linux, &[("p", &l.peso(*mb))])
@@ -592,7 +589,6 @@ impl Sito {
             altri.push("<a href=\"#linux\">Linux</a>");
         }
         if !fm.is_empty() {
-            dati.push_str(" data-mac=\"#macos\"");
             note.push(format!("<span class=\"nota\" data-os=\"mac\" hidden>{}</span>", t.nota_mac));
             altri.push("<a href=\"#macos\">macOS</a>");
         }
@@ -601,13 +597,14 @@ impl Sito {
         }
         let righe: Vec<String> = note.iter().map(|x| format!("          {x}")).collect();
         Ok(format!(
-            "<a class=\"bottone\" href=\"/download/{f}\" download{dati}>{}</a>\n{}",
+            "<a class=\"bottone\" href=\"#download\">{}</a>\n{}",
             formatta(&t.scarica, &[("v", v)]),
             righe.join("\n")
         ))
     }
 
-    fn blocco_linux(&self, l: &Lingua, v: &str) -> Esito<String> {
+    /// Scheda Linux della griglia + note sotto la griglia (comandi, requisiti).
+    fn blocco_linux(&self, l: &Lingua, v: &str) -> Esito<(String, String)> {
         // l'ultima versione che ha i file Linux: Windows puo' essere piu' avanti
         let mut trovata = None;
         for x in &self.testi.versioni {
@@ -618,7 +615,7 @@ impl Sito {
             }
         }
         let Some((vl, fl)) = trovata else {
-            return Ok(String::new());
+            return Ok((String::new(), String::new()));
         };
         let t = &l.pagina;
         let vecchia = if vl != v {
@@ -636,10 +633,7 @@ impl Sito {
                     "rpm" => &t.l_per.rpm,
                     _ => &t.l_per.bin,
                 };
-                format!(
-                    "            <tr><td><a href=\"/download/{n}\" download><span class=\"file\">{n}</span></a></td><td>{per}</td><td>{}</td><td class=\"impronta\">{sha}</td></tr>\n",
-                    l.peso(*mb)
-                )
+                self.voce(l, n, per, *mb, sha)
             })
             .collect();
         let nome = |quale: &str| fl.iter().find(|(tipo, ..)| *tipo == quale).map(|(_, n, ..)| n.as_str());
@@ -660,29 +654,17 @@ impl Sito {
             cmd.push(format!("chmod +x {n} &amp;&amp; ./{n}"));
         }
         let comandi: String = cmd.iter().map(|c| format!("        <li><code>{c}</code></li>\n")).collect();
-        let intestazione: String = t.l_col.iter().map(|c| format!("<th>{c}</th>")).collect();
-        let l_h3 = &t.l_h3;
-        let l_sotto = &t.l_sotto;
         let l_cmd_t = &t.l_cmd_t;
         let l_req = &t.l_req;
-        Ok(format!(
-            r#"      <h3 class="linux" id="linux">{l_h3}</h3>
-      <p class="sotto">{l_sotto}</p>
-{vecchia}      <div class="scarica">
-        <table class="versioni">
-          <thead>
-            <tr>{intestazione}</tr>
-          </thead>
-          <tbody>
-{righe}          </tbody>
-        </table>
-      </div>
-      <p class="requisiti">{l_cmd_t}</p>
+        let scheda = Self::scheda_os("linux", &t.l_h3, &t.l_sotto, &righe);
+        let note = format!(
+            r#"{vecchia}      <p class="requisiti">{l_cmd_t}</p>
       <ul class="comandi">
 {comandi}      </ul>
       <p class="requisiti">{l_req}</p>
 "#
-        ))
+        );
+        Ok((scheda, note))
     }
 
     /// La data di una versione: per esteso in italiano e inglese, ISO nelle lingue tradotte.
@@ -920,36 +902,29 @@ impl Sito {
             .map(|(h, p)| format!("        <li><strong>{h}</strong><span>{p}</span></li>"))
             .collect::<Vec<_>>()
             .join("\n");
-        let mut versioni = Vec::new();
-        for (i, ver) in self.testi.versioni.iter().enumerate() {
-            // sul sito si scarica solo l'ultima versione (owner 11/12/2026): le vecchie, tolte da
-            // download/, spariscono dalla tabella; le loro novita' restano sotto
-            if i > 0 && !self.file(&self.nome_portatile(&ver.versione)).exists() {
-                continue;
-            }
-            let (fn_, mbv, sha) = self.dati_file(&ver.versione)?;
-            let segno = if i == 0 { format!("<span class=\"attuale\">{}</span>", t.d_attuale) } else { String::new() };
-            versioni.push(format!(
-                "            <tr><td><strong>{}</strong>{segno}</td><td>{}</td><td><a href=\"/download/{fn_}\" download><span class=\"file\">{fn_}</span></a><span class=\"per\">{}</span></td><td>{}</td><td class=\"impronta\">{sha}</td></tr>",
-                ver.versione,
-                self.data(&ver.data, &l.codice),
-                t.d_per.exe,
-                l.peso(mbv)
-            ));
-            if let Some(riga) = self.riga_setup(l, &ver.versione)? {
-                versioni.push(riga);
-            }
+        // sul sito si scarica solo l'ultima versione (owner 11/12/2026): le novita' delle vecchie restano sotto.
+        // Windows: installatore e portatile, in griglia come le altre schede (owner 12/12).
+        let (fn_, mbv, sha) = self.dati_file(v)?;
+        let mut voci_win = String::new();
+        if let Some(riga) = self.riga_setup(l, v)? {
+            voci_win.push_str(&riga);
         }
-        let versioni = versioni.join("\n");
+        voci_win.push_str(&self.voce(l, &fn_, &t.d_per.exe, mbv, &sha));
+        let scheda_win = Self::scheda_os("windows", "Windows", &t.d_sotto, &voci_win);
         let mut novita = Vec::new();
         for ver in &self.testi.versioni {
             let righe = l.novita.get(&ver.versione).map(Vec::as_slice).unwrap_or(&[]);
             let voci: Vec<String> = righe.iter().map(|x| format!("        <li>{}</li>", escape(x))).collect();
+            let aperta = if ver.versione == self.testi.versioni[0].versione { " open" } else { "" };
             novita.push(format!(
-                "      <h3>{} · {}</h3>\n      <ul>\n{}\n      </ul>",
+                "      <details class=\"ver\"{aperta}><summary><h3>{} · {}</h3></summary>
+      <ul>
+{}
+      </ul></details>",
                 ver.versione,
                 self.data(&ver.data, &l.codice),
-                voci.join("\n")
+                voci.join("
+")
             ));
         }
         let novita = novita.join("\n");
@@ -983,7 +958,7 @@ impl Sito {
         let os_nav = &t.os_nav;
         let h1 = &t.h1;
         let intro = &t.intro;
-        let azioni = self.azioni(l, v, &f, &peso)?;
+        let azioni = self.azioni(l, v, &peso)?;
         let fin_alt = escape(&t.fin_alt);
         let fin_titolo = &t.fin_titolo;
         let (fs0, fs1, fs2) = (&t.fin_schede.0, &t.fin_schede.1, &t.fin_schede.2);
@@ -998,13 +973,11 @@ impl Sito {
         let v_sotto = &t.v_sotto;
         let v_alt = escape(&t.v_alt);
         let d_h2 = &t.d_h2;
-        let d_sotto = &t.d_sotto;
-        let d_col: String = t.d_col.iter().map(|c| format!("<th>{c}</th>")).collect();
         let req = &t.req;
         let avv_t = &t.avv_t;
         let avv = formatta(&t.avv, &[("f", &f)]);
-        let linux = self.blocco_linux(l, v)?;
-        let mac = self.blocco_mac(l, v)?;
+        let (scheda_linux, note_linux) = self.blocco_linux(l, v)?;
+        let (scheda_mac, note_mac) = self.blocco_mac(l, v)?;
         let u_sotto = &t.u_sotto;
         let u_dopo = &t.u_dopo;
         let os_h2 = &t.os_h2;
@@ -1123,23 +1096,14 @@ impl Sito {
   <section id="download">
     <div class="giro">
       <h2>{d_h2}</h2>
-      <p class="sotto">{d_sotto}</p>
-      <div class="scarica">
-        <table class="versioni">
-          <thead>
-            <tr>{d_col}</tr>
-          </thead>
-          <tbody>
-{versioni}
-          </tbody>
-        </table>
-      </div>
+      <div class="griglia-os">
+{scheda_win}{scheda_linux}{scheda_mac}      </div>
       <p class="requisiti">{req}</p>
       <div class="avviso">
         <strong>{avv_t}</strong>
         {avv}
       </div>
-{linux}{mac}    </div>
+{note_linux}{note_mac}    </div>
   </section>
 
   <section id="uso">

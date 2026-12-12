@@ -200,7 +200,7 @@ fn sito_generato_con_tutti_i_sistemi() {
         let dir = if *codice == "it" { uscita.clone() } else { uscita.join(codice) };
         let pg = fs::read_to_string(dir.join("index.html")).unwrap();
         // pulsante: Windows, e per anima.js Linux (AppImage) e Mac
-        assert!(pg.contains(&format!("<a class=\"bottone\" href=\"/download/Organizer-{v}.exe\" download data-linux=\"/download/Organizer-{v}-x86_64.AppImage\" data-mac=\"#macos\">")), "{codice}");
+        assert!(pg.contains("<a class=\"bottone\" href=\"#download\">") && pg.contains("id=\"windows\"") && pg.contains(&format!("href=\"/download/Organizer-{v}.exe\" download>")), "{codice}");
         assert!(pg.contains("data-os=\"win\""));
         assert!(pg.contains("data-os=\"linux\" hidden"));
         assert!(pg.contains("data-os=\"mac\" hidden"));
@@ -260,7 +260,7 @@ fn solo_l_ultima_versione_scaricabile() {
     let sito = Sito::carica(&lingue, &d).unwrap();
     for (codice, _) in LINGUE {
         let pg = sito.pagina(sito.lingua(codice).unwrap()).unwrap();
-        assert!(pg.contains(&format!("href=\"/download/{nome}\" download><span class=\"file\">{nome}</span>")), "{codice}");
+        assert!(pg.contains(&format!("href=\"/download/{nome}\" download>")), "{codice}");
         assert!(!pg.contains(&format!("Organizer-{vecchia}.exe")), "{codice}: versione vecchia ancora scaricabile");
         assert!(pg.contains(&format!("<h3>{vecchia} · ")), "{codice}: le novita' della versione vecchia restano");
     }
