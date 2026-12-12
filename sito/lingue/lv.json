@@ -403,7 +403,7 @@
       "macOS 12 Monterey vai jaunāka, Mac datoriem ar Apple mikroshēmām vai Intel procesoriem: atveriet .dmg failu un ievelciet Master Organizer mapē Applications (Lietotnes)."
      ],
      "Pirmajā palaišanā Windows var parādīt paziņojumu „Windows aizsargāja datoru”: tā notiek ar jaunām programmām bez digitālā paraksta. Pārbaudiet, vai lejupielādētā faila SHA-256 kontrolsumma sakrīt ar lejupielādes lapā publicēto, tad izvēlieties „Papildinformācija” un „Tāpat palaist”.",
-     "Mac datorā pirmajā palaišanā macOS var paziņot, ka nevar pārbaudīt izstrādātāju: tā notiek ar lietotnēm, ko nav parakstījis Apple. Pārbaudiet SHA-256 kontrolsummu (terminālī: shasum -a 256, aiz tā faila nosaukums), tad atveriet System Settings (Sistēmas iestatījumi), Privacy & Security (Privātums un drošība) un izvēlieties „Tomēr atvērt”.",
+     "Mac datorā pirmajā palaišanā macOS var paziņot, ka nevar pārbaudīt izstrādātāju: tā notiek ar lietotnēm, ko nav parakstījis Apple. Pārbaudiet SHA-256 kontrolsummu (terminālī: shasum -a 256, aiz tā faila nosaukums), tad atveriet System Settings (Sistēmas iestatījumi), Privacy &amp; Security (Privātums un drošība) un izvēlieties „Tomēr atvērt”.",
      "Pārnēsājamā Windows versija glabā iestatījumus un vēsturi mapē data blakus .exe failam. Ja šajā mapē nevar rakstīt (piemēram, diskā, kas paredzēts tikai lasīšanai), tā izmanto lietotāja mapi tāpat kā instalētā versija."
     ]
    ],

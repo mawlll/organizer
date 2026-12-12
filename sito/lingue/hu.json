@@ -410,7 +410,7 @@
    [
     "Az ablak és a munka menete",
     [
-     "Bal oldalon a menü van, csoportokra osztva: Áttekintés, Fájleszközök, Ellenőrzés, Automatikus, Média és Javítás. Jobb oldalon a kiválasztott szakasz látszik, a címével és egy sor súgóval. Alul az állapotsor van a haladással, a <strong>Leállítás</strong> gombbal, az üzenetekkel, a <strong>Világos téma</strong> vagy <strong>Sötét téma</strong> gombbal és a <strong>Névjegy és licenc</strong> elemmel.",
+     "Bal oldalon a menü van, csoportokra osztva: Áttekintés, Fájleszközök, Ellenőrzés, Automatikus, Média és Rendszer. Jobb oldalon a kiválasztott szakasz látszik, a címével és egy sor súgóval. Alul az állapotsor van a haladással, a <strong>Leállítás</strong> gombbal, az üzenetekkel, a <strong>Világos téma</strong> vagy <strong>Sötét téma</strong> gombbal és a <strong>Névjegy és licenc</strong> elemmel.",
      "A program megnyitásakor a <strong>Kezdőlap</strong> fogad: minden szakasznak egy csempe, két sorral arról, mire való. Egy csempére kattintva megnyílik a szakasz.",
      "Ha közvetlenül egy szakaszra akarsz ugrani, nyomd meg a <kbd>Ctrl</kbd>+<kbd>K</kbd> billentyűket (Macen <kbd>Cmd</kbd>+<kbd>K</kbd>), és írd be a nevének egy részét vagy azt, amit csinálni szeretnél. Az <kbd>Enter</kbd> megnyitja az első talált szakaszt, az <kbd>Esc</kbd> bezárja a keresést.",
      "Szinte minden szakasz egy mappán dolgozik. Háromféleképpen választhatod ki:",

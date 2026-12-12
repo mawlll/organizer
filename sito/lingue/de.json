@@ -86,7 +86,7 @@
    ],
    [
     "Bilder",
-    "Format ändern (JPG, PNG, WebP, liest HEIC), Größe verkleinern, GPS-Standort oder alle versteckten Daten entfernen. Das Entfernen von Daten aus einem JPG komprimiert es nicht neu."
+    "Format ändern (JPG, PNG, WebP), Größe verkleinern, GPS-Standort oder alle versteckten Daten entfernen. Das Entfernen von Daten aus einem JPG komprimiert es nicht neu."
    ],
    [
     "Analyse",
@@ -109,8 +109,8 @@
     "Sieh jede Datei, ihren neuen Namen und ihr Ziel, bevor irgendetwas angefasst wird."
    ],
    [
-    "Nur der Papierkorb",
-    "Nichts wird endgültig gelöscht: Was du entfernst, wartet im Papierkorb des Systems."
+    "Zuerst der Papierkorb",
+    "Was du entfernst, kommt in den Papierkorb des Systems (auf dem Mac in den Papierkorb des Finders). Endgültig gelöscht wird nur dort, wo du es wählst, nach einer zusätzlichen Rückfrage."
    ],
    [
     "Nie überschreiben",
@@ -128,8 +128,8 @@
   "d_h2": "Download",
   "d_sotto": "Zwei Varianten für Windows: die portable, nur die .exe-Datei zum Öffnen, auch von einem USB-Stick, oder das Installationsprogramm.",
   "d_per": {
-    "exe": "Portabel: nur die .exe-Datei, keine Installation.",
-    "setup": "Installationsprogramm: Startmenü, Deinstallation über die Windows-Apps, ohne Administratorrechte."
+   "exe": "Portabel: nur die .exe-Datei, keine Installation.",
+   "setup": "Installationsprogramm: Startmenü, Deinstallation über die Windows-Apps, ohne Administratorrechte."
   },
   "d_col": [
    "Version",
@@ -384,6 +384,462 @@
     [
      "Die Website funktioniert mit der Tastatur, erfüllt den AA-Kontrast und stoppt Animationen, wenn das System reduzierte Bewegung verlangt; melde uns Probleme.",
      "Wir sind nicht verantwortlich für externe Websites, auf die wir verlinken. Es gilt italienisches Recht; Verbraucher behalten die Gerichte an ihrem Wohnort."
+    ]
+   ]
+  ]
+ },
+ "doc": {
+  "titolo": "Dokumentation",
+  "intro": "So benutzt du Master Organizer, Bereich für Bereich, unter Windows, macOS und Linux. Jeder Bereich zeigt zuerst, was er tun wird, und ändert nur, was du markiert lässt.",
+  "indice": "Auf dieser Seite",
+  "sezioni": [
+   [
+    "Installation und erster Start",
+    [
+     "Master Organizer ist ein einziges Programm für Windows, macOS und Linux. Die Funktionen sind auf allen drei Systemen gleich; wo sich etwas unterscheidet, steht es auf dieser Seite.",
+     [
+      "Windows 10 (Version 1809 oder neuer) oder Windows 11, 64 Bit. Es gibt zwei Formen: die portable, eine einzelne .exe-Datei, die du auch von einem USB-Stick öffnen kannst, und das Installationsprogramm, das das Programm ins Startmenü einträgt, sich über die Windows-Apps entfernen lässt und keine Administratorrechte verlangt.",
+      "Linux 64 Bit: AppImage (eine einzelne Datei, läuft auf fast jeder Distribution mit glibc 2.28 oder neuer), ein .deb-Paket für Ubuntu, Debian und Mint, ein Paket für Arch, Manjaro und EndeavourOS oder das Programm allein. Die Pakete brauchen glibc 2.35 und tragen Master Organizer ins Anwendungsmenü ein.",
+      "macOS 12 Monterey oder neuer, für Macs mit Apple-Chip oder Intel-Prozessor: Öffne die .dmg-Datei und ziehe Master Organizer in den Ordner Programme."
+     ],
+     "Beim ersten Start kann Windows „Der Computer wurde durch Windows geschützt“ melden: Das passiert bei neuen Programmen ohne digitale Signatur. Prüfe, ob die SHA-256-Prüfsumme der heruntergeladenen Datei mit der auf der Download-Seite veröffentlichten übereinstimmt, und wähle dann „Weitere Informationen“ und „Trotzdem ausführen“.",
+     "Auf dem Mac kann macOS beim ersten Start melden, dass der Entwickler nicht überprüft werden kann: Das passiert bei Apps, die nicht von Apple signiert sind. Prüfe die SHA-256-Prüfsumme (im Terminal: shasum -a 256 gefolgt vom Dateinamen), öffne dann Systemeinstellungen, Datenschutz &amp; Sicherheit, und wähle „Dennoch öffnen“.",
+     "Die portable Version für Windows speichert Einstellungen und Verlauf im Ordner data neben der .exe-Datei. Wenn in diesen Ordner nicht geschrieben werden kann (zum Beispiel auf einem schreibgeschützten Laufwerk), verwendet sie den Benutzerordner wie die installierte Version."
+    ]
+   ],
+   [
+    "Das Fenster und die Arbeitsweise",
+    [
+     "Links ist das Menü, in Gruppen eingeteilt: Übersicht, Dateiwerkzeuge, Prüfung, Automatisch, Medien und System. Rechts ist der gewählte Bereich mit seinem Titel und einer Hilfezeile. Unten ist die Statusleiste mit dem Fortschritt, der Schaltfläche <strong>Anhalten</strong>, den Meldungen, der Schaltfläche <strong>Helles Design</strong> oder <strong>Dunkles Design</strong> und <strong>Info und Lizenz</strong>.",
+     "Beim Öffnen des Programms beginnst du auf <strong>Start</strong>: eine Kachel für jeden Bereich, mit zwei Zeilen, wofür er da ist. Ein Klick auf eine Kachel öffnet den Bereich.",
+     "Um direkt zu einem Bereich zu springen, drücke <kbd>Ctrl</kbd>+<kbd>K</kbd> (auf dem Mac <kbd>Cmd</kbd>+<kbd>K</kbd>) und tippe einen Teil seines Namens oder dessen, was du tun willst. <kbd>Enter</kbd> öffnet den ersten gefundenen Bereich, <kbd>Esc</kbd> schließt die Suche.",
+     "Fast jeder Bereich arbeitet mit einem Ordner. Du kannst ihn auf drei Arten wählen:",
+     [
+      "den Pfad ins Feld <strong>Ordner</strong> tippen oder ihn mit der Schaltfläche daneben auswählen;",
+      "einen Ordner auf das Fenster ziehen (eine Datei zählt als ihr Ordner). In einem Bereich geht der Ordner an diesen Bereich; von Start aus geht er an alle Bereiche, und der erste, Umbenennen, öffnet sich;",
+      "unter Windows mit der rechten Maustaste auf einen Ordner im Explorer klicken und „Mit Master Organizer öffnen“ wählen, wenn du es in den Einstellungen eingeschaltet hast: Das Fenster öffnet sich gleich mit diesem Ordner."
+     ],
+     "Die Arbeit folgt immer demselben Muster: zuerst die Vorschau, dann die Ausführung. Die Vorschau-Schaltfläche (<strong>Vorschau</strong>, <strong>Suchen</strong>, <strong>Prüfen</strong>, je nach Bereich) zeigt in einer Tabelle, was mit jeder Datei passieren würde, ohne etwas anzufassen. Ausgeführt wird nur, was markiert bleibt. Zeilen mit einem Problem (Name schon vergeben, unlesbare Datei) bleiben gesperrt, und die Spalte mit den Hinweisen sagt, warum. Bevor es handelt, bittet das Programm um Bestätigung.",
+     "Aufgaben laufen im Hintergrund: Das Fenster bleibt benutzbar, und die Leiste unten zeigt den Fortschritt. <strong>Anhalten</strong> unterbricht die laufende Aufgabe. Was schon erledigt ist, bleibt erledigt und kommt ins Protokoll; der Rest wird nicht angefasst.",
+     "Wenn eine Aufgabe mindestens 20 Sekunden dauert und das Fenster in der Zwischenzeit nicht im Vordergrund ist, kann das Programm am Ende eine Systembenachrichtigung senden. Die Benachrichtigung wird in den Einstellungen eingeschaltet (standardmäßig ist sie aus).",
+     "Oben rechts in jedem Bereich mit Feldern gibt es <strong>Voreinstellungen</strong>: <strong>Speichern...</strong> merkt sich die Werte des Bereichs unter einem Namen, die Wahl eines Namens im Menü stellt sie wieder her, <strong>Entfernen</strong> löscht die gewählte."
+    ]
+   ],
+   [
+    "Umbenennen",
+    [
+     "Ändert den Namen vieler Dateien auf einmal. Wähle den Ordner und die Regeln, drücke <strong>Vorschau</strong> und prüfe die Spalte mit dem neuen Namen, dann <strong>Markierte umbenennen</strong>.",
+     "Welche Dateien:",
+     [
+      "<strong>auch Unterordner</strong> nimmt die Dateien in Unterordnern mit;",
+      "<strong>nur Endungen</strong> beschränkt auf die aufgeführten Typen;",
+      "<strong>Reihenfolge</strong> (Name, Datum, Größe) legt die Reihenfolge der Dateien Ordner für Ordner fest, nützlich zum Nummerieren. „Name“ folgt der natürlichen Reihenfolge (Datei 2 vor Datei 10)."
+     ],
+     "Die Regeln werden immer in dieser Reihenfolge angewendet: Vorlage, Suchen und Ersetzen, Bereinigung, Groß- und Kleinschreibung, Präfix und Suffix, Nummerierung, Endung.",
+     [
+      "<strong>Vorlage</strong>: der neue Name, standardmäßig {nome}. Du kannst {nome} (der Name), {n} (die Nummer), {cartella} (der Ordner), {ext}, {data:%Y-%m-%d} (Aufnahmedatum des Fotos oder, falls es fehlt, das Änderungsdatum), {mdata:%Y-%m-%d} (Änderungsdatum), die Musik-Tags {artista}, {titolo}, {album}, {traccia:2}, {anno} sowie {autore} und {titolo} von EPUB- und PDF-Dateien verwenden.",
+      "<strong>Finden</strong> und <strong>ersetzen durch</strong>: ersetzt ein Stück Text. <strong>Regex</strong> behandelt es als regulären Ausdruck; ohne <strong>Groß-/Kleinschreibung beachten</strong> ignoriert die Suche Groß- und Kleinbuchstaben.",
+      "<strong>Bereinigen</strong>: <strong>Akzente entfernen</strong>, <strong>doppelte Leerzeichen</strong> (verringert doppelte Leerzeichen und entfernt die am Rand), Unterstriche unverändert, in Leerzeichen umgewandelt oder Leerzeichen in Unterstriche umgewandelt, <strong>Zeichen entfernen</strong> zum Löschen gewählter Zeichen und <strong>Großbuchstaben</strong>: unverändert, klein, groß, Anfangsbuchstaben, Satz.",
+      "<strong>Hinzufügen</strong>: <strong>Präfix</strong>, <strong>Suffix</strong> und <strong>Endung</strong> (unverändert, klein oder eine, die du eintippst).",
+      "<strong>Nummerieren</strong>: nein, Präfix oder Suffix; <strong>von</strong>, <strong>Schritt</strong>, <strong>Stellen</strong> (mit führenden Nullen) und <strong>Trennzeichen</strong>. <strong>in jedem Ordner neu beginnen</strong> fängt in jedem Unterordner von vorn an."
+     ],
+     "Eine Zeile bleibt gesperrt, wenn der neue Name gleich dem einer anderen Datei ist, wenn eine Datei mit diesem Namen schon existiert (auch nur mit anderer Groß- und Kleinschreibung), wenn er nicht erlaubte Zeichen enthält, mit einem Leerzeichen oder einem Punkt endet, ein reservierter Windows-Name ist (CON, NUL, COM1 und ähnliche) oder länger als 240 Zeichen ist. Diese Prüfungen gelten auf allen Systemen, damit die Dateien auch unter Windows benutzbar bleiben.",
+     "Das Umbenennen läuft über vorübergehende Namen, daher funktionieren auch Namenstausch und reine Änderungen der Groß- und Kleinschreibung. Keine Datei landet auf einer anderen. Wenn du anhältst oder ein Fehler auftritt, bekommen die Dateien wieder ihre alten Namen. Alles lässt sich im Bereich Protokoll rückgängig machen."
+    ]
+   ],
+   [
+    "Duplikate",
+    [
+     "Findet doppelte Dateien und lässt dir eine einzige Kopie. Wähle den <strong>Modus</strong> und drücke <strong>Suchen</strong>: In jeder Gruppe ist die grüne Datei die, die bleibt, die anderen sind markiert.",
+     [
+      "<strong>identischer Inhalt (sicher)</strong>: Dateien, die Byte für Byte gleich sind, auch mit verschiedenen Namen. Leere Dateien (0 Byte) werden nicht berücksichtigt.",
+      "<strong>ähnlicher Name: x (1), x_compressed</strong>: Kopien wie „x (1).pdf“ oder „x_compressed.pdf“ neben „x.pdf“. Kopien mit anderem Inhalt werden gemeldet und nicht angefasst.",
+      "<strong>gleiche Ordner zwischen zwei Pfaden</strong>: vergleicht gleichnamige Unterordner im <strong>Ordner</strong> und im <strong>Zweiter Ordner</strong>. Wenn sie dieselben Dateien mit demselben Inhalt enthalten, kommt das Duplikat im zweiten Pfad als Ganzes in den Papierkorb; das im ersten Pfad bleibt immer.",
+      "<strong>E-Books: gleicher Titel, verschiedene Formate</strong>: dasselbe Buch in mehreren Formaten (Titel aus dem Dateinamen). Behalten wird das bevorzugte Format in der Reihenfolge, die in <strong>Formate, das bevorzugte zuerst</strong> steht (standardmäßig epub, azw3, mobi, azw, pdf, fb2), nur wenn die Datei intakt ist. <strong>auch zwischen verschiedenen Ordnern</strong> erweitert die Suche, <strong>gründliche Prüfung (langsam)</strong> prüft die Dateien vollständig.",
+      "<strong>Duplikate des zweiten Ordners, die schon im ersten sind</strong>: schlägt vor, aus dem zweiten Ordner die Dateien zu entfernen, die im ersten identisch vorhanden sind. Der erste wird nie angefasst; die beiden Ordner dürfen nicht gleich sein oder ineinander liegen.",
+      "<strong>ähnliche Fotos (gleiches Foto, andere Auflösung)</strong>: findet dasselbe Foto in verschiedenen Größen oder Komprimierungen gespeichert und behält das mit den meisten Pixeln. <strong>Ähnlichkeit 0-12</strong>: höher bedeutet größere Gruppen und mehr Fehlerrisiko (standardmäßig 6). <strong>Fotos der Gruppe ansehen</strong> zeigt bis zu 6 Vorschaubilder nebeneinander."
+     ],
+     "In den Modi nach Inhalt und nach ähnlichem Namen wählt die Auswahlliste <strong>behalten</strong>, welche Kopie bleibt: die älteste, die neueste, der kürzeste Pfad, die kleinste, die größte. <strong>bei x_compressed behalten</strong> wählt zwischen dem Original und der komprimierten Version. Um es von Hand zu ändern, wähle eine Zeile aus und drücke <strong>Ausgewählte behalten</strong>.",
+     "Wähle zum Schluss <strong>Markierte in den Papierkorb</strong> (im Protokoll wiederherstellbar) oder <strong>Markierte endgültig löschen</strong> (nicht wiederherstellbar). Unmittelbar vor dem Entfernen jeder Datei prüft das Programm noch einmal, dass die zu behaltende Kopie noch da ist und ihr Inhalt sich nicht geändert hat; sonst überspringt es diese Datei."
+    ]
+   ],
+   [
+    "Verschieben und sortieren",
+    [
+     "Legt Dateien in die richtigen Ordner. Wähle den Ordner <strong>Von</strong>, den Ordner <strong>Nach</strong> und den <strong>Modus</strong>:",
+     [
+      "<strong>in einem Ordner sammeln</strong>: Alle gefundenen Dateien landen im selben Ordner;",
+      "<strong>A-Z sortieren (#)</strong>: ein Ordner pro Anfangsbuchstabe; Ziffern, Symbole und andere Alphabete kommen in „#“;",
+      "<strong>nach Endung sortieren</strong>: Ordner wie PDF oder EPUB; Dateien ohne Endung kommen in SENZA_ESTENSIONE;",
+      "<strong>nach Aufnahmedatum sortieren (Jahr/Monat)</strong>: Ordner wie 2026/2026-12, nach dem Aufnahmedatum des Fotos oder, falls es fehlt, nach dem Änderungsdatum."
+     ],
+     "<strong>auch Unterordner</strong> und <strong>nur Endungen (z. B. pdf, epub)</strong> wählen die Dateien. <strong>kopieren statt verschieben</strong> lässt die Originale, wo sie sind.",
+     "Drücke <strong>Vorschau</strong>, um zu sehen, wohin jede Datei geht, dann <strong>Markierte ausführen</strong>. Wenn im Ziel schon eine Datei mit demselben Namen liegt, ist die Zeile rot, und die Datei kommt als „Name (2)“ an: Nichts wird überschrieben. Zwischen verschiedenen Laufwerken wird die Datei zuerst kopiert, geprüft und erst dann das Original entfernt.",
+     "Verschiebungen lassen sich im Protokoll rückgängig machen, Kopien nicht (die Originale sind geblieben, wo sie waren).",
+     "<strong>leer gebliebene Ordner entfernen</strong> gilt nur beim Verschieben: Am Ende entfernt es alle leeren Unterordner im Ordner <strong>Von</strong>, auch die, die schon vorher leer waren. Leere Ordner werden direkt entfernt, sie gehen nicht über den Papierkorb."
+    ]
+   ],
+   [
+    "Bereinigung",
+    [
+     "Findet Dateien und Ordner zum Entfernen. Drei Modi:",
+     [
+      "<strong>nur diese Endungen behalten</strong>: schlägt alle Dateien vor, die NICHT die im Feld <strong>Endungen</strong> geschriebenen Endungen haben (standardmäßig pdf, epub). Das Feld darf nicht leer sein;",
+      "<strong>zwischen zwei Daten geänderte Dateien</strong>: Dateien, die zwischen <strong>ab</strong> und <strong>bis</strong> geändert wurden (Tag/Monat/Jahr, beide Enden eingeschlossen);",
+      "<strong>leere Ordner</strong>: leere Ordner, auch solche, die nur andere leere Ordner enthalten."
+     ],
+     "Drücke <strong>Vorschau</strong>: Die Zeilen kommen alle markiert an; entferne die Markierung bei dem, was du behalten willst. Dann <strong>Markierte in den Papierkorb</strong> (im Protokoll wiederherstellbar) oder <strong>Markierte endgültig löschen</strong> (nicht wiederherstellbar). Ein Ordner, der inzwischen nicht mehr leer ist, wird übersprungen."
+    ]
+   ],
+   [
+    "Integrität",
+    [
+     "Prüft, dass Dateien nicht beschädigt oder abgeschnitten sind: PDF, EPUB, CBZ und ZIP, MOBI, AZW und AZW3, Bilder JPG, PNG, GIF und BMP. <strong>nur Endungen</strong> beschränkt die Prüfung auf diese Typen.",
+     "Die normale Prüfung betrachtet Anfang und Ende der Datei und das Inhaltsverzeichnis von Archiven. <strong>gründlich (liest alles, langsam)</strong> liest alles: Es überprüft den Inhalt von Archiven und dekodiert Bilder.",
+     "Drücke <strong>Prüfen</strong>: Dateien mit einem Problem erscheinen rot, mit dem Grund. Keine ist markiert: Du entscheidest, was du mit <strong>Markierte in den Papierkorb</strong> oder <strong>Markierte endgültig löschen</strong> entfernst. Eine Datei, die das Programm nicht prüfen kann (unbekanntes Format, verschlüsseltes PDF, von einem anderen Programm gesperrte Datei), wird nie als defekt markiert."
+    ]
+   ],
+   [
+    "Prüfsummen",
+    [
+     "Speichert die SHA-256-Prüfsumme jeder Datei eines Ordners und findet später die Dateien, die die Festplatte beschädigt hat, ohne dass jemand sie angefasst hat. Es löscht und verschiebt nichts.",
+     [
+      "<strong>Prüfsummen erstellen oder aktualisieren</strong> schreibt die Datei .organizer_impronte.json in den Ordner, so reisen die Prüfsummen mit dem Laufwerk. Eine Datei mit gleicher Größe und gleichem Datum behält ihre bisherige Prüfsumme, ohne neu gelesen zu werden: So bekommt eine inzwischen beschädigte Datei keine neue Prüfsumme. Wenn du mittendrin anhältst, bleibt die bisherige Prüfsummendatei unversehrt.",
+      "<strong>Überprüfen</strong> liest die Dateien erneut und vergleicht sie mit den gespeicherten Prüfsummen (mit der Wahl der Unterordner, die beim Erstellen getroffen wurde)."
+     ],
+     "Was die Überprüfung melden kann:",
+     [
+      "„BESCHÄDIGT: Inhalt hat sich von selbst geändert“: gleiche Größe und gleiches Datum, aber anderer Inhalt. Das ist das Zeichen für einen Schaden an der Festplatte;",
+      "„von jemandem geändert“: Datum oder Größe haben sich geändert, also eine normale Bearbeitung;",
+      "„fehlt“, „nicht lesbar“, „neu, ohne Prüfsumme“."
+     ]
+    ]
+   ],
+   [
+    "Archive",
+    [
+     "Arbeitet mit vielen Archiven auf einmal. Der <strong>Modus</strong> ist einer von diesen:",
+     [
+      "<strong>jedes Archiv in einen Ordner mit seinem Namen entpacken</strong>: „foto.tar.gz“ wird zum Ordner „foto“ neben dem Archiv. Wenn dieser Name schon vergeben ist, wird der Ordner zu „foto (2)“;",
+      "<strong>jeden Unterordner in eine Zip-Datei packen</strong>: Jeder direkte Unterordner wird zu „Name.zip“ daneben. Die gerade geschriebene Zip-Datei wird zur Kontrolle erneut gelesen."
+     ],
+     "Formate: zip, cbz und tar (auch .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) öffnen sich immer. 7z, rar und cbr brauchen 7-Zip; wenn 7-Zip fehlt, öffnen sich rar-Dateien auch mit UnRAR oder dem Rar von WinRAR. Erstellt wird nur zip.",
+     "Die Zeile über der Tabelle sagt, ob 7-Zip gefunden wurde. Die Schaltflächen <strong>7-Zip installieren</strong> oder <strong>7-Zip aktualisieren</strong> und <strong>WinRAR installieren</strong> oder <strong>WinRAR aktualisieren</strong> zeigen den Befehl und bitten um Bestätigung, bevor sie ihn ausführen: winget unter Windows, Homebrew auf dem Mac, apt oder pacman unter Linux. Unter Linux gibt es kein WinRAR: Das 7-Zip der Distributionen öffnet rar-Dateien bereits.",
+     "<strong>Vorschau</strong> liest jedes Archiv vollständig und prüft seinen Inhalt; Zeilen mit Problemen bleiben gesperrt. <strong>Auf Markierte ausführen</strong> entpackt oder komprimiert. Mit <strong>Original in den Papierkorb, nur bei Erfolg</strong> kommen die korrekt entpackten Archive (oder die korrekt komprimierten Ordner) in den Papierkorb und sind im Protokoll wiederherstellbar; die erstellten Ordner und Zip-Dateien lassen sich dagegen nicht im Protokoll rückgängig machen.",
+     "Sicherheitsregeln: Das Entpacken geschieht in einen vorübergehenden Ordner, der erst am Ende seinen richtigen Namen bekommt; nichts wird über vorhandene Dateien geschrieben; Pfade, die aus dem Zielordner hinausführen würden, und Verknüpfungen werden abgelehnt oder übersprungen; wenn der angegebene Inhalt plus 200 MB Reserve nicht in den freien Platz der Festplatte passt, wird das Archiv nicht entpackt. Passwortgeschützte Archive öffnen sich nicht: Sie erscheinen als „beschädigt oder passwortgeschützt“."
+    ]
+   ],
+   [
+    "Problematische Namen",
+    [
+     "Findet Namen, die Ärger machen, besonders unter Windows und mit anderen Programmen: zu langer Pfad (260 Zeichen oder mehr), Name, der mit einem Punkt oder Leerzeichen endet, unter Windows nicht erlaubtes Zeichen, reservierter Windows-Name, leere Datei (0 Byte, mit <strong>auch leere Dateien (0 Byte)</strong>), Verknüpfung, die ins Leere zeigt.",
+     "Drücke <strong>Suchen</strong>, dann <strong>Markierte beheben</strong>:",
+     [
+      "verbotene Zeichen werden zu „_“, Punkte und Leerzeichen am Ende werden entfernt, ein reservierter Name wird zu „_NAME“;",
+      "leere Dateien kommen in den Papierkorb: Ihre Zeilen sind anfangs nicht markiert, du markierst sie selbst;",
+      "zu lange Pfade und defekte Verknüpfungen werden nur gemeldet."
+     ],
+     "Wenn der neue Name schon vergeben ist, wird er zu „Name (2)“, nie auf einer anderen Datei. Umbenennungen lassen sich im Protokoll rückgängig machen, leere Dateien aus dem Papierkorb wiederherstellen."
+    ]
+   ],
+   [
+    "Vergleich",
+    [
+     "Vergleicht <strong>Ordner A</strong> und <strong>Ordner B</strong> Datei für Datei nach Position: derselbe Pfad in beiden Ordnern. Jeder Unterschied ist eine Zeile: „nur in A“, „nur in B“ oder „unterschiedlich“. Unten siehst du, wie viel die beiden Ordner gemeinsam haben.",
+     "Zwei Dateien gelten als gleich, wenn sie dieselbe Größe und denselben Anfang haben; mit <strong>gründlich (liest alles, langsam)</strong> wird der ganze Inhalt verglichen. <strong>nur Endungen</strong> beschränkt den Vergleich.",
+     "Die Zeilen sind anfangs nicht markiert. Dann kannst du wählen:",
+     [
+      "<strong>Markierte in den anderen Ordner kopieren</strong>: Die Dateien „nur in A“ gehen nach B und die Dateien „nur in B“ nach A. „Unterschiedliche“ Dateien werden ignoriert, eine schon vorhandene Datei wird nicht überschrieben, nichts wird gelöscht;",
+      "<strong>Spiegel: B gleich A machen (markiert)</strong>: kopiert nach B, was fehlt; bei „unterschiedlichen“ Dateien ersetzt die Version aus A die aus B, und die alte aus B kommt in den Papierkorb; Dateien „nur in B“ kommen in den Papierkorb. A wird nicht angefasst. Alles, was B verlässt, ist im Protokoll wiederherstellbar."
+     ],
+     "Wenn der Vergleich nicht vollständig war (angehalten oder Ordner, die nicht gelesen werden können), entfernt der Spiegel die Dateien „nur in B“ nicht und sagt es. Unter Windows und auf FAT-Laufwerken sind „Foto.jpg“ und „foto.jpg“ dieselbe Datei."
+    ]
+   ],
+   [
+    "Speicherplatz",
+    [
+     "Zeigt, wo der Platz hingeht. <strong>Messen</strong> berechnet die Größe jedes Unterordners (lose Dateien im Ordner selbst sind der Eintrag „(Dateien hier)“) und zeichnet eine Blockkarte, mit größeren Blöcken für schwerere Ordner. Ein Doppelklick auf einen Block geht in diesen Unterordner, <strong>Übergeordneter Ordner</strong> geht wieder nach oben.",
+     "Unter der Ordnertabelle stehen die 100 größten Dateien. Nur diese lassen sich markieren (anfangs ist keine markiert), um sie mit <strong>Markierte Dateien in den Papierkorb</strong> in den Papierkorb zu legen (im Protokoll wiederherstellbar) oder mit <strong>Markierte endgültig löschen</strong> zu entfernen. Unter Windows kann ein sehr langer Pfad (259 Zeichen oder mehr) nicht in den Papierkorb."
+    ]
+   ],
+   [
+    "Analyse",
+    [
+     "Zeigt, was in einem Ordner Platz belegt: für jede Endung, wie viele Dateien es gibt und wie viel sie wiegen, von der schwersten an, und dann die 50 größten Dateien. Drücke <strong>Analysieren</strong>. Es liest nur: Es fasst keine Datei an.",
+     "<strong>CSV exportieren</strong> speichert das Ergebnis in einer CSV-Datei (vorgeschlagener Name analysis_YYYYMMDD.csv), zum Öffnen mit einer Tabellenkalkulation."
+    ]
+   ],
+   [
+    "Beobachten",
+    [
+     "Behält einen Ordner im Auge (zum Beispiel Downloads) und sortiert die neuen Dateien, die ankommen. Wähle den <strong>Zu beobachtender Ordner</strong>, den Ordner <strong>Einsortieren in</strong> und <strong>Wie</strong>: nach Endung, von A bis Z, alles in einen Ordner, nach Aufnahmedatum. <strong>nur Endungen</strong> beschränkt die Dateitypen.",
+     "Zwei Arbeitsweisen:",
+     [
+      "<strong>benachrichtige mich und warte auf mein OK</strong>: Neue Dateien sammeln sich in der Tabelle, und du verschiebst sie selbst mit <strong>Markierte verschieben</strong>;",
+      "<strong>verschiebt von selbst (im Protokoll rückgängig zu machen)</strong>: Jede neue Datei wird ohne Nachfrage verschoben. Beim Starten bittet das Programm um Bestätigung."
+     ],
+     "<strong>Starten / Anhalten</strong> schaltet das Beobachten ein und aus. <strong>Prüfung alle (s)</strong> ist, wie viele Sekunden zwischen zwei Blicken in den Ordner vergehen (standardmäßig 10). <strong>Datei unverändert seit (s)</strong> ist, wie viele Sekunden eine Datei unverändert bleiben muss, bevor sie als fertig gilt (standardmäßig 10); unter Windows darf sie außerdem nicht von einem anderen Programm zum Schreiben geöffnet sein.",
+     "Was ausgelassen wird: Dateien, die schon da waren, als du das Beobachten eingeschaltet hast, Unterordner, laufende Downloads (.part, .crdownload, .tmp und ähnliche), Dateien, die mit „~$“ oder einem Punkt beginnen, Verknüpfungen und unter Windows versteckte oder Systemdateien. Höchstens 50 Dateien pro Runde. Wenn der Name schon vergeben ist, kommt die Datei als „Name (2)“ an.",
+     "Das Beobachten funktioniert nur, solange Master Organizer offen ist (auch wenn du einen anderen Bereich benutzt). Bei geschlossenem Programm passiert nichts: Für Prüfungen bei geschlossenem Programm gibt es Planen."
+    ]
+   ],
+   [
+    "Planen",
+    [
+     "Führt jeden Tag zu einer festen Uhrzeit eine Prüfung aus, auch bei geschlossenem Programm. Wähle die <strong>Prüfung</strong> (Duplikate nach Inhalt, ähnliche Fotos, defekte Dateien (schnelle Prüfung), Größe der Ordner, Analyse nach Endung), den <strong>Ordner</strong> und die Uhrzeit in <strong>jeden Tag um</strong> (24-Stunden-Format HH:MM, standardmäßig 03:00), dann <strong>Hinzufügen</strong>.",
+     "Eine Planung erzeugt nur eine Vorschau: Sie löscht und verschiebt nie etwas. <strong>Letztes Ergebnis ansehen</strong> zeigt, was sie beim letzten Mal gefunden hat; um zu handeln, öffne den passenden Bereich und bestätige selbst. <strong>Jetzt ausführen</strong> startet die Prüfung sofort, <strong>Entfernen</strong> löscht sie.",
+     "Wo die Planung eingetragen wird:",
+     [
+      "Windows: Aufgabenplanung, im Ordner Organizer;",
+      "Linux: ein systemd-Timer des Benutzers (wenn der Computer zur geplanten Zeit aus war, startet die Prüfung so bald wie möglich). Ohne systemd sagt das Programm es und schlägt cron vor;",
+      "macOS: ein launchd-Agent des Benutzers."
+     ]
+    ]
+   ],
+   [
+    "Medien",
+    [
+     "Räumt Sammlungen von Filmen und Serien, Musik, Hörbüchern, Büchern, Comics und Manga, Fotos auf. Wähle <strong>Was</strong>, die <strong>Aktion</strong> und den <strong>Ordner</strong>, drücke <strong>Vorschau</strong>, dann <strong>Markierte ausführen</strong>.",
+     "<strong>in Ordner einsortieren</strong> verschiebt die Dateien in die Struktur, die Medienserver verwenden (Jellyfin, Emby, Plex, Audiobookshelf, Komga), in den Ordner <strong>Einsortieren in (leer = hier)</strong>, der auf demselben Laufwerk liegen muss. Titel, Jahr und Folge werden aus dem Dateinamen und aus der .nfo-Datei daneben gelesen, nicht aus dem Internet. Beispiele:",
+     [
+      "Filme: Titel (Jahr)/Titel (Jahr).mkv;",
+      "Serien: Titel (Jahr)/Season 01/Titel - S01E02.mkv;",
+      "Musik: Künstler/Album (Jahr)/01 - Titel.mp3 (braucht die Tags Künstler und Album);",
+      "Hörbücher: Autor/Titel; Bücher: Autor/Titel/Titel - Autor.epub;",
+      "Comics: Serie/Serie #001.cbz; Fotos: Jahr und Datum."
+     ],
+     "Untertitel, .nfo-Dateien und Bilder mit demselben Namen wie das Video werden mitverschoben. Zeilen mit nicht erkanntem Titel oder schon belegtem Ziel bleiben gesperrt. Das Verschieben lässt sich im Protokoll rückgängig machen.",
+     "<strong>Daten und Cover aus dem Internet</strong> sucht Daten online und schreibt neben die Dateien die Infodateien und Cover, die Medienserver lesen. Vorhandene Dateien werden nicht angefasst, und nichts wird überschrieben. Eine Zeile wird nur dann automatisch markiert, wenn der gefundene Titel identisch ist (bei Filmen auch das Jahr); die anderen zeigen „zu prüfen“ oder „nicht gefunden“, und <strong>Zuordnung ändern</strong> lässt dich unter den Ergebnissen wählen.",
+     [
+      "Filme und Serien: TMDB. Du brauchst einen kostenlosen Schlüssel, den du auf themoviedb.org beantragst und ins Feld <strong>TMDB-Schlüssel</strong> einträgst; <strong>Sprache</strong> wählt zwischen it-IT und en-US. Schreibt .nfo-Dateien, Poster und Hintergrund;",
+      "Musik: MusicBrainz und Cover Art Archive (album.nfo und cover.jpg, nur wenn der Ordner noch kein Cover hat);",
+      "Bücher und Hörbücher: Open Library (Infodatei .opf und Cover);",
+      "Comics und Manga: AniList. Die Daten kommen in die Datei ComicInfo.xml in der .cbz: Ein neues, geprüftes Archiv wird erstellt, und das Original kommt in den Papierkorb;",
+      "Fotos: keine Daten aus dem Internet."
+     ],
+     "Die Onlinedienste erhalten nur den gesuchten Titel (und, wo nötig, Autor oder Jahr) und deine IP-Adresse.",
+     "<strong>Sammlungsprüfung</strong> listet auf, was fehlt, übersprungene Nummern und Duplikate; <strong>technische Infos</strong> zeigt Dauer, Format, Auflösung, Seiten. Keines von beiden ändert etwas. <strong>CSV-Liste speichern</strong> speichert die Tabelle."
+    ]
+   ],
+   [
+    "Tags",
+    [
+     "Schreibt die Tags vieler Dateien auf einmal: Audiodateien mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc und die Metadaten von PDF- und EPUB-Dateien. Es sucht nichts online.",
+     "Drücke <strong>Ordner lesen</strong>, um die aktuellen Tags zu sehen. <strong>Ausgewählte in die Felder laden</strong> kopiert die Tags der gewählten Zeile in die Felder. Der <strong>Vorgang</strong> ist einer von diesen:",
+     [
+      "<strong>die Felder oben ausfüllen</strong>: Titel, Künstler, Album, Albumkünstler, Jahr, Titelnummer, Disc, Genre, Komponist, Kommentar. Ein leeres Feld ändert nichts; um ein Tag zu leeren, tippe &lt;vuoto&gt;. In PDFs gelten Titel, Künstler (Autor), Kommentar (Betreff) und Genre (Stichwörter); in EPUBs auch das Jahr;",
+      "<strong>aus dem Dateinamen</strong>: holt die Tags aus dem Namen nach der <strong>Vorlage</strong>, standardmäßig {artist} - {title};",
+      "<strong>Titel nummerieren</strong>: nummeriert die Dateien in jedem Ordner in Namensreihenfolge, ab der <strong>erste Nummer</strong>, mit <strong>mit Gesamtzahl (3/12)</strong>, wenn du auch die Gesamtzahl willst."
+     ],
+     "<strong>Cover</strong> mit <strong>Bild wählen...</strong> setzt ein JPG- oder PNG-Bild (höchstens 10 MB) in mp3-, flac-, ogg-, opus-, m4a- und m4b-Dateien ein.",
+     "Drücke <strong>Vorschau</strong>, um jede Änderung zu sehen (alter und neuer Wert), dann <strong>Markierte ausführen</strong>. Wenn du die Felder nach der Vorschau änderst, muss sie neu gemacht werden. Jede Audiodatei wird an einer Kopie bearbeitet, geprüft und ersetzt dann das Original; wenn etwas nicht stimmt, bleibt das Original, wie es war. Für PDF und EPUB wird eine vollständige Kopie in den Daten des Programms aufbewahrt. Alles lässt sich im Protokoll rückgängig machen, wenn sich die Datei inzwischen nicht geändert hat."
+    ]
+   ],
+   [
+    "Bilder",
+    [
+     "Ändert Format und Größe von Bildern und entfernt versteckte Daten. Liest JPG, PNG, WebP, BMP, TIFF und GIF; schreibt JPG, PNG und WebP. HEIC-Dateien können vorerst nicht gelesen werden.",
+     [
+      "<strong>Format</strong>: gleiches Format, JPG, PNG, WebP. Transparenz wird in JPG zu weißem Hintergrund;",
+      "<strong>maximale lange Seite (Pixel, leer = nicht verkleinern)</strong>: verkleinert, vergrößert nie;",
+      "<strong>Qualität</strong>: von 30 bis 100, standardmäßig 90;",
+      "Fotodaten: <strong>Fotodaten behalten</strong>, <strong>Standort (GPS) entfernen</strong> oder <strong>alle versteckten Daten entfernen</strong> (EXIF, XMP, IPTC und Kommentare; die Ausrichtung bleibt). Das Entfernen von Daten aus einem JPG komprimiert es nicht neu: Das Bild bleibt identisch;",
+      "<strong>Ergebnis</strong>: <strong>neue Datei neben dem Original</strong> oder <strong>ersetzen (Original im Papierkorb)</strong>."
+     ],
+     "Drücke <strong>Vorschau</strong>, dann <strong>Auf Markierte ausführen</strong>. Die neue Datei bekommt nie den Namen einer vorhandenen Datei (sie wird zu „Name (2)“). Mit „ersetzen“ kommt das Original erst in den Papierkorb, nachdem die neue Datei geschrieben und geprüft wurde. Animierte Bilder, 16-Bit-Bilder, Dateien mit mehreren Bildern darin und Bilder, die schon wie gewünscht sind, werden übersprungen, mit dem Grund."
+    ]
+   ],
+   [
+    "Videos konvertieren",
+    [
+     "Konvertiert Videos mit FFmpeg. Oben im Bereich steht der Status von FFmpeg: Wenn es fehlt, lädt <strong>FFmpeg installieren</strong> es herunter und installiert es für Master Organizer (siehe Externe Programme). Wähle den Ordner, drücke <strong>Videos suchen</strong>, markiere die Dateien, dann <strong>Markierte konvertieren</strong>. <strong>Vorschau</strong> zeigt ein Einzelbild, <strong>Öffnen</strong> öffnet das Video im Player des Systems, <strong>Info</strong> zeigt Spuren, Codecs, Bitrate und Sprachen, zum Kopieren bereit.",
+     "<strong>Format</strong>:",
+     [
+      "MP4 (H.264): öffnet sich überall;",
+      "MP4 (H.265/HEVC): halber Platz, langsamer;",
+      "MP4 (AV1): am kleinsten, für neuere Player;",
+      "WebM (VP9 + Opus): für das Web;",
+      "MKV (H.264), das alle Untertitel behält;",
+      "MKV ohne Neukodierung (schnell, gleiche Qualität): kopiert Video, Audio und Untertitel, wie sie sind. Wenn MKVToolNix installiert ist, macht mkvmerge die Kopie, das Kapitel, Sprachen und Untertitel behält;",
+      "MP3 und M4A (AAC): nur Audio;",
+      "animiertes GIF, ohne Audio;",
+      "Blu-ray (Ordner BDMV oder ISO-Abbild) und DVD-Video (Ordner VIDEO_TS oder ISO-Abbild)."
+     ],
+     "In MP4 wird der Ton zu AAC, und Untertitel werden entfernt; WebM hat keine Untertitel.",
+     "<strong>Qualität</strong>: Hoch, Mittel, Niedrig (kleine Datei). <strong>Maximale Auflösung</strong>: Original, 2160p (4K), 1080p, 720p, 480p; das Video wird verkleinert, nie vergrößert.",
+     "<strong>Grafikkarte verwenden (schneller, etwas größere Dateien)</strong> lässt die Grafikkarte die Kodierung machen, für H.264, H.265 und AV1: NVIDIA, Intel oder AMD unter Windows und Linux, Apple auf dem Mac. AV1 mit der Grafikkarte funktioniert nur mit NVIDIA und Intel. Vor dem Start testet das Programm die Karte; wenn keine geeignete da ist oder eine Datei nicht angenommen wird, wird diese Aufgabe mit dem Prozessor erledigt, und die Zusammenfassung sagt es.",
+     "<strong>Automatische Qualität (VMAF, mit ab-av1: langsamer)</strong> sucht für jedes Video die stärkste Komprimierung, die ohne sichtbaren Verlust bleibt, gemessen mit VMAF: Der Zielwert ist 95 bei Qualität Hoch, 93 bei Mittel, 90 bei Niedrig. Es braucht ab-av1 (<strong>ab-av1 installieren</strong>) und arbeitet mit dem Prozessor und mit H.264, H.265, AV1 und WebM. Wenn es keinen Wert findet, verwendet es die gewählte Qualität.",
+     "<strong>Maximale Größe</strong> begrenzt die Größe jeder konvertierten Datei, für H.264, H.265 und AV1:",
+     [
+      "du wählst einen Prozentsatz des Originals (70%, 50%, 40%, 30%, 25%, 20%) oder „gewählte Größe, in GB“ und eine Zahl im Feld <strong>GB pro Datei</strong> (zum Beispiel 3 oder 2.5). Ein Wert in GB wird Datei für Datei in den passenden Prozentsatz umgerechnet; wenn er größer als die Datei ist, lässt er sie nicht wachsen;",
+      "zuerst sucht das Programm, wenn ab-av1 da ist, die stärkste Komprimierung ohne sichtbaren Verlust, die etwas unter der Grenze bleibt;",
+      "wenn es nicht da ist, berechnet das Programm die Bitrate aus der Dauer der Datei, um innerhalb der Grenze zu bleiben, und die Qualität kann sinken. Der Ton behält seine Bitrate; wenn für das Video zu wenig übrig bleibt, geht der Ton auf 96 kbit/s pro Spur herunter, und wenn das immer noch nicht reicht, bittet das Programm um einen höheren Prozentsatz;",
+      "mit einer Grenze wird immer mit dem Prozessor gearbeitet, auch wenn die Option für die Grafikkarte markiert ist. Die Zusammenfassung sagt, welche Dateien auf die Grenze gebracht wurden und welche etwas darüber geblieben sind."
+     ],
+     "<strong>Gleichmäßige Lautstärke (EBU R128)</strong> bringt die Lautstärke der ersten Tonspur auf ein gleichbleibendes Niveau. <strong>NTSC (Amerika, Japan) statt PAL</strong> gilt für DVDs.",
+     "Discs: DVDs (VIDEO_TS) und Blu-rays (BDMV) werden nur ohne Kopierschutz gelesen; Master Organizer entfernt weder CSS noch AACS. Um eine Blu-ray zu erstellen, brauchst du tsMuxer (und unter Linux für das ISO-Abbild xorriso); für eine DVD-Video brauchst du dvdauthor, unter Linux und Mac. Im Feld „CD und Brennen“ gibt es <strong>Brennen</strong>, um ein .iso-Abbild zu schreiben.",
+     "Wo die Dateien landen: im <strong>Zielordner (leer = neben den Originalen)</strong>. Die Datei wird mit einem vorübergehenden Namen geschrieben und bekommt ihren richtigen Namen erst, wenn die Aufgabe gelingt; wenn der Name schon vergeben ist, wird er zu „Name (2)“. Die Originale bleiben, wo sie sind; mit <strong>Originale nach der Konvertierung löschen (kommen in den Papierkorb)</strong> kommen sie am Ende des Durchlaufs in den Papierkorb, nur die korrekt konvertierten. <strong>Anhalten</strong> verwirft die Datei in Arbeit; die fertigen bleiben. Eine angehaltene Konvertierung setzt nicht dort fort, wo sie aufgehört hat."
+    ]
+   ],
+   [
+    "Audio konvertieren",
+    [
+     "Konvertiert Musik und andere Audiodateien mit FFmpeg. Es funktioniert wie Videos konvertieren: Ordner, <strong>Audio suchen</strong>, <strong>Markierte konvertieren</strong>. Mit <strong>auch den Ton der Videos</strong> wird auch der Ton von Videodateien genommen; die Videodateien bleiben, wo sie sind.",
+     "<strong>Format</strong>:",
+     [
+      "MP3: öffnet sich überall;",
+      "M4A (AAC): Handys und Apple;",
+      "Opus: am kleinsten bei gleicher Qualität;",
+      "OGG (Vorbis);",
+      "FLAC: verlustfrei, komprimiert;",
+      "WAV: verlustfrei, unkomprimiert (16 Bit)."
+     ],
+     "<strong>Qualität</strong> (Hoch, Mittel, Niedrig) wird für FLAC und WAV nicht verwendet. Alle Tags werden kopiert. Das Cover bleibt in MP3, M4A und FLAC, wenn das Original eine Audiodatei ist. Konvertiert wird die erste Tonspur jeder Datei.",
+     "<strong>Maximale Größe</strong> gilt auch hier (MP3, M4A, Opus, OGG): Die Bitrate wird aus der Dauer jeder Datei berechnet, um innerhalb der Grenze zu bleiben, zwischen 32 und 320 kbit/s. <strong>Gleichmäßige Lautstärke (EBU R128)</strong> bringt alle Titel auf dieselbe Lautstärke.",
+     "Im Feld „CD und Brennen“: <strong>Audio-CD importieren</strong> liest die Titel einer CD aus dem <strong>Laufwerk</strong> (mit cyanrip, unter Windows und Linux; auf dem Mac konvertierst du einfach die AIFF-Dateien der CD), mit Titelnamen von MusicBrainz und der AccurateRip-Prüfung, wenn du die Online-Option markierst; <strong>Audio-CD vorbereiten</strong> bereitet die Dateien für eine Audio-CD vor (bis 80 Minuten); <strong>Brennen</strong> schreibt das gewählte Abbild oder den gewählten Ordner.",
+     "Namen, Zielordner, Originale und Papierkorb folgen denselben Regeln wie bei Videos konvertieren."
+    ]
+   ],
+   [
+    "PDF und Comics",
+    [
+     "Zwei Aufgaben, gewählt in <strong>Modus</strong>:",
+     [
+      "<strong>PDF komprimieren</strong>: verkleinert PDFs mit Ghostscript. <strong>Qualität</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Das Ergebnis wird nur behalten, wenn es kleiner ist, sich öffnet und dieselbe Seitenzahl hat; sonst bleibt das Original, wie es ist. <strong>Ergebnis</strong>: <strong>x_compressed.pdf daneben legen</strong> (neue Datei daneben, nie auf einer anderen) oder <strong>ersetzen (Original in den Papierkorb)</strong>. Dateien, die schon „_compressed“ im Namen haben, werden übersprungen;",
+      "<strong>Ordner in .cbz-Comics</strong>: Jeder Unterordner wird zu einer .cbz-Datei daneben, mit den Bildern darin, ohne sie neu zu komprimieren. Das Archiv wird geprüft, bevor es behalten wird. Mit <strong>Ordner nach dem überprüften Archiv in den Papierkorb</strong> kommt der Ordner in den Papierkorb."
+     ],
+     "Wenn Ghostscript fehlt, sagt der Bereich es und bietet <strong>Ghostscript installieren</strong> an (winget unter Windows, Homebrew auf dem Mac, apt oder pacman unter Linux)."
+    ]
+   ],
+   [
+    "Programme",
+    [
+     "Installiert die Programme, die du benutzt, in einem Durchgang, zum Beispiel auf einem frisch eingerichteten Computer. Du schreibst die Liste einmal: <strong>Liste öffnen</strong> öffnet die Listendatei (und erstellt sie, falls sie fehlt), <strong>Neu laden</strong> liest sie erneut. Anfangs ist die Liste leer.",
+     [
+      "Windows: Es wird winget verwendet. Die Liste liegt neben dem Programm, und jeder Eintrag braucht die winget-ID, die du mit dem Befehl winget search gefolgt vom Namen findest. Windows fragt nur einmal nach Administratorrechten. Wenn winget fehlt, versucht das Programm, es von Microsoft zu installieren. Schon installierte Programme werden übersprungen;",
+      "Linux: apt (Ubuntu, Debian und Abkömmlinge) oder pacman (Arch und Abkömmlinge). Das Passwort wird mit pkexec abgefragt, das installiert sein muss;",
+      "macOS: Homebrew, das installiert sein muss (brew.sh). Es fragt nicht nach dem Passwort."
+     ],
+     "<strong>Test (installiert nicht)</strong> zeigt, was es tun würde, ohne etwas zu installieren. <strong>Markierte installieren</strong> installiert. <strong>Nach Updates suchen</strong> und <strong>Markierte aktualisieren</strong> aktualisieren die Programme der Liste. Unter Arch umfasst die Aktualisierung immer das ganze System auf einmal, und das Programm weist darauf hin."
+    ]
+   ],
+   [
+    "Installierte Programme",
+    [
+     "Zeigt die auf dem Computer installierten Programme mit der aktuellen und der verfügbaren Version: mit winget unter Windows, apt oder pacman unter Linux (bei apt nur von Hand installierte Pakete), Homebrew auf dem Mac. Die Prüfung startet von selbst, wenn du den Bereich zum ersten Mal öffnest; <strong>Nach Updates suchen</strong> führt sie erneut aus.",
+     "<strong>Suchen</strong> filtert nach Name oder ID, <strong>Nur mit Updates</strong> blendet die anderen aus. <strong>Markierte aktualisieren</strong> aktualisiert die gewählten; <strong>Alle aktualisieren</strong> aktualisiert alles, was eine neue Version hat. Unter Windows öffnet sich die Aktualisierung in einem eigenen Fenster. Am Ende wird die Liste neu gelesen.",
+     "Eine Zeile mit neuer Version, aber unsicherer ID (winget kürzt sie manchmal) kann nicht markiert werden: Sie wird nur mit <strong>Alle aktualisieren</strong> aktualisiert."
+    ]
+   ],
+   [
+    "Protokoll",
+    [
+     "Hier ist die Liste dessen, was Master Organizer mit deinen Dateien gemacht hat, das Neueste zuerst: Umbenennungen, Verschiebungen, Tags, in den Papierkorb gelegte Dateien. Nicht enthalten sind Kopien, endgültige Löschungen, erstellte oder entpackte Archive und konvertierte Dateien: Diese lassen sich hier nicht rückgängig machen.",
+     [
+      "<strong>Ausgewählte rückgängig machen</strong> bringt die Dateien einer Zeile in den alten Zustand: Umbenennungen und Verschiebungen werden umgekehrt, auch Tausche und Namensketten, ohne je über eine Datei zu schreiben. Wenn eine Datei verschwunden oder ihr Platz belegt ist, wird sie übersprungen, und du kannst es später erneut versuchen; die Zeile wird erst „rückgängig gemacht“, wenn alles wieder an seinem Platz ist;",
+      "<strong>Dateien des Durchlaufs im Papierkorb...</strong> öffnet die Liste der Dateien, die eine Aufgabe in den Papierkorb gelegt hat; <strong>Ausgewählte dorthin zurücklegen, wo sie waren</strong> bringt sie an ihren Platz zurück, auch nur einige, nie auf eine vorhandene Datei;",
+      "<strong>Aktualisieren</strong> liest die Liste neu, <strong>Protokollordner öffnen</strong> öffnet den Ordner, in dem es gespeichert ist."
+     ]
+    ]
+   ],
+   [
+    "Einstellungen",
+    [
+     [
+      "<strong>Sprache</strong>: automatisch (Sprache des Systems) oder eine der 27 Sprachen. Gilt ab dem nächsten Start;",
+      "<strong>Aussehen</strong>: Liquid glass (Standard), Klassisch, Ozean, Sonnenuntergang, Wald, Lavendel, Hoher Kontrast. Hoher Kontrast verwendet reines Schwarz und Weiß und kräftige Rahmen, für Menschen mit Sehschwäche. Hell oder dunkel wird mit der Schaltfläche unten rechts gewechselt; anfangs wird das Design des Systems übernommen;",
+      "<strong>Größe</strong>: größere oder kleinere Texte und Schaltflächen, von 80% bis 175%;",
+      "<strong>Beim Start</strong>: <strong>merkt sich die letzten Werte jedes Bereichs</strong> (standardmäßig an) stellt die Felder so wieder her, wie sie beim Schließen waren; <strong>Gemerkte Werte vergessen</strong> löscht sie und behält Voreinstellungen und Profile;",
+      "<strong>Benachrichtigungen</strong>: <strong>benachrichtigen, wenn eine lange Aufgabe fertig ist (bei Fenster im Hintergrund)</strong>, standardmäßig aus;",
+      "<strong>Cloud</strong>: <strong>reine Cloud-Dateien (OneDrive, iCloud...) nicht lesen: Lesen lädt sie herunter</strong>, standardmäßig an (siehe unten);",
+      "<strong>Version</strong>: <strong>benachrichtigt, wenn eine neue Version erscheint</strong> und <strong>Jetzt prüfen</strong>;",
+      "<strong>Explorer</strong>, nur Windows: der Eintrag „Mit Master Organizer öffnen“ im Ordnermenü (Rechtsklick);",
+      "<strong>Profile</strong>: <strong>Alle Bereiche als Profil speichern...</strong> merkt sich die Felder aller Bereiche zusammen unter einem Namen; <strong>Laden</strong> stellt sie wieder her, <strong>Löschen</strong> löscht das gewählte Profil."
+     ],
+     "Reine Cloud-Dateien: Bei OneDrive (Dateien bei Bedarf), iCloud Drive und ähnlichen Diensten liegt nur der Dateiname auf der Festplatte, und das Lesen des Inhalts lädt sie herunter, manchmal Gigabytes. Mit eingeschalteter Option überspringen die Bereiche, die Inhalte lesen (Prüfsummen, Integrität, Duplikate, Tags, Bilder, Archive, Vorschauen), diese Dateien und sagen, wie viele sie übersprungen haben. Umbenennen, Verschieben, Bereinigung, Speicherplatz und Analyse lesen keine Inhalte und behandeln sie wie die anderen. Die Erkennung funktioniert unter Windows und auf dem Mac; unter Linux gibt es keinen gemeinsamen Weg, sie zu erkennen."
+    ]
+   ],
+   [
+    "Sicherheit und Daten",
+    [
+     "Regeln, die in jedem Bereich gelten:",
+     [
+      "zuerst die Vorschau: Nichts wird angefasst, bis du die Schaltfläche zum Ausführen drückst und bestätigst;",
+      "nie überschreiben: Wenn ein Name schon vergeben ist, wird die Datei zu „Name (2)“;",
+      "entfernte Dateien kommen normalerweise in den Papierkorb des Systems (auf dem Mac in den Papierkorb des Finders, unter Linux in den Papierkorb der Arbeitsumgebung), aus dem eine Datei auch über das Protokoll wiederhergestellt werden kann. Wo es die Schaltfläche <strong>Markierte endgültig löschen</strong> gibt, geht die Datei nicht über den Papierkorb und ist nicht wiederherstellbar, auch nicht über das Protokoll;",
+      "Umbenennungen, Verschiebungen und Tags lassen sich im Protokoll rückgängig machen."
+     ],
+     "Wo die Daten des Programms aufbewahrt werden (Einstellungen, Voreinstellungen, Profile, TMDB-Schlüssel in der Datei settings.json; das Protokoll im Ordner history; Ergebnisse der Planungen):",
+     [
+      "Windows: %LOCALAPPDATA%\\organizer;",
+      "portable Version für Windows: der Ordner data neben der .exe-Datei;",
+      "macOS: ~/Library/Application Support/organizer;",
+      "Linux: ~/.local/share/organizer (oder der durch XDG_DATA_HOME festgelegte Ordner)."
+     ],
+     "Datenschutz: kein Konto und keine Telemetrie. Das Programm geht nur online, wenn du es verlangst: winget, apt, pacman oder Homebrew zum Installieren, die Downloads von FFmpeg und ab-av1 von GitHub und die Dienste von Medien (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), die den gesuchten Titel und deine IP-Adresse erhalten. Von selbst liest es höchstens einmal am Tag die Nummer der neuesten Version von der Website von Master Organizer: Die Website erhält deine IP-Adresse und die Version, die du verwendest. Das lässt sich in den Einstellungen ausschalten.",
+     "Wenn eine neue Version erscheint, erscheint in der unteren Leiste eine Schaltfläche „Version … verfügbar“. Sie zeigt die SHA-256-Prüfsumme der Datei und öffnet die Download-Seite: Master Organizer lädt nichts von selbst herunter und installiert nichts von selbst.",
+     "Master Organizer ist freie Software (GPL-3.0-or-later), bereitgestellt wie besehen und ohne Gewährleistung. Bewahre eine Sicherung wichtiger Dateien auf, prüfe die Vorschau und verwende es nur für Dateien, die du verwalten darfst."
+    ]
+   ],
+   [
+    "Befehlszeile und Tastenkürzel",
+    [
+     "Tastenkürzel:",
+     [
+      "<kbd>Ctrl</kbd>+<kbd>K</kbd> (auf dem Mac <kbd>Cmd</kbd>+<kbd>K</kbd>): einen Bereich suchen; <kbd>Enter</kbd> öffnet den ersten gefundenen, <kbd>Esc</kbd> schließt;",
+      "im Menü links bewegen die Pfeiltasten nach oben und unten zum nächsten Eintrag, <kbd>Enter</kbd> oder <kbd>Space</kbd> öffnet ihn; <kbd>Tab</kbd> geht von einem Bedienelement zum nächsten."
+     ],
+     "Mit Argumenten gestartet, arbeitet Master Organizer ohne Fenster, mit denselben Funktionen. Ohne --applica zeigt es nur die Vorschau und fasst nichts an; was entfernt wird, kommt immer in den Papierkorb; <kbd>Ctrl</kbd>+<kbd>C</kbd> hält die Aufgabe an und behält das Teilergebnis. --help listet die Befehle auf, --version zeigt die Version, --json gibt die Ausgabe in JSON aus. Rückgabewerte: 0 alles in Ordnung, 1 Fehler während der Aufgabe, 2 falscher Befehl.",
+     "Befehle: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Jeder Befehl hat sein eigenes --help. Der Befehl apri gefolgt von einem Ordner öffnet stattdessen das Fenster, gleich mit diesem Ordner.",
+     "Unter Windows schreibt das Programm in das Terminal, aus dem du es gestartet hast."
+    ]
+   ],
+   [
+    "Externe Programme",
+    [
+     "Einige Aufgaben verwenden Programme anderer Autoren. Sie sind nicht in Master Organizer enthalten: Es findet sie, wenn sie schon auf dem Computer sind, oder installiert sie, wenn du es verlangst, über die Schaltfläche in dem Bereich, der sie verwendet. Vor dem Installieren zeigt das Programm, was es tun wird, und bittet um Bestätigung. Die Schaltflächen <strong>Entfernen</strong> entfernen nur Kopien, die Master Organizer installiert hat.",
+     [
+      "FFmpeg (LGPL-2.1+ / GPL-2.0+): konvertiert Video und Audio. Unter Windows und Linux lädt <strong>FFmpeg installieren</strong> den GPL-Build von BtbN/FFmpeg-Builds von GitHub herunter, prüft seine SHA-256-Prüfsumme und legt ihn in die Daten des Programms; auf dem Mac verwendet es Homebrew. Ein schon im System vorhandenes FFmpeg funktioniert auch. <strong>Einmal täglich selbst nach Updates suchen</strong> gilt für das von Master Organizer installierte;",
+      "ab-av1 (MIT): automatische Qualität mit VMAF und die Suche für die maximale Größe. Unter Windows und Linux (64 Bit Intel/AMD) wird es von GitHub mit SHA-256-Prüfung heruntergeladen; auf dem Mac und auf ARM-Computern wird es mit Homebrew installiert;",
+      "MKVToolNix (GPL-2.0): mkvmerge für „MKV ohne Neukodierung“. winget unter Windows, Homebrew auf dem Mac, apt oder pacman unter Linux. Die Schaltfläche erscheint bei diesem Format;",
+      "7-Zip (LGPL-2.1 + unRAR): öffnet 7z und rar in Archive. winget, Homebrew, apt (p7zip-full) oder pacman (p7zip);",
+      "WinRAR / UnRAR (proprietär): öffnet rar-Dateien, wenn 7-Zip fehlt. winget unter Windows, Homebrew auf dem Mac; nicht unter Linux;",
+      "Ghostscript (AGPL-3.0): komprimiert PDFs. winget, Homebrew, apt oder pacman;",
+      "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): für Discs und Audio-CDs verwendet."
+     ],
+     "Unter macOS ist Homebrew nötig: Wenn es fehlt, sagt das Programm es (es wird von brew.sh installiert). Unter Linux fragt die Installation mit pkexec nach dem Passwort. Die Liste mit den Lizenzen steht auch in <strong>Info und Lizenz</strong>, unter <strong>Programme von Drittanbietern und Lizenzen</strong>."
+    ]
+   ],
+   [
+    "Häufige Probleme",
+    [
+     [
+      "Ein Bereich sagt, er habe einige reine Cloud-Dateien übersprungen: Es sind noch nicht heruntergeladene Dateien von OneDrive, iCloud oder ähnlichen Diensten. Lade sie zuerst herunter oder schalte die Option in den Einstellungen aus, im Wissen, dass das Lesen sie herunterlädt.",
+      "Die Sprache ändert sich nicht: Sie gilt ab dem nächsten Start des Programms.",
+      "Ein Archiv erscheint als „beschädigt oder passwortgeschützt“: Passwortgeschützte Archive öffnen sich nicht. 7z und rar brauchen 7-Zip (oder WinRAR für rar).",
+      "Videos konvertieren bricht bei AV1 mit einem Fehler ab: Das verwendete FFmpeg hat den Encoder SVT-AV1 nicht. Installiere FFmpeg über die Schaltfläche im Bereich.",
+      "„Maximale Größe zu klein für diese Datei“: Wähle einen höheren Prozentsatz oder mehr GB. Die maximale Größe braucht außerdem ein FFmpeg, das die Dauer der Datei lesen kann.",
+      "Eine Datei kommt unter Windows nicht in den Papierkorb, weil der Pfad zu lang ist: Kürze die Ordnernamen (der Bereich Problematische Namen findet sie).",
+      "HEIC-Bilder erscheinen nicht in Bilder: Dieses Format kann vorerst nicht gelesen werden.",
+      "Unter Linux sagt Programme, dass pkexec fehlt: Installiere das Paket polkit (pkexec). Unter Linux ohne systemd kann Planen die Prüfung nicht eintragen: Verwende cron mit dem vorgeschlagenen Befehl.",
+      "Auf dem Mac sagt eine Installationsschaltfläche „Homebrew wird benötigt“: Installiere Homebrew von brew.sh und versuche es erneut.",
+      "Ein Bereich zeigt „Fehler“ statt seines Inhalts: Wähle ihn erneut im Menü, um es noch einmal zu versuchen, und wenn das Problem bleibt, melde es."
+     ]
+    ]
+   ],
+   [
+    "Ein Problem melden",
+    [
+     "In <strong>Info und Lizenz</strong> (unten rechts) gibt es <strong>Informationen für die Meldung kopieren</strong> und den Link <strong>Ein Problem melden</strong>, der die Problemseite des Projekts auf GitHub öffnet. Das Programm sendet nichts von selbst: Du kopierst den Text und fügst ihn in die Meldung ein.",
+     "Der kopierte Text enthält:",
+     [
+      "Version von Master Organizer, System und Architektur;",
+      "Sprache, Aussehen und Design;",
+      "ob es die portable oder die installierte Version ist;",
+      "ob FFmpeg, Ghostscript und 7-Zip gefunden wurden (auf dem Mac auch Homebrew);",
+      "die Fehler der Bereiche in dieser Sitzung."
+     ],
+     "Er enthält keine persönlichen Pfade: Der Benutzerordner wird zu ~ und dein Benutzername zu &lt;user&gt;. Lies ihn trotzdem, bevor du ihn einfügst."
     ]
    ]
   ]

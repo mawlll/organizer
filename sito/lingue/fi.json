@@ -437,7 +437,7 @@
      ],
      "Säännöt sovelletaan aina tässä järjestyksessä: malli, etsi ja korvaa, siivous, kirjainkoko, etuliite ja pääte, numerointi, tiedostopääte.",
      [
-      "<strong>Malli</strong>: uusi nimi, oletuksena {nome}. Voit käyttää merkintöjä {nome} (nimi), {n} (numero), {cartella} (kansio), {ext}, {data:%Y-%m-%d} (valokuvan kuvauspäivä tai muokkauspäivä, jos sitä ei ole), {mdata:%Y-%m-%d} (muokkauspäivä), kappaleiden tunnisteita {artista}, {titolo}, {album}, {traccia:2}, {anno} sekä epub- ja PDF-tiedostojen {autore} ja {titolo}.",
+      "<strong>Malli</strong>: uusi nimi, oletuksena {nome}. Voit käyttää merkintöjä {nome} (nimi), {n} (numero), {cartella} (kansio), {ext}, {data:%Y-%m-%d} (valokuvan kuvauspäivä tai muokkauspäivä, jos sitä ei ole), {mdata:%Y-%m-%d} (muokkauspäivä), kappaleiden tunnisteita {artista}, {titolo}, {album}, {traccia:2}, {anno} sekä {autore} ja {titolo} epub- ja PDF-tiedostoille.",
       "<strong>Etsi</strong> ja <strong>korvaa kohteella</strong>: korvaa tekstin osan. <strong>regex</strong> käsittelee sen säännöllisenä lausekkeena; ilman valintaa <strong>erota isot ja pienet kirjaimet</strong> haku ei välitä kirjainkoosta.",
       "<strong>Siivoa</strong>: <strong>poista aksentit</strong>, <strong>kaksoisvälilyönnit</strong> (vähentää kaksoisvälilyönnit ja poistaa reunoilla olevat), alaviivat ennallaan, muutettuna välilyönneiksi tai välilyönnit muutettuna alaviivoiksi, <strong>poista merkit</strong> poistaa valitsemasi merkit, ja <strong>isot kirjaimet</strong>: ennallaan, pienet kirjaimet, isot kirjaimet, alkukirjaimet, lause.",
       "<strong>Lisää</strong>: <strong>etuliite</strong>, <strong>pääte</strong> ja <strong>tiedostopääte</strong> (ennallaan, pienillä kirjaimilla tai itse kirjoittamasi).",
@@ -628,7 +628,7 @@
      "Paina <strong>Lue kansio</strong> nähdäksesi nykyiset tunnisteet. <strong>Lataa valittu kenttiin</strong> kopioi valitun rivin tunnisteet kenttiin. <strong>Toiminto</strong> on jokin näistä:",
      [
       "<strong>kirjoita kentät yllä</strong>: Nimike, Esittäjä, Albumi, Albumin esittäjä, Vuosi, Raita, Levy, Tyylilaji, Säveltäjä, Kommentti. Tyhjä kenttä ei muuta mitään; tyhjentääksesi tunnisteen kirjoita &lt;vuoto&gt;. PDF-tiedostoissa käytetään nimikettä, esittäjää (tekijä), kommenttia (aihe) ja tyylilajia (avainsanat); EPUB-tiedostoissa myös vuotta;",
-      "<strong>tiedoston nimestä</strong>: ottaa tunnisteet nimestä <strong>malli</strong>-kentän mukaan, oletuksena {artist} - {title};",
+      "<strong>tiedoston nimestä</strong>: ottaa tunnisteet nimestä <strong>malli</strong>-kentän mukaan; malli {artist} - {title} on oletuksena;",
       "<strong>numeroi raidat</strong>: numeroi kunkin kansion tiedostot nimijärjestyksessä alkaen kentän <strong>ensimmäinen numero</strong> arvosta, ja valinnalla <strong>kokonaismäärän kanssa (3/12)</strong>, jos haluat myös kokonaismäärän."
      ],
      "<strong>Kansikuva</strong> ja <strong>Valitse kuva...</strong> lisää JPG- tai PNG-kuvan (enintään 10 Mt) mp3-, flac-, ogg-, opus-, m4a- ja m4b-tiedostoihin.",

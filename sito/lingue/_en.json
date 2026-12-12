@@ -403,7 +403,7 @@
       "macOS 12 Monterey or later, for Macs with Apple chips or Intel processors: open the .dmg file and drag Master Organizer into the Applications folder."
      ],
      "On first start Windows may say “Windows protected your PC”: this happens with new programs without a digital signature. Check that the SHA-256 checksum of the downloaded file matches the one published on the download page, then choose “More info” and “Run anyway”.",
-     "On the Mac, on first start, macOS may say it cannot verify the developer: this happens with apps not signed by Apple. Check the SHA-256 checksum (in Terminal: shasum -a 256 followed by the file name), then open System Settings, Privacy & Security, and choose “Open Anyway”.",
+     "On the Mac, on first start, macOS may say it cannot verify the developer: this happens with apps not signed by Apple. Check the SHA-256 checksum (in Terminal: shasum -a 256 followed by the file name), then open System Settings, Privacy &amp; Security, and choose “Open Anyway”.",
      "The portable version for Windows keeps settings and history in the data folder next to the .exe file. If that folder cannot be written to (for example on a read-only drive), it uses the user folder like the installed version."
     ]
    ],
