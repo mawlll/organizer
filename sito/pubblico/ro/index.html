@@ -102,16 +102,16 @@
         <h1>Aplicațiile tale instalate dintr-odată, iar fișierele <em>în sfârșit în ordine</em></h1>
         <p>Master Organizer instalează dintr-o dată aplicațiile pe care le folosești mereu și strânge într-o singură fereastră uneltele pentru redenumire, duplicate, sortare și curățarea dosarelor.</p>
         <div class="azioni">
-          <a class="bottone" href="/download/Master-Organizer-0.14.0-portable.exe" download data-linux="/download/Master-Organizer-0.14.0-x86_64.AppImage" data-mac="#macos">Descarcă Master Organizer 0.14.0</a>
-          <span class="nota" data-os="win">Windows 10 și 11, pe 64 de biți · 32,7 MB · un singur fișier, fără instalare</span>
-          <span class="nota" data-os="linux" hidden>Linux pe 64 de biți · 13,8 MB · AppImage, un singur fișier</span>
+          <a class="bottone" href="#download">Descarcă Master Organizer 0.15.0</a>
+          <span class="nota" data-os="win">Windows 10 și 11, pe 64 de biți · 33,4 MB · un singur fișier, fără instalare</span>
+          <span class="nota" data-os="linux" hidden>Linux pe 64 de biți · 13,9 MB · AppImage, un singur fișier</span>
           <span class="nota" data-os="mac" hidden>macOS 12 sau mai nou · Apple Silicon și Intel</span>
           <span class="nota anche">Și pentru <a href="#linux">Linux</a> · <a href="#macos">macOS</a></span>
         </div>
       </div>
       <div class="anteprima" role="img" aria-label="Previzualizarea redenumirii: șase fotografii cu nume diferite devin Vacanze 2026 001, 002, 003">
         <div class="finestra">
-          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Master Organizer 0.14.0 · Redenumește
+          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Master Organizer 0.15.0 · Redenumește
             <span class="schede-finte"><span>Programe</span><span class="attiva">Redenumește</span><span>Duplicate</span></span>
           </div>
           <table>
@@ -139,7 +139,7 @@
         <div class="scheda larga">
           <div>
             <h3>Aplicații</h3>
-            <p>Scrie o dată lista de aplicații; pe fiecare PC nou le instalează pe toate (winget pe Windows, apt sau pacman pe Linux, Homebrew pe Mac), în liniște, sărind peste cele deja prezente. Lista rămâne lângă exe și folosește pentru orice PC următor. Apoi caută actualizări și le actualizează pe cele bifate.</p>
+            <p>Scrie o dată lista de aplicații; pe fiecare PC nou le instalează pe toate (winget pe Windows, apt sau pacman pe Linux, Homebrew pe Mac), în liniște, sărind peste cele deja prezente. Lista rămâne lângă exe și folosește pentru orice PC următor. Apoi caută actualizări, le actualizează pe cele bifate și le dezinstalează pe cele pe care nu le mai folosești.</p>
           </div>
 <pre class="codice">{ <span class="chiave">"programmi"</span>: [
   { <span class="chiave">"id"</span>: <span class="valore">"7zip.7zip"</span> },
@@ -181,7 +181,7 @@
         </div>
         <div class="scheda">
           <h3>Comparație și spațiu</h3>
-          <p>Compară două dosare (doar aici, doar acolo, diferite), copiază ce lipsește sau fă-l pe al doilea identic cu primul. Hartă în blocuri a ceea ce ocupă discul.</p>
+          <p>Compară două dosare (doar aici, doar acolo, diferite), copiază ce lipsește sau fă-l pe al doilea identic cu primul. Un disc întreg într-o hartă în blocuri, fișier cu fișier, cu dosarele și extensiile cele mai mari.</p>
         </div>
         <div class="scheda">
           <h3>Urmărire și programare</h3>
@@ -246,63 +246,53 @@
   <section id="download">
     <div class="giro">
       <h2>Descărcare</h2>
-      <p class="sotto">Două forme pentru Windows: cea portabilă, doar fișierul .exe pe care îl deschizi, chiar și de pe un stick USB, sau programul de instalare.</p>
-      <div class="scarica">
-        <table class="versioni">
-          <thead>
-            <tr><th>Versiune</th><th>Data</th><th>Fișier</th><th>Dimensiune</th><th>SHA-256</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>0.14.0</strong><span class="attuale">actuală</span></td><td>2026-12-12</td><td><a href="/download/Master-Organizer-0.14.0-portable.exe" download><span class="file">Master-Organizer-0.14.0-portable.exe</span></a><span class="per">Portabilă: doar fișierul .exe, nimic de instalat.</span></td><td>32,7 MB</td><td class="impronta">b98ac4e5cdf3475447db7e7a5ee56772e1c6028b36e844d8b3e76d4a13a7f3e9</td></tr>
-            <tr><td></td><td></td><td><a href="/download/Master-Organizer-0.14.0-setup.exe" download><span class="file">Master-Organizer-0.14.0-setup.exe</span></a><span class="per">Program de instalare: meniul Start, se dezinstalează din aplicațiile Windows, fără drepturi de administrator.</span></td><td>10,8 MB</td><td class="impronta">6cc7ac8b04235a6edd9ac1abd4ad9107d0ea688b8662e9ee2209be3bd22ca024</td></tr>
-          </tbody>
-        </table>
+      <div class="griglia-os">
+        <article class="os-scheda" id="windows">
+          <h3>Windows</h3>
+          <p class="sotto">Două forme pentru Windows: cea portabilă, doar fișierul .exe pe care îl deschizi, chiar și de pe un stick USB, sau programul de instalare.</p>
+          <ul class="voci">
+          <li class="voce"><div class="v-info"><strong>Program de instalare: meniul Start, se dezinstalează din aplicațiile Windows, fără drepturi de administrator.</strong><span class="file">Master-Organizer-0.15.0-setup.exe</span><span class="v-peso">11,0 MB</span></div><a class="bottone" href="/download/Master-Organizer-0.15.0-setup.exe" download>Descărcare</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">82a663a89466deb12343c1e1b0395121ac50004f5826f7cdd10567292f4d9dae</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Portabilă: doar fișierul .exe, nimic de instalat.</strong><span class="file">Master-Organizer-0.15.0-portable.exe</span><span class="v-peso">33,4 MB</span></div><a class="bottone" href="/download/Master-Organizer-0.15.0-portable.exe" download>Descărcare</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">bab63445b43151a611d19a011f6713282f7f149deb06f6f4c32888cb6ede2418</code></details></li>
+          </ul>
+        </article>
+        <article class="os-scheda" id="linux">
+          <h3>Linux</h3>
+          <p class="sotto">Aceeași fereastră pe Ubuntu, Debian și Arch. Fila Programe instalează cu apt sau pacman.</p>
+          <ul class="voci">
+          <li class="voce"><div class="v-info"><strong>AppImage: aproape orice distribuție, chiar și mai veche</strong><span class="file">Master-Organizer-0.15.0-x86_64.AppImage</span><span class="v-peso">13,9 MB</span></div><a class="bottone" href="/download/Master-Organizer-0.15.0-x86_64.AppImage" download>Descărcare</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">6d82692a8e010bba209291b134d200e0b238463d2611c56cbaa24f21ec6cb0a1</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Ubuntu, Debian, Mint</strong><span class="file">organizer_0.15.0_amd64.deb</span><span class="v-peso">10,1 MB</span></div><a class="bottone" href="/download/organizer_0.15.0_amd64.deb" download>Descărcare</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">e7167a1ad9524c6042b21453e974915d8c584042971841d45f9291458708730b</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Arch, Manjaro, EndeavourOS</strong><span class="file">organizer-0.15.0-1-x86_64.pkg.tar.zst</span><span class="v-peso">13,7 MB</span></div><a class="bottone" href="/download/organizer-0.15.0-1-x86_64.pkg.tar.zst" download>Descărcare</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">768b60c32c406ef1f1af710e00b448b36310be664ae9fcc89d11994c8ec8d0ad</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Fedora, RHEL, AlmaLinux, openSUSE</strong><span class="file">organizer-0.15.0-1.x86_64.rpm</span><span class="v-peso">9,9 MB</span></div><a class="bottone" href="/download/organizer-0.15.0-1.x86_64.rpm" download>Descărcare</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">2eb2b10bf65b6128c001f8a980ef162b0817093ef07d32e7cf41db2afb0686ef</code></details></li>
+          <li class="voce"><div class="v-info"><strong>un singur fișier, distribuții recente</strong><span class="file">Master-Organizer-0.15.0-linux-x86_64</span><span class="v-peso">34,7 MB</span></div><a class="bottone" href="/download/Master-Organizer-0.15.0-linux-x86_64" download>Descărcare</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">09777696cfb8bf425ffd87e31f89a0ca13d8b7d965247e65a1d403cfb1f7537c</code></details></li>
+          </ul>
+        </article>
+        <article class="os-scheda" id="macos">
+          <h3>macOS</h3>
+          <p class="sotto">Aceeași fereastră pe un Mac. Fila Programe instalează cu Homebrew.</p>
+          <ul class="voci">
+          <li class="voce"><div class="v-info"><strong>Mac cu cip Apple (M1 și mai noi)</strong><span class="file">Master-Organizer-0.15.0-macos-arm64.dmg</span><span class="v-peso">12,7 MB</span></div><a class="bottone" href="/download/Master-Organizer-0.15.0-macos-arm64.dmg" download>Descărcare</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">701caf6af64fa1f941ceb2133f6700a9fa7008aa9abb2be25c9dfce1b04d8d26</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Mac cu procesor Intel</strong><span class="file">Master-Organizer-0.15.0-macos-x86_64.dmg</span><span class="v-peso">14,2 MB</span></div><a class="bottone" href="/download/Master-Organizer-0.15.0-macos-x86_64.dmg" download>Descărcare</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">b4fad7bfd95a40627ce8895fbc95e243f1f716893bc4eb2577390684f5a591b8</code></details></li>
+          </ul>
+        </article>
       </div>
       <p class="requisiti">Necesită Windows 10 (versiunea 1809 sau mai nouă) sau Windows 11, pe 64 de biți. Interfața este disponibilă în 27 de limbi, alese din Setări. Comprimarea PDF folosește Ghostscript, instalat separat: <code>winget install ArtifexSoftware.GhostScript</code>.</p>
       <div class="avviso">
         <strong>La prima pornire Windows poate afișa „Windows ți-a protejat PC-ul”.</strong>
-        Se întâmplă cu programele noi, fără semnătură digitală. Verifică dacă amprenta SHA-256 a fișierului descărcat se potrivește cu cea de mai sus (în PowerShell: <code>Get-FileHash .\Master-Organizer-0.14.0-portable.exe</code>), apoi alege „Mai multe informații” și „Rulează oricum”.
-      </div>
-      <h3 class="linux" id="linux">Linux</h3>
-      <p class="sotto">Aceeași fereastră pe Ubuntu, Debian și Arch. Fila Programe instalează cu apt sau pacman.</p>
-      <div class="scarica">
-        <table class="versioni">
-          <thead>
-            <tr><th>Fișier</th><th>Pentru</th><th>Dimensiune</th><th>SHA-256</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><a href="/download/Master-Organizer-0.14.0-x86_64.AppImage" download><span class="file">Master-Organizer-0.14.0-x86_64.AppImage</span></a></td><td>AppImage: aproape orice distribuție, chiar și mai veche</td><td>13,8 MB</td><td class="impronta">9568921e7b049afb41cd48298fb2e0b5d0cc6377ce008ab53a492da879dbad55</td></tr>
-            <tr><td><a href="/download/organizer_0.14.0_amd64.deb" download><span class="file">organizer_0.14.0_amd64.deb</span></a></td><td>Ubuntu, Debian, Mint</td><td>10,0 MB</td><td class="impronta">c8df5b32128f28e5e812b1fb965355d5a223416a7ca720de80edc307b9ac033e</td></tr>
-            <tr><td><a href="/download/organizer-0.14.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.14.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch, Manjaro, EndeavourOS</td><td>13,5 MB</td><td class="impronta">5d6bd50483af72c0432ac58402ce20d3ec65fd22646cc80cf984f944a20d7d26</td></tr>
-            <tr><td><a href="/download/Master-Organizer-0.14.0-linux-x86_64" download><span class="file">Master-Organizer-0.14.0-linux-x86_64</span></a></td><td>un singur fișier, distribuții recente</td><td>34,3 MB</td><td class="impronta">ddac9d37d8dfd651c795dbfd711875ce5538b951a86d17beccf0b0089399dd2f</td></tr>
-          </tbody>
-        </table>
+        Se întâmplă cu programele noi, fără semnătură digitală. Verifică dacă amprenta SHA-256 a fișierului descărcat se potrivește cu cea de mai sus (în PowerShell: <code>Get-FileHash .\Master-Organizer-0.15.0-portable.exe</code>), apoi alege „Mai multe informații” și „Rulează oricum”.
       </div>
       <p class="requisiti">Instalează din terminal, în dosarul fișierului descărcat:</p>
       <ul class="comandi">
-        <li><code>chmod +x Master-Organizer-0.14.0-x86_64.AppImage &amp;&amp; ./Master-Organizer-0.14.0-x86_64.AppImage</code></li>
-        <li><code>sudo apt install ./organizer_0.14.0_amd64.deb</code></li>
-        <li><code>sudo pacman -U organizer-0.14.0-1-x86_64.pkg.tar.zst</code></li>
-        <li><code>chmod +x Master-Organizer-0.14.0-linux-x86_64 &amp;&amp; ./Master-Organizer-0.14.0-linux-x86_64</code></li>
+        <li><code>chmod +x Master-Organizer-0.15.0-x86_64.AppImage &amp;&amp; ./Master-Organizer-0.15.0-x86_64.AppImage</code></li>
+        <li><code>sudo apt install ./organizer_0.15.0_amd64.deb</code></li>
+        <li><code>sudo pacman -U organizer-0.15.0-1-x86_64.pkg.tar.zst</code></li>
+        <li><code>sudo dnf install ./organizer-0.15.0-1.x86_64.rpm</code></li>
+        <li><code>chmod +x Master-Organizer-0.15.0-linux-x86_64 &amp;&amp; ./Master-Organizer-0.15.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">AppImage este un singur fișier care rulează pe aproape orice distribuție pe 64 de biți, chiar și mai veche: îi ajunge glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 sau mai noi). Pachetele necesită glibc 2.35 (Ubuntu 22.04, Debian 12, Arch sau mai noi) și adaugă Master Organizer în meniul aplicațiilor.</p>
-      <h3 class="linux" id="macos">macOS</h3>
-      <p class="sotto">Aceeași fereastră pe un Mac. Fila Programe instalează cu Homebrew.</p>
-      <div class="scarica">
-        <table class="versioni">
-          <thead>
-            <tr><th>Fișier</th><th>Pentru</th><th>Dimensiune</th><th>SHA-256</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><a href="/download/Master-Organizer-0.14.0-macos-arm64.dmg" download><span class="file">Master-Organizer-0.14.0-macos-arm64.dmg</span></a></td><td>Mac cu cip Apple (M1 și mai noi)</td><td>12,5 MB</td><td class="impronta">2c36e26a51d5c122661dbfbda5bac2716a6e42a9a2c1144c6855842e788dab10</td></tr>
-            <tr><td><a href="/download/Master-Organizer-0.14.0-macos-x86_64.dmg" download><span class="file">Master-Organizer-0.14.0-macos-x86_64.dmg</span></a></td><td>Mac cu procesor Intel</td><td>13,9 MB</td><td class="impronta">2c4a0d3a4a4f3b681a80fe093b45e6fd99acaf332c37a54d2754858b8413cafe</td></tr>
-          </tbody>
-        </table>
-      </div>
       <p class="requisiti">Necesită macOS 12 Monterey sau mai nou. Deschide fișierul .dmg și trage Master Organizer în dosarul Aplicații.</p>
       <div class="avviso">
         <strong>La prima pornire, macOS poate spune că nu poate verifica dezvoltatorul.</strong>
-        Se întâmplă cu aplicațiile nesemnate de Apple. Verifică dacă amprenta SHA-256 se potrivește cu cea de mai sus (în Terminal: <code>shasum -a 256 Master-Organizer-0.14.0-macos-arm64.dmg</code>), apoi deschide Configurări sistem, Confidențialitate și securitate, și alege „Deschide oricum”.
+        Se întâmplă cu aplicațiile nesemnate de Apple. Verifică dacă amprenta SHA-256 se potrivește cu cea de mai sus (în Terminal: <code>shasum -a 256 Master-Organizer-0.15.0-macos-arm64.dmg</code>), apoi deschide Configurări sistem, Confidențialitate și securitate, și alege „Deschide oricum”.
       </div>
     </div>
   </section>
@@ -312,7 +302,7 @@
       <h2>Cum se folosește</h2>
       <p class="sotto">Ca să pui la punct un PC proaspăt instalat:</p>
       <ol class="passi">
-        <li>Deschide <span class="file">Master-Organizer-0.14.0-portable.exe</span> și intră în fila <strong>Programe</strong>.</li>
+        <li>Deschide <span class="file">Master-Organizer-0.15.0-portable.exe</span> și intră în fila <strong>Programe</strong>.</li>
         <li>Apasă <strong>Deschide lista</strong> și scrie aplicațiile dorite. Id-ul fiecăreia se găsește cu <code>winget search name</code>.</li>
         <li>Apasă <strong>Probă (nu instalează)</strong> ca să vezi ce va face, apoi <strong>Instalează cele bifate</strong>. Windows cere drepturi de administrator o singură dată.</li>
       </ol>
@@ -323,7 +313,14 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Noutăți</h2>
-      <h3>0.14.0 · 2026-12-12</h3>
+      <details class="ver" open><summary><h3>0.15.0 · 2026-12-12</h3></summary>
+      <ul>
+        <li>Actualizare cu un clic: când apare o versiune nouă, «Descarcă și instalează» o ia de pe același site, verifică semnătura digitală și o instalează (instalator silențios pe Windows, AppImage înlocuit, pachete .deb, .rpm și Arch cu parola de sistem, .dmg pe Mac). Doar dacă răspunzi Da.</li>
+        <li>Filă nouă Disc: harta spațiului ca în WinDirStat, cu cele mai mari foldere și fișiere, extensiile și Coșul de reciclare; în Programe instalate acum se poate și dezinstala.</li>
+        <li>Pornește odată cu calculatorul: pornește ascuns dacă ai o supraveghere (Urmărește) activă, iar pe Windows și Mac se reduce la o pictogramă în zona de notificare.</li>
+        <li>Moduri noi de a-l avea: pachet .rpm pentru Fedora, RHEL, AlmaLinux și openSUSE și o imagine Docker care arată Master Organizer în browser (pe GitHub).</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.14.0 · 2026-12-12</h3></summary>
       <ul>
         <li>Dimensiune maximă pentru video și audio: un procent din original sau un număr de GB (de exemplu de la 10 la 3 GB). Mai întâi se caută cea mai puternică compresie fără pierdere vizibilă (VMAF, cu ab-av1) care încape în limită; dacă nu există, fișierul este adus oricum la limită, iar rezumatul spune asta.</li>
         <li>Home nou cu toate secțiunile, căutare rapidă cu Ctrl+K (Cmd+K pe Mac), ajutor în fiecare secțiune, aspecte noi, printre care Contrast ridicat, și Dimensiune pentru a mări textul și butoanele.</li>
@@ -331,28 +328,28 @@
         <li>Fișiere doar în cloud (OneDrive, iCloud): nu sunt citite, deci nu sunt descărcate; secțiunea spune câte a sărit. Se schimbă din Setări.</li>
         <li>Arhive: fișierele rar se deschid și cu WinRAR când lipsește 7-Zip; butoane Instalează și Actualizează pentru 7-Zip, WinRAR și Ghostscript (winget, Homebrew, apt, pacman).</li>
         <li>Trageți un folder pe fereastră pentru a-l alege; o notificare când se termină o lucrare lungă; licențele programelor terțe în Informații; corecturi găsite testând pe Debian.</li>
-      </ul>
-      <h3>0.13.0 · 2026-12-11</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.13.0 · 2026-12-11</h3></summary>
       <ul>
         <li>Conversie video: placa video (NVIDIA, Intel, AMD, Apple) codifică în locul procesorului, iar dacă nu reușește se revine la procesor; format nou MP4 AV1; volum uniform (EBU R128); calitate automată cu VMAF (ab-av1); «MKV fără recodificare» cu mkvmerge când există MKVToolNix.</li>
         <li>Discuri, ca HandBrake: DVD-urile (VIDEO_TS) și Blu-ray-urile (BDMV) devin fișiere, doar dacă nu sunt protejate. Și invers: dintr-un fișier, un Blu-ray (dosar sau ISO, cu tsMuxer) sau un DVD-Video (pe Linux și Mac, cu dvdauthor).</li>
         <li>CD audio: importă piesele (cyanrip, pe Windows și Linux; pe Mac e de ajuns să convertești fișierele AIFF ale CD-ului), pregătește un CD audio (WAV + CUE, până la 80 de minute) și inscripționează ISO și CD-uri.</li>
         <li>Butoanele Previzualizare, Deschide și Info: un cadru din video, playerul sistemului și toate datele fișierului (format, piste, codecuri, bitrate, limbi, HDR), gata de copiat.</li>
-      </ul>
-      <h3>0.12.0 · 2026-12-11</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.12.0 · 2026-12-11</h3></summary>
       <ul>
         <li>Secțiune nouă «Programe instalate»: toate programele din calculator, cu versiunea nouă când există. Se actualizează cele bifate sau toate cu un clic (winget pe Windows, apt sau pacman pe Linux, Homebrew pe Mac).</li>
         <li>Linux: actualizările cu apt păstrează fișierele de configurare existente în loc să se oprească la o întrebare.</li>
         <li>Codul sursă este pe GitHub: linkul este în partea de jos a paginii.</li>
-      </ul>
-      <h3>0.11.0 · 2026-12-11</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.11.0 · 2026-12-11</h3></summary>
       <ul>
         <li>Master Organizer a fost rescris complet în Rust: aceleași funcții, aceeași fereastră, fișiere mai mici (programul de instalare pentru Windows de la 27 la 10 MB, AppImage de la 50 la 13 MB).</li>
         <li>Setările, presetările, profilurile și jurnalul operațiunilor din versiunea anterioară rămân valabile: nu trebuie refăcut nimic.</li>
         <li>Linux: un singur program pentru toate distribuțiile cu glibc 2.28 sau mai nou (Debian 10, Ubuntu 20.04, AlmaLinux 8 și ulterioare), încercat pe unsprezece sisteme.</li>
         <li>Linie de comandă: „organizer --version” arată versiunea instalată.</li>
-      </ul>
-      <h3>0.10.0 · 2026-12-10</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.10.0 · 2026-12-10</h3></summary>
       <ul>
         <li>27 de limbi: interfața urmează limba sistemului sau pe cea aleasă în Setări.</li>
         <li>Linux: AppImage, un singur fișier care rulează și pe distribuții mai vechi. Windows: pe lângă fișierul unic există un program de instalare, care nu cere drepturi de administrator.</li>
@@ -369,8 +366,8 @@
         <li>Integritate: un fișier blocat de alt program sau fără drept de citire nu mai este marcat ca defect.</li>
         <li>Etichete: câmpurile pot fi completate după citirea dosarului; fișierele mp3 ID3 v2.3 rămân v2.3; se actualizează și metadatele XMP din PDF.</li>
         <li>Corectat: dosar urmărit care redenumea la nesfârșit același fișier, mutarea între discuri a fișierelor numai pentru citire, restaurarea versiunii corecte din Coșul de reciclare, % în numele dosarelor la comprimarea PDF-urilor, majusculele la compararea dosarelor pe Linux, ieșirea din linia de comandă redirecționată într-un fișier.</li>
-      </ul>
-      <h3>0.9.0 · 2026-12-10</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.9.0 · 2026-12-10</h3></summary>
       <ul>
         <li>Linia de comandă: aceleași funcții fără fereastră (duplicate, integritate, curățare, mutare, analiză, comparare, spațiu, urmărire, jurnal, anulare). Fără --applica arată doar previzualizarea; --json pentru scripturi.</li>
         <li>Fila Integritate: găsește PDF, EPUB, CBZ/ZIP, MOBI/AZW și imagini defecte sau trunchiate. Verificare rapidă implicit, verificare amănunțită la cerere. Nu e bifat nimic: decizi tu.</li>
@@ -378,60 +375,60 @@
         <li>File noi: Compară dosare (doar aici, doar acolo, diferite, copiază ce lipsește fără suprascriere), Spațiu (hartă în blocuri a dosarelor și a celor mai mari fișiere), Urmărește (mută singur fișierele noi dintr-un dosar sau doar te anunță) și Programează (verificări zilnice, doar previzualizare).</li>
         <li>Jurnal: fișierele trimise în Coșul de reciclare pot fi puse la loc, toate sau doar unele.</li>
         <li>Corectat: curățarea dosarelor goale refuza ramurile de dosare goale aflate în alte dosare goale.</li>
-      </ul>
-      <h3>0.5.3 · 2026-12-08</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.5.3 · 2026-12-08</h3></summary>
       <ul>
         <li>Duplicate după nume: alegi dacă păstrezi originalul (implicit) sau versiunea x_compressed. Înainte câștiga mereu fișierul cel mai mic.</li>
-      </ul>
-      <h3>0.5.2 · 2026-12-08</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.5.2 · 2026-12-08</h3></summary>
       <ul>
         <li>Legăturile de dosar (joncțiuni și legături simbolice) nu sunt urmate niciodată: un fișier nu mai pare duplicatul lui însuși, iar curățarea nu iese din dosarul ales.</li>
         <li>Căutarea duplicatelor: progres în MB și la fișierele mari, Oprire merge și în mijlocul unui fișier. După nume, fișierul păstrat este mereu o copie identică, niciodată una diferită.</li>
         <li>Dacă schimbi opțiunile după previzualizare, Execută îți cere s-o refaci. O lucrare oprită o spune.</li>
         <li>Fereastră mai ușor de citit: bare de derulare, margini și butoane vizibile, benzi alternate pe grupuri, dimensiuni aliniate, Coșul în roșu.</li>
-      </ul>
-      <h3>0.5.1 · 2026-12-07</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.5.1 · 2026-12-07</h3></summary>
       <ul>
         <li>Discuri fără Coș de reciclare (rețea, stickuri USB, carduri): nu se șterge nimic și ești anunțat, în loc să riști o ștergere definitivă.</li>
         <li>Mutări între discuri: mai întâi o copie temporară, originalul se șterge abia când copia e completă. Fără fișiere pe jumătate.</li>
         <li>Linux actualizat: date online și coperți, verificarea bibliotecii și fila Etichete acum pe Debian, Ubuntu și Arch.</li>
-      </ul>
-      <h3>0.5.0 · 2026-12-07</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.5.0 · 2026-12-07</h3></summary>
       <ul>
         <li>Coperți încorporate în mp3, flac, ogg, opus, m4a și m4b: adaugi, înlocuiești, ștergi.</li>
         <li>Metadatele PDF și EPUB în aceeași filă Etichete. Originalul se păstrează întreg, iar anularea îl restaurează octet cu octet.</li>
         <li>Fiecare fișier este modificat pe o copie și înlocuit doar dacă citirea ulterioară se potrivește.</li>
         <li>Corectat: compozitorul la fișierele m4a și m4b.</li>
-      </ul>
-      <h3>0.4.0 · 2026-12-06</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.4.0 · 2026-12-06</h3></summary>
       <ul>
         <li>Fila etichete audio: titlu, artist, album, an, piesă, disc, gen, compozitor și comentariu în masă pe mp3, m4a, m4b, flac, ogg, opus, wv, mpc, tta.</li>
         <li>Trei moduri: aceleași câmpuri pe toate fișierele, câmpuri citite din numele fișierului, numerotarea pieselor. Mai întâi previzualizarea, apoi scrierea.</li>
         <li>Fiecare fișier este recitit după salvare și fiecare modificare intră în Jurnal: anularea merge cât timp etichetele nu au mai fost schimbate.</li>
-      </ul>
-      <h3>0.3.0 · 2026-12-03</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.3.0 · 2026-12-03</h3></summary>
       <ul>
         <li>Fila Media: filme, seriale, muzică, cărți audio, cărți, benzi desenate și manga, fotografii. Ordonarea dosarelor, verificarea elementelor lipsă, informații tehnice.</li>
         <li>Detalii și coperți de la TMDB (cu cheia ta), MusicBrainz, Open Library și AniList.</li>
         <li>Master Organizer este open source sub licența GPL-3.0, scris cu Claude.</li>
-      </ul>
-      <h3>0.2.1 · 2026-12-03</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.2.1 · 2026-12-03</h3></summary>
       <ul>
         <li>Duplicate după nume mai sigure: „Dune (1984)” și „Dune (2021)” nu sunt copii, copiile cu conținut diferit rămân nebifate.</li>
         <li>Dosarele identice sunt comparate și după conținut, iar fiecare fișier este reverificat chiar înainte de Coșul de reciclare.</li>
         <li>Anularea merge pentru schimburi și lanțuri de redenumiri; ce a rămas în urmă poate fi reîncercat.</li>
         <li>PDF-ul comprimat se păstrează doar dacă e lizibil și are același număr de pagini; niciun fișier nu e suprascris vreodată.</li>
         <li>Instalator: coduri de ieșire reale și fără oprire la mesajele winget.</li>
-      </ul>
-      <h3>0.2.0 · 2026-12-03</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.2.0 · 2026-12-03</h3></summary>
       <ul>
         <li>Temă deschisă și întunecată în fereastră, cu paleta site-ului; la prima pornire urmează tema Windows.</li>
         <li>Butoane de acțiune evidențiate, tabele mai ușor de citit, bară de titlu întunecată în tema întunecată.</li>
-      </ul>
-      <h3>0.1.0 · 2026-12-03</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.1.0 · 2026-12-03</h3></summary>
       <ul>
         <li>Prima versiune: instalatorul de aplicații și cele șapte file pentru fișiere într-un singur exe.</li>
-      </ul>
+      </ul></details>
     </div>
   </section>
   <section id="opensource" class="novita">
@@ -444,7 +441,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.14.0 · open source (GPL-3.0) · făcut cu Claude de la Anthropic
+  <div class="giro">Master Organizer 0.15.0 · open source (GPL-3.0) · făcut cu Claude de la Anthropic
     <p>Software liber oferit „ca atare”, fără garanție. Fără legătură cu Microsoft, distribuțiile Linux sau sursele de date menționate; mărcile aparțin proprietarilor lor.</p>
     <p><a href="/ro/docs.html">Documentație</a> · <a href="/ro/privacy.html">Confidențialitate și cookie-uri</a> · <a href="/ro/legal.html">Note legale</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

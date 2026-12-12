@@ -102,16 +102,16 @@
         <h1>一次装好你的应用，文件也<em>终于井井有条</em></h1>
         <p>Master Organizer 一次装好你常用的软件，并把重命名、查找重复项、排序和清理文件夹的工具集中在同一个窗口里。</p>
         <div class="azioni">
-          <a class="bottone" href="/download/Master-Organizer-0.14.0-portable.exe" download data-linux="/download/Master-Organizer-0.14.0-x86_64.AppImage" data-mac="#macos">下载 Master Organizer 0.14.0</a>
-          <span class="nota" data-os="win">Windows 10 和 11，64 位 · 32.7 MB · 单个文件，无需安装</span>
-          <span class="nota" data-os="linux" hidden>64 位 Linux · 13.8 MB · AppImage，单个文件</span>
+          <a class="bottone" href="#download">下载 Master Organizer 0.15.0</a>
+          <span class="nota" data-os="win">Windows 10 和 11，64 位 · 33.4 MB · 单个文件，无需安装</span>
+          <span class="nota" data-os="linux" hidden>64 位 Linux · 13.9 MB · AppImage，单个文件</span>
           <span class="nota" data-os="mac" hidden>macOS 12 或更高版本 · Apple Silicon 和 Intel</span>
           <span class="nota anche">也适用于 <a href="#linux">Linux</a> · <a href="#macos">macOS</a></span>
         </div>
       </div>
       <div class="anteprima" role="img" aria-label="重命名预览：六张名称各异的照片变成 Vacanze 2026 001、002、003">
         <div class="finestra">
-          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Master Organizer 0.14.0 · 重命名
+          <div class="barra-titolo"><img src="/icona.png" alt="" width="16" height="16">Master Organizer 0.15.0 · 重命名
             <span class="schede-finte"><span>程序</span><span class="attiva">重命名</span><span>重复项</span></span>
           </div>
           <table>
@@ -139,7 +139,7 @@
         <div class="scheda larga">
           <div>
             <h3>应用</h3>
-            <p>应用列表只需写一次；在每台新电脑上，它会全部安装（Windows 用 winget，Linux 用 apt 或 pacman，Mac 用 Homebrew），静默进行，跳过已安装的。列表就放在 exe 旁边，以后的每台电脑都能用。之后它会查找更新，并更新你勾选的那些。</p>
+            <p>应用列表只需写一次；在每台新电脑上，它会全部安装（Windows 用 winget，Linux 用 apt 或 pacman，Mac 用 Homebrew），静默进行，跳过已安装的。列表就放在 exe 旁边，以后的每台电脑都能用。之后它会查找更新，更新你勾选的那些，并卸载你不再使用的。</p>
           </div>
 <pre class="codice">{ <span class="chiave">"programmi"</span>: [
   { <span class="chiave">"id"</span>: <span class="valore">"7zip.7zip"</span> },
@@ -181,7 +181,7 @@
         </div>
         <div class="scheda">
           <h3>比较和空间</h3>
-          <p>比较两个文件夹（仅此处有、仅彼处有、不同），复制缺少的内容，或让第二个文件夹与第一个一致。用方块图显示什么占满了磁盘。</p>
+          <p>比较两个文件夹（仅此处有、仅彼处有、不同），复制缺少的内容，或让第二个文件夹与第一个一致。用一张方块图逐个文件显示整个磁盘，并列出最大的文件夹和扩展名。</p>
         </div>
         <div class="scheda">
           <h3>监视和计划</h3>
@@ -246,63 +246,53 @@
   <section id="download">
     <div class="giro">
       <h2>下载</h2>
-      <p class="sotto">Windows 有两种形式：便携版，只有一个 .exe 文件，直接打开，U 盘里也能用；或者安装版。</p>
-      <div class="scarica">
-        <table class="versioni">
-          <thead>
-            <tr><th>版本</th><th>日期</th><th>文件</th><th>大小</th><th>SHA-256</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>0.14.0</strong><span class="attuale">当前</span></td><td>2026-12-12</td><td><a href="/download/Master-Organizer-0.14.0-portable.exe" download><span class="file">Master-Organizer-0.14.0-portable.exe</span></a><span class="per">便携版：只有 .exe 文件，无需安装。</span></td><td>32.7 MB</td><td class="impronta">b98ac4e5cdf3475447db7e7a5ee56772e1c6028b36e844d8b3e76d4a13a7f3e9</td></tr>
-            <tr><td></td><td></td><td><a href="/download/Master-Organizer-0.14.0-setup.exe" download><span class="file">Master-Organizer-0.14.0-setup.exe</span></a><span class="per">安装版：加入开始菜单，可在 Windows 应用中卸载，无需管理员权限。</span></td><td>10.8 MB</td><td class="impronta">6cc7ac8b04235a6edd9ac1abd4ad9107d0ea688b8662e9ee2209be3bd22ca024</td></tr>
-          </tbody>
-        </table>
+      <div class="griglia-os">
+        <article class="os-scheda" id="windows">
+          <h3>Windows</h3>
+          <p class="sotto">Windows 有两种形式：便携版，只有一个 .exe 文件，直接打开，U 盘里也能用；或者安装版。</p>
+          <ul class="voci">
+          <li class="voce"><div class="v-info"><strong>安装版：加入开始菜单，可在 Windows 应用中卸载，无需管理员权限。</strong><span class="file">Master-Organizer-0.15.0-setup.exe</span><span class="v-peso">11.0 MB</span></div><a class="bottone" href="/download/Master-Organizer-0.15.0-setup.exe" download>下载</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">82a663a89466deb12343c1e1b0395121ac50004f5826f7cdd10567292f4d9dae</code></details></li>
+          <li class="voce"><div class="v-info"><strong>便携版：只有 .exe 文件，无需安装。</strong><span class="file">Master-Organizer-0.15.0-portable.exe</span><span class="v-peso">33.4 MB</span></div><a class="bottone" href="/download/Master-Organizer-0.15.0-portable.exe" download>下载</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">bab63445b43151a611d19a011f6713282f7f149deb06f6f4c32888cb6ede2418</code></details></li>
+          </ul>
+        </article>
+        <article class="os-scheda" id="linux">
+          <h3>Linux</h3>
+          <p class="sotto">同样的窗口，适用于 Ubuntu、Debian 和 Arch。“程序”标签页通过 apt 或 pacman 安装。</p>
+          <ul class="voci">
+          <li class="voce"><div class="v-info"><strong>AppImage：几乎所有发行版，较旧的也行</strong><span class="file">Master-Organizer-0.15.0-x86_64.AppImage</span><span class="v-peso">13.9 MB</span></div><a class="bottone" href="/download/Master-Organizer-0.15.0-x86_64.AppImage" download>下载</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">6d82692a8e010bba209291b134d200e0b238463d2611c56cbaa24f21ec6cb0a1</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Ubuntu、Debian、Mint</strong><span class="file">organizer_0.15.0_amd64.deb</span><span class="v-peso">10.1 MB</span></div><a class="bottone" href="/download/organizer_0.15.0_amd64.deb" download>下载</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">e7167a1ad9524c6042b21453e974915d8c584042971841d45f9291458708730b</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Arch、Manjaro、EndeavourOS</strong><span class="file">organizer-0.15.0-1-x86_64.pkg.tar.zst</span><span class="v-peso">13.7 MB</span></div><a class="bottone" href="/download/organizer-0.15.0-1-x86_64.pkg.tar.zst" download>下载</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">768b60c32c406ef1f1af710e00b448b36310be664ae9fcc89d11994c8ec8d0ad</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Fedora, RHEL, AlmaLinux, openSUSE</strong><span class="file">organizer-0.15.0-1.x86_64.rpm</span><span class="v-peso">9.9 MB</span></div><a class="bottone" href="/download/organizer-0.15.0-1.x86_64.rpm" download>下载</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">2eb2b10bf65b6128c001f8a980ef162b0817093ef07d32e7cf41db2afb0686ef</code></details></li>
+          <li class="voce"><div class="v-info"><strong>单个文件，适用于较新的发行版</strong><span class="file">Master-Organizer-0.15.0-linux-x86_64</span><span class="v-peso">34.7 MB</span></div><a class="bottone" href="/download/Master-Organizer-0.15.0-linux-x86_64" download>下载</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">09777696cfb8bf425ffd87e31f89a0ca13d8b7d965247e65a1d403cfb1f7537c</code></details></li>
+          </ul>
+        </article>
+        <article class="os-scheda" id="macos">
+          <h3>macOS</h3>
+          <p class="sotto">Mac 上的同一个窗口。“程序”标签页用 Homebrew 安装。</p>
+          <ul class="voci">
+          <li class="voce"><div class="v-info"><strong>搭载 Apple 芯片的 Mac（M1 及更新机型）</strong><span class="file">Master-Organizer-0.15.0-macos-arm64.dmg</span><span class="v-peso">12.7 MB</span></div><a class="bottone" href="/download/Master-Organizer-0.15.0-macos-arm64.dmg" download>下载</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">701caf6af64fa1f941ceb2133f6700a9fa7008aa9abb2be25c9dfce1b04d8d26</code></details></li>
+          <li class="voce"><div class="v-info"><strong>搭载 Intel 处理器的 Mac</strong><span class="file">Master-Organizer-0.15.0-macos-x86_64.dmg</span><span class="v-peso">14.2 MB</span></div><a class="bottone" href="/download/Master-Organizer-0.15.0-macos-x86_64.dmg" download>下载</a><details class="v-sha"><summary>SHA-256</summary><code class="impronta">b4fad7bfd95a40627ce8895fbc95e243f1f716893bc4eb2577390684f5a591b8</code></details></li>
+          </ul>
+        </article>
       </div>
       <p class="requisiti">需要 Windows 10（1809 或更高版本）或 Windows 11，64 位。界面提供 27 种语言，可在设置中选择。PDF 压缩使用 Ghostscript，需单独安装：<code>winget install ArtifexSoftware.GhostScript</code>。</p>
       <div class="avviso">
         <strong>首次启动时，Windows 可能会提示“Windows 已保护你的电脑”。</strong>
-        没有数字签名的新程序都会这样。请核对下载文件的 SHA-256 指纹与上面列出的一致（在 PowerShell 中：<code>Get-FileHash .\Master-Organizer-0.14.0-portable.exe</code>），然后选择“更多信息”和“仍要运行”。
-      </div>
-      <h3 class="linux" id="linux">Linux</h3>
-      <p class="sotto">同样的窗口，适用于 Ubuntu、Debian 和 Arch。“程序”标签页通过 apt 或 pacman 安装。</p>
-      <div class="scarica">
-        <table class="versioni">
-          <thead>
-            <tr><th>文件</th><th>适用于</th><th>大小</th><th>SHA-256</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><a href="/download/Master-Organizer-0.14.0-x86_64.AppImage" download><span class="file">Master-Organizer-0.14.0-x86_64.AppImage</span></a></td><td>AppImage：几乎所有发行版，较旧的也行</td><td>13.8 MB</td><td class="impronta">9568921e7b049afb41cd48298fb2e0b5d0cc6377ce008ab53a492da879dbad55</td></tr>
-            <tr><td><a href="/download/organizer_0.14.0_amd64.deb" download><span class="file">organizer_0.14.0_amd64.deb</span></a></td><td>Ubuntu、Debian、Mint</td><td>10.0 MB</td><td class="impronta">c8df5b32128f28e5e812b1fb965355d5a223416a7ca720de80edc307b9ac033e</td></tr>
-            <tr><td><a href="/download/organizer-0.14.0-1-x86_64.pkg.tar.zst" download><span class="file">organizer-0.14.0-1-x86_64.pkg.tar.zst</span></a></td><td>Arch、Manjaro、EndeavourOS</td><td>13.5 MB</td><td class="impronta">5d6bd50483af72c0432ac58402ce20d3ec65fd22646cc80cf984f944a20d7d26</td></tr>
-            <tr><td><a href="/download/Master-Organizer-0.14.0-linux-x86_64" download><span class="file">Master-Organizer-0.14.0-linux-x86_64</span></a></td><td>单个文件，适用于较新的发行版</td><td>34.3 MB</td><td class="impronta">ddac9d37d8dfd651c795dbfd711875ce5538b951a86d17beccf0b0089399dd2f</td></tr>
-          </tbody>
-        </table>
+        没有数字签名的新程序都会这样。请核对下载文件的 SHA-256 指纹与上面列出的一致（在 PowerShell 中：<code>Get-FileHash .\Master-Organizer-0.15.0-portable.exe</code>），然后选择“更多信息”和“仍要运行”。
       </div>
       <p class="requisiti">在终端中安装，位于已下载文件所在的文件夹：</p>
       <ul class="comandi">
-        <li><code>chmod +x Master-Organizer-0.14.0-x86_64.AppImage &amp;&amp; ./Master-Organizer-0.14.0-x86_64.AppImage</code></li>
-        <li><code>sudo apt install ./organizer_0.14.0_amd64.deb</code></li>
-        <li><code>sudo pacman -U organizer-0.14.0-1-x86_64.pkg.tar.zst</code></li>
-        <li><code>chmod +x Master-Organizer-0.14.0-linux-x86_64 &amp;&amp; ./Master-Organizer-0.14.0-linux-x86_64</code></li>
+        <li><code>chmod +x Master-Organizer-0.15.0-x86_64.AppImage &amp;&amp; ./Master-Organizer-0.15.0-x86_64.AppImage</code></li>
+        <li><code>sudo apt install ./organizer_0.15.0_amd64.deb</code></li>
+        <li><code>sudo pacman -U organizer-0.15.0-1-x86_64.pkg.tar.zst</code></li>
+        <li><code>sudo dnf install ./organizer-0.15.0-1.x86_64.rpm</code></li>
+        <li><code>chmod +x Master-Organizer-0.15.0-linux-x86_64 &amp;&amp; ./Master-Organizer-0.15.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">AppImage 是单个文件，几乎能在所有 64 位发行版上运行，较旧的也行：只需 glibc 2.28（Debian 10、Ubuntu 20.04、RHEL 8、openSUSE Leap 15 或更新版本）。软件包需要 glibc 2.35（Ubuntu 22.04、Debian 12、Arch 或更新版本），并会把 Master Organizer 加入应用程序菜单。</p>
-      <h3 class="linux" id="macos">macOS</h3>
-      <p class="sotto">Mac 上的同一个窗口。“程序”标签页用 Homebrew 安装。</p>
-      <div class="scarica">
-        <table class="versioni">
-          <thead>
-            <tr><th>文件</th><th>适用于</th><th>大小</th><th>SHA-256</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><a href="/download/Master-Organizer-0.14.0-macos-arm64.dmg" download><span class="file">Master-Organizer-0.14.0-macos-arm64.dmg</span></a></td><td>搭载 Apple 芯片的 Mac（M1 及更新机型）</td><td>12.5 MB</td><td class="impronta">2c36e26a51d5c122661dbfbda5bac2716a6e42a9a2c1144c6855842e788dab10</td></tr>
-            <tr><td><a href="/download/Master-Organizer-0.14.0-macos-x86_64.dmg" download><span class="file">Master-Organizer-0.14.0-macos-x86_64.dmg</span></a></td><td>搭载 Intel 处理器的 Mac</td><td>13.9 MB</td><td class="impronta">2c4a0d3a4a4f3b681a80fe093b45e6fd99acaf332c37a54d2754858b8413cafe</td></tr>
-          </tbody>
-        </table>
-      </div>
       <p class="requisiti">需要 macOS 12 Monterey 或更高版本。打开 .dmg 文件，把 Master Organizer 拖到“应用程序”文件夹。</p>
       <div class="avviso">
         <strong>首次打开时，macOS 可能会提示无法验证开发者。</strong>
-        未经 Apple 签名的应用都会这样。请核对 SHA-256 指纹与上面列出的一致（在终端中：<code>shasum -a 256 Master-Organizer-0.14.0-macos-arm64.dmg</code>），然后打开“系统设置”中的“隐私与安全性”，选择“仍要打开”。
+        未经 Apple 签名的应用都会这样。请核对 SHA-256 指纹与上面列出的一致（在终端中：<code>shasum -a 256 Master-Organizer-0.15.0-macos-arm64.dmg</code>），然后打开“系统设置”中的“隐私与安全性”，选择“仍要打开”。
       </div>
     </div>
   </section>
@@ -312,7 +302,7 @@
       <h2>如何使用</h2>
       <p class="sotto">设置刚装好系统的电脑：</p>
       <ol class="passi">
-        <li>打开 <span class="file">Master-Organizer-0.14.0-portable.exe</span>，进入<strong>程序</strong>标签页。</li>
+        <li>打开 <span class="file">Master-Organizer-0.15.0-portable.exe</span>，进入<strong>程序</strong>标签页。</li>
         <li>点击<strong>打开列表</strong>，写下你想要的应用。每个应用的 id 可以用 <code>winget search 名称</code> 找到。</li>
         <li>点击<strong>试运行</strong>查看它会做什么，然后点击<strong>安装已勾选项</strong>。Windows 只会请求一次管理员权限。</li>
       </ol>
@@ -323,7 +313,14 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>新功能</h2>
-      <h3>0.14.0 · 2026-12-12</h3>
+      <details class="ver" open><summary><h3>0.15.0 · 2026-12-12</h3></summary>
+      <ul>
+        <li>一键更新：新版本发布时，“下载并安装”会从同一网站获取它，校验数字签名并安装（Windows 上为静默安装程序，替换 AppImage，.deb、.rpm 和 Arch 软件包使用系统密码，Mac 上为 .dmg）。仅当您回答“是”时才会执行。</li>
+        <li>新增“磁盘”标签页：像 WinDirStat 一样的空间地图，显示最大的文件夹和文件、扩展名以及回收站；在“已安装的程序”中现在也可以卸载。</li>
+        <li>开机自动启动：如果开启了监视（“监视”），则隐藏启动；在 Windows 和 Mac 上会缩小为通知区域中的图标。</li>
+        <li>新的获取方式：适用于 Fedora、RHEL、AlmaLinux 和 openSUSE 的 .rpm 软件包，以及可在浏览器中显示 Master Organizer 的 Docker 镜像（位于 GitHub）。</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.14.0 · 2026-12-12</h3></summary>
       <ul>
         <li>视频和音频的最大大小：原文件的百分比或 GB 数（例如从 10 GB 压到 3 GB）。先寻找在限制内、无可见损失的最强压缩（VMAF，使用 ab-av1）；若找不到，文件仍会压到限制大小，摘要会说明这一点。</li>
         <li>全新 Home 主页，包含所有板块；Ctrl+K（Mac 上为 Cmd+K）快速搜索；每个板块都有帮助；新外观，包括高对比度；以及可放大文字和按钮的“大小”。</li>
@@ -331,28 +328,28 @@
         <li>仅在云端的文件（OneDrive、iCloud）：不会读取，因此不会被下载；板块会显示跳过了多少个。可在设置中更改。</li>
         <li>压缩包：缺少 7-Zip 时，rar 也可用 WinRAR 打开；为 7-Zip、WinRAR 和 Ghostscript 提供“安装”和“更新”按钮（winget、Homebrew、apt、pacman）。</li>
         <li>把文件夹拖到窗口上即可选择；长时间任务结束时会提醒；第三方程序的许可证位于“信息”中；在 Debian 上测试时发现的问题已修复。</li>
-      </ul>
-      <h3>0.13.0 · 2026-12-11</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.13.0 · 2026-12-11</h3></summary>
       <ul>
         <li>视频转换：由显卡（NVIDIA、Intel、AMD、Apple）代替处理器编码，失败时自动改回处理器；新增 MP4 AV1 格式；统一音量（EBU R128）；用 VMAF（ab-av1）自动选择画质；装有 MKVToolNix 时，「MKV，不重新编码」使用 mkvmerge。</li>
         <li>光盘，就像 HandBrake：DVD（VIDEO_TS）和 Blu-ray（BDMV）可转为文件，仅限无保护的光盘。反过来也行：用一个文件制作 Blu-ray（文件夹或 ISO，使用 tsMuxer）或 DVD-Video（在 Linux 和 Mac 上，使用 dvdauthor）。</li>
         <li>音频 CD：导入曲目（cyanrip，适用于 Windows 和 Linux；在 Mac 上只需转换 CD 中的 AIFF 文件），准备音频 CD（WAV + CUE，最多 80 分钟），并刻录 ISO 和 CD。</li>
         <li>「预览」「打开」「信息」按钮：视频的一帧画面、系统播放器，以及文件的全部信息（格式、轨道、编解码器、码率、语言、HDR），可直接复制。</li>
-      </ul>
-      <h3>0.12.0 · 2026-12-11</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.12.0 · 2026-12-11</h3></summary>
       <ul>
         <li>新增「已安装的程序」部分：列出电脑上的所有程序，有新版本时一并显示。可以更新勾选的程序，也可以一键全部更新（Windows 用 winget，Linux 用 apt 或 pacman，Mac 用 Homebrew）。</li>
         <li>Linux：使用 apt 更新时保留现有的配置文件，不会停在提问上。</li>
         <li>源代码在 GitHub 上：链接在页面底部。</li>
-      </ul>
-      <h3>0.11.0 · 2026-12-11</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.11.0 · 2026-12-11</h3></summary>
       <ul>
         <li>Master Organizer 已用 Rust 完全重写：功能相同，窗口相同，文件更小（Windows 安装程序从 27 MB 减到 10 MB，AppImage 从 50 MB 减到 13 MB）。</li>
         <li>上一版本的设置、预设、配置文件和操作记录仍然有效：无需重新设置。</li>
         <li>Linux：一个程序适用于所有带 glibc 2.28 或更高版本的发行版（Debian 10、Ubuntu 20.04、AlmaLinux 8 及更高版本），已在十一个系统上测试。</li>
         <li>命令行：“organizer --version”显示已安装的版本。</li>
-      </ul>
-      <h3>0.10.0 · 2026-12-10</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.10.0 · 2026-12-10</h3></summary>
       <ul>
         <li>27 种语言：界面跟随系统语言，或使用在设置中选择的语言。</li>
         <li>Linux：AppImage，单个文件，在较旧的发行版上也能运行。Windows：除单文件版外，还提供安装程序，无需管理员权限。</li>
@@ -369,8 +366,8 @@
         <li>完整性：被其他程序锁定或没有读取权限的文件，不再被标记为损坏。</li>
         <li>标签：读取文件夹后仍可填写字段；ID3 v2.3 的 mp3 文件保持 v2.3；PDF 的 XMP 元数据也会更新。</li>
         <li>已修复：被监视的文件夹反复重命名同一个文件、在磁盘之间移动只读文件、从回收站恢复正确的版本、压缩 PDF 时文件夹名称中的 %、Linux 上比较文件夹时的大小写、重定向到文件的命令行输出。</li>
-      </ul>
-      <h3>0.9.0 · 2026-12-10</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.9.0 · 2026-12-10</h3></summary>
       <ul>
         <li>命令行：无需窗口的同样功能（重复项、完整性、清理、移动、分析、比较、空间、监视、日志、撤销）。不加 --applica 只显示预览；--json 供脚本使用。</li>
         <li>“完整性”标签页：找出损坏或被截断的 PDF、EPUB、CBZ/ZIP、MOBI/AZW 和图片。默认快速检查，需要时可深度检查。默认不勾选任何内容：由你决定。</li>
@@ -378,60 +375,60 @@
         <li>新标签页：比较文件夹（仅此处有、仅彼处有、不同，复制缺少的内容且不覆盖）、空间（文件夹和最大文件的方块图）、监视（自动移动文件夹里的新文件，或只是通知你）和计划（每日检查，仅预览）。</li>
         <li>日志：送进回收站的文件可以放回原处，可全部或只恢复一部分。</li>
         <li>已修复：清理空文件夹时，会拒绝处理嵌套在其他空文件夹中的空文件夹分支。</li>
-      </ul>
-      <h3>0.5.3 · 2026-12-08</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.5.3 · 2026-12-08</h3></summary>
       <ul>
         <li>按名称查找重复项：可选择保留原件（默认）还是 x_compressed 版本。以前总是最小的文件胜出。</li>
-      </ul>
-      <h3>0.5.2 · 2026-12-08</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.5.2 · 2026-12-08</h3></summary>
       <ul>
         <li>文件夹链接（联接点和符号链接）不再被跟随：文件不会再被当成自己的重复项，清理也不会离开所选文件夹。</li>
         <li>重复项搜索：大文件也以 MB 显示进度，“停止”在文件处理中途也有效。按名称查找时，保留的文件始终是内容相同的副本，而不是不同的文件。</li>
         <li>如果在预览之后更改了选项，“执行”会要求重新预览。已停止的任务会明确说明。</li>
         <li>窗口更易阅读：可见的滚动条、边框和按钮，交替的分组条纹，对齐的大小，“回收站”显示为红色。</li>
-      </ul>
-      <h3>0.5.1 · 2026-12-07</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.5.1 · 2026-12-07</h3></summary>
       <ul>
         <li>没有回收站的磁盘（网络、U 盘、存储卡）：不会删除任何东西并会告知你，而不是冒永久删除的风险。</li>
         <li>跨磁盘移动：先做临时副本，副本完整后才移除原件。不会留下不完整的文件。</li>
         <li>Linux 已更新：在线数据和封面、资料库检查以及“标签”标签页现已支持 Debian、Ubuntu 和 Arch。</li>
-      </ul>
-      <h3>0.5.0 · 2026-12-07</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.5.0 · 2026-12-07</h3></summary>
       <ul>
         <li>mp3、flac、ogg、opus、m4a 和 m4b 中的内嵌封面：添加、替换、移除。</li>
         <li>PDF 和 EPUB 元数据在同一个“标签”标签页中。完整保留原文件，撤销时逐字节恢复。</li>
         <li>每个文件都在副本上编辑，只有回读结果一致才会替换。</li>
         <li>已修复：m4a 和 m4b 文件中的作曲者。</li>
-      </ul>
-      <h3>0.4.0 · 2026-12-06</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.4.0 · 2026-12-06</h3></summary>
       <ul>
         <li>音频标签标签页：批量处理 mp3、m4a、m4b、flac、ogg、opus、wv、mpc、tta 的标题、艺术家、专辑、年份、音轨、光盘、流派、作曲者和注释。</li>
         <li>三种方式：所有文件使用相同字段、从文件名读取字段、音轨编号。先预览，再写入。</li>
         <li>保存后每个文件都会重新读取，每项更改都会记入日志：只要标签之后没有再被改动，就可以撤销。</li>
-      </ul>
-      <h3>0.3.0 · 2026-12-03</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.3.0 · 2026-12-03</h3></summary>
       <ul>
         <li>“媒体”标签页：电影、电视节目、音乐、有声书、图书、漫画和日本漫画、照片。整理文件夹、检查缺失项目、技术信息。</li>
         <li>来自 TMDB（使用你自己的密钥）、MusicBrainz、Open Library 和 AniList 的详情与封面。</li>
         <li>Master Organizer 是采用 GPL-3.0 许可证的开源软件，由 Claude 协助编写。</li>
-      </ul>
-      <h3>0.2.1 · 2026-12-03</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.2.1 · 2026-12-03</h3></summary>
       <ul>
         <li>按名称查找重复项更安全：“Dune (1984)”和“Dune (2021)”不是副本，内容不同的副本保持不勾选。</li>
         <li>相同的文件夹也按内容比较，每个文件在送入回收站前都会再次检查。</li>
         <li>撤销对交换和重命名链有效；遗留的内容可以重试。</li>
         <li>压缩后的 PDF 只有在可读且页数相同时才保留；绝不覆盖任何文件。</li>
         <li>安装程序：真实的退出代码，遇到 winget 消息不再停止。</li>
-      </ul>
-      <h3>0.2.0 · 2026-12-03</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.2.0 · 2026-12-03</h3></summary>
       <ul>
         <li>窗口中的浅色和深色主题，使用网站的配色；首次启动时跟随 Windows 主题。</li>
         <li>突出显示的操作按钮、更易读的表格、深色主题下的深色标题栏。</li>
-      </ul>
-      <h3>0.1.0 · 2026-12-03</h3>
+      </ul></details>
+      <details class="ver"><summary><h3>0.1.0 · 2026-12-03</h3></summary>
       <ul>
         <li>首个版本：应用安装程序和七个文件标签页，集成在一个 exe 中。</li>
-      </ul>
+      </ul></details>
     </div>
   </section>
   <section id="opensource" class="novita">
@@ -444,7 +441,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.14.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
+  <div class="giro">Master Organizer 0.15.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
     <p>自由软件，按“现状”提供，不附带任何保证。与 Microsoft、Linux 发行版或所提及的数据来源无关联；商标归其各自所有者所有。</p>
     <p><a href="/zh/docs.html">使用文档</a> · <a href="/zh/privacy.html">隐私和 Cookie</a> · <a href="/zh/legal.html">法律声明</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>
