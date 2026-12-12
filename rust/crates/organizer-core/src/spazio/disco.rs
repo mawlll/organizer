@@ -688,7 +688,7 @@ pub fn dentro_sistema(p: &Path) -> bool {
         }
     } else {
         radici.extend(
-            ["/bin", "/boot", "/dev", "/etc", "/lib", "/lib32", "/lib64", "/proc", "/sbin", "/sys", "/usr", "/system", "/library", "/private"]
+            ["/bin", "/boot", "/dev", "/etc", "/lib", "/lib32", "/lib64", "/proc", "/sbin", "/sys", "/usr", "/system", "/library", "/private/etc", "/private/var/db"]
                 .iter()
                 .map(|c| uniforme(c)),
         );
