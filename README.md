@@ -17,15 +17,19 @@ Since 0.11.0 Master Organizer is written in Rust (window: [egui](https://github.
 | Linux, 64-bit | `Master-Organizer-<version>-x86_64.AppImage` | Every distribution with glibc 2.28 or newer (Debian 10, Ubuntu 20.04, AlmaLinux 8 and later) |
 | Debian, Ubuntu | `organizer_<version>_amd64.deb` | `sudo apt install ./organizer_<version>_amd64.deb` |
 | Arch | `organizer-<version>-1-x86_64.pkg.tar.zst` | `sudo pacman -U organizer-<version>-1-x86_64.pkg.tar.zst` |
+| Fedora, RHEL, AlmaLinux, openSUSE | `organizer-<version>-1.x86_64.rpm` | `sudo dnf install ./organizer-<version>-1.x86_64.rpm` |
+| Docker (any system) | `Master-Organizer-<version>-docker.tar.gz` and `-docker-compose.yml` | `docker load -i Master-Organizer-<version>-docker.tar.gz`, then `docker compose up -d` and open `http://localhost:6080`. The browser password is printed in `docker logs organizer` |
 | Linux, 64-bit | `Master-Organizer-<version>-linux-x86_64` | The bare program, for those who package it themselves |
 | macOS 12 or newer, Apple chip | `Master-Organizer-<version>-macos-arm64.dmg` | Open it and drag Master Organizer into Applications |
 | macOS 12 or newer, Intel | `Master-Organizer-<version>-macos-x86_64.dmg` | Open it and drag Master Organizer into Applications |
 
 Every file has a `.sha256` next to it. Check it before opening the file:
 
-- Windows (PowerShell): `Get-FileHash .\Master-Organizer-0.13.0-portable.exe` and compare it with the `.sha256` file.
-- Linux: `sha256sum -c Master-Organizer-0.13.0-x86_64.AppImage.sha256`
-- macOS (Terminal): `shasum -a 256 -c Master-Organizer-0.13.0-macos-arm64.dmg.sha256`
+- Windows (PowerShell): `Get-FileHash .\Master-Organizer-<version>-portable.exe` and compare it with the `.sha256` file.
+- Linux: `sha256sum -c Master-Organizer-<version>-x86_64.AppImage.sha256`
+- macOS (Terminal): `shasum -a 256 -c Master-Organizer-<version>-macos-arm64.dmg.sha256`
+
+Updates: when a new version comes out, the program offers to download and install it, only if you say yes. The file comes from the same site and is checked against a digital signature (Ed25519) before it is installed; without a valid signature nothing is installed. Inside Docker the program does not update itself: load the new image.
 
 The macOS files are built by the `macOS Rust` workflow on GitHub's Macs, the Windows files by the `Windows Rust` workflow: see [Building](#building).
 

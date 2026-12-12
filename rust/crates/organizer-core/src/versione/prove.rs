@@ -29,7 +29,7 @@ fn test_risposta_del_sito_presa_solo_se_in_forma() {
     );
     assert_eq!(
         leggi_risposta(buona.as_bytes()),
-        Some(Risposta { versione: "0.11.0".into(), sha256: BTreeMap::from([("windows".into(), sha.clone())]) })
+        Some(Risposta { versione: "0.11.0".into(), sha256: BTreeMap::from([("windows".into(), sha.clone())]), ..Default::default() })
     );
     for cattiva in [
         &b""[..],
@@ -49,7 +49,7 @@ fn test_risposta_del_sito_presa_solo_se_in_forma() {
 fn test_una_volta_al_giorno_e_spegnibile() {
     let p = Prova::nuova();
     assert!(da_controllare(Some(1000.0)));
-    let nuova = Risposta { versione: "9.0.0".into(), sha256: BTreeMap::new() };
+    let nuova = Risposta { versione: "9.0.0".into(), ..Default::default() };
     let chiamate = Arc::new(AtomicUsize::new(0));
     let c = chiamate.clone();
     let n = nuova.clone();
@@ -106,7 +106,7 @@ fn chiave_degli_altri_sistemi() {
     assert_eq!(chiave_sistema(), "linux");
 }
 
-/// La richiesta che parte: indirizzo, intestazioni, tetto di 4 KB, nessun rimando, 6 secondi.
+/// La richiesta che parte: indirizzo, intestazioni, tetto di 16 KB, nessun rimando, 6 secondi.
 #[test]
 fn richiesta_al_sito_e_risposte_cattive() {
     let p = Prova::nuova();
@@ -125,10 +125,10 @@ fn richiesta_al_sito_e_risposte_cattive() {
     assert_eq!(r.url, INDIRIZZO);
     assert_eq!(r.valore("User-Agent"), Some("Organizer/0.11.0"));
     assert_eq!(r.valore("Accept"), Some("application/json"));
-    assert_eq!((r.tetto, r.tempo_massimo, r.corpo), (4096, Duration::from_secs(6), None));
+    assert_eq!((r.tetto, r.tempo_massimo, r.corpo), (16384, Duration::from_secs(6), None));
     assert!(matches!(r.rimandi, Rimandi::Nessuno));
-    // risposta oltre i 4 KB: niente
-    *corpo.lock().unwrap() = format!(r#"{{"versione": "0.12.0", "x": "{}"}}"#, "a".repeat(5000)).into_bytes();
+    // risposta oltre i 16 KB: niente
+    *corpo.lock().unwrap() = format!(r#"{{"versione": "0.12.0", "x": "{}"}}"#, "a".repeat(17000)).into_bytes();
     assert_eq!(scarica("0.11.0"), None);
     // errore di rete: niente, mai un errore a video
     let errore: ReteFinta = Arc::new(|_r: &Richiesta| Err(ErroreRete::Http(302)));
@@ -161,4 +161,24 @@ fn numeri_come_int_di_python() {
     assert!(piu_nuova("1.0.0.1", "1.0.0")); // tuple: piu' lunga = piu' nuova
     assert!(!piu_nuova("", "0.0.1"));
     assert!(piu_nuova(crate::VERSIONE, "0.0.1"));
+}
+
+#[test]
+fn indirizzo_di_prova_solo_su_questo_computer() {
+    let p = crate::prova::Prova::nuova();
+    assert_eq!(indirizzo(), INDIRIZZO);
+    p.ambiente("ORGANIZER_VERSIONE_PROVA", Some("http://127.0.0.1:8099/versione.json"));
+    assert_eq!(indirizzo(), "http://127.0.0.1:8099/versione.json");
+    for altrove in [
+        "https://esempio.org/versione.json",
+        "http://127.0.0.1.esempio.org/versione.json",
+        "http://127.0.0.1:80@esempio.org/versione.json",
+        "http://127.0.0.1:8099.esempio.org/",
+        "http://localhost:/x",
+        "file:///etc/passwd",
+    ] {
+        p.ambiente("ORGANIZER_VERSIONE_PROVA", Some(altrove));
+        assert_eq!(indirizzo(), INDIRIZZO, "{altrove}");
+    }
+    assert!(indirizzo_locale("http://localhost:6090"));
 }

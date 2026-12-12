@@ -70,6 +70,7 @@ pub struct PerLinux {
     pub appimage: String,
     pub deb: String,
     pub arch: String,
+    pub rpm: String,
     pub bin: String,
 }
 
@@ -495,6 +496,7 @@ impl Sito {
             ("appimage", self.nome_file(v, "-x86_64.AppImage", "-x86_64.AppImage")),
             ("deb", format!("organizer_{v}_amd64.deb")),
             ("arch", format!("organizer-{v}-1-x86_64.pkg.tar.zst")),
+            ("rpm", format!("organizer-{v}-1.x86_64.rpm")),
             ("bin", self.nome_file(v, "-linux-x86_64", "-linux-x86_64")),
         ])
     }
@@ -631,6 +633,7 @@ impl Sito {
                     "appimage" => &t.l_per.appimage,
                     "deb" => &t.l_per.deb,
                     "arch" => &t.l_per.arch,
+                    "rpm" => &t.l_per.rpm,
                     _ => &t.l_per.bin,
                 };
                 format!(
@@ -649,6 +652,9 @@ impl Sito {
         }
         if let Some(n) = nome("arch") {
             cmd.push(format!("sudo pacman -U {n}"));
+        }
+        if let Some(n) = nome("rpm") {
+            cmd.push(format!("sudo dnf install ./{n}"));
         }
         if let Some(n) = nome("bin") {
             cmd.push(format!("chmod +x {n} &amp;&amp; ./{n}"));
@@ -1184,10 +1190,45 @@ impl Sito {
             let chiave = if tipo == "arm" { "mac-arm64" } else { "mac-x86_64" };
             sha.insert(chiave.into(), Value::String(s));
         }
-        let dati = json!({"versione": v, "sha256": sha});
+        let firme = self.firme(v)?;
+        let dati = if firme.is_empty() {
+            json!({"versione": v, "sha256": sha})
+        } else {
+            json!({"versione": v, "sha256": sha, "firme": firme})
+        };
         // json.dumps(indent=1) con ensure_ascii: le impronte sono gia' ASCII (lette come tali)
         let testo = lingue_sito::json_python(&dati);
         Ok(testo.chars().map(|c| if c.is_ascii() { c.to_string() } else { format!("\\u{:04x}", c as u32) }).collect())
+    }
+
+    /// Le firme Ed25519 dei file per l'aggiornamento dal programma {tipo: firma in esadecimale}:
+    /// ogni `<file>.firma` accanto al file (lo scrive `xtask firma file`). Un file senza firma
+    /// non compare: quel tipo di installazione non si aggiorna da solo, si apre la pagina.
+    pub fn firme(&self, v: &str) -> Esito<Map<String, Value>> {
+        let tipi = [
+            ("windows-setup", self.nome_file(v, "-setup.exe", "-setup.exe")),
+            ("windows-portatile", self.nome_portatile(v)),
+            ("linux-appimage", self.nome_file(v, "-x86_64.AppImage", "-x86_64.AppImage")),
+            ("linux-binario", self.nome_file(v, "-linux-x86_64", "-linux-x86_64")),
+            ("linux-deb", format!("organizer_{v}_amd64.deb")),
+            ("linux-arch", format!("organizer-{v}-1-x86_64.pkg.tar.zst")),
+            ("linux-rpm", format!("organizer-{v}-1.x86_64.rpm")),
+            ("mac-arm64", self.nome_file(v, "-macos-arm64.dmg", "-macos-arm64.dmg")),
+            ("mac-x86_64", self.nome_file(v, "-macos-x86_64.dmg", "-macos-x86_64.dmg")),
+        ];
+        let mut out = Map::new();
+        for (tipo, nome) in tipi {
+            let f = self.file(&format!("{nome}.firma"));
+            if !f.exists() || !self.file(&nome).exists() {
+                continue;
+            }
+            let firma = leggi_sha(&f)?;
+            if firma.len() != 128 || !firma.bytes().all(|c| matches!(c, b'0'..=b'9' | b'a'..=b'f')) {
+                return Err(format!("{}: firma non valida", f.display()));
+            }
+            out.insert(tipo.into(), Value::String(firma));
+        }
+        Ok(out)
     }
 
     /// Scrive versione.json, e per ogni lingua index.html e le due pagine legali, sotto `uscita`.

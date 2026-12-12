@@ -1,0 +1,21 @@
+# Desktop Linux di prova per Organizer su Fedora, con XFCE, aperto nel browser (noVNC).
+# Gemello di Dockerfile (Debian/Ubuntu) e Dockerfile.arch: stesso avvio.sh, stesso utente «prova».
+# Fedora fa da scorciatoia per tutta la famiglia .rpm (RHEL, Alma, Rocky): il .rpm del rilascio
+# si prova qui con `dnf install` (vedi desktop.ps1 -ProvaAggiornamento).
+FROM fedora:latest
+RUN dnf install -y --setopt=install_weak_deps=False \
+        xorg-x11-server-Xvfb x11vnc novnc python3-websockify python3 dbus-x11 \
+        xfce4-session xfwm4 xfdesktop xfce4-panel xfce4-terminal xfce4-notifyd Thunar \
+        libnotify mesa-dri-drivers mesa-libGL mesa-libEGL libxkbcommon-x11 libXcursor libXi libXrandr \
+        libwayland-client libwayland-cursor libwayland-egl xdg-utils dejavu-sans-fonts \
+        sudo ca-certificates curl file zip unzip which polkit procps-ng \
+    && dnf clean all
+RUN useradd -m -s /bin/bash prova \
+    && echo 'prova ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/prova && chmod 440 /etc/sudoers.d/prova
+COPY avvio.sh /usr/local/bin/avvio.sh
+RUN tr -d '\r' < /usr/local/bin/avvio.sh > /tmp/a && install -m755 /tmp/a /usr/local/bin/avvio.sh && rm /tmp/a
+USER prova
+WORKDIR /home/prova
+ENV LIBGL_ALWAYS_SOFTWARE=1 DISPLAY=:1
+EXPOSE 6080
+CMD ["/usr/local/bin/avvio.sh"]

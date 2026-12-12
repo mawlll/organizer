@@ -39,7 +39,7 @@ fn adattatori_veri_prima_del_software() {
 #[test]
 fn opzioni_della_finestra() {
     for m in [Motore::Wgpu, Motore::Glow] {
-        let o = opzioni(m);
+        let o = opzioni(m, false);
         assert_eq!(o.renderer, if m == Motore::Wgpu { eframe::Renderer::Wgpu } else { eframe::Renderer::Glow });
         assert_eq!(o.viewport.title.as_deref(), Some(app::titolo_finestra().as_str()));
         assert_eq!(o.viewport.min_inner_size, Some(egui::vec2(900.0, 560.0)));

@@ -1,0 +1,16 @@
+# Collaudi di Organizer (cargo test) su Fedora vero. Gemello di Dockerfile.collaudi (Debian/Ubuntu).
+# Solo per collaudare: niente servizi, niente porte. Utente normale (i collaudi sui permessi lo richiedono).
+FROM fedora:latest
+# font CJK: il banco dei collaudi va in panic sui glifi mancanti apposta
+RUN dnf install -y --setopt=install_weak_deps=False \
+        gcc gcc-c++ make pkgconf-pkg-config git curl ca-certificates file findutils \
+        xorg-x11-server-Xvfb xauth mesa-dri-drivers mesa-libGL mesa-libEGL libxkbcommon-x11 libXcursor libXi libXrandr \
+        wayland-devel dejavu-sans-fonts google-noto-sans-cjk-fonts \
+    && dnf clean all
+RUN useradd -m collaudo && mkdir -p /target /home/collaudo/.cargo/registry \
+    && chown -R collaudo:collaudo /target /home/collaudo/.cargo
+USER collaudo
+ENV PATH=/home/collaudo/.cargo/bin:$PATH CARGO_TARGET_DIR=/target ORGANIZER_SENZA_RETE=1 LIBGL_ALWAYS_SOFTWARE=1
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+    | sh -s -- -y --profile minimal --default-toolchain 1.100.1
+WORKDIR /src/rust

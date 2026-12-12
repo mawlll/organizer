@@ -9,6 +9,7 @@
 pub mod analisi;
 pub mod archivi;
 pub mod confronto;
+pub mod disco;
 pub mod duplicati;
 pub mod home;
 pub mod immagini;
@@ -75,6 +76,7 @@ pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
         ("Analisi", "Analisi"),
         ("Confronto", "Confronto"),
         ("Spazio", "Spazio"),
+        ("Disco", "Disco"),
         ("Osserva", "Osserva"),
         ("Pianifica", "Pianifica"),
         ("Registro", "Registro"),
@@ -89,6 +91,7 @@ fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
         "Analisi" => Box::new(analisi::Analisi::default()),
         "Confronto" => Box::new(confronto::Confronto::default()),
         "Spazio" => Box::new(spazio::Spazio::default()),
+        "Disco" => Box::new(disco::Disco::default()),
         "Osserva" => Box::new(osserva::Osserva::default()),
         "Pianifica" => Box::new(pianifica::Pianifica::default()),
         "Registro" => Box::new(registro::Registro::default()),

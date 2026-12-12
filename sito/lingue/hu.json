@@ -29,7 +29,7 @@
   "f_sotto": "Minden szakasz először megmutatja, mit fog tenni. Csak az történik meg, amit bejelölve hagysz.",
   "prog": [
    "Alkalmazások",
-   "Írd meg egyszer az alkalmazások listáját; minden új gépen mindet telepíti (Windowson winget, Linuxon apt vagy pacman, Macen Homebrew), csendben, kihagyva a már meglévőket. A lista az exe mellett marad, és minden későbbi géphez jó. Később frissítéseket keres, és frissíti azokat, amelyeket bejelölsz."
+   "Írd meg egyszer az alkalmazások listáját; minden új gépen mindet telepíti (Windowson winget, Linuxon apt vagy pacman, Macen Homebrew), csendben, kihagyva a már meglévőket. A lista az exe mellett marad, és minden későbbi géphez jó. Aztán frissítéseket keres, frissíti azokat, amelyeket bejelölsz, és eltávolítja azokat, amelyeket már nem használsz."
   ],
   "schede": [
    [
@@ -66,7 +66,7 @@
    ],
    [
     "Összehasonlítás és hely",
-    "Két mappa összehasonlítása (csak itt, csak ott, eltérő), a hiányzók másolása, vagy a második mappa az elsővel azonossá tétele. Csempés térkép arról, mi tölti meg a lemezt."
+    "Két mappa összehasonlítása (csak itt, csak ott, eltérő), a hiányzók másolása, vagy a második mappa az elsővel azonossá tétele. Egy teljes lemez csempés térképen, fájlról fájlra, a legnagyobb mappákkal és kiterjesztésekkel."
    ],
    [
     "Figyelés és ütemezés",
@@ -128,8 +128,8 @@
   "d_h2": "Letöltés",
   "d_sotto": "Windowsra két formában: hordozható, csak az .exe fájl, ami akár pendrive-ról is megnyitható, vagy telepítővel.",
   "d_per": {
-    "exe": "Hordozható: csak az .exe fájl, nincs mit telepíteni.",
-    "setup": "Telepítő: Start menü, a Windows alkalmazásai között távolítható el, rendszergazdai jog nem kell."
+   "exe": "Hordozható: csak az .exe fájl, nincs mit telepíteni.",
+   "setup": "Telepítő: Start menü, a Windows alkalmazásai között távolítható el, rendszergazdai jog nem kell."
   },
   "d_col": [
    "Verzió",
@@ -151,7 +151,8 @@
    "appimage": "AppImage: szinte bármely disztribúció, régebbi is",
    "deb": "Ubuntu, Debian, Mint",
    "arch": "Arch, Manjaro, EndeavourOS",
-   "bin": "egyetlen fájl, friss disztribúciók"
+   "bin": "egyetlen fájl, friss disztribúciók",
+   "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
   },
   "l_cmd_t": "Telepítés terminálból, a letöltött fájl mappájában:",
   "l_req": "Az AppImage egyetlen fájl, amely szinte bármely 64 bites disztribúción elindul, régebbin is: elég hozzá a glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 vagy újabb). A csomagokhoz glibc 2.35 kell (Ubuntu 22.04, Debian 12, Arch vagy újabb), és felveszik az Master Organizert az alkalmazások menüjébe.",
@@ -189,6 +190,12 @@
   "m_avv": "Ez az Apple által nem aláírt appoknál fordul elő. Ellenőrizd, hogy az SHA-256 ujjlenyomat egyezik a fentivel (a Terminálban: <code>shasum -a 256 {f}</code>), majd nyisd meg a Rendszerbeállítások, Adatvédelem és biztonság részt, és válaszd a „Megnyitás mindenképp” lehetőséget."
  },
  "novita": {
+  "0.15.0": [
+   "Frissítés egy kattintással: új verzió megjelenésekor a «Letöltés és telepítés» ugyanarról a webhelyről tölti le, ellenőrzi a digitális aláírást, és telepíti (csendes telepítő Windowson, lecserélt AppImage, .deb, .rpm és Arch csomagok a rendszerjelszóval, .dmg Mac gépen). Csak akkor, ha az Igen választ adod.",
+   "Új «Lemez» fül: a tárhely térképe a WinDirStat mintájára, a legnagyobb mappákkal és fájlokkal, a kiterjesztésekkel és a Lomtárral; a «Telepített programok» között mostantól eltávolítani is lehet.",
+   "Indítás a számítógéppel együtt: rejtve indul, ha be van kapcsolva egy figyelés («Figyelés»), Windowson és Mac gépen pedig ikonná zsugorodik az értesítési területen.",
+   "Új módok a beszerzésére: .rpm csomag Fedorához, RHEL-hez, AlmaLinuxhoz és openSUSE-hoz, valamint egy Docker-kép, amely a Master Organizert a böngészőben jeleníti meg (a GitHubon)."
+  ],
   "0.14.0": [
    "Videó és hang legnagyobb mérete: az eredeti százaléka vagy GB-ban megadva (például 10-ről 3 GB-ra). Először a legerősebb, látható veszteség nélküli tömörítést keresi (VMAF, ab-av1-gyel), amely belefér a korlátba; ha nincs ilyen, a fájlt akkor is a korlátra viszi, és az összegzés ezt jelzi.",
    "Új Home az összes szakasszal, gyorskeresés Ctrl+K-val (Macen Cmd+K), súgó minden szakaszban, új megjelenések, köztük Magas kontraszt, és Méret a szöveg és a gombok nagyításához.",
@@ -327,7 +334,7 @@
     [
      "A program a te számítógépeden dolgozik: nincs fiók, nincs telemetria, semmit nem küld az adatkezelőnek. A visszavonási naplók és a beállítások (a TMDB-kulcsodat is beleértve) a felhasználói mappádban maradnak. Csak ezekben az esetekben csatlakozik az internetre:",
      [
-      "új verzió értesítése: naponta legfeljebb egyszer a program letölt egy kis fájlt erről az oldalról (<code>versione.json</code>), hogy megtudja, megjelent-e újabb verzió. Nem küld adatot és azonosítót: az oldal csak az IP-címet és a program verziószámát kapja meg, mint bármely látogatásnál, a fent leírt feltételekkel. A program Beállításaiban kikapcsolható; semmit nem tölt le és nem telepít;",
+      "új verzió értesítése: naponta legfeljebb egyszer a program letölt egy kis fájlt erről az oldalról (<code>versione.json</code>), hogy megtudja, megjelent-e újabb verzió. Nem küld adatot és azonosítót: az oldal csak az IP-címet és a program verziószámát kapja meg, mint bármely látogatásnál, a fent leírt feltételekkel. A program Beállításaiban kikapcsolható; az új verziót csak akkor tölti le és telepíti, ha „Igen” választ adsz, ugyanarról az oldalról, és csak akkor, ha a digitális aláírás egyezik;",
       "Alkalmazások szakasz: a winget (Microsoft) vagy az apt/pacman letölti a kiválasztott alkalmazásokat és frissítéseket keres, amikor kéred;",
       "Média szakasz, részletek és borítók, amikor kéred: a keresett cím és szerző az IP-címeddel együtt eljut a TMDB-hez, a MusicBrainzhez, a Cover Art Archive-hoz (Internet Archive), az Open Libraryhez (Internet Archive) vagy az AniListhez, mindegyikhez a saját adatvédelmi tájékoztatója szerint; néhány az Európai Unión kívül van."
      ]
@@ -563,6 +570,22 @@
     ]
    ],
    [
+    "Lemez",
+    [
+     "Egy teljes lemezt vagy egy mappát elemez, fájlról fájlra. Fent a számítógép minden lemezéhez van egy csempe a szabad hellyel és a foglalt hely sávjával: a csempére kattintva az egész lemez elemzése indul. Egyetlen mappához írd be a <strong>Mappa</strong> mezőbe, és nyomd meg az <strong>Elemzés</strong> gombot. Az olvasás egyszerre több processzort használ: több millió fájlt tartalmazó lemezen néhány tíz másodpercig tart. A <strong>Leállítás</strong> megszakítja, és ilyenkor a méretek csak a már beolvasottat számolják.",
+     "A csempés térkép minden fájlt akkora téglalapként mutat, amekkora a mérete, a kiterjesztés szerint színezve; a mappák belül nyílnak ki, amíg van hely megrajzolni őket. Egy blokk fölé víve az egeret látszik az útvonal és a méret. Kattintás kiválasztja az elemet, dupla kattintás belép a mappába; a térkép fölötti útvonal és a <strong>Felsőbb mappa</strong> visz vissza.",
+     "A térkép alatt három lista van:",
+     [
+      "<strong>Mappák</strong>: fa a legnagyobb mappától kezdve, a fölötte lévő mappán belüli részesedéssel, a mérettel és a fájlok számával. A háromszög nyit és zár, dupla kattintás megmutatja a mappát a térképen;",
+      "<strong>Kiterjesztések</strong>: mennyi helyet foglal egy-egy fájltípus, ugyanazzal a színnel, mint a térképen;",
+      "<strong>Legnagyobb fájlok</strong>: az egész elemzés 1000 legnagyobb fájlja."
+     ],
+     "Hogy ne teljen meg a memória, minden mappából csak a 24 legnagyobb fájl marad külön elem; a többi egyetlen szürke elemmé válik: „N kisebb fájl”. A mappák mérete mindig mindent beszámít.",
+     "A kiválasztott elemmel: a <strong>Mappa megnyitása</strong> megnyitja a fájlkezelőben (fájl esetén az azt tartalmazó mappát); a <strong>Lomtárba küldés</strong> a Lomtárba küldi a fájlt vagy az egész mappát egy kérdés után, amely megmondja a méretét, és a Naplóból visszaállítható; a <strong>Végleges törlés</strong> csak fájlokra működik. A lemez gyökere, a felhasználói mappa és a rendszermappák (Windows, Program Files, /usr és hasonlók) innen nem törölhetők. Törlés után a méretek a lemez újraolvasása nélkül frissülnek.",
+     "A hivatkozásokba és csatlakozási pontokba (junction) nem lép be, mert ugyanazt a helyet kétszer számolnák; Linuxon és Macen a mappán belül csatolt más lemezekbe sem. A jogosultságok miatt nem olvasható mappákat megszámolja, és a végén jelzi."
+    ]
+   ],
+   [
     "Elemzés",
     [
      "Megmutatja, mi foglalja a helyet egy mappában: kiterjesztésenként hány fájl van és mennyit nyomnak, a legnehezebbtől kezdve, majd az 50 legnagyobb fájlt. Nyomd meg az <strong>Elemzés</strong> gombot. Csak olvas: egyetlen fájlhoz sem nyúl.",
@@ -627,7 +650,7 @@
      "Egyszerre sok fájl címkéit írja: az mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc hangfájlokét, valamint a PDF és EPUB fájlok metaadatait. Semmit sem keres online.",
      "Nyomd meg a <strong>Mappa beolvasása</strong> gombot az aktuális címkék megtekintéséhez. A <strong>Kijelölt betöltése a mezőkbe</strong> a kiválasztott sor címkéit a mezőkbe másolja. A <strong>Művelet</strong> ezek egyike:",
      [
-      "<strong>töltsd ki a fenti mezőket</strong>: Cím, Előadó, Album, Album előadója, Év, Szám, Lemez, Műfaj, Zeneszerző, Megjegyzés. Az üres mező nem változtat semmit; egy címke törléséhez írd be: &lt;vuoto&gt;. PDF-eknél a cím, az előadó (szerző), a megjegyzés (tárgy) és a műfaj (kulcsszavak) érvényes; EPUB-oknál az év is;",
+      "<strong>töltsd ki a fenti mezőket</strong>: Cím, Előadó, Album, Album előadója, Év, Szám, Lemez száma, Műfaj, Zeneszerző, Megjegyzés. Az üres mező nem változtat semmit; egy címke törléséhez írd be: &lt;vuoto&gt;. PDF-eknél a cím, az előadó (szerző), a megjegyzés (tárgy) és a műfaj (kulcsszavak) érvényes; EPUB-oknál az év is;",
       "<strong>a fájlnévből</strong>: a címkéket a névből veszi a <strong>minta</strong> szerint, alapból {artist} - {title};",
       "<strong>számozza a számokat</strong>: minden mappában név szerinti sorrendben számozza a fájlokat, az <strong>első szám</strong> értékétől, az <strong>összesítéssel (3/12)</strong> beállítással, ha az összes számot is szeretnéd."
      ],
@@ -728,6 +751,7 @@
     [
      "Megmutatja a számítógépre telepített programokat az aktuális és az elérhető verzióval: Windowson wingettel, Linuxon apt-tal vagy pacmannal (apt esetén csak a kézzel telepített csomagokat), Macen Homebrew-val. Az ellenőrzés magától elindul, amikor először megnyitod a szakaszt; a <strong>Frissítések keresése</strong> újra lefuttatja.",
      "A <strong>Keresés</strong> név vagy azonosító szerint szűr, a <strong>Csak frissítéssel</strong> elrejti a többit. A <strong>Bejelöltek frissítése</strong> a kiválasztottakat frissíti; az <strong>Összes frissítése</strong> mindent frissít, aminek van új verziója. Windowson a frissítés külön ablakban nyílik meg. A végén a lista újra beolvasódik.",
+     "A <strong>Bejelöltek eltávolítása</strong> eltávolítja a számítógépről a bejelölt programokat, azokat is, amelyekhez nincs frissítés, egy kérdés után, amely felsorolja őket. Windowson az eltávolítás külön ablakban nyílik meg, és egyes programok saját kérdéseket tesznek fel. Linuxon apt esetén először próbafuttatás történik, és a kérdés azt is megmondja, mely más csomagok tűnnének el, mert szükségük van a bejelöltekre; a pacman és a Homebrew maguktól megtagadják, ha egy másik programnak szüksége van rájuk.",
      "Az új verzióval rendelkező, de bizonytalan azonosítójú sor (a winget néha lerövidíti) nem jelölhető be: csak az <strong>Összes frissítése</strong> frissíti."
     ]
    ],
@@ -777,7 +801,7 @@
       "Linux: ~/.local/share/organizer (vagy az XDG_DATA_HOME által megadott mappa)."
      ],
      "Adatvédelem: nincs fiók és nincs telemetria. A program csak akkor kapcsolódik az internetre, ha kéred: a winget, az apt, a pacman vagy a Homebrew a telepítéshez, az FFmpeg és az ab-av1 letöltése a GitHubról, valamint a Média szolgáltatásai (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), amelyek megkapják a keresett címet és az IP-címedet. Magától legfeljebb naponta egyszer beolvassa a legújabb verziószámot a Master Organizer webhelyéről: a webhely megkapja az IP-címedet és az általad használt verziót. Ez kikapcsolható a Beállításokban.",
-     "Amikor új verzió jelenik meg, az alsó sávban egy „Elérhető a(z) … verzió” gomb jelenik meg. Megmutatja a fájl SHA-256 ellenőrző összegét, és megnyitja a letöltési oldalt: a Master Organizer magától semmit sem tölt le és nem telepít.",
+     "Amikor új verzió jelenik meg, az alsó sávban egy „Elérhető a(z) … verzió” gomb jelenik meg. Ha ez a telepítés magától tud frissíteni (Windows telepítő vagy egyetlen fájl, AppImage, Linux egyetlen fájl, .deb, Arch vagy .rpm csomag, Mac alkalmazás), a program megkérdezi: „Letölti és telepíti most?”: az „Igen” válasszal letölti a fájlt erről az oldalról, ellenőrzi az SHA-256 ellenőrző összegét és a digitális aláírását (Ed25519, a programba írt nyilvános kulccsal), és ha valamelyik nem egyezik, törli, és soha nem nyitja meg. Ezután telepít: a Windows telepítő magától bezárul és újra megnyílik, az egyetlen fájl és az AppImage lecserélődik, a Linux csomagok jelszót kérnek a rendszertől (pkexec), a Mac alkalmazás az Alkalmazások mappában cserélődik le. Dockerben nincs frissítés: az új képfájlt kell letölteni. Ahol ez nincs előírva, megmutatja az SHA-256 ellenőrző összeget és megnyitja a letöltési oldalt.",
      "A Master Organizer szabad szoftver (GPL-3.0-or-later), úgy, ahogy van, garancia nélkül. Tarts biztonsági másolatot a fontos fájlokról, nézd át az előnézetet, és csak olyan fájlokon használd, amelyek kezelésére jogod van."
     ]
    ],

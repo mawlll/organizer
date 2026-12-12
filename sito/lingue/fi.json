@@ -29,7 +29,7 @@
   "f_sotto": "Jokainen osio näyttää ensin, mitä se aikoo tehdä. Vain valituksi jätetyt tehdään.",
   "prog": [
    "Sovellukset",
-   "Kirjoita sovelluslistasi kerran; jokaisella uudella koneella se asentaa ne kaikki (Windowsissa winget, Linuxissa apt tai pacman, Macissa Homebrew) hiljaa ja ohittaa jo asennetut. Lista pysyy exen vieressä ja toimii jokaisella seuraavalla koneella. Myöhemmin se etsii päivityksiä ja päivittää ne, jotka valitset."
+   "Kirjoita sovelluslistasi kerran; jokaisella uudella koneella se asentaa ne kaikki (Windowsissa winget, Linuxissa apt tai pacman, Macissa Homebrew) hiljaa ja ohittaa jo asennetut. Lista pysyy exen vieressä ja toimii jokaisella seuraavalla koneella. Sitten se etsii päivityksiä, päivittää valitsemasi ja poistaa ne, joita et enää käytä."
   ],
   "schede": [
    [
@@ -66,7 +66,7 @@
    ],
    [
     "Vertaa ja tila",
-    "Vertaa kahta kansiota (vain täällä, vain tuolla, erilaiset), kopioi puuttuvat tai tee toisesta samanlainen kuin ensimmäinen. Ruutukartta siitä, mikä täyttää levyn."
+    "Vertaa kahta kansiota (vain täällä, vain tuolla, erilaiset), kopioi puuttuvat tai tee toisesta samanlainen kuin ensimmäinen. Koko levy ruutukarttana tiedosto tiedostolta, suurimpine kansioineen ja tiedostopäätteineen."
    ],
    [
     "Tarkkaile ja ajasta",
@@ -128,8 +128,8 @@
   "d_h2": "Lataa",
   "d_sotto": "Windowsille kaksi muotoa: siirrettävä, pelkkä .exe-tiedosto, joka aukeaa vaikka USB-tikulta, tai asennusohjelma.",
   "d_per": {
-    "exe": "Siirrettävä: pelkkä .exe-tiedosto, ei mitään asennettavaa.",
-    "setup": "Asennusohjelma: Käynnistä-valikko, poisto Windowsin sovelluksista, ei vaadi järjestelmänvalvojan oikeuksia."
+   "exe": "Siirrettävä: pelkkä .exe-tiedosto, ei mitään asennettavaa.",
+   "setup": "Asennusohjelma: Käynnistä-valikko, poisto Windowsin sovelluksista, ei vaadi järjestelmänvalvojan oikeuksia."
   },
   "d_col": [
    "Versio",
@@ -151,7 +151,8 @@
    "appimage": "AppImage: lähes mikä tahansa jakelu, myös vanhempi",
    "deb": "Ubuntu, Debian, Mint",
    "arch": "Arch, Manjaro, EndeavourOS",
-   "bin": "yksi tiedosto, uudet jakelut"
+   "bin": "yksi tiedosto, uudet jakelut",
+   "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
   },
   "l_cmd_t": "Asenna päätteestä ladatun tiedoston kansiossa:",
   "l_req": "AppImage on yksi tiedosto, joka toimii lähes missä tahansa 64-bittisessä jakelussa, myös vanhemmassa: sille riittää glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 tai uudempi). Paketit vaativat glibc 2.35:n (Ubuntu 22.04, Debian 12, Arch tai uudempi) ja lisäävät Master Organizerin sovellusvalikkoon.",
@@ -189,6 +190,12 @@
   "m_avv": "Näin käy apeille, joita Apple ei ole allekirjoittanut. Tarkista, että SHA-256-sormenjälki täsmää yllä olevan kanssa (Päätteessä: <code>shasum -a 256 {f}</code>), avaa sitten Järjestelmäasetukset, Tietosuoja ja turvallisuus, ja valitse ”Avaa silti”."
  },
  "novita": {
+  "0.15.0": [
+   "Päivitys yhdellä napsautuksella: kun uusi versio julkaistaan, «Lataa ja asenna» hakee sen samalta sivustolta, tarkistaa digitaalisen allekirjoituksen ja asentaa sen (äänetön asennusohjelma Windowsissa, AppImage korvataan, .deb-, .rpm- ja Arch-paketit järjestelmän salasanalla, .dmg Macissa). Vain jos vastaat Kyllä.",
+   "Uusi «Levy»-välilehti: tilan kartta WinDirStatin tapaan, raskaimmat kansiot ja tiedostot, tiedostopäätteet ja Roskakori; kohdassa «Asennetut ohjelmat» voi nyt myös poistaa asennuksen.",
+   "Käynnistys tietokoneen mukana: käynnistyy piilotettuna, jos jokin seuranta («Tarkkaile») on päällä, ja Windowsissa ja Macissa se pienenee kuvakkeeksi ilmoitusalueelle.",
+   "Uusia tapoja saada se: .rpm-paketti Fedoralle, RHELille, AlmaLinuxille ja openSUSElle sekä Docker-image, joka näyttää Master Organizerin selaimessa (GitHubissa)."
+  ],
   "0.14.0": [
    "Videon ja äänen enimmäiskoko: prosenttiosuus alkuperäisestä tai määrä gigatavuina (esimerkiksi 10:stä 3 GB:hen). Ensin etsitään vahvin pakkaus ilman näkyvää laatuhäviötä (VMAF, ab-av1:llä), joka mahtuu rajaan; jos sellaista ei ole, tiedosto tuodaan silti rajaan ja yhteenveto kertoo sen.",
    "Uusi Home kaikkine osioineen, pikahaku Ctrl+K:lla (Macissa Cmd+K), ohje jokaisessa osiossa, uusia ulkoasuja, muun muassa Korkea kontrasti, ja Koko tekstin ja painikkeiden suurentamiseen.",
@@ -327,7 +334,7 @@
     [
      "Ohjelma toimii tietokoneellasi: ei tiliä, ei telemetriaa, rekisterinpitäjälle ei lähetetä mitään. Kumoamislokit ja asetukset (mukaan lukien TMDB-avaimesi) pysyvät käyttäjäkansiossasi. Se ottaa yhteyden internetiin vain näissä tapauksissa:",
      [
-      "ilmoitus uudesta versiosta: korkeintaan kerran päivässä ohjelma lukee tältä sivustolta pienen tiedoston (<code>versione.json</code>) saadakseen selville, onko uudempi versio ilmestynyt. Se ei lähetä tietoja eikä tunnisteita: sivusto saa vain IP-osoitteen ja ohjelman versionumeron, kuten jokaisesta vierailusta, edellä kirjoitetuin ehdoin. Sen voi kytkeä pois ohjelman Asetuksissa; se ei lataa eikä asenna mitään;",
+      "ilmoitus uudesta versiosta: korkeintaan kerran päivässä ohjelma lukee tältä sivustolta pienen tiedoston (<code>versione.json</code>) saadakseen selville, onko uudempi versio ilmestynyt. Se ei lähetä tietoja eikä tunnisteita: sivusto saa vain IP-osoitteen ja ohjelman versionumeron, kuten jokaisesta vierailusta, edellä kirjoitetuin ehdoin. Sen voi kytkeä pois ohjelman Asetuksissa; se lataa ja asentaa uuden version vain, jos vastaat ”Kyllä”, samalta sivustolta, ja vain jos digitaalinen allekirjoitus täsmää;",
       "Ohjelmat-osio: winget (Microsoft) tai apt/pacman lataa valitsemasi sovellukset ja etsii päivityksiä, kun pyydät;",
       "Media-osio, tiedot ja kansikuvat, kun pyydät: haettu nimi ja tekijä saapuvat IP-osoitteesi kanssa TMDB:lle, MusicBrainzille, Cover Art Archivelle (Internet Archive), Open Librarylle (Internet Archive) tai AniListille, kullekin niiden oman tietosuojaselosteen mukaisesti; osa on Euroopan unionin ulkopuolella."
      ]
@@ -563,6 +570,22 @@
     ]
    ],
    [
+    "Levy",
+    [
+     "Analysoi kokonaisen levyn tai kansion tiedosto tiedostolta. Ylhäällä on ruutu jokaiselle tietokoneen levylle, ja siinä vapaa tila ja käytetyn tilan palkki: napsautus ruutuun analysoi koko levyn. Yksittäisen kansion voit kirjoittaa kenttään <strong>Kansio</strong> ja painaa <strong>Analysoi</strong>. Luku käyttää useita suorittimia yhtä aikaa: levyllä, jolla on miljoonia tiedostoja, se kestää muutamia kymmeniä sekunteja. <strong>Pysäytä</strong> keskeyttää sen, ja koot lasketaan silloin vain jo luetusta.",
+     "Ruutukartta näyttää jokaisen tiedoston suorakulmiona, joka on yhtä suuri kuin tiedoston koko, väritettynä tiedostopäätteen mukaan; kansiot avautuvat sisäkkäin niin kauan kuin niille on tilaa. Kun viet osoittimen ruudun päälle, näet polun ja koon. Napsautus valitsee kohteen, kaksoisnapsautus siirtyy kansioon; kartan yläpuolella oleva polku ja <strong>Ylempi kansio</strong> vievät takaisin.",
+     "Kartan alla on kolme luetteloa:",
+     [
+      "<strong>Kansiot</strong>: puu suurimmasta kansiosta alkaen, ja siinä osuus yläkansiosta, koko ja tiedostojen määrä. Kolmio avaa ja sulkee, kaksoisnapsautus näyttää kansion kartalla;",
+      "<strong>Tiedostopäätteet</strong>: kuinka paljon kukin tiedostotyyppi vie tilaa, samalla värillä kuin kartalla;",
+      "<strong>Suurimmat tiedostot</strong>: koko analyysin 1000 suurinta tiedostoa."
+     ],
+     "Muistin säästämiseksi jokaisesta kansiosta jäävät omiksi kohteikseen vain 24 suurinta tiedostoa; muista tulee yksi harmaa kohde, ”N pienempää tiedostoa”. Kansioiden koot laskevat aina kaiken.",
+     "Valitulle kohteelle: <strong>Avaa kansio</strong> avaa sen tiedostonhallinnassa (tiedostolle sen sisältävän kansion); <strong>Siirrä Roskakoriin</strong> siirtää tiedoston tai koko kansion Roskakoriin kysymyksen jälkeen, joka kertoo sen koon, ja sen voi palauttaa Lokista; <strong>Poista pysyvästi</strong> toimii vain tiedostoille. Levyn juurta, käyttäjän kansiota ja järjestelmän kansioita (Windows, Program Files, /usr ja vastaavat) ei voi poistaa täältä. Poiston jälkeen koot päivittyvät lukematta levyä uudelleen.",
+     "Linkkeihin ja liitoskohtiin (junction) ei mennä, koska ne laskisivat saman tilan kahdesti; Linuxissa ja Macissa ei myöskään muihin kansion sisään liitettyihin levyihin. Kansiot, joita ei voi lukea käyttöoikeuksien vuoksi, lasketaan ja ilmoitetaan lopuksi."
+    ]
+   ],
+   [
     "Analyysi",
     [
      "Näyttää, mikä vie tilaa kansiossa: kunkin tiedostopäätteen osalta, montako tiedostoa on ja paljonko ne vievät, raskaimmasta alkaen, ja sitten 50 suurinta tiedostoa. Paina <strong>Analysoi</strong>. Se vain lukee: se ei koske yhteenkään tiedostoon.",
@@ -627,7 +650,7 @@
      "Kirjoittaa monen tiedoston tunnisteet kerralla: äänitiedostot mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc sekä PDF- ja EPUB-tiedostojen metatiedot. Se ei hae mitään verkosta.",
      "Paina <strong>Lue kansio</strong> nähdäksesi nykyiset tunnisteet. <strong>Lataa valittu kenttiin</strong> kopioi valitun rivin tunnisteet kenttiin. <strong>Toiminto</strong> on jokin näistä:",
      [
-      "<strong>kirjoita kentät yllä</strong>: Nimike, Esittäjä, Albumi, Albumin esittäjä, Vuosi, Raita, Levy, Tyylilaji, Säveltäjä, Kommentti. Tyhjä kenttä ei muuta mitään; tyhjentääksesi tunnisteen kirjoita &lt;vuoto&gt;. PDF-tiedostoissa käytetään nimikettä, esittäjää (tekijä), kommenttia (aihe) ja tyylilajia (avainsanat); EPUB-tiedostoissa myös vuotta;",
+      "<strong>kirjoita kentät yllä</strong>: Nimike, Esittäjä, Albumi, Albumin esittäjä, Vuosi, Raita, Levyn numero, Tyylilaji, Säveltäjä, Kommentti. Tyhjä kenttä ei muuta mitään; tyhjentääksesi tunnisteen kirjoita &lt;vuoto&gt;. PDF-tiedostoissa käytetään nimikettä, esittäjää (tekijä), kommenttia (aihe) ja tyylilajia (avainsanat); EPUB-tiedostoissa myös vuotta;",
       "<strong>tiedoston nimestä</strong>: ottaa tunnisteet nimestä <strong>malli</strong>-kentän mukaan; malli {artist} - {title} on oletuksena;",
       "<strong>numeroi raidat</strong>: numeroi kunkin kansion tiedostot nimijärjestyksessä alkaen kentän <strong>ensimmäinen numero</strong> arvosta, ja valinnalla <strong>kokonaismäärän kanssa (3/12)</strong>, jos haluat myös kokonaismäärän."
      ],
@@ -728,6 +751,7 @@
     [
      "Näyttää tietokoneelle asennetut ohjelmat nykyisen ja saatavilla olevan version kanssa: wingetillä Windowsissa, aptilla tai pacmanilla Linuxissa (aptilla vain käsin asennetut paketit), Homebrew’lla Macissa. Tarkistus käynnistyy itsestään, kun avaat osion ensimmäisen kerran; <strong>Tarkista päivitykset</strong> suorittaa sen uudelleen.",
      "<strong>Hae</strong> suodattaa nimen tai tunnuksen mukaan, <strong>Vain päivitettävät</strong> piilottaa muut. <strong>Päivitä valitut</strong> päivittää valitsemasi; <strong>Päivitä kaikki</strong> päivittää kaiken, jolle on uusi versio. Windowsissa päivitys avautuu erilliseen ikkunaan. Lopuksi luettelo luetaan uudelleen.",
+     "<strong>Poista valittujen asennus</strong> poistaa valitut ohjelmat tietokoneelta, myös ne, joille ei ole päivityksiä, kysymyksen jälkeen, jossa on niiden luettelo. Windowsissa asennuksen poisto avautuu erilliseen ikkunaan, ja jotkin ohjelmat esittävät omia kysymyksiään. Linuxissa aptilla tehdään ensin kuivaharjoitus, ja kysymys kertoo myös, mitkä muut paketit poistuisivat, koska ne tarvitsevat valittuja; pacman ja Homebrew kieltäytyvät itse, jos jokin muu ohjelma tarvitsee niitä.",
      "Riviä, jolla on uusi versio mutta epävarma tunnus (winget lyhentää sen joskus), ei voi valita: se päivitetään vain painikkeella <strong>Päivitä kaikki</strong>."
     ]
    ],
@@ -777,7 +801,7 @@
       "Linux: ~/.local/share/organizer (tai XDG_DATA_HOME-muuttujan määräämä kansio)."
      ],
      "Yksityisyys: ei tiliä eikä telemetriaa. Ohjelma muodostaa verkkoyhteyden vain, kun pyydät sitä: winget, apt, pacman tai Homebrew asennuksiin, FFmpegin ja ab-av1:n lataukset GitHubista sekä Media-osion palvelut (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), jotka saavat haetun nimikkeen ja IP-osoitteesi. Itsestään, enintään kerran päivässä, se lukee uusimman versionumeron Master Organizerin sivustolta: sivusto saa IP-osoitteesi ja käyttämäsi version. Tämän voi kytkeä pois asetuksissa.",
-     "Kun uusi versio ilmestyy, alapalkkiin tulee painike ”Versio … saatavilla”. Se näyttää tiedoston SHA-256-tarkistussumman ja avaa lataussivun: Master Organizer ei lataa eikä asenna mitään itsestään.",
+     "Kun uusi versio ilmestyy, alapalkkiin tulee painike ”Versio … saatavilla”. Jos tämä asennus osaa päivittää itsensä (Windowsin asennusohjelma tai yksittäinen tiedosto, AppImage, Linuxin yksittäinen tiedosto, paketti .deb, Arch tai .rpm, Mac-sovellus), ohjelma kysyy ”Ladataanko ja asennetaanko se nyt?”: vastauksella ”Kyllä” se lataa tiedoston tältä sivustolta, tarkistaa SHA-256-tarkistussumman ja digitaalisen allekirjoituksen (Ed25519, ohjelmaan kirjoitetulla julkisella avaimella) ja jos jokin ei täsmää, poistaa tiedoston eikä avaa sitä. Sitten se asentaa: Windowsin asennusohjelma sulkeutuu ja avautuu itse uudelleen, yksittäinen tiedosto ja AppImage korvataan, Linux-paketit kysyvät salasanaa järjestelmältä (pkexec), Mac-sovellus korvataan Ohjelmat-kansiossa. Dockerin sisällä päivitystä ei ole: ladataan uusi image. Missä sitä ei ole tarjolla, se näyttää SHA-256-tarkistussumman ja avaa lataussivun.",
      "Master Organizer on vapaa ohjelma (GPL-3.0-or-later), joka tarjotaan sellaisenaan ja ilman takuuta. Pidä tärkeistä tiedostoista varmuuskopio, tarkista esikatselu ja käytä ohjelmaa vain tiedostoihin, joita sinulla on oikeus hallita."
     ]
    ],

@@ -13,6 +13,9 @@ case "$MODO" in
   arch) pacman -Sy --noconfirm --needed xorg-server-xvfb mesa >/dev/null 2>&1
         pacman -U --noconfirm "/out/organizer-$V-1-x86_64.pkg.tar.zst" >/dev/null 2>&1
         PROG=organizer ;;
+  rpm)  dnf install -y -q --setopt=install_weak_deps=False xorg-x11-server-Xvfb mesa-dri-drivers findutils \
+            "/out/organizer-$V-1.x86_64.rpm" >/dev/null 2>&1
+        PROG=organizer ;;
   apt-vecchio)   # distribuzione fuori supporto: i pacchetti stanno nell'archivio
         sed -i -e 's|deb.debian.org|archive.debian.org|g' -e 's|security.debian.org|archive.debian.org|g' -e '/-updates/d' /etc/apt/sources.list
         apt-get -o Acquire::Check-Valid-Until=false update -qq >/dev/null && apt_x libgl1 libegl1 libxkbcommon-x11-0 libxcursor1 libxi6 libxrandr2 ;;
@@ -24,7 +27,7 @@ case "$MODO" in
   *) echo "modo sconosciuto: $MODO"; exit 2 ;;
 esac
 case "$MODO" in
-  deb|arch) command -v "$PROG" >/dev/null
+  deb|arch|rpm) command -v "$PROG" >/dev/null
             test -f /usr/share/applications/organizer.desktop
             test -f /usr/share/icons/hicolor/512x512/apps/organizer.png ;;
   *) cp "/out/Master-Organizer-$V-x86_64.AppImage" /tmp/o.AppImage && chmod +x /tmp/o.AppImage

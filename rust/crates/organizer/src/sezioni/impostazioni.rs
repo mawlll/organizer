@@ -31,6 +31,10 @@ pub struct Impostazioni {
     notifica: bool,
     /// salta i file solo cloud (non scaricati)
     cloud: bool,
+    /// parte da solo all'accesso al computer
+    avvio: bool,
+    /// minimizzando va nell'area di notifica
+    vassoio: bool,
 }
 
 /// Le voci del menu delle lingue: (codice, nome); "" = la lingua del sistema.
@@ -50,6 +54,8 @@ impl Default for Impostazioni {
             avviso: impostazioni::generale_si_no("avviso_versione"),
             notifica: impostazioni::generale_si_no("notifica_fine"),
             cloud: impostazioni::generale_si_no("salta_cloud"),
+            avvio: impostazioni::generale_si_no("avvio_sistema"),
+            vassoio: impostazioni::generale_si_no("vassoio"),
             menu: menu_esplora::disponibile().then(|| menu_esplora::attivo(menu_esplora::BASE)),
             profili: Vec::new(),
             profilo: String::new(),
@@ -93,6 +99,18 @@ impl Impostazioni {
         if let Err(e) = impostazioni::metti_generale(chiave, Value::from(si)) {
             f.mostra_errore(&t("Impostazioni"), e);
         }
+    }
+
+    /// «Avvia all'accensione»: scrive o toglie la voce nel sistema; se non riesce la spunta torna com'era.
+    pub fn cambia_avvio(&mut self, f: &mut Finestra) {
+        if !cfg!(test)
+            && let Err(e) = organizer_core::avvio_sistema::imposta(self.avvio)
+        {
+            self.avvio = !self.avvio;
+            f.mostra_errore(&t("Impostazioni"), e);
+            return;
+        }
+        Self::generale(f, "avvio_sistema", self.avvio);
     }
 
     /// La spunta della voce nel menu delle cartelle: la mette o la toglie subito.
@@ -183,6 +201,10 @@ impl Scheda for Impostazioni {
 
     fn mostrata(&mut self, _f: &mut Finestra) {
         self.elenca();
+        // la voce vera sta nel sistema: la si rilegge (mai nei collaudi: toccherebbe il sistema)
+        if !cfg!(test) {
+            self.avvio = organizer_core::avvio_sistema::attivo();
+        }
     }
 
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
@@ -230,6 +252,24 @@ impl Scheda for Impostazioni {
                 self.dimentica(f);
             }
         });
+        ui.horizontal_wrapped(|ui| {
+            ui.add_sized([largo, 20.0], egui::Label::new(t("Accensione")));
+            if ui.checkbox(&mut self.avvio, t("avvia Master Organizer all'accensione del computer")).changed() {
+                self.cambia_avvio(f);
+            }
+        });
+        ui.horizontal_wrapped(|ui| {
+            ui.add_space(largo + ui.spacing().item_spacing.x);
+            nota(ui, t("Parte nascosto solo se hai una sorveglianza (Osserva) accesa; altrimenti si chiude subito."));
+        });
+        if crate::vassoio::disponibile() {
+            ui.horizontal_wrapped(|ui| {
+                ui.add_sized([largo, 20.0], egui::Label::new(t("Area di notifica")));
+                if ui.checkbox(&mut self.vassoio, t("minimizzando, vai nell'area di notifica (accanto all'orologio)")).changed() {
+                    Self::generale(f, "vassoio", self.vassoio);
+                }
+            });
+        }
         ui.horizontal_wrapped(|ui| {
             ui.add_sized([largo, 20.0], egui::Label::new(t("Avvisi")));
             if ui.checkbox(&mut self.notifica, t("avvisa quando finisce un lavoro lungo (con la finestra in secondo piano)")).changed() {

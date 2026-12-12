@@ -29,7 +29,7 @@
   "f_sotto": "Cada sección muestra primero lo que va a hacer. Solo se hace lo que dejas marcado.",
   "prog": [
    "Aplicaciones",
-   "Escribe una vez tu lista de aplicaciones; en cada PC nuevo las instala todas (winget en Windows, apt o pacman en Linux, Homebrew en un Mac), en silencio, saltándose las que ya están. La lista se queda junto al exe y sirve para todos tus PC futuros. Después busca actualizaciones y actualiza las que marques."
+   "Escribe una vez tu lista de aplicaciones; en cada PC nuevo las instala todas (winget en Windows, apt o pacman en Linux, Homebrew en un Mac), en silencio, saltándose las que ya están. La lista se queda junto al exe y sirve para todos tus PC futuros. Después busca actualizaciones, actualiza las que marques y desinstala las que ya no usas."
   ],
   "schede": [
    [
@@ -66,7 +66,7 @@
    ],
    [
     "Comparar y espacio",
-    "Compara dos carpetas (solo aquí, solo allí, distintos), copia lo que falta o deja la segunda igual que la primera. Mapa de mosaicos de lo que llena el disco."
+    "Compara dos carpetas (solo aquí, solo allí, distintos), copia lo que falta o deja la segunda igual que la primera. Un disco entero en un mapa de mosaicos, archivo por archivo, con las carpetas y las extensiones más pesadas."
    ],
    [
     "Vigilar y programar",
@@ -128,8 +128,8 @@
   "d_h2": "Descarga",
   "d_sotto": "Dos formas para Windows: la portátil, solo el archivo .exe que se abre, incluso desde una memoria USB, o el instalador.",
   "d_per": {
-    "exe": "Portátil: solo el archivo .exe, nada que instalar.",
-    "setup": "Instalador: menú Inicio, se quita desde las aplicaciones de Windows, sin permisos de administrador."
+   "exe": "Portátil: solo el archivo .exe, nada que instalar.",
+   "setup": "Instalador: menú Inicio, se quita desde las aplicaciones de Windows, sin permisos de administrador."
   },
   "d_col": [
    "Versión",
@@ -151,7 +151,8 @@
    "appimage": "AppImage: casi cualquier distribución, también antiguas",
    "deb": "Ubuntu, Debian, Mint",
    "arch": "Arch, Manjaro, EndeavourOS",
-   "bin": "archivo único, distribuciones recientes"
+   "bin": "archivo único, distribuciones recientes",
+   "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
   },
   "l_cmd_t": "Instalación desde el terminal, en la carpeta del archivo descargado:",
   "l_req": "La AppImage es un solo archivo que funciona en casi cualquier distribución de 64 bits, también en las antiguas: le basta glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 o posteriores). Los paquetes requieren glibc 2.35 (Ubuntu 22.04, Debian 12, Arch o posteriores) y añaden Master Organizer al menú de aplicaciones.",
@@ -189,6 +190,12 @@
   "m_avv": "Esto ocurre con las apps no firmadas por Apple. Comprueba que la huella SHA-256 coincide con la de arriba (en Terminal: <code>shasum -a 256 {f}</code>), luego abre Ajustes del Sistema, Privacidad y seguridad, y elige «Abrir igualmente»."
  },
  "novita": {
+  "0.15.0": [
+   "Actualización con un clic: cuando sale una versión nueva, «Descargar e instalar» la toma del mismo sitio, comprueba la firma digital y la instala (instalador silencioso en Windows, AppImage sustituida, paquetes .deb, .rpm y Arch con la contraseña del sistema, .dmg en Mac). Solo si respondes Sí.",
+   "Nueva pestaña Disco: el mapa del espacio como WinDirStat, con las carpetas y archivos más pesados, las extensiones y la Papelera de reciclaje; en Programas instalados ahora también se puede desinstalar.",
+   "Se inicia al encender el ordenador: arranca oculto si tienes una vigilancia (Vigilar) activa, y en Windows y Mac se reduce a un icono en el área de notificación.",
+   "Nuevas formas de tenerlo: paquete .rpm para Fedora, RHEL, AlmaLinux y openSUSE, y una imagen Docker que muestra Master Organizer en el navegador (en GitHub)."
+  ],
   "0.14.0": [
    "Tamaño máximo para vídeo y audio: un porcentaje del original o una cantidad de GB (por ejemplo de 10 a 3 GB). Primero se busca la compresión más fuerte sin pérdida visible (VMAF, con ab-av1) que quepa en el límite; si no la hay, el archivo se lleva igualmente al límite y el resumen lo indica.",
    "Nueva Home con todas las secciones, búsqueda rápida con Ctrl+K (Cmd+K en el Mac), ayuda en cada sección, aspectos nuevos, entre ellos Contraste alto, y Tamaño para agrandar texto y botones.",
@@ -327,7 +334,7 @@
     [
      "El programa funciona en tu ordenador: sin cuenta, sin telemetría, nada se envía al responsable. Los registros para deshacer y los ajustes (incluida tu clave de TMDB) se quedan en tu carpeta de usuario. Solo se conecta a internet en estos casos:",
      [
-      "aviso de versión nueva: como máximo una vez al día el programa lee un pequeño archivo de este sitio (<code>versione.json</code>) para saber si hay una versión más reciente. No envía datos ni identificadores: el sitio solo recibe la dirección IP y el número de versión del programa, como en cualquier visita, en los términos escritos arriba. Se puede desactivar en los Ajustes del programa; no descarga ni instala nada;",
+      "aviso de versión nueva: como máximo una vez al día el programa lee un pequeño archivo de este sitio (<code>versione.json</code>) para saber si hay una versión más reciente. No envía datos ni identificadores: el sitio solo recibe la dirección IP y el número de versión del programa, como en cualquier visita, en los términos escritos arriba. Se puede desactivar en los Ajustes del programa; descarga e instala la versión nueva solo si respondes «Sí», desde el mismo sitio, y solo si la firma digital cuadra;",
       "sección Programas: winget (Microsoft) o apt/pacman descargan las aplicaciones que has elegido y buscan actualizaciones, cuando lo pides;",
       "sección Medios, detalles y carátulas, cuando lo pides: el título y el autor buscados, con tu dirección IP, llegan a TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) o AniList, cada uno con su propio aviso de privacidad; algunos están fuera de la Unión Europea."
      ]
@@ -563,6 +570,22 @@
     ]
    ],
    [
+    "Disco",
+    [
+     "Analiza un disco entero, o una carpeta, archivo por archivo. Arriba hay un recuadro por cada disco del ordenador, con el espacio libre y una barra del ocupado: un clic en el recuadro analiza todo ese disco. Para una sola carpeta escríbela en el campo <strong>Carpeta</strong> y pulsa <strong>Analizar</strong>. La lectura usa varios procesadores a la vez: en un disco con millones de archivos tarda algunas decenas de segundos. <strong>Detener</strong> la interrumpe, y los tamaños cuentan entonces solo lo que ya se ha leído.",
+     "El mapa de mosaicos muestra cada archivo como un rectángulo tan grande como su tamaño, coloreado según la extensión; las carpetas se abren dentro, mientras haya espacio para dibujarlas. Al pasar sobre un bloque se ven la ruta y el tamaño. Un clic elige el elemento, un doble clic entra en la carpeta; la ruta encima del mapa y <strong>Carpeta superior</strong> llevan atrás.",
+     "Debajo del mapa hay tres listas:",
+     [
+      "<strong>Carpetas</strong>: el árbol desde la carpeta más pesada, con la cuota sobre la carpeta de arriba, el tamaño y el número de archivos. El triángulo abre y cierra, el doble clic muestra la carpeta en el mapa;",
+      "<strong>Extensiones</strong>: cuánto pesa cada tipo de archivo, con el mismo color que en el mapa;",
+      "<strong>Archivos más grandes</strong>: los 1000 archivos más grandes de todo el análisis."
+     ],
+     "Para no llenar la memoria, de cada carpeta solo los 24 archivos más grandes quedan como elementos aparte; los demás se convierten en un solo elemento, «N archivos más pequeños», en gris. Los tamaños de las carpetas siempre lo cuentan todo.",
+     "Con el elemento elegido: <strong>Abrir la carpeta</strong> la abre en el gestor de archivos (para un archivo, la carpeta que lo contiene); <strong>Enviar a la Papelera</strong> envía a la Papelera el archivo o la carpeta entera, tras una pregunta que dice cuánto pesa, y se recupera desde el Registro; <strong>Eliminar para siempre</strong> vale solo para los archivos. La raíz de un disco, la carpeta del usuario y las del sistema (Windows, Archivos de programa, /usr y similares) no se borran desde aquí. Tras un borrado los tamaños se actualizan sin volver a leer el disco.",
+     "No se entra en los accesos directos ni en las uniones, que harían contar dos veces el mismo espacio; en Linux y en el Mac tampoco en otros discos montados dentro de la carpeta. Las carpetas que no se pueden leer por los permisos se cuentan y se indican al final."
+    ]
+   ],
+   [
     "Análisis",
     [
      "Muestra qué ocupa espacio en una carpeta: para cada extensión cuántos archivos hay y cuánto pesan, del más pesado al más ligero, y luego los 50 archivos más grandes. Pulsa <strong>Analizar</strong>. Es solo de lectura: no toca ningún archivo.",
@@ -627,7 +650,7 @@
      "Escribe las etiquetas de muchos archivos a la vez: archivos de audio mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, y los metadatos de los archivos PDF y EPUB. No busca nada en línea.",
      "Pulsa <strong>Leer la carpeta</strong> para ver las etiquetas actuales. <strong>Cargar el seleccionado en los campos</strong> copia en los campos las etiquetas de la fila elegida. La <strong>Operación</strong> es una de estas:",
      [
-      "<strong>escribe los campos de arriba</strong>: Título, Artista, Álbum, Artista del álbum, Año, Pista, Disco, Género, Compositor, Comentario. Un campo vacío no cambia nada; para vaciar una etiqueta escribe &lt;vuoto&gt;. En los PDF valen título, artista (autor), comentario (asunto) y género (palabras clave); en los EPUB también el año;",
+      "<strong>escribe los campos de arriba</strong>: Título, Artista, Álbum, Artista del álbum, Año, Pista, Número de disco, Género, Compositor, Comentario. Un campo vacío no cambia nada; para vaciar una etiqueta escribe &lt;vuoto&gt;. En los PDF valen título, artista (autor), comentario (asunto) y género (palabras clave); en los EPUB también el año;",
       "<strong>del nombre del archivo</strong>: saca las etiquetas del nombre siguiendo la <strong>plantilla</strong>, {artist} - {title} por defecto;",
       "<strong>numera las pistas</strong>: numera los archivos de cada carpeta por orden de nombre, desde el <strong>primer número</strong>, con <strong>con total (3/12)</strong> si quieres también el total."
      ],
@@ -728,6 +751,7 @@
     [
      "Muestra los programas instalados en el ordenador con la versión actual y la disponible: con winget en Windows, apt o pacman en Linux (con apt solo los paquetes instalados a mano), Homebrew en el Mac. La comprobación arranca sola la primera vez que abres la sección; <strong>Comprobar actualizaciones</strong> la vuelve a ejecutar.",
      "<strong>Buscar</strong> filtra por nombre o id, <strong>Solo con actualizaciones</strong> oculta los demás. <strong>Actualizar los marcados</strong> actualiza los elegidos; <strong>Actualizar todo</strong> actualiza todo lo que tiene una versión nueva. En Windows la actualización se abre en una ventana aparte. Al final la lista se vuelve a leer.",
+     "<strong>Desinstalar los marcados</strong> quita del ordenador los programas marcados, también los que no tienen actualizaciones, tras una pregunta con la lista. En Windows la desinstalación se abre en la ventana aparte y algunos programas hacen sus propias preguntas. En Linux con apt primero se hace una prueba en vacío, y la pregunta dice también qué otros paquetes se irían porque necesitan los marcados; pacman y Homebrew se niegan solos si otro programa lo necesita.",
      "Una fila con una versión nueva pero un id dudoso (winget a veces lo acorta) no se puede marcar: solo se actualiza con <strong>Actualizar todo</strong>."
     ]
    ],
@@ -777,7 +801,7 @@
       "Linux: ~/.local/share/organizer (o la carpeta indicada por XDG_DATA_HOME)."
      ],
      "Privacidad: sin cuenta y sin telemetría. El programa se conecta a internet solo cuando se lo pides: winget, apt, pacman o Homebrew para instalar, las descargas de FFmpeg y ab-av1 desde GitHub, y los servicios de Medios (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), que reciben el título buscado y tu dirección IP. Por sí solo, como máximo una vez al día, lee el número de la última versión en el sitio web de Master Organizer: el sitio recibe tu dirección IP y la versión que usas. Esto se puede desactivar en Ajustes.",
-     "Cuando sale una versión nueva, aparece en la barra de abajo un botón «Versión … disponible». Muestra la suma de verificación SHA-256 del archivo y abre la página de descarga: Master Organizer no descarga ni instala nada por sí solo.",
+     "Cuando sale una versión nueva, aparece en la barra de abajo un botón «Versión … disponible». Si esta instalación sabe actualizarse sola (instalador o archivo único de Windows, AppImage, archivo único de Linux, paquete .deb, Arch o .rpm, app de Mac), el programa pregunta «¿Descargarla e instalarla ahora?»: con «Sí» descarga el archivo de este sitio, comprueba la suma de verificación SHA-256 y la firma digital (Ed25519, con la clave pública escrita en el programa) y, si algo no cuadra, lo borra y no lo abre. Después instala: el instalador de Windows se cierra y se vuelve a abrir solo, el archivo único y el AppImage se sustituyen, los paquetes de Linux piden la contraseña al sistema (pkexec), la app de Mac se sustituye en Aplicaciones. Dentro de Docker no hay actualización: se descarga la imagen nueva. Donde no está prevista, muestra la suma de verificación SHA-256 y abre la página de descarga.",
      "Master Organizer es software libre (GPL-3.0-or-later), se ofrece tal cual y sin garantía. Ten una copia de seguridad de los archivos importantes, revisa la vista previa y úsalo solo con archivos que tengas derecho a gestionar."
     ]
    ],

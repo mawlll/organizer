@@ -29,7 +29,7 @@
   "f_sotto": "Kiekvienas skyrius pirmiausia parodo, ką darys. Atliekama tik tai, ką paliekate pažymėję.",
   "prog": [
    "Programos",
-   "Vieną kartą parašykite programų sąrašą; kiekviename naujame kompiuteryje jis įdiegia jas visas (Windows – winget, Linux – apt arba pacman, Mac – Homebrew), tyliai, praleisdamas jau esančias. Sąrašas lieka šalia exe ir tinka kiekvienam kitam kompiuteriui. Vėliau jis ieško atnaujinimų ir atnaujina tas, kurias pažymite."
+   "Vieną kartą parašykite programų sąrašą; kiekviename naujame kompiuteryje jis įdiegia jas visas (Windows – winget, Linux – apt arba pacman, Mac – Homebrew), tyliai, praleisdamas jau esančias. Sąrašas lieka šalia exe ir tinka kiekvienam kitam kompiuteriui. Tada jis ieško atnaujinimų, atnaujina tas, kurias pažymite, ir pašalina tas, kurių nebenaudojate."
   ],
   "schede": [
    [
@@ -66,7 +66,7 @@
    ],
    [
     "Palyginimas ir vieta",
-    "Palygina du aplankus (tik čia, tik ten, skirtingi), nukopijuoja trūkstamus arba padaro antrą tokį pat kaip pirmas. Plytelių žemėlapis to, kas užpildo diską."
+    "Palygina du aplankus (tik čia, tik ten, skirtingi), nukopijuoja trūkstamus arba padaro antrą tokį pat kaip pirmas. Visas diskas plytelių žemėlapyje, failas po failo, su sunkiausiais aplankais ir plėtiniais."
    ],
    [
     "Stebėjimas ir planavimas",
@@ -128,8 +128,8 @@
   "d_h2": "Atsisiuntimas",
   "d_sotto": "Windows sistemai dvi formos: nešiojamoji, tik .exe failas, atveriamas net iš USB laikmenos, arba diegimo programa.",
   "d_per": {
-    "exe": "Nešiojamoji: tik .exe failas, nieko diegti nereikia.",
-    "setup": "Diegimo programa: meniu Pradžia, šalinama iš Windows programų, administratoriaus teisių nereikia."
+   "exe": "Nešiojamoji: tik .exe failas, nieko diegti nereikia.",
+   "setup": "Diegimo programa: meniu Pradžia, šalinama iš Windows programų, administratoriaus teisių nereikia."
   },
   "d_col": [
    "Versija",
@@ -151,7 +151,8 @@
    "appimage": "AppImage: beveik bet kuri distribucija, ir senesnė",
    "deb": "Ubuntu, Debian, Mint",
    "arch": "Arch, Manjaro, EndeavourOS",
-   "bin": "vienas failas, naujos distribucijos"
+   "bin": "vienas failas, naujos distribucijos",
+   "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
   },
   "l_cmd_t": "Diegimas iš terminalo, atsisiųsto failo aplanke:",
   "l_req": "AppImage yra vienas failas, veikiantis beveik bet kurioje 64 bitų distribucijoje, ir senesnėje: jam pakanka glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 ar naujesnės). Paketams reikia glibc 2.35 (Ubuntu 22.04, Debian 12, Arch ar naujesnės), jie prideda Master Organizer į programų meniu.",
@@ -189,6 +190,12 @@
   "m_avv": "Taip nutinka su programomis, kurių nepasirašė Apple. Patikrinkite, ar SHA-256 kontrolinė suma sutampa su pateikta aukščiau (Terminale: <code>shasum -a 256 {f}</code>), tada atidarykite Sistemos nustatymai, Privatumas ir sauga, ir pasirinkite „Vis tiek atidaryti“."
  },
  "novita": {
+  "0.15.0": [
+   "Atnaujinimas vienu paspaudimu: kai išeina nauja versija, «Atsisiųsti ir įdiegti» ją paima iš tos pačios svetainės, patikrina skaitmeninį parašą ir įdiegia (tylusis diegimo įrankis sistemoje Windows, pakeista AppImage, paketai .deb, .rpm ir Arch su sistemos slaptažodžiu, .dmg sistemoje Mac). Tik jei atsakysi Taip.",
+   "Naujas skirtukas Diskas: vietos žemėlapis kaip WinDirStat, su didžiausiais aplankais ir failais, plėtiniais ir Šiukšlinė; skiltyje «Įdiegtos programos» dabar galima ir pašalinti programas.",
+   "Paleidimas įjungus kompiuterį: paleidžiama paslėptai, jei turi įjungtą stebėjimą (Stebėti), o sistemose Windows ir Mac sumažinama iki piktogramos pranešimų srityje.",
+   "Nauji būdai jį gauti: .rpm paketas, skirtas Fedora, RHEL, AlmaLinux ir openSUSE, ir Docker atvaizdas, kuris rodo Master Organizer naršyklėje (GitHub)."
+  ],
   "0.14.0": [
    "Didžiausias vaizdo ir garso dydis: originalo procentas arba GB skaičius (pavyzdžiui, nuo 10 iki 3 GB). Pirmiausia ieškoma stipriausio glaudinimo be matomo praradimo (VMAF, su ab-av1), kuris telpa į ribą; jei tokio nėra, failas vis tiek sumažinamas iki ribos ir santrauka tai nurodo.",
    "Naujas Home su visais skyriais, greita paieška su Ctrl+K (Mac kompiuteryje Cmd+K), pagalba kiekviename skyriuje, nauji vaizdai, tarp jų Didelis kontrastas, ir Dydis tekstui bei mygtukams padidinti.",
@@ -327,7 +334,7 @@
     [
      "Programa veikia jūsų kompiuteryje: be paskyros, be telemetrijos, valdytojui nesiunčiama nieko. Atšaukimo žurnalai ir nustatymai (įskaitant jūsų TMDB raktą) lieka jūsų naudotojo aplanke. Prie interneto jungiasi tik šiais atvejais:",
      [
-      "pranešimas apie naują versiją: ne dažniau kaip kartą per dieną programa perskaito mažą šios svetainės failą (<code>versione.json</code>), kad sužinotų, ar išleista naujesnė versija. Nesiunčia duomenų ar identifikatorių: svetainė gauna tik IP adresą ir programos versijos numerį, kaip per bet kurį apsilankymą, aukščiau nurodytomis sąlygomis. Galima išjungti programos Nustatymuose; nieko neatsisiunčia ir neįdiegia;",
+      "pranešimas apie naują versiją: ne dažniau kaip kartą per dieną programa perskaito mažą šios svetainės failą (<code>versione.json</code>), kad sužinotų, ar išleista naujesnė versija. Nesiunčia duomenų ar identifikatorių: svetainė gauna tik IP adresą ir programos versijos numerį, kaip per bet kurį apsilankymą, aukščiau nurodytomis sąlygomis. Galima išjungti programos Nustatymuose; naują versiją atsisiunčia ir įdiegia tik jei atsakai „Taip“, iš tos pačios svetainės, ir tik jei skaitmeninis parašas sutampa;",
       "skyrius Programos: winget (Microsoft) arba apt/pacman, jums paprašius, atsisiunčia jūsų pasirinktas programas ir ieško naujinimų;",
       "skyrius Medija, duomenys ir viršeliai, jums paprašius: ieškomas pavadinimas ir autorius kartu su jūsų IP adresu pasiekia TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) arba AniList, kiekvienas pagal savo privatumo pranešimą; kai kurie yra už Europos Sąjungos ribų."
      ]
@@ -563,6 +570,22 @@
     ]
    ],
    [
+    "Diskas",
+    [
+     "Analizuoja visą diską arba aplanką, failą po failo. Viršuje yra plytelė kiekvienam kompiuterio diskui su laisva vieta ir užimtos vietos juosta: spustelėjus plytelę analizuojamas visas tas diskas. Vienam aplankui įrašykite jį į lauką <strong>Aplankas</strong> ir paspauskite <strong>Analizuoti</strong>. Skaitymas naudoja kelis procesorius vienu metu: diske su milijonais failų tai užtrunka kelias dešimtis sekundžių. <strong>Stabdyti</strong> jį nutraukia, ir tada dydžiai apima tik tai, kas jau perskaityta.",
+     "Plytelių žemėlapis rodo kiekvieną failą kaip stačiakampį, tokio dydžio kaip failas, nuspalvintą pagal plėtinį; aplankai atsidaro viduje, kol yra vietos juos nupiešti. Užvedus žymeklį ant bloko matyti kelias ir dydis. Spustelėjimas pasirenka elementą, dvigubas spustelėjimas įeina į aplanką; kelias virš žemėlapio ir <strong>Aukštesnis aplankas</strong> grąžina atgal.",
+     "Po žemėlapiu yra trys sąrašai:",
+     [
+      "<strong>Aplankai</strong>: medis nuo sunkiausio aplanko, su dalimi aukštesniame aplanke, dydžiu ir failų skaičiumi. Trikampis atidaro ir uždaro, dvigubas spustelėjimas parodo aplanką žemėlapyje;",
+      "<strong>Plėtiniai</strong>: kiek užima kiekvienas failų tipas, ta pačia spalva kaip žemėlapyje;",
+      "<strong>Didžiausi failai</strong>: 1000 didžiausių visos analizės failų."
+     ],
+     "Kad neužpildytų atminties, iš kiekvieno aplanko atskirais elementais lieka tik 24 didžiausi failai; kiti tampa vienu pilku elementu „Mažesnių failų: N“. Aplankų dydžiai visada apima viską.",
+     "Su pasirinktu elementu: <strong>Atidaryti aplanką</strong> atidaro jį failų tvarkyklėje (failui – aplanką, kuriame jis yra); <strong>Siųsti į Šiukšlinę</strong> nusiunčia failą ar visą aplanką į Šiukšlinę po klausimo, kuriame nurodytas jo dydis, ir jį galima atkurti iš Žurnalo; <strong>Ištrinti visam laikui</strong> veikia tik failams. Disko šaknies, naudotojo aplanko ir sistemos aplankų (Windows, Program Files, /usr ir panašių) iš čia ištrinti negalima. Po ištrynimo dydžiai atnaujinami iš naujo neskaitant disko.",
+     "Į nuorodas ir jungtis (junction) neinama, nes jos tą pačią vietą suskaičiuotų du kartus; Linux ir Mac – ir į kitus diskus, prijungtus aplanko viduje. Aplankai, kurių negalima perskaityti dėl teisių, suskaičiuojami ir nurodomi pabaigoje."
+    ]
+   ],
+   [
     "Analizė",
     [
      "Parodo, kas užima vietą aplanke: kiekvienam plėtiniui, kiek yra failų ir kiek jie sveria, nuo sunkiausių, o tada 50 didžiausių failų. Paspauskite <strong>Analizuoti</strong>. Tik skaitoma: jokie failai nekeičiami.",
@@ -627,7 +650,7 @@
      "Įrašo daugelio failų žymas iš karto: garso failų mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, ir PDF bei EPUB failų metaduomenis. Internete nieko neieško.",
      "Paspauskite <strong>Nuskaityti aplanką</strong>, kad pamatytumėte esamas žymas. <strong>Įkelti pasirinktą į laukus</strong> nukopijuoja pasirinktos eilutės žymas į laukus. <strong>Operacija</strong> yra viena iš šių:",
      [
-      "<strong>užpildykite laukus aukščiau</strong>: Pavadinimas, Atlikėjas, Albumas, Albumo atlikėjas, Metai, Takelis, Diskas, Žanras, Kompozitorius, Komentaras. Tuščias laukas nieko nekeičia; norėdami išvalyti žymą, įveskite &lt;vuoto&gt;. PDF failuose taikomi pavadinimas, atlikėjas (autorius), komentaras (tema) ir žanras (raktažodžiai); EPUB failuose ir metai;",
+      "<strong>užpildykite laukus aukščiau</strong>: Pavadinimas, Atlikėjas, Albumas, Albumo atlikėjas, Metai, Takelis, Disko numeris, Žanras, Kompozitorius, Komentaras. Tuščias laukas nieko nekeičia; norėdami išvalyti žymą, įveskite &lt;vuoto&gt;. PDF failuose taikomi pavadinimas, atlikėjas (autorius), komentaras (tema) ir žanras (raktažodžiai); EPUB failuose ir metai;",
       "<strong>iš failo pavadinimo</strong>: gauna žymas iš pavadinimo pagal <strong>šablonas</strong>, numatytai {artist} - {title};",
       "<strong>sunumeruoti takelius</strong>: sunumeruoja kiekvieno aplanko failus pagal pavadinimų tvarką, pradedant nuo <strong>pirmas skaičius</strong>, su <strong>su bendru skaičiumi (3/12)</strong>, jei norite ir bendro skaičiaus."
      ],
@@ -728,6 +751,7 @@
     [
      "Parodo kompiuteryje įdiegtas programas su esama ir prieinama versija: su winget Windows, apt arba pacman Linux (su apt tik rankiniu būdu įdiegti paketai), Homebrew Mac. Patikra prasideda savaime pirmą kartą atidarius skyrių; <strong>Tikrinti naujinimus</strong> paleidžia ją dar kartą.",
      "<strong>Ieškoti</strong> filtruoja pagal pavadinimą arba id, <strong>Tik su naujinimais</strong> paslepia kitas. <strong>Atnaujinti pažymėtus</strong> atnaujina pasirinktas; <strong>Atnaujinti viską</strong> atnaujina viską, kas turi naują versiją. Windows sistemoje atnaujinimas atsidaro atskirame lange. Pabaigoje sąrašas perskaitomas iš naujo.",
+     "<strong>Pašalinti pažymėtus</strong> pašalina iš kompiuterio pažymėtas programas, taip pat ir tas, kurios neturi naujinimų, po klausimo su jų sąrašu. Windows sistemoje šalinimas atsidaro atskirame lange, o kai kurios programos užduoda savo klausimus. Linux su apt pirmiausia atliekamas bandomasis paleidimas, ir klausime nurodoma, kokie kiti paketai būtų pašalinti, nes jiems reikia pažymėtųjų; pacman ir Homebrew patys atsisako, jei jų reikia kitai programai.",
      "Eilutės su nauja versija, bet neaiškiu id (winget kartais jį sutrumpina) pažymėti negalima: ji atnaujinama tik su <strong>Atnaujinti viską</strong>."
     ]
    ],
@@ -777,7 +801,7 @@
       "Linux: ~/.local/share/organizer (arba XDG_DATA_HOME nustatytas aplankas)."
      ],
      "Privatumas: jokios paskyros ir jokios telemetrijos. Programa jungiasi prie interneto tik tada, kai jūs to paprašote: winget, apt, pacman ar Homebrew diegimui, FFmpeg ir ab-av1 atsisiuntimams iš GitHub, ir Medijos paslaugoms (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kurios gauna ieškomą pavadinimą ir jūsų IP adresą. Savaime, ne dažniau kaip kartą per dieną, ji perskaito naujausios versijos numerį iš Master Organizer svetainės: svetainė gauna jūsų IP adresą ir naudojamą versiją. Tai galima išjungti Nustatymuose.",
-     "Kai išeina nauja versija, apatinėje juostoje atsiranda mygtukas „Yra versija …“. Jis parodo failo SHA-256 kontrolinę sumą ir atidaro atsisiuntimo puslapį: Master Organizer pati nieko neatsisiunčia ir neįdiegia.",
+     "Kai išeina nauja versija, apatinėje juostoje atsiranda mygtukas „Yra versija …“. Jei ši įdiegtis moka atsinaujinti pati („Windows“ diegimo programa arba vienas failas, AppImage, „Linux“ vienas failas, .deb, Arch ar .rpm paketas, „Mac“ programa), programa paklausia „Atsisiųsti ir įdiegti dabar?“: pasirinkus „Taip“, ji atsisiunčia failą iš šios svetainės, patikrina SHA-256 kontrolinę sumą ir skaitmeninį parašą (Ed25519, su programoje įrašytu viešuoju raktu) ir, jei kas nors nesutampa, ištrina failą ir niekada jo neatidaro. Tada įdiegia: „Windows“ diegimo programa pati užsidaro ir vėl atsidaro, vienas failas ir AppImage pakeičiami, „Linux“ paketai paprašo sistemos slaptažodžio (pkexec), „Mac“ programa pakeičiama aplanke Programos. Docker viduje atnaujinimo nėra: atsisiunčiamas naujas vaizdas. Kur tai nenumatyta, parodo SHA-256 kontrolinę sumą ir atidaro atsisiuntimo puslapį.",
      "Master Organizer yra laisva programinė įranga (GPL-3.0-or-later), teikiama tokia, kokia yra, ir be garantijų. Laikykite svarbių failų atsarginę kopiją, tikrinkite peržiūrą ir naudokite ją tik su failais, kuriuos turite teisę tvarkyti."
     ]
    ],

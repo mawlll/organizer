@@ -41,6 +41,10 @@ pub const GENERALI: &[(&str, Generale)] =
         ("salta_cloud", Generale::SiNo(true)),
         // avviso del sistema quando finisce un lavoro lungo con la finestra in secondo piano
         ("notifica_fine", Generale::SiNo(false)),
+        // parte da solo all'accesso al computer (la scelta; la voce vera sta nel sistema)
+        ("avvio_sistema", Generale::SiNo(false)),
+        // minimizzando va nell'area di notifica (Windows e Mac)
+        ("vassoio", Generale::SiNo(false)),
     ];
 pub const NOME_MAX: usize = 40;
 pub const VOCI_MAX: usize = 60;

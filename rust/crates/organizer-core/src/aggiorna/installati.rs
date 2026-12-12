@@ -31,6 +31,8 @@ pub struct Installato {
     pub nuova: Option<String>,
     /// True se si puo' aggiornare da qui: versione nuova e id valido sulla riga di comando.
     pub aggiornabile: bool,
+    /// True se si puo' disinstallare da qui: id completo e valido sulla riga di comando.
+    pub rimovibile: bool,
 }
 
 /// Una riga di una tabella di winget: nome, id e le colonne dopo (versione, disponibile, ...).
@@ -220,13 +222,14 @@ pub fn unisci_winget(elenco: &[RigaWinget], aggiornamenti: &[RigaWinget], comple
         let nuova = nuove.get(&id).cloned();
         let aggiornabile = nuova.is_some() && vero.is_some();
         visti.insert(id.clone());
-        out.push(Installato { nome: r.nome.clone(), id, versione: r.versione.clone(), nuova, aggiornabile });
+        let rimovibile = vero.is_some();
+        out.push(Installato { nome: r.nome.clone(), id, versione: r.versione.clone(), nuova, aggiornabile, rimovibile });
     }
     for (id, nome, versione) in nomi_nuovi {
         if visti.insert(id.clone()) {
             let nuova = nuove.get(&id).cloned();
             let aggiornabile = id_winget_ok(&id);
-            out.push(Installato { nome, id, versione, nuova, aggiornabile });
+            out.push(Installato { nome, id, versione, nuova, aggiornabile, rimovibile: aggiornabile });
         }
     }
     ordina(&mut out);
@@ -284,7 +287,15 @@ pub fn unisci_pacchetti(installati: &[(String, String)], aggiornamenti: &[Aggior
         }
         let nuova = nuove.get(nome.as_str()).map(|s| (*s).to_string());
         let aggiornabile = nuova.is_some();
-        out.push(Installato { nome: nome.clone(), id: nome.clone(), versione: versione.clone(), nuova, aggiornabile });
+        let rimovibile = nome_ok(nome);
+        out.push(Installato {
+            nome: nome.clone(),
+            id: nome.clone(),
+            versione: versione.clone(),
+            nuova,
+            aggiornabile,
+            rimovibile,
+        });
     }
     for (nome, id, vecchia, nuova) in aggiornamenti {
         if visti.insert(id.as_str()) {
@@ -294,6 +305,7 @@ pub fn unisci_pacchetti(installati: &[(String, String)], aggiornamenti: &[Aggior
                 versione: vecchia.clone(),
                 nuova: Some(nuova.clone()),
                 aggiornabile: true,
+                rimovibile: nome_ok(id),
             });
         }
     }
@@ -419,6 +431,108 @@ pub fn comando_tutto(fam: &str, root: Option<bool>) -> Esito<Vec<String>> {
         }
         _ => Err(Errore::valore(t("sistema non supportato"))),
     }
+}
+
+/// Pacchetti senza i quali il computer non parte o non si gestisce piu' (o il programma stesso):
+/// da qui non si tolgono, nemmeno se l'utente li spunta.
+pub fn critico(fam: &str, id: &str) -> bool {
+    let id = id.to_lowercase();
+    match fam {
+        "winget" => matches!(id.as_str(), "microsoft.appinstaller" | "microsoft.desktopappinstaller")
+            || id.starts_with("microsoft.windowsappruntime")
+            || id.contains("organizer"),
+        _ => {
+            let base = id.split(':').next().unwrap_or(&id);
+            const ESATTI: [&str; 22] = [
+                "linux", "base", "glibc", "pacman", "sudo", "systemd", "apt", "dpkg", "libc6", "bash", "coreutils",
+                "pkexec", "polkit", "policykit-1", "network-manager", "networkmanager", "grub", "ubuntu-desktop",
+                "ubuntu-minimal", "ubuntu-standard", "linux-firmware", "organizer",
+            ];
+            const INIZI: [&str; 6] = ["linux-image", "linux-generic", "linux-headers", "grub-", "polkit-", "systemd-"];
+            ESATTI.contains(&base) || INIZI.iter().any(|i| base.starts_with(i))
+        }
+    }
+}
+
+/// Riga di comando che disinstalla SOLO `ids`. Errore `Valore` su id non validi.
+/// winget: una riga per programma, senza `--silent` (il programma di disinstallazione mostra le sue
+/// domande); apt: `remove` (i file di configurazione restano); pacman: `-R` (si rifiuta da solo se
+/// un altro pacchetto ne ha bisogno); brew: `uninstall` (idem).
+/// `root`: `None` = guarda se il programma gira gia' come root.
+pub fn comando_rimuovi<S: AsRef<str>>(fam: &str, ids: &[S], root: Option<bool>) -> Esito<Vec<String>> {
+    let ids: Vec<String> = ids.iter().map(|i| i.as_ref().to_string()).collect();
+    let regola: fn(&str) -> bool = if fam == "winget" { id_winget_ok } else { nome_ok };
+    let cattivi: Vec<&str> = ids.iter().filter(|i| !regola(i)).map(String::as_str).collect();
+    if !cattivi.is_empty() || ids.is_empty() {
+        let elenco = if cattivi.is_empty() { "(nessuno)".to_string() } else { cattivi.join(", ") };
+        return Err(Errore::valore(t("nomi non validi: ") + &elenco));
+    }
+    let critici: Vec<&str> = ids.iter().filter(|i| critico(fam, i)).map(String::as_str).collect();
+    if !critici.is_empty() {
+        return Err(Errore::valore(t("Pacchetto del sistema, non si disinstalla da qui: ") + &critici.join(", ")));
+    }
+    match fam {
+        "winget" => {
+            let righe: Vec<String> = ids
+                .iter()
+                .map(|i| format!("winget uninstall --id {i} --exact --accept-source-agreements --disable-interactivity"))
+                .collect();
+            Ok(vec!["cmd.exe".to_string(), "/k".to_string(), righe.join(" & ")])
+        }
+        "brew" => {
+            let mut c = vec![pacchetti_linux::brew().unwrap_or_else(|| "brew".to_string()), "uninstall".to_string()];
+            c.extend(ids);
+            Ok(c)
+        }
+        "apt" | "pacman" => {
+            let root = root.unwrap_or_else(pacchetti_linux::root);
+            let mut c: Vec<String> = if root { Vec::new() } else { vec!["pkexec".to_string()] };
+            if fam == "apt" {
+                let script = "export DEBIAN_FRONTEND=noninteractive; apt-get remove -y -- ".to_string() + &ids.join(" ");
+                c.extend(["/bin/sh".to_string(), "-c".to_string(), script]);
+            } else {
+                c.extend(["pacman".to_string(), "-R".to_string(), "--noconfirm".to_string()]);
+                c.extend(ids);
+            }
+            Ok(c)
+        }
+        _ => Err(Errore::valore(t("sistema non supportato"))),
+    }
+}
+
+/// I pacchetti che `apt-get -s remove` toglierebbe (righe «Remv nome [versione]»).
+pub fn analizza_simulazione_apt(testo: &str) -> Vec<String> {
+    let mut out: Vec<String> = testo
+        .lines()
+        .filter_map(|r| r.strip_prefix("Remv "))
+        .filter_map(|r| r.split_whitespace().next())
+        .map(|n| n.split(':').next().unwrap_or(n)) // «libc6:i386»: conta il nome
+        .filter(|n| nome_ok(n))
+        .map(str::to_string)
+        .collect();
+    out.dedup();
+    out
+}
+
+/// Prima di disinstallare con apt: TUTTI i pacchetti che se ne andrebbero (anche quelli che
+/// dipendono dagli spuntati), senza toccare niente e senza permessi. Con gli altri sistemi sono gli
+/// stessi id: pacman e brew si rifiutano da soli se servono ad altro.
+pub fn anteprima_rimozione<S: AsRef<str>>(fam: &str, ids: &[S]) -> Esito<Vec<String>> {
+    let ids: Vec<String> = ids.iter().map(|i| i.as_ref().to_string()).collect();
+    if fam != "apt" {
+        return Ok(ids);
+    }
+    if ids.is_empty() || !ids.iter().all(|i| nome_ok(i)) {
+        return Err(Errore::valore(t("nomi non validi: ") + &ids.join(", ")));
+    }
+    let mut cmd: Vec<&str> = vec!["apt-get", "-s", "remove", "--"];
+    cmd.extend(ids.iter().map(String::as_str));
+    let uscita = esegui(&cmd, Duration::from_secs(120))?;
+    // «E: Unable to locate package...»: la simulazione e' fallita, non c'e' niente da mostrare
+    if let Some(e) = uscita.lines().find(|r| r.starts_with("E: ")) {
+        return Err(Errore::valore(e.trim().to_string()));
+    }
+    Ok(analizza_simulazione_apt(&uscita))
 }
 
 #[cfg(test)]

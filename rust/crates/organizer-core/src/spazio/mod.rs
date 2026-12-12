@@ -129,5 +129,7 @@ pub fn treemap(pesi: &[f64], larghezza: f64, altezza: f64) -> Vec<Rettangolo> {
     out
 }
 
+pub mod disco;
+
 #[cfg(test)]
 mod prove;

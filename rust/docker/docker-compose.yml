@@ -1,0 +1,28 @@
+# Organizer nel browser: docker compose up -d   ->   http://localhost:6080
+# Le tue cartelle: cambia il primo percorso di «volumes» (qui ./dati) con quello che vuoi lavorare.
+# La password del browser nasce a caso e sta nel log: `docker logs organizer`. Scegline una con
+# ORGANIZER_VNC_PASSWORD (max 8 caratteri contano); «nessuna» la toglie. Non aprire la porta a internet.
+services:
+  organizer:
+    image: organizer:latest
+    container_name: organizer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6080:6080"
+    volumes:
+      - ./dati:/dati
+      - organizer_config:/config
+    # environment:
+    #   ORGANIZER_VNC_PASSWORD: scegline-una   # o «nessuna»
+    #   ORGANIZER_SCHERMO: 1920x1080
+    shm_size: 256m
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /home/organizer:uid=1000,gid=1000
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    mem_limit: 3g
+volumes:
+  organizer_config:

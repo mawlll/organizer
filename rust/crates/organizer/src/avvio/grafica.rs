@@ -94,11 +94,12 @@ fn icona() -> Option<egui::IconData> {
 }
 
 /// Le opzioni della finestra per una grafica.
-pub fn opzioni(motore: Motore) -> eframe::NativeOptions {
+pub fn opzioni(motore: Motore, nascosta: bool) -> eframe::NativeOptions {
     let mut viewport = egui::ViewportBuilder::default()
         .with_title(app::titolo_finestra())
         .with_inner_size(app::DIMENSIONI)
         .with_min_inner_size(app::DIMENSIONI_MINIME)
+        .with_visible(!nascosta)
         .with_app_id("organizer"); // Linux: lega la finestra alla voce di menu (className di Tk)
     if let Some(i) = icona() {
         viewport = viewport.with_icon(Arc::new(i));
@@ -121,7 +122,7 @@ pub fn opzioni(motore: Motore) -> eframe::NativeOptions {
 }
 
 /// Apre la finestra provando le grafiche in ordine; il codice di uscita del programma.
-pub fn apri(cartella: Option<PathBuf>) -> ExitCode {
+pub fn apri(cartella: Option<PathBuf>, sistema: bool) -> ExitCode {
     let forzata = ambiente::variabile_piena("ORGANIZER_GRAFICA");
     let mut problemi: Vec<String> = Vec::new();
     for motore in ordine(forzata.as_deref()) {
@@ -131,13 +132,17 @@ pub fn apri(cartella: Option<PathBuf>) -> ExitCode {
         let esito = catch_unwind(AssertUnwindSafe(|| {
             eframe::run_native(
                 "Master Organizer",
-                opzioni(motore),
+                opzioni(motore, sistema),
                 Box::new(move |cc| {
                     segno.store(true, Ordering::SeqCst);
                     if cfg!(feature = "diagnostica") {
                         eprintln!("grafica: {}", descrivi(motore, cc));
                     }
-                    Ok(Box::new(App::nuova(&cc.egui_ctx, sezioni::tutte(), cartella.as_deref())))
+                    let mut app = App::nuova(&cc.egui_ctx, sezioni::tutte(), cartella.as_deref());
+                    if sistema {
+                        app.da_sistema(&cc.egui_ctx);
+                    }
+                    Ok(Box::new(app))
                 }),
             )
         }));

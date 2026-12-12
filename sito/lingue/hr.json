@@ -29,7 +29,7 @@
   "f_sotto": "Svaki odjeljak najprije pokazuje što će napraviti. Radi se samo ono što ostavite označeno.",
   "prog": [
    "Aplikacije",
-   "Jednom napišite popis aplikacija; na svakom novom računalu instalira ih sve (winget na Windowsu, apt ili pacman na Linuxu, Homebrew na Macu), tiho, preskačući one koje već postoje. Popis ostaje uz exe i služi za svako sljedeće računalo. Kasnije traži ažuriranja i ažurira one koje označite."
+   "Jednom napišite popis aplikacija; na svakom novom računalu instalira ih sve (winget na Windowsu, apt ili pacman na Linuxu, Homebrew na Macu), tiho, preskačući one koje već postoje. Popis ostaje uz exe i služi za svako sljedeće računalo. Kasnije traži ažuriranja, ažurira one koje označite i deinstalira one koje više ne koristite."
   ],
   "schede": [
    [
@@ -66,7 +66,7 @@
    ],
    [
     "Usporedba i prostor",
-    "Usporedi dvije mape (samo ovdje, samo ondje, različito), kopira što nedostaje ili izjednači drugu s prvom. Karta pločica onoga što puni disk."
+    "Usporedi dvije mape (samo ovdje, samo ondje, različito), kopira što nedostaje ili izjednači drugu s prvom. Cijeli disk u jednoj karti blokova, datoteku po datoteku, s najtežim mapama i ekstenzijama."
    ],
    [
     "Praćenje i planiranje",
@@ -128,8 +128,8 @@
   "d_h2": "Preuzimanje",
   "d_sotto": "Za Windows postoje dva oblika: prijenosni, samo datoteka .exe koja se otvara čak i s USB stika, ili instalacijski program.",
   "d_per": {
-    "exe": "Prijenosna verzija: samo datoteka .exe, ništa se ne instalira.",
-    "setup": "Instalacijski program: izbornik Start, uklanja se u aplikacijama sustava Windows, bez administratorskih prava."
+   "exe": "Prijenosna verzija: samo datoteka .exe, ništa se ne instalira.",
+   "setup": "Instalacijski program: izbornik Start, uklanja se u aplikacijama sustava Windows, bez administratorskih prava."
   },
   "d_col": [
    "Verzija",
@@ -151,7 +151,8 @@
    "appimage": "AppImage: gotovo svaka distribucija, i starija",
    "deb": "Ubuntu, Debian, Mint",
    "arch": "Arch, Manjaro, EndeavourOS",
-   "bin": "jedna datoteka, novije distribucije"
+   "bin": "jedna datoteka, novije distribucije",
+   "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
   },
   "l_cmd_t": "Instalacija iz terminala, u mapi preuzete datoteke:",
   "l_req": "AppImage je jedna datoteka koja radi na gotovo svakoj 64-bitnoj distribuciji, i starijoj: dovoljan joj je glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 ili novije). Paketi trebaju glibc 2.35 (Ubuntu 22.04, Debian 12, Arch ili novije) i dodaju Master Organizer u izbornik aplikacija.",
@@ -189,6 +190,12 @@
   "m_avv": "To se događa s aplikacijama koje Apple nije potpisao. Provjerite da SHA-256 otisak odgovara gornjem (u Terminalu: <code>shasum -a 256 {f}</code>), zatim otvorite Postavke sustava, Privatnost i sigurnost, i odaberite „Ipak otvori”."
  },
  "novita": {
+  "0.15.0": [
+   "Ažuriranje jednim klikom: kad izađe nova verzija, «Preuzmi i instaliraj» preuzima je s iste stranice, provjerava digitalni potpis i instalira je (tihi instalacijski program na Windowsima, zamijenjen AppImage, paketi .deb, .rpm i Arch sa sistemskom lozinkom, .dmg na Macu). Samo ako odgovoriš Da.",
+   "Nova kartica «Disk»: karta prostora poput WinDirStata, s najvećim mapama i datotekama, ekstenzijama i košem za smeće; u «Instalirani programi» sada se može i deinstalirati.",
+   "Pokretanje s računalom: pokreće se skriveno ako imaš uključeno praćenje («Prati»), a na Windowsima i Macu smanjuje se u ikonu u području obavijesti.",
+   "Novi načini da ga dobiješ: paket .rpm za Fedoru, RHEL, AlmaLinux i openSUSE te Docker slika koja prikazuje Master Organizer u pregledniku (na GitHubu)."
+  ],
   "0.14.0": [
    "Najveća veličina za video i zvuk: postotak izvornika ili broj GB (na primjer s 10 na 3 GB). Najprije se traži najjača kompresija bez vidljivog gubitka (VMAF, s ab-av1) koja stane u granicu; ako je nema, datoteka se svejedno svede na granicu i sažetak to kaže.",
    "Nova Home sa svim odjeljcima, brzo pretraživanje s Ctrl+K (Cmd+K na Macu), pomoć u svakom odjeljku, novi izgledi, među njima Visoki kontrast, i Veličina za povećanje teksta i gumba.",
@@ -327,7 +334,7 @@
     [
      "Program radi na vašem računalu: nema računa, nema telemetrije, ništa se ne šalje voditelju obrade. Zapisnici poništavanja i postavke (uključujući vaš TMDB ključ) ostaju u vašoj korisničkoj mapi. Na internet se povezuje samo u ovim slučajevima:",
      [
-      "obavijest o novoj verziji: najviše jednom dnevno program čita malu datoteku s ove stranice (<code>versione.json</code>) kako bi saznao postoji li novija verzija. Ne šalje podatke ni identifikatore: stranica prima samo IP adresu i broj verzije programa, kao pri svakom posjetu, pod uvjetima navedenima gore. Može se isključiti u Postavkama programa; ništa ne preuzima i ne instalira;",
+      "obavijest o novoj verziji: najviše jednom dnevno program čita malu datoteku s ove stranice (<code>versione.json</code>) kako bi saznao postoji li novija verzija. Ne šalje podatke ni identifikatore: stranica prima samo IP adresu i broj verzije programa, kao pri svakom posjetu, pod uvjetima navedenima gore. Može se isključiti u Postavkama programa; novu verziju preuzima i instalira samo ako odgovoriš „Da”, s iste stranice, i samo ako se digitalni potpis podudara;",
       "odjeljak Programi: winget (Microsoft) ili apt/pacman preuzimaju programe koje ste odabrali i traže ažuriranja, kad to zatražite;",
       "odjeljak Mediji, podaci i omoti, kad to zatražite: traženi naslov i autor, zajedno s vašom IP adresom, stižu do TMDB-a, MusicBrainza, Cover Art Archivea (Internet Archive), Open Libraryja (Internet Archive) ili AniLista, svaki pod vlastitom obavijesti o privatnosti; neki su izvan Europske unije."
      ]
@@ -563,6 +570,22 @@
     ]
    ],
    [
+    "Disk",
+    [
+     "Analizira cijeli disk, ili mapu, datoteku po datoteku. Gore je po jedna pločica za svaki disk računala, sa slobodnim prostorom i trakom zauzetog: klik na pločicu analizira cijeli taj disk. Za jednu mapu upišite je u polje <strong>Mapa</strong> i pritisnite <strong>Analiziraj</strong>. Čitanje koristi više procesora istodobno: na disku s milijunima datoteka potrebno je nekoliko desetaka sekundi. <strong>Zaustavi</strong> ga prekida, i tada veličine obuhvaćaju samo ono što je već pročitano.",
+     "Karta blokova prikazuje svaku datoteku kao pravokutnik velik koliko i njezina veličina, obojen prema ekstenziji; mape se otvaraju unutra, dok god ima mjesta da se nacrtaju. Kad prijeđete preko bloka, vidite putanju i veličinu. Klik odabire stavku, dvostruki klik ulazi u mapu; putanja iznad karte i <strong>Nadređena mapa</strong> vraćaju natrag.",
+     "Ispod karte su tri popisa:",
+     [
+      "<strong>Mape</strong>: stablo od najteže mape, s udjelom u mapi iznad, veličinom i brojem datoteka. Trokut otvara i zatvara, dvostruki klik prikazuje mapu na karti;",
+      "<strong>Ekstenzije</strong>: koliko teži svaka vrsta datoteka, istom bojom kao na karti;",
+      "<strong>Najveće datoteke</strong>: 1000 najvećih datoteka cijele analize."
+     ],
+     "Da se memorija ne bi napunila, od svake mape kao zasebne stavke ostaju samo 24 najveće datoteke; ostale postaju jedna stavka, „Manje datoteke: N”, u sivoj boji. Veličine mapa uvijek obuhvaćaju sve.",
+     "S odabranom stavkom: <strong>Otvori mapu</strong> otvara je u upravitelju datoteka (za datoteku, mapu u kojoj se nalazi); <strong>Pošalji u Koš za smeće</strong> šalje u Koš za smeće datoteku ili cijelu mapu, nakon pitanja koje kaže koliko teži, i vraća se iz Dnevnika; <strong>Izbriši zauvijek</strong> vrijedi samo za datoteke. Korijen diska, korisnička mapa i sustavske mape (Windows, Program Files, /usr i slično) odavde se ne brišu. Nakon brisanja veličine se ažuriraju bez ponovnog čitanja diska.",
+     "Ne ulazi se u simboličke veze i spojnice (junctions), koje bi isti prostor brojale dvaput; na Linuxu i na Macu ni u druge diskove montirane unutar mape. Mape koje se ne mogu pročitati zbog dozvola broje se i navode na kraju."
+    ]
+   ],
+   [
     "Analiza",
     [
      "Pokazuje što zauzima prostor u mapi: za svaku ekstenziju koliko ima datoteka i koliko teže, od najteže, a zatim 50 najvećih datoteka. Pritisnite <strong>Analiziraj</strong>. Služi samo za čitanje: ne dira nijednu datoteku.",
@@ -627,7 +650,7 @@
      "Zapisuje oznake mnogih datoteka odjednom: audiodatoteke mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, te metapodatke datoteka PDF i EPUB. Ništa ne traži na internetu.",
      "Pritisnite <strong>Pročitaj mapu</strong> da vidite trenutačne oznake. <strong>Učitaj odabrano u polja</strong> kopira oznake odabranog retka u polja. <strong>Radnja</strong> je jedna od ovih:",
      [
-      "<strong>upiši polja iznad</strong>: Naslov, Izvođač, Album, Izvođač albuma, Godina, Pjesma, Disk, Žanr, Skladatelj, Komentar. Prazno polje ništa ne mijenja; za brisanje oznake upišite &lt;vuoto&gt;. U PDF-ovima vrijede naslov, izvođač (autor), komentar (tema) i žanr (ključne riječi); u EPUB-ovima i godina;",
+      "<strong>upiši polja iznad</strong>: Naslov, Izvođač, Album, Izvođač albuma, Godina, Pjesma, Broj diska, Žanr, Skladatelj, Komentar. Prazno polje ništa ne mijenja; za brisanje oznake upišite &lt;vuoto&gt;. U PDF-ovima vrijede naslov, izvođač (autor), komentar (tema) i žanr (ključne riječi); u EPUB-ovima i godina;",
       "<strong>iz imena datoteke</strong>: uzima oznake iz naziva prema <strong>predložak</strong>, prema zadanim postavkama {artist} - {title};",
       "<strong>numeriraj pjesme</strong>: numerira datoteke u svakoj mapi redoslijedom naziva, od <strong>prvi broj</strong>, uz <strong>s ukupnim brojem (3/12)</strong> ako želite i ukupan broj."
      ],
@@ -728,6 +751,7 @@
     [
      "Prikazuje programe instalirane na računalu s trenutačnom i dostupnom verzijom: s wingetom na Windowsu, aptom ili pacmanom na Linuxu (s aptom samo ručno instalirani paketi), Homebrewom na Macu. Provjera se pokreće sama kad prvi put otvorite odjeljak; <strong>Traži ažuriranja</strong> je ponovno pokreće.",
      "<strong>Traži</strong> filtrira po nazivu ili id-u, <strong>Samo s ažuriranjima</strong> skriva ostale. <strong>Ažuriraj označene</strong> ažurira odabrane; <strong>Ažuriraj sve</strong> ažurira sve što ima novu verziju. Na Windowsu se ažuriranje otvara u zasebnom prozoru. Na kraju se popis ponovno čita.",
+     "<strong>Deinstaliraj označene</strong> uklanja s računala označene programe, i one bez ažuriranja, nakon pitanja s popisom. Na Windowsu se deinstalacija otvara u zasebnom prozoru i neki programi postavljaju svoja pitanja. Na Linuxu s apt-om najprije se radi proba na prazno, a pitanje kaže i koji bi još paketi otišli jer trebaju označene; pacman i Homebrew sami odbijaju ako je program potreban nekom drugom.",
      "Redak s novom verzijom, ali nesigurnim id-om (winget ga ponekad skraćuje) ne može se označiti: ažurira se samo gumbom <strong>Ažuriraj sve</strong>."
     ]
    ],
@@ -777,7 +801,7 @@
       "Linux: ~/.local/share/organizer (ili mapa postavljena u XDG_DATA_HOME)."
      ],
      "Privatnost: bez računa i bez telemetrije. Program se spaja na internet samo kad to zatražite: winget, apt, pacman ili Homebrew za instalaciju, preuzimanja FFmpeg-a i ab-av1 s GitHuba, i usluge odjeljka Mediji (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), koje primaju traženi naslov i vašu IP adresu. Sam od sebe, najviše jednom dnevno, čita broj najnovije verzije s web-stranice Master Organizera: stranica prima vašu IP adresu i verziju koju koristite. To se može isključiti u Postavkama.",
-     "Kad izađe nova verzija, u donjoj traci pojavljuje se gumb „Dostupna je verzija …”. Prikazuje SHA-256 otisak datoteke i otvara stranicu za preuzimanje: Master Organizer ništa ne preuzima niti instalira sam.",
+     "Kad izađe nova verzija, u donjoj traci pojavljuje se gumb „Dostupna je verzija …”. Ako se ova instalacija zna sama ažurirati (instalacijski program ili jedna datoteka za Windows, AppImage, jedna datoteka za Linux, paket .deb, Arch ili .rpm, aplikacija za Mac), program pita „Preuzeti je i instalirati sada?”: uz „Da” preuzima datoteku s ove stranice, provjerava SHA-256 otisak i digitalni potpis (Ed25519, s javnim ključem upisanim u program) i, ako se nešto ne podudara, briše je i nikad je ne pokreće. Zatim instalira: instalacijski program za Windows sam se zatvara i ponovno otvara, jedna datoteka i AppImage se zamjenjuju, Linux paketi traže lozinku od sustava (pkexec), aplikacija za Mac zamjenjuje se u Aplikacijama. U Dockeru nema ažuriranja: preuzima se nova slika. Gdje nije predviđeno, prikazuje SHA-256 otisak i otvara stranicu za preuzimanje.",
      "Master Organizer je slobodan softver (GPL-3.0-or-later), pruža se kakav jest i bez jamstva. Čuvajte sigurnosnu kopiju važnih datoteka, provjerite pregled i koristite ga samo na datotekama kojima imate pravo upravljati."
     ]
    ],

@@ -77,6 +77,34 @@ fn da_solo_chiede_prima_e_poi_sposta_senza_chiedere() {
 }
 
 #[test]
+fn riparte_da_sola_all_accensione_del_computer() {
+    let p = Prova::nuova();
+    p.file("in/.keep", "");
+    let mut h = banco::apri("Osserva");
+    prepara(&p, &mut h);
+    let s = banco::sezione::<Osserva>(&mut h);
+    s.campi.metti_indice("modo", 1);
+    premi(&mut h, &t("Avvia / Ferma"));
+    banco::si(&mut h);
+    assert!(banco::sezione::<Osserva>(&mut h).attiva);
+    assert!(file_acceso().is_some_and(|f| f.is_file())); // ricordata
+    // una finestra nuova (il programma ripartito): spenta, ma il ricordo c'e'
+    let mut h2 = banco::apri("Osserva");
+    assert!(!banco::sezione::<Osserva>(&mut h2).attiva);
+    banco::usa::<Osserva, _>(&mut h2, |s, f| s.riaccendi_da_sistema(f));
+    let s2 = banco::sezione::<Osserva>(&mut h2);
+    assert!(s2.attiva && s2.automazione_attiva());
+    assert_eq!(s2.campi.testo("destinazione"), p.d.join("fuori").display().to_string());
+    // fermata a mano: il ricordo sparisce e al prossimo avvio non riparte
+    premi(&mut h2, &t("Avvia / Ferma"));
+    assert!(!banco::sezione::<Osserva>(&mut h2).attiva);
+    assert!(file_acceso().is_some_and(|f| !f.exists()));
+    let mut h3 = banco::apri("Osserva");
+    banco::usa::<Osserva, _>(&mut h3, |s, f| s.riaccendi_da_sistema(f));
+    assert!(!banco::sezione::<Osserva>(&mut h3).attiva);
+}
+
+#[test]
 fn tempi_sbagliati_e_cartelle_mancanti() {
     let p = Prova::nuova();
     p.file("in/a.txt", "a");

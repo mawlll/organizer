@@ -1,0 +1,21 @@
+# Desktop Linux di prova per Organizer su Arch Linux, con XFCE, aperto nel browser (noVNC).
+# Gemello di Dockerfile (Debian/Ubuntu): stesso avvio.sh, stesso utente «prova», contenitore separato.
+# Solo per provare a mano il programma: il binario arriva da fuori (cartella montata in /opt/organizer).
+FROM archlinux:latest
+# le librerie grafiche sono quelle che chiede il pacchetto Arch (PKGBUILD.in), piu' il desktop;
+# python per websockify e per il sito finto della prova di aggiornamento
+RUN pacman -Syu --noconfirm --needed \
+        xorg-server-xvfb x11vnc novnc python-websockify python dbus xfce4 xfce4-terminal xfce4-notifyd \
+        libnotify thunar mesa libglvnd libxkbcommon-x11 libxcursor libxi libxrandr wayland xdg-utils \
+        ttf-dejavu sudo ca-certificates curl file zip unzip which polkit \
+    && pacman -Scc --noconfirm
+# utente normale come su un PC vero; sudo senza password perche' il contenitore e' usa e getta
+RUN useradd -m -s /bin/bash prova \
+    && echo 'prova ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/prova && chmod 440 /etc/sudoers.d/prova
+COPY avvio.sh /usr/local/bin/avvio.sh
+RUN tr -d '\r' < /usr/local/bin/avvio.sh > /tmp/a && install -m755 /tmp/a /usr/local/bin/avvio.sh && rm /tmp/a
+USER prova
+WORKDIR /home/prova
+ENV LIBGL_ALWAYS_SOFTWARE=1 DISPLAY=:1
+EXPOSE 6080
+CMD ["/usr/local/bin/avvio.sh"]

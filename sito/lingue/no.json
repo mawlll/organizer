@@ -29,7 +29,7 @@
   "f_sotto": "Hver del viser først hva den kommer til å gjøre. Bare det du lar stå avmerket, blir utført.",
   "prog": [
    "Programmer",
-   "Skriv listen over programmer én gang; på hver nye PC installerer den alle (winget på Windows, apt eller pacman på Linux, Homebrew på en Mac), stille, og hopper over dem som allerede finnes. Listen blir liggende ved siden av exe-filen og fungerer for alle senere PC-er. Senere ser den etter oppdateringer og oppdaterer dem du krysser av."
+   "Skriv listen over programmer én gang; på hver nye PC installerer den alle (winget på Windows, apt eller pacman på Linux, Homebrew på en Mac), stille, og hopper over dem som allerede finnes. Listen blir liggende ved siden av exe-filen og fungerer for alle senere PC-er. Senere ser den etter oppdateringer, oppdaterer dem du krysser av, og avinstallerer dem du ikke bruker lenger."
   ],
   "schede": [
    [
@@ -66,7 +66,7 @@
    ],
    [
     "Sammenlign og plass",
-    "Sammenlign to mapper (bare her, bare der, ulike), kopier det som mangler eller gjør den andre lik den første. Rutekart over hva som fyller disken."
+    "Sammenlign to mapper (bare her, bare der, ulike), kopier det som mangler eller gjør den andre lik den første. En hel disk i ett rutekart, fil for fil, med de tyngste mappene og filendelsene."
    ],
    [
     "Overvåk og planlegg",
@@ -128,8 +128,8 @@
   "d_h2": "Last ned",
   "d_sotto": "To varianter for Windows: den portable, bare .exe-filen som åpnes, selv fra en USB-pinne, eller installasjonsprogrammet.",
   "d_per": {
-    "exe": "Portabel: bare .exe-filen, ingenting å installere.",
-    "setup": "Installasjonsprogram: Start-menyen, fjernes under apper i Windows, krever ikke administratorrettigheter."
+   "exe": "Portabel: bare .exe-filen, ingenting å installere.",
+   "setup": "Installasjonsprogram: Start-menyen, fjernes under apper i Windows, krever ikke administratorrettigheter."
   },
   "d_col": [
    "Versjon",
@@ -151,7 +151,8 @@
    "appimage": "AppImage: nesten alle distribusjoner, også eldre",
    "deb": "Ubuntu, Debian, Mint",
    "arch": "Arch, Manjaro, EndeavourOS",
-   "bin": "én enkelt fil, nyere distribusjoner"
+   "bin": "én enkelt fil, nyere distribusjoner",
+   "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
   },
   "l_cmd_t": "Installer fra terminalen, i mappen med den nedlastede filen:",
   "l_req": "AppImage er én enkelt fil som kjører på nesten alle 64-bit distribusjoner, også eldre: den trenger bare glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 eller senere). Pakkene krever glibc 2.35 (Ubuntu 22.04, Debian 12, Arch eller senere) og legger Master Organizer til i programmenyen.",
@@ -189,6 +190,12 @@
   "m_avv": "Dette skjer med apper som ikke er signert av Apple. Sjekk at SHA-256-fingeravtrykket stemmer med det ovenfor (i Terminal: <code>shasum -a 256 {f}</code>), åpne deretter Systeminnstillinger, Personvern og sikkerhet, og velg «Åpne likevel»."
  },
  "novita": {
+  "0.15.0": [
+   "Oppdatering med ett klikk: når en ny versjon kommer ut, henter «Last ned og installer» den fra samme nettsted, sjekker den digitale signaturen og installerer den (stille installasjonsprogram på Windows, AppImage erstattet, pakkene .deb, .rpm og Arch med systempassordet, .dmg på Mac). Bare hvis du svarer Ja.",
+   "Ny fane «Disk»: et kart over plassen som WinDirStat, med de tyngste mappene og filene, filtypene og Papirkurven; under «Installerte programmer» kan man nå også avinstallere.",
+   "Start sammen med datamaskinen: den starter skjult hvis du har en overvåking («Overvåk») slått på, og på Windows og Mac krymper den til et ikon i varslingsområdet.",
+   "Nye måter å få det på: .rpm-pakke for Fedora, RHEL, AlmaLinux og openSUSE, og et Docker-image som viser Master Organizer i nettleseren (på GitHub)."
+  ],
   "0.14.0": [
    "Maksimal størrelse for video og lyd: en prosentandel av originalen eller et antall GB (for eksempel fra 10 til 3 GB). Først letes det etter den sterkeste komprimeringen uten synlig tap (VMAF, med ab-av1) som holder seg innenfor grensen; finnes ingen, bringes filen likevel ned til grensen, og sammendraget sier det.",
    "Ny Home med alle seksjoner, hurtigsøk med Ctrl+K (Cmd+K på Mac), hjelp i hver seksjon, nye utseender, blant dem Høy kontrast, og Størrelse for å gjøre tekst og knapper større.",
@@ -327,7 +334,7 @@
     [
      "Programmet fungerer på datamaskinen din: ingen konto, ingen telemetri, ingenting sendes til den behandlingsansvarlige. Logger for angre og innstillinger (inkludert TMDB-nøkkelen din) blir i brukermappen din. Det kobler seg til internett bare i disse tilfellene:",
      [
-      "varsel om ny versjon: høyst én gang om dagen leser programmet en liten fil fra dette nettstedet (<code>versione.json</code>) for å få vite om en nyere versjon er ute. Det sender ingen data og ingen identifikatorer: nettstedet mottar bare IP-adressen og programmets versjonsnummer, som ved ethvert besøk, på vilkårene som er skrevet ovenfor. Det kan slås av i programmets Innstillinger; det laster ikke ned og installerer ingenting;",
+      "varsel om ny versjon: høyst én gang om dagen leser programmet en liten fil fra dette nettstedet (<code>versione.json</code>) for å få vite om en nyere versjon er ute. Det sender ingen data og ingen identifikatorer: nettstedet mottar bare IP-adressen og programmets versjonsnummer, som ved ethvert besøk, på vilkårene som er skrevet ovenfor. Det kan slås av i programmets Innstillinger; det laster ned og installerer den nye versjonen bare hvis du svarer «Ja», fra samme nettsted, og bare hvis den digitale signaturen stemmer;",
       "delen Programmer: winget (Microsoft) eller apt/pacman laster ned programmene du har valgt og ser etter oppdateringer, når du ber om det;",
       "delen Medier, opplysninger og omslag, når du ber om det: tittelen og forfatteren du søker etter, sammen med IP-adressen din, når TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) eller AniList, hver under sin egen personvernerklæring; noen ligger utenfor Den europeiske union."
      ]
@@ -563,6 +570,22 @@
     ]
    ],
    [
+    "Disk",
+    [
+     "Analyserer en hel disk, eller en mappe, fil for fil. Øverst er det en rute for hver disk på datamaskinen, med ledig plass og en stolpe for den brukte: et klikk på ruten analyserer hele den disken. For én mappe skriver du den i feltet <strong>Mappe</strong> og trykker <strong>Analyser</strong>. Lesingen bruker flere prosessorer samtidig: på en disk med millioner av filer tar det noen titalls sekunder. <strong>Stopp</strong> avbryter den, og størrelsene teller da bare det som allerede er lest.",
+     "Rutekartet viser hver fil som et rektangel like stort som størrelsen, farget etter filendelsen; mapper åpnes inni, så lenge det er plass til å tegne dem. Når du holder musen over en blokk, ser du sti og størrelse. Et klikk velger elementet, et dobbeltklikk går inn i mappen; stien over kartet og <strong>Overordnet mappe</strong> tar deg tilbake.",
+     "Under kartet er det tre lister:",
+     [
+      "<strong>Mapper</strong>: treet fra den tyngste mappen, med andelen av mappen over, størrelsen og antall filer. Trekanten åpner og lukker, dobbeltklikk viser mappen i kartet;",
+      "<strong>Filendelser</strong>: hvor mye hver filtype tar, med samme farge som i kartet;",
+      "<strong>Største filer</strong>: de 1000 største filene i hele analysen."
+     ],
+     "For ikke å fylle minnet forblir bare de 24 største filene i hver mappe egne elementer; de andre blir ett element, «N mindre filer», i grått. Mappenes størrelser teller alltid alt.",
+     "Med det valgte elementet: <strong>Åpne mappen</strong> åpner den i filbehandleren (for en fil mappen som inneholder den); <strong>Send til Papirkurven</strong> sender filen eller hele mappen til Papirkurven, etter et spørsmål som sier hvor stor den er, og den kan gjenopprettes fra Loggen; <strong>Slett for godt</strong> gjelder bare filer. Roten på en disk, brukermappen og systemets mapper (Windows, Program Files, /usr og lignende) kan ikke slettes herfra. Etter en sletting oppdateres størrelsene uten at disken leses på nytt.",
+     "Snarveier og junctions følges ikke, siden de ville telle den samme plassen to ganger; på Linux og på Mac heller ikke andre disker som er montert inne i mappen. Mapper som ikke kan leses på grunn av tillatelser, telles og nevnes til slutt."
+    ]
+   ],
+   [
     "Analyse",
     [
      "Viser hva som tar plass i en mappe: for hver filtype hvor mange filer det er og hvor mye de veier, fra den tyngste, og deretter de 50 største filene. Trykk <strong>Analyser</strong>. Den bare leser: den rører ingen filer.",
@@ -627,7 +650,7 @@
      "Skriver taggene til mange filer på én gang: lydfiler mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, og metadataene i PDF- og EPUB-filer. Den slår ikke opp noe på nettet.",
      "Trykk <strong>Les mappen</strong> for å se de nåværende taggene. <strong>Last den valgte inn i feltene</strong> kopierer taggene fra den valgte raden inn i feltene. <strong>Handling</strong> er en av disse:",
      [
-      "<strong>skriv feltene ovenfor</strong>: Tittel, Artist, Album, Albumartist, År, Spor, Disk, Sjanger, Komponist, Kommentar. Et tomt felt endrer ingenting; for å tømme en tagg skriver du &lt;vuoto&gt;. I PDF-filer gjelder tittel, artist (forfatter), kommentar (emne) og sjanger (nøkkelord); i EPUB-filer også året;",
+      "<strong>skriv feltene ovenfor</strong>: Tittel, Artist, Album, Albumartist, År, Spor, Platenummer, Sjanger, Komponist, Kommentar. Et tomt felt endrer ingenting; for å tømme en tagg skriver du &lt;vuoto&gt;. I PDF-filer gjelder tittel, artist (forfatter), kommentar (emne) og sjanger (nøkkelord); i EPUB-filer også året;",
       "<strong>fra filens navn</strong>: henter taggene fra navnet etter <strong>mal</strong>, {artist} - {title} som standard;",
       "<strong>nummerer sporene</strong>: nummererer filene i hver mappe i navnerekkefølge, fra <strong>første nummer</strong>, med <strong>med total (3/12)</strong> hvis du også vil ha totalen."
      ],
@@ -728,6 +751,7 @@
     [
      "Viser programmene som er installert på datamaskinen, med den nåværende versjonen og den tilgjengelige: med winget i Windows, apt eller pacman i Linux (med apt bare pakker installert manuelt), Homebrew på Mac. Kontrollen starter av seg selv første gang du åpner seksjonen; <strong>Se etter oppdateringer</strong> kjører den på nytt.",
      "<strong>Søk</strong> filtrerer etter navn eller ID, <strong>Bare med oppdateringer</strong> skjuler de andre. <strong>Oppdater de avmerkede</strong> oppdaterer de valgte; <strong>Oppdater alle</strong> oppdaterer alt som har en ny versjon. I Windows åpnes oppdateringen i et eget vindu. Til slutt leses listen på nytt.",
+     "<strong>Avinstaller de avmerkede</strong> fjerner de avmerkede programmene fra datamaskinen, også de uten oppdateringer, etter et spørsmål med listen. På Windows åpnes avinstallasjonen i det separate vinduet, og noen programmer stiller egne spørsmål. På Linux med apt gjøres det først en prøvekjøring, og spørsmålet sier også hvilke andre pakker som ville forsvinne fordi de trenger de avmerkede; pacman og Homebrew nekter av seg selv hvis et annet program trenger det.",
      "En rad med en ny versjon, men en usikker ID (winget forkorter den noen ganger), kan ikke merkes av: den oppdateres bare med <strong>Oppdater alle</strong>."
     ]
    ],
@@ -777,7 +801,7 @@
       "Linux: ~/.local/share/organizer (eller mappen som er satt med XDG_DATA_HOME)."
      ],
      "Personvern: ingen konto og ingen telemetri. Programmet går på nettet bare når du ber om det: winget, apt, pacman eller Homebrew for å installere, nedlastingene av FFmpeg og ab-av1 fra GitHub, og tjenestene i Medier (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), som mottar tittelen det søkes etter, og IP-adressen din. Av seg selv, høyst én gang om dagen, leser det det siste versjonsnummeret fra nettstedet til Master Organizer: nettstedet mottar IP-adressen din og versjonen du bruker. Dette kan slås av i Innstillinger.",
-     "Når en ny versjon kommer, vises en knapp «Versjon … tilgjengelig» i den nederste linjen. Den viser SHA-256-kontrollsummen til filen og åpner nedlastingssiden: Master Organizer laster ikke ned eller installerer noe av seg selv.",
+     "Når en ny versjon kommer, vises en knapp «Versjon … tilgjengelig» i den nederste linjen. Hvis denne installasjonen kan oppdatere seg selv (installasjonsprogram eller enkeltfil for Windows, AppImage, enkeltfil for Linux, pakke .deb, Arch eller .rpm, Mac-app), spør programmet «Laste ned og installere nå?»: med «Ja» laster det ned filen fra dette nettstedet, kontrollerer SHA-256-kontrollsummen og den digitale signaturen (Ed25519, med den offentlige nøkkelen som er skrevet inn i programmet) og, hvis noe av det ikke stemmer, sletter det filen og åpner den aldri. Deretter installerer det: Windows-installasjonsprogrammet lukkes og åpnes på nytt av seg selv, enkeltfilen og AppImage erstattes, Linux-pakker ber systemet om passordet (pkexec), Mac-appen erstattes i Programmer. I Docker finnes det ingen oppdatering: du laster ned det nye imaget. Der det ikke er mulig, viser det SHA-256-kontrollsummen og åpner nedlastingssiden.",
      "Master Organizer er fri programvare (GPL-3.0-or-later), levert som den er og uten garanti. Ha en sikkerhetskopi av viktige filer, kontroller forhåndsvisningen og bruk programmet bare på filer du har rett til å håndtere."
     ]
    ],

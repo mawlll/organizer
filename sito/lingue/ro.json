@@ -29,7 +29,7 @@
   "f_sotto": "Fiecare secțiune arată mai întâi ce va face. Se face doar ce lași bifat.",
   "prog": [
    "Aplicații",
-   "Scrie o dată lista de aplicații; pe fiecare PC nou le instalează pe toate (winget pe Windows, apt sau pacman pe Linux, Homebrew pe Mac), în liniște, sărind peste cele deja prezente. Lista rămâne lângă exe și folosește pentru orice PC următor. Apoi caută actualizări și le actualizează pe cele bifate."
+   "Scrie o dată lista de aplicații; pe fiecare PC nou le instalează pe toate (winget pe Windows, apt sau pacman pe Linux, Homebrew pe Mac), în liniște, sărind peste cele deja prezente. Lista rămâne lângă exe și folosește pentru orice PC următor. Apoi caută actualizări, le actualizează pe cele bifate și le dezinstalează pe cele pe care nu le mai folosești."
   ],
   "schede": [
    [
@@ -66,7 +66,7 @@
    ],
    [
     "Comparație și spațiu",
-    "Compară două dosare (doar aici, doar acolo, diferite), copiază ce lipsește sau fă-l pe al doilea identic cu primul. Hartă în blocuri a ceea ce ocupă discul."
+    "Compară două dosare (doar aici, doar acolo, diferite), copiază ce lipsește sau fă-l pe al doilea identic cu primul. Un disc întreg într-o hartă în blocuri, fișier cu fișier, cu dosarele și extensiile cele mai mari."
    ],
    [
     "Urmărire și programare",
@@ -128,8 +128,8 @@
   "d_h2": "Descărcare",
   "d_sotto": "Două forme pentru Windows: cea portabilă, doar fișierul .exe pe care îl deschizi, chiar și de pe un stick USB, sau programul de instalare.",
   "d_per": {
-    "exe": "Portabilă: doar fișierul .exe, nimic de instalat.",
-    "setup": "Program de instalare: meniul Start, se dezinstalează din aplicațiile Windows, fără drepturi de administrator."
+   "exe": "Portabilă: doar fișierul .exe, nimic de instalat.",
+   "setup": "Program de instalare: meniul Start, se dezinstalează din aplicațiile Windows, fără drepturi de administrator."
   },
   "d_col": [
    "Versiune",
@@ -151,7 +151,8 @@
    "appimage": "AppImage: aproape orice distribuție, chiar și mai veche",
    "deb": "Ubuntu, Debian, Mint",
    "arch": "Arch, Manjaro, EndeavourOS",
-   "bin": "un singur fișier, distribuții recente"
+   "bin": "un singur fișier, distribuții recente",
+   "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
   },
   "l_cmd_t": "Instalează din terminal, în dosarul fișierului descărcat:",
   "l_req": "AppImage este un singur fișier care rulează pe aproape orice distribuție pe 64 de biți, chiar și mai veche: îi ajunge glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 sau mai noi). Pachetele necesită glibc 2.35 (Ubuntu 22.04, Debian 12, Arch sau mai noi) și adaugă Master Organizer în meniul aplicațiilor.",
@@ -189,6 +190,12 @@
   "m_avv": "Se întâmplă cu aplicațiile nesemnate de Apple. Verifică dacă amprenta SHA-256 se potrivește cu cea de mai sus (în Terminal: <code>shasum -a 256 {f}</code>), apoi deschide Configurări sistem, Confidențialitate și securitate, și alege „Deschide oricum”."
  },
  "novita": {
+  "0.15.0": [
+   "Actualizare cu un clic: când apare o versiune nouă, «Descarcă și instalează» o ia de pe același site, verifică semnătura digitală și o instalează (instalator silențios pe Windows, AppImage înlocuit, pachete .deb, .rpm și Arch cu parola de sistem, .dmg pe Mac). Doar dacă răspunzi Da.",
+   "Filă nouă Disc: harta spațiului ca în WinDirStat, cu cele mai mari foldere și fișiere, extensiile și Coșul de reciclare; în Programe instalate acum se poate și dezinstala.",
+   "Pornește odată cu calculatorul: pornește ascuns dacă ai o supraveghere (Urmărește) activă, iar pe Windows și Mac se reduce la o pictogramă în zona de notificare.",
+   "Moduri noi de a-l avea: pachet .rpm pentru Fedora, RHEL, AlmaLinux și openSUSE și o imagine Docker care arată Master Organizer în browser (pe GitHub)."
+  ],
   "0.14.0": [
    "Dimensiune maximă pentru video și audio: un procent din original sau un număr de GB (de exemplu de la 10 la 3 GB). Mai întâi se caută cea mai puternică compresie fără pierdere vizibilă (VMAF, cu ab-av1) care încape în limită; dacă nu există, fișierul este adus oricum la limită, iar rezumatul spune asta.",
    "Home nou cu toate secțiunile, căutare rapidă cu Ctrl+K (Cmd+K pe Mac), ajutor în fiecare secțiune, aspecte noi, printre care Contrast ridicat, și Dimensiune pentru a mări textul și butoanele.",
@@ -327,7 +334,7 @@
     [
      "Programul lucrează pe calculatorul tău: fără cont, fără telemetrie, nimic nu este trimis operatorului. Jurnalele de anulare și setările (inclusiv cheia ta TMDB) rămân în dosarul tău de utilizator. Se conectează la internet doar în aceste cazuri:",
      [
-      "notificarea unei versiuni noi: cel mult o dată pe zi programul citește un fișier mic de pe acest site (<code>versione.json</code>) ca să afle dacă a apărut o versiune mai nouă. Nu trimite date și nici identificatori: site-ul primește doar adresa IP și numărul versiunii programului, ca la orice vizită, în condițiile scrise mai sus. Poate fi oprită din Setările programului; nu descarcă și nu instalează nimic;",
+      "notificarea unei versiuni noi: cel mult o dată pe zi programul citește un fișier mic de pe acest site (<code>versione.json</code>) ca să afle dacă a apărut o versiune mai nouă. Nu trimite date și nici identificatori: site-ul primește doar adresa IP și numărul versiunii programului, ca la orice vizită, în condițiile scrise mai sus. Poate fi oprită din Setările programului; descarcă și instalează versiunea nouă doar dacă răspunzi „Da”, de pe același site, și doar dacă semnătura digitală se potrivește;",
       "secțiunea Aplicații: winget (Microsoft) sau apt/pacman descarcă aplicațiile alese de tine și caută actualizări, atunci când ceri;",
       "secțiunea Media, detalii și coperți, atunci când ceri: titlul și autorul căutat, împreună cu adresa ta IP, ajung la TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) sau AniList, fiecare conform propriei informări de confidențialitate; unele se află în afara Uniunii Europene."
      ]
@@ -563,6 +570,22 @@
     ]
    ],
    [
+    "Disc",
+    [
+     "Analizează un disc întreg sau un dosar, fișier cu fișier. Sus este câte o casetă pentru fiecare disc al calculatorului, cu spațiul liber și o bară a spațiului ocupat: un clic pe casetă analizează tot discul respectiv. Pentru un singur dosar scrie-l în câmpul <strong>Dosar</strong> și apasă <strong>Analizează</strong>. Citirea folosește mai multe procesoare deodată: pe un disc cu milioane de fișiere durează câteva zeci de secunde. <strong>Oprește</strong> o întrerupe, iar dimensiunile socotesc atunci doar ce s-a citit deja.",
+     "Harta în blocuri arată fiecare fișier ca un dreptunghi cât de mare e fișierul, colorat după extensie; dosarele se deschid înăuntru, cât timp există loc să fie desenate. Trecând peste un bloc vezi calea și dimensiunea. Un clic alege elementul, un dublu clic intră în dosar; calea de deasupra hărții și <strong>Dosar părinte</strong> te duc înapoi.",
+     "Sub hartă sunt trei liste:",
+     [
+      "<strong>Dosare</strong>: arborele de la dosarul cel mai mare, cu partea din dosarul de deasupra, dimensiunea și numărul de fișiere. Triunghiul deschide și închide, dublu clic arată dosarul pe hartă;",
+      "<strong>Extensii</strong>: cât ocupă fiecare tip de fișier, cu aceeași culoare ca pe hartă;",
+      "<strong>Cele mai mari fișiere</strong>: cele 1000 de fișiere cele mai mari din toată analiza."
+     ],
+     "Ca să nu se umple memoria, din fiecare dosar rămân elemente separate doar cele mai mari 24 de fișiere; celelalte devin un singur element gri, „N fișiere mai mici”. Dimensiunile dosarelor socotesc mereu tot.",
+     "Cu elementul ales: <strong>Deschide dosarul</strong> îl deschide în managerul de fișiere (pentru un fișier, dosarul care îl conține); <strong>Trimite în Coșul de reciclare</strong> trimite fișierul sau tot dosarul în Coșul de reciclare, după o întrebare care spune cât ocupă, și se poate recupera din Jurnal; <strong>Șterge definitiv</strong> merge doar pentru fișiere. Rădăcina unui disc, dosarul utilizatorului și dosarele sistemului (Windows, Program Files, /usr și altele asemenea) nu se pot șterge de aici. După o ștergere dimensiunile se actualizează fără a reciti discul.",
+     "Nu se intră în legături și joncțiuni (junction), care ar număra de două ori același spațiu; pe Linux și pe Mac nici în alte discuri montate în interiorul dosarului. Dosarele care nu pot fi citite din cauza permisiunilor sunt numărate și semnalate la final."
+    ]
+   ],
+   [
     "Analiză",
     [
      "Arată ce ocupă spațiu într-un dosar: pentru fiecare extensie câte fișiere sunt și cât cântăresc, de la cea mai grea, apoi cele mai mari 50 de fișiere. Apasă <strong>Analizează</strong>. Este doar citire: nu atinge niciun fișier.",
@@ -627,7 +650,7 @@
      "Scrie etichetele multor fișiere deodată: fișiere audio mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, și metadatele fișierelor PDF și EPUB. Nu caută nimic online.",
      "Apasă <strong>Citește dosarul</strong> ca să vezi etichetele actuale. <strong>Încarcă cel selectat în câmpuri</strong> copiază etichetele rândului ales în câmpuri. <strong>Operație</strong> este una dintre acestea:",
      [
-      "<strong>completează câmpurile de mai sus</strong>: Titlu, Artist, Album, Artist album, An, Piesă, Disc, Gen, Compozitor, Comentariu. Un câmp gol nu schimbă nimic; ca să golești o etichetă scrie &lt;vuoto&gt;. În PDF se aplică titlul, artistul (autorul), comentariul (subiectul) și genul (cuvintele cheie); în EPUB și anul;",
+      "<strong>completează câmpurile de mai sus</strong>: Titlu, Artist, Album, Artist album, An, Piesă, Numărul discului, Gen, Compozitor, Comentariu. Un câmp gol nu schimbă nimic; ca să golești o etichetă scrie &lt;vuoto&gt;. În PDF se aplică titlul, artistul (autorul), comentariul (subiectul) și genul (cuvintele cheie); în EPUB și anul;",
       "<strong>din numele fișierului</strong>: ia etichetele din nume după <strong>model</strong>, implicit {artist} - {title};",
       "<strong>numerotează piesele</strong>: numerotează fișierele din fiecare dosar în ordinea numelor, de la <strong>primul număr</strong>, cu <strong>cu total (3/12)</strong> dacă vrei și totalul."
      ],
@@ -728,6 +751,7 @@
     [
      "Arată programele instalate pe calculator cu versiunea actuală și cea disponibilă: cu winget pe Windows, apt sau pacman pe Linux (cu apt doar pachetele instalate manual), Homebrew pe Mac. Verificarea pornește singură prima dată când deschizi secțiunea; <strong>Verifică actualizările</strong> o rulează din nou.",
      "<strong>Caută</strong> filtrează după nume sau id, <strong>Doar cu actualizări</strong> le ascunde pe celelalte. <strong>Actualizează cele bifate</strong> le actualizează pe cele alese; <strong>Actualizează tot</strong> actualizează tot ce are o versiune nouă. Pe Windows actualizarea se deschide într-o fereastră separată. La final lista este citită din nou.",
+     "<strong>Dezinstalează cele bifate</strong> elimină de pe calculator programele bifate, chiar și cele fără actualizări, după o întrebare cu lista lor. Pe Windows dezinstalarea se deschide în fereastra separată și unele programe pun propriile întrebări. Pe Linux cu apt se face mai întâi o încercare în gol, iar întrebarea spune și ce alte pachete ar fi eliminate pentru că au nevoie de cele bifate; pacman și Homebrew refuză singure dacă un alt program are nevoie de ele.",
      "Un rând cu o versiune nouă dar cu un id nesigur (winget îl scurtează uneori) nu poate fi bifat: este actualizat doar cu <strong>Actualizează tot</strong>."
     ]
    ],
@@ -777,7 +801,7 @@
       "Linux: ~/.local/share/organizer (sau dosarul stabilit de XDG_DATA_HOME)."
      ],
      "Confidențialitate: fără cont și fără telemetrie. Programul iese pe internet doar când îi ceri: winget, apt, pacman sau Homebrew pentru instalare, descărcările FFmpeg și ab-av1 de pe GitHub și serviciile din Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), care primesc titlul căutat și adresa ta IP. Singur, cel mult o dată pe zi, citește numărul ultimei versiuni de pe site-ul Master Organizer: site-ul primește adresa ta IP și versiunea pe care o folosești. Acest lucru se poate opri din Setări.",
-     "Când iese o versiune nouă, în bara de jos apare un buton „Versiunea … este disponibilă”. Acesta arată suma de control SHA-256 a fișierului și deschide pagina de descărcare: Master Organizer nu descarcă și nu instalează nimic singur.",
+     "Când iese o versiune nouă, în bara de jos apare un buton „Versiunea … este disponibilă”. Dacă această instalare se poate actualiza singură (instalator sau fișier unic de Windows, AppImage, fișier unic de Linux, pachet .deb, Arch sau .rpm, aplicația de Mac), programul întreabă „Descarc și instalez acum?”: cu „Da” descarcă fișierul de pe acest site, verifică suma de control SHA-256 și semnătura digitală (Ed25519, cu cheia publică scrisă în program) și, dacă una nu se potrivește, îl șterge și nu îl deschide. Apoi instalează: instalatorul de Windows se închide și se redeschide singur, fișierul unic și AppImage se înlocuiesc, pachetele Linux cer parola sistemului (pkexec), aplicația de Mac se înlocuiește în Applications. În Docker nu există actualizare: se descarcă imaginea nouă. Unde nu este prevăzută, arată suma de control SHA-256 și deschide pagina de descărcare.",
      "Master Organizer este software liber (GPL-3.0-or-later), oferit ca atare și fără garanție. Păstrează o copie de rezervă a fișierelor importante, verifică previzualizarea și folosește-l doar pe fișiere pe care ai dreptul să le gestionezi."
     ]
    ],

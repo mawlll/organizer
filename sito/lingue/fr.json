@@ -29,7 +29,7 @@
   "f_sotto": "Chaque section montre d'abord ce qu'elle va faire. Seul ce que vous laissez coché est exécuté.",
   "prog": [
    "Applications",
-   "Écrivez une fois votre liste d'applications ; sur chaque nouveau PC, elle les installe toutes (winget sous Windows, apt ou pacman sous Linux, Homebrew sur Mac), en silence, en sautant celles qui sont déjà là. La liste reste à côté de l'exe et sert pour tous vos futurs PC. Ensuite, elle cherche les mises à jour et met à jour celles que vous cochez."
+   "Écrivez une fois votre liste d'applications ; sur chaque nouveau PC, elle les installe toutes (winget sous Windows, apt ou pacman sous Linux, Homebrew sur Mac), en silence, en sautant celles qui sont déjà là. La liste reste à côté de l'exe et sert pour tous vos futurs PC. Ensuite, elle cherche les mises à jour, met à jour celles que vous cochez et désinstalle celles que vous n'utilisez plus."
   ],
   "schede": [
    [
@@ -66,7 +66,7 @@
    ],
    [
     "Comparer et espace",
-    "Comparez deux dossiers (seulement ici, seulement là, différents), copiez ce qui manque ou rendez le second identique au premier. Carte en mosaïque de ce qui remplit le disque."
+    "Comparez deux dossiers (seulement ici, seulement là, différents), copiez ce qui manque ou rendez le second identique au premier. Un disque entier dans une carte en mosaïque, fichier par fichier, avec les dossiers et les extensions les plus lourds."
    ],
    [
     "Surveiller et planifier",
@@ -128,8 +128,8 @@
   "d_h2": "Téléchargement",
   "d_sotto": "Deux formes pour Windows : la version portable, juste le fichier .exe à ouvrir, même depuis une clé USB, ou le programme d'installation.",
   "d_per": {
-    "exe": "Portable : juste le fichier .exe, rien à installer.",
-    "setup": "Programme d'installation : menu Démarrer, désinstallation depuis les applications de Windows, sans droits d'administrateur."
+   "exe": "Portable : juste le fichier .exe, rien à installer.",
+   "setup": "Programme d'installation : menu Démarrer, désinstallation depuis les applications de Windows, sans droits d'administrateur."
   },
   "d_col": [
    "Version",
@@ -151,7 +151,8 @@
    "appimage": "AppImage : presque toute distribution, même ancienne",
    "deb": "Ubuntu, Debian, Mint",
    "arch": "Arch, Manjaro, EndeavourOS",
-   "bin": "fichier unique, distributions récentes"
+   "bin": "fichier unique, distributions récentes",
+   "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
   },
   "l_cmd_t": "Installation depuis le terminal, dans le dossier du fichier téléchargé :",
   "l_req": "L'AppImage est un fichier unique qui fonctionne sur presque toute distribution 64 bits, même ancienne : il lui suffit de glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 ou ultérieures). Les paquets nécessitent glibc 2.35 (Ubuntu 22.04, Debian 12, Arch ou ultérieures) et ajoutent Master Organizer au menu des applications.",
@@ -189,6 +190,12 @@
   "m_avv": "Cela arrive avec les applications non signées par Apple. Vérifiez que l'empreinte SHA-256 correspond à celle indiquée ci-dessus (dans le Terminal : <code>shasum -a 256 {f}</code>), puis ouvrez Réglages Système, Confidentialité et sécurité, et choisissez « Ouvrir quand même »."
  },
  "novita": {
+  "0.15.0": [
+   "Mise à jour en un clic : quand une nouvelle version sort, «Télécharger et installer» la récupère sur le même site, vérifie la signature numérique et l'installe (installateur silencieux sous Windows, AppImage remplacée, paquets .deb, .rpm et Arch avec le mot de passe système, .dmg sur Mac). Seulement si vous répondez Oui.",
+   "Nouvel onglet Disque : la carte de l'espace façon WinDirStat, avec les dossiers et fichiers les plus lourds, les extensions et la Corbeille ; dans Programmes installés, on peut aussi désinstaller.",
+   "Démarrage à l'allumage de l'ordinateur : il démarre masqué si une surveillance (Surveiller) est active, et sous Windows et Mac il se réduit à une icône dans la zone de notification.",
+   "Nouvelles façons de l'obtenir : paquet .rpm pour Fedora, RHEL, AlmaLinux et openSUSE, et une image Docker qui affiche Master Organizer dans le navigateur (sur GitHub)."
+  ],
   "0.14.0": [
    "Taille maximale pour la vidéo et l'audio : un pourcentage de l'original ou un nombre de GB (par exemple de 10 à 3 GB). On cherche d'abord la compression la plus forte sans perte visible (VMAF, avec ab-av1) qui tient dans la limite ; s'il n'y en a pas, le fichier est quand même ramené à la limite et le récapitulatif l'indique.",
    "Nouvelle Home avec toutes les sections, recherche rapide avec Ctrl+K (Cmd+K sur Mac), aide dans chaque section, nouveaux thèmes dont Contraste élevé, et Taille pour agrandir le texte et les boutons.",
@@ -327,7 +334,7 @@
     [
      "Le programme fonctionne sur votre ordinateur : pas de compte, pas de télémétrie, rien n'est envoyé au responsable du traitement. Les journaux d'annulation et les réglages (y compris votre clé TMDB) restent dans votre dossier utilisateur. Il ne se connecte à internet que dans ces cas :",
      [
-      "avis de nouvelle version : au plus une fois par jour, le programme lit un petit fichier de ce site (<code>versione.json</code>) pour savoir si une version plus récente existe. Il n'envoie aucune donnée ni aucun identifiant : le site reçoit seulement l'adresse IP et le numéro de version du programme, comme pour toute visite, dans les conditions décrites plus haut. Il peut être désactivé dans les Paramètres du programme ; il ne télécharge ni n'installe rien ;",
+      "avis de nouvelle version : au plus une fois par jour, le programme lit un petit fichier de ce site (<code>versione.json</code>) pour savoir si une version plus récente existe. Il n'envoie aucune donnée ni aucun identifiant : le site reçoit seulement l'adresse IP et le numéro de version du programme, comme pour toute visite, dans les conditions décrites plus haut. Il peut être désactivé dans les Paramètres du programme ; il ne télécharge et n'installe la nouvelle version que si vous répondez « Oui », depuis le même site, et seulement si la signature numérique correspond ;",
       "section Applications : winget (Microsoft) ou apt/pacman téléchargent les applications que vous avez choisies et cherchent les mises à jour, quand vous le demandez ;",
       "section Médias, détails et visuels, quand vous le demandez : le titre et l'auteur recherchés, avec votre adresse IP, parviennent à TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) ou AniList, chacun selon sa propre politique de confidentialité ; certains sont hors de l'Union européenne."
      ]
@@ -563,6 +570,22 @@
     ]
    ],
    [
+    "Disque",
+    [
+     "Analyse un disque entier, ou un dossier, fichier par fichier. En haut, il y a une vignette pour chaque disque de l'ordinateur, avec l'espace libre et une barre de l'espace occupé : un clic sur la vignette analyse tout ce disque. Pour un seul dossier, écrivez-le dans le champ <strong>Dossier</strong> et appuyez sur <strong>Analyser</strong>. La lecture utilise plusieurs processeurs à la fois : sur un disque avec des millions de fichiers, il faut quelques dizaines de secondes. <strong>Arrêter</strong> l'interrompt, et les tailles ne comptent alors que ce qui a déjà été lu.",
+     "La carte en mosaïque montre chaque fichier comme un rectangle aussi grand que sa taille, coloré selon l'extension ; les dossiers s'ouvrent à l'intérieur, tant qu'il y a de la place pour les dessiner. En passant sur un bloc, on voit le chemin et la taille. Un clic choisit l'élément, un double clic entre dans le dossier ; le chemin au-dessus de la carte et <strong>Dossier parent</strong> ramènent en arrière.",
+     "Sous la carte, il y a trois listes :",
+     [
+      "<strong>Dossiers</strong> : l'arbre à partir du dossier le plus lourd, avec la part du dossier au-dessus, la taille et le nombre de fichiers. Le triangle ouvre et ferme, le double clic montre le dossier dans la carte ;",
+      "<strong>Extensions</strong> : combien pèse chaque type de fichier, avec la même couleur que dans la carte ;",
+      "<strong>Plus gros fichiers</strong> : les 1000 plus gros fichiers de toute l'analyse."
+     ],
+     "Pour ne pas remplir la mémoire, seuls les 24 plus gros fichiers de chaque dossier restent des éléments à part ; les autres deviennent un seul élément, « N fichiers plus petits », en gris. Les tailles des dossiers comptent toujours tout.",
+     "Avec l'élément choisi : <strong>Ouvrir le dossier</strong> l'ouvre dans le gestionnaire de fichiers (pour un fichier, le dossier qui le contient) ; <strong>Mettre à la Corbeille</strong> envoie le fichier ou le dossier entier à la Corbeille, après une question qui dit combien il pèse, et se récupère depuis le Journal ; <strong>Supprimer définitivement</strong> ne vaut que pour les fichiers. La racine d'un disque, le dossier utilisateur et ceux du système (Windows, Program Files, /usr et semblables) ne se suppriment pas d'ici. Après une suppression, les tailles se mettent à jour sans relire le disque.",
+     "Les raccourcis et les jonctions ne sont pas suivis, car ils feraient compter deux fois le même espace ; sous Linux et sur Mac, les autres disques montés dans le dossier non plus. Les dossiers qu'on ne peut pas lire à cause des permissions sont comptés et signalés à la fin."
+    ]
+   ],
+   [
     "Analyse",
     [
      "Montre ce qui prend de la place dans un dossier : pour chaque extension, combien de fichiers il y a et combien ils pèsent, du plus lourd au plus léger, puis les 50 plus gros fichiers. Appuyez sur <strong>Analyser</strong>. C'est en lecture seule : aucun fichier n'est touché.",
@@ -627,7 +650,7 @@
      "Écrit les balises de nombreux fichiers à la fois : fichiers audio mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, et les métadonnées des fichiers PDF et EPUB. Il ne cherche rien en ligne.",
      "Appuyez sur <strong>Lire le dossier</strong> pour voir les balises actuelles. <strong>Charger la sélection dans les champs</strong> copie les balises de la ligne choisie dans les champs. L'<strong>Opération</strong> est l'une de celles-ci :",
      [
-      "<strong>remplissez les champs ci-dessus</strong> : Titre, Artiste, Album, Artiste de l'album, Année, Piste, Disque, Genre, Compositeur, Commentaire. Un champ vide ne change rien ; pour effacer une balise, tapez &lt;vuoto&gt;. Dans les PDF valent titre, artiste (auteur), commentaire (sujet) et genre (mots-clés) ; dans les EPUB, l'année aussi ;",
+      "<strong>remplissez les champs ci-dessus</strong> : Titre, Artiste, Album, Artiste de l'album, Année, Piste, Numéro de disque, Genre, Compositeur, Commentaire. Un champ vide ne change rien ; pour effacer une balise, tapez &lt;vuoto&gt;. Dans les PDF valent titre, artiste (auteur), commentaire (sujet) et genre (mots-clés) ; dans les EPUB, l'année aussi ;",
       "<strong>d'après le nom du fichier</strong> : tire les balises du nom en suivant le <strong>modèle</strong>, {artist} - {title} au départ ;",
       "<strong>numérote les pistes</strong> : numérote les fichiers de chaque dossier dans l'ordre des noms, à partir du <strong>premier numéro</strong>, avec <strong>avec total (3/12)</strong> si vous voulez aussi le total."
      ],
@@ -728,6 +751,7 @@
     [
      "Montre les programmes installés sur l'ordinateur avec la version actuelle et celle disponible : avec winget sous Windows, apt ou pacman sous Linux (avec apt, seulement les paquets installés à la main), Homebrew sur Mac. Le contrôle démarre tout seul la première fois que vous ouvrez la section ; <strong>Vérifier les mises à jour</strong> le relance.",
      "<strong>Rechercher</strong> filtre par nom ou id, <strong>Seulement avec mises à jour</strong> cache les autres. <strong>Mettre à jour les cochés</strong> met à jour ceux choisis ; <strong>Tout mettre à jour</strong> met à jour tout ce qui a une nouvelle version. Sous Windows, la mise à jour s'ouvre dans une fenêtre séparée. À la fin, la liste est relue.",
+     "<strong>Désinstaller les cochés</strong> retire de l'ordinateur les programmes cochés, même ceux sans mises à jour, après une question avec la liste. Sous Windows, la désinstallation s'ouvre dans la fenêtre à part et certains programmes posent leurs propres questions. Sous Linux avec apt, il y a d'abord un essai à vide, et la question dit aussi quels autres paquets partiraient parce qu'ils ont besoin de ceux cochés ; pacman et Homebrew refusent d'eux-mêmes si un autre programme en a besoin.",
      "Une ligne avec une nouvelle version mais un id incertain (winget le raccourcit parfois) ne peut pas être cochée : elle n'est mise à jour qu'avec <strong>Tout mettre à jour</strong>."
     ]
    ],
@@ -777,7 +801,7 @@
       "Linux : ~/.local/share/organizer (ou le dossier indiqué par XDG_DATA_HOME)."
      ],
      "Vie privée : pas de compte et pas de télémétrie. Le programme ne va sur internet que quand vous le demandez : winget, apt, pacman ou Homebrew pour installer, les téléchargements de FFmpeg et ab-av1 depuis GitHub, et les services de Médias (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), qui reçoivent le titre cherché et votre adresse IP. De lui-même, au plus une fois par jour, il lit sur le site de Master Organizer le numéro de la dernière version : le site reçoit votre adresse IP et la version que vous utilisez. Cela se désactive dans les Paramètres.",
-     "Quand une nouvelle version sort, un bouton « Version … disponible » apparaît dans la barre du bas. Il montre l'empreinte SHA-256 du fichier et ouvre la page de téléchargement : Master Organizer ne télécharge et n'installe rien de lui-même.",
+     "Quand une nouvelle version sort, un bouton « Version … disponible » apparaît dans la barre du bas. Si cette installation sait se mettre à jour toute seule (installateur ou fichier unique de Windows, AppImage, fichier unique de Linux, paquet .deb, Arch ou .rpm, application du Mac), le programme demande « La télécharger et l'installer maintenant ? » : avec « Oui », il télécharge le fichier depuis ce site, vérifie son empreinte SHA-256 et sa signature numérique (Ed25519, avec la clé publique intégrée au programme) et, si l'une ne correspond pas, il le supprime et ne l'ouvre jamais. Ensuite il installe : l'installateur de Windows se ferme et se rouvre tout seul, le fichier unique et l'AppImage sont remplacés, les paquets Linux demandent le mot de passe au système (pkexec), l'application du Mac est remplacée dans Applications. Dans Docker il n'y a pas de mise à jour : on télécharge la nouvelle image. Là où ce n'est pas prévu, il montre l'empreinte SHA-256 et ouvre la page de téléchargement.",
      "Master Organizer est un logiciel libre (GPL-3.0-or-later), fourni tel quel et sans garantie. Gardez une sauvegarde des fichiers importants, vérifiez l'aperçu et utilisez-le seulement sur des fichiers que vous avez le droit de gérer."
     ]
    ],

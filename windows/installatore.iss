@@ -100,8 +100,16 @@ Name: "{autodesktop}\Master Organizer"; Filename: "{app}\Organizer.exe"; Tasks: 
 
 [Run]
 Filename: "{app}\Organizer.exe"; Description: "{cm:LaunchProgram,Master Organizer}"; Flags: nowait postinstall skipifsilent
+; aggiornamento dal programma stesso (versione/aggiorna.rs): silenzioso, e alla fine lo riapre
+Filename: "{app}\Organizer.exe"; Flags: nowait runasoriginaluser; Check: RiapriDopo
 
 [Code]
+// Lancio con /RIAVVIA=1 = l'aggiornamento parte da Organizer stesso: finito, lo riapre lui.
+function RiapriDopo: Boolean;
+begin
+  Result := ExpandConstant('{param:RIAVVIA|0}') = '1';
+end;
+
 // La voce «Apri con Organizer» del tasto destro la scrive il programma (Impostazioni), non
 // l'installatore. Togliendo il programma si toglie anche lei, altrimenti resterebbe una voce di
 // menu che non apre niente; ma SOLO se lancia l'exe di questa cartella: chi usa anche il file

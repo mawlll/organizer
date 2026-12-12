@@ -29,7 +29,7 @@
   "f_sotto": "Elk onderdeel laat eerst zien wat het gaat doen. Alleen wat je aangevinkt laat, wordt uitgevoerd.",
   "prog": [
    "Apps",
-   "Schrijf één keer je lijst met apps; op elke nieuwe pc installeert hij ze allemaal (winget op Windows, apt of pacman op Linux, Homebrew op een Mac), stil, en slaat over wat er al staat. De lijst blijft naast de exe staan en werkt voor elke volgende pc. Later zoekt hij naar updates en werkt bij wat je aanvinkt."
+   "Schrijf één keer je lijst met apps; op elke nieuwe pc installeert hij ze allemaal (winget op Windows, apt of pacman op Linux, Homebrew op een Mac), stil, en slaat over wat er al staat. De lijst blijft naast de exe staan en werkt voor elke volgende pc. Later zoekt hij naar updates, werkt bij wat je aanvinkt en verwijdert wat je niet meer gebruikt."
   ],
   "schede": [
    [
@@ -66,7 +66,7 @@
    ],
    [
     "Vergelijken en ruimte",
-    "Vergelijk twee mappen (alleen hier, alleen daar, verschillend), kopieer wat ontbreekt of maak de tweede gelijk aan de eerste. Tegelkaart van wat de schijf vult."
+    "Vergelijk twee mappen (alleen hier, alleen daar, verschillend), kopieer wat ontbreekt of maak de tweede gelijk aan de eerste. Een hele schijf in één tegelkaart, bestand voor bestand, met de zwaarste mappen en extensies."
    ],
    [
     "Observeren en plannen",
@@ -128,8 +128,8 @@
   "d_h2": "Download",
   "d_sotto": "Twee vormen voor Windows: de draagbare, alleen het .exe-bestand om te openen, ook vanaf een USB-stick, of het installatieprogramma.",
   "d_per": {
-    "exe": "Draagbaar: alleen het .exe-bestand, niets te installeren.",
-    "setup": "Installatieprogramma: Startmenu, te verwijderen via de Windows-apps, geen beheerdersrechten nodig."
+   "exe": "Draagbaar: alleen het .exe-bestand, niets te installeren.",
+   "setup": "Installatieprogramma: Startmenu, te verwijderen via de Windows-apps, geen beheerdersrechten nodig."
   },
   "d_col": [
    "Versie",
@@ -151,7 +151,8 @@
    "appimage": "AppImage: bijna elke distributie, ook oudere",
    "deb": "Ubuntu, Debian, Mint",
    "arch": "Arch, Manjaro, EndeavourOS",
-   "bin": "los bestand, recente distributies"
+   "bin": "los bestand, recente distributies",
+   "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
   },
   "l_cmd_t": "Installeren vanuit de terminal, in de map van het gedownloade bestand:",
   "l_req": "De AppImage is één bestand dat op bijna elke 64-bits distributie draait, ook op oudere: glibc 2.28 is genoeg (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 of nieuwer). De pakketten vereisen glibc 2.35 (Ubuntu 22.04, Debian 12, Arch of nieuwer) en voegen Master Organizer toe aan het toepassingsmenu.",
@@ -189,6 +190,12 @@
   "m_avv": "Dit gebeurt bij apps die niet door Apple zijn ondertekend. Controleer of de SHA-256-vingerafdruk overeenkomt met die hierboven (in Terminal: <code>shasum -a 256 {f}</code>), open dan Systeeminstellingen, Privacy en beveiliging, en kies “Open toch”."
  },
  "novita": {
+  "0.15.0": [
+   "Bijwerken met één klik: als er een nieuwe versie uitkomt, haalt «Downloaden en installeren» die van dezelfde site, controleert de digitale handtekening en installeert hem (stille installatie op Windows, AppImage vervangen, .deb-, .rpm- en Arch-pakketten met het systeemwachtwoord, .dmg op de Mac). Alleen als je Ja antwoordt.",
+   "Nieuw tabblad Schijf: de kaart van de schijfruimte zoals WinDirStat, met de zwaarste mappen en bestanden, de extensies en de Prullenbak; bij Geïnstalleerde programma's kun je nu ook verwijderen.",
+   "Start bij het aanzetten van de computer: hij start verborgen als een bewaking (Observeren) actief is, en op Windows en Mac verkleint hij tot een pictogram in het systeemvak.",
+   "Nieuwe manieren om het te krijgen: .rpm-pakket voor Fedora, RHEL, AlmaLinux en openSUSE, en een Docker-image die Master Organizer in de browser toont (op GitHub)."
+  ],
   "0.14.0": [
    "Maximale grootte voor video en audio: een percentage van het origineel of een aantal GB (bijvoorbeeld van 10 naar 3 GB). Eerst wordt de sterkste compressie zonder zichtbaar verlies (VMAF, met ab-av1) gezocht die binnen de grens past; is die er niet, dan wordt het bestand toch tot de grens teruggebracht en zegt de samenvatting dat.",
    "Nieuwe Home met alle onderdelen, snel zoeken met Ctrl+K (Cmd+K op de Mac), hulp in elk onderdeel, nieuwe weergaven waaronder Hoog contrast, en Grootte om tekst en knoppen groter te maken.",
@@ -327,7 +334,7 @@
     [
      "Het programma werkt op je computer: geen account, geen telemetrie, niets wordt naar de verwerkingsverantwoordelijke gestuurd. Logboeken voor ongedaan maken en instellingen (ook je TMDB-sleutel) blijven in je gebruikersmap. Het maakt alleen in deze gevallen verbinding met internet:",
      [
-      "melding van een nieuwe versie: hooguit één keer per dag leest het programma een klein bestand van deze site (<code>versione.json</code>) om te weten of er een nieuwere versie is. Het verstuurt geen gegevens en geen identificatiecodes: de site ontvangt alleen het IP-adres en het versienummer van het programma, zoals bij elk bezoek, onder de hierboven beschreven voorwaarden. Het kan worden uitgezet in de Instellingen van het programma; het downloadt en installeert niets;",
+      "melding van een nieuwe versie: hooguit één keer per dag leest het programma een klein bestand van deze site (<code>versione.json</code>) om te weten of er een nieuwere versie is. Het verstuurt geen gegevens en geen identificatiecodes: de site ontvangt alleen het IP-adres en het versienummer van het programma, zoals bij elk bezoek, onder de hierboven beschreven voorwaarden. Het kan worden uitgezet in de Instellingen van het programma; het downloadt en installeert de nieuwe versie alleen als je “Ja” antwoordt, van dezelfde site, en alleen als de digitale handtekening klopt;",
       "onderdeel Apps: winget (Microsoft) of apt/pacman downloaden de apps die je hebt gekozen en zoeken naar updates, wanneer je erom vraagt;",
       "onderdeel Media, details en hoesafbeeldingen, wanneer je erom vraagt: de gezochte titel en auteur komen, samen met je IP-adres, terecht bij TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) of AniList, elk onder zijn eigen privacyverklaring; sommige bevinden zich buiten de Europese Unie."
      ]
@@ -563,6 +570,22 @@
     ]
    ],
    [
+    "Schijf",
+    [
+     "Analyseert een hele schijf, of een map, bestand voor bestand. Bovenaan staat een tegel voor elke schijf van de computer, met de vrije ruimte en een balk van de gebruikte: een klik op de tegel analyseert die hele schijf. Voor één map typ je die in het veld <strong>Map</strong> en druk je op <strong>Analyseren</strong>. Het lezen gebruikt meerdere processors tegelijk: op een schijf met miljoenen bestanden duurt het enkele tientallen seconden. <strong>Stoppen</strong> onderbreekt het, en de groottes tellen dan alleen wat al gelezen is.",
+     "De tegelkaart toont elk bestand als een rechthoek zo groot als zijn grootte, gekleurd naar de extensie; mappen openen zich erin, zolang er ruimte is om ze te tekenen. Als je over een blok gaat, zie je pad en grootte. Een klik kiest het item, een dubbelklik gaat de map in; het pad boven de kaart en <strong>Bovenliggende map</strong> brengen je terug.",
+     "Onder de kaart staan drie lijsten:",
+     [
+      "<strong>Mappen</strong>: de boom vanaf de zwaarste map, met het aandeel in de map erboven, de grootte en het aantal bestanden. Het driehoekje opent en sluit, een dubbelklik toont de map in de kaart;",
+      "<strong>Extensies</strong>: hoeveel elk bestandstype weegt, in dezelfde kleur als in de kaart;",
+      "<strong>Grootste bestanden</strong>: de 1000 grootste bestanden van de hele analyse."
+     ],
+     "Om het geheugen niet te vullen, blijven van elke map alleen de 24 grootste bestanden losse items; de andere worden één item, “N kleinere bestanden”, in grijs. De groottes van de mappen tellen altijd alles.",
+     "Met het gekozen item: <strong>Map openen</strong> opent het in bestandsbeheer (bij een bestand de map die het bevat); <strong>Naar de Prullenbak</strong> stuurt het bestand of de hele map naar de Prullenbak, na een vraag die zegt hoe groot het is, en is terug te halen via het Logboek; <strong>Definitief verwijderen</strong> geldt alleen voor bestanden. De hoofdmap van een schijf, de gebruikersmap en die van het systeem (Windows, Program Files, /usr en dergelijke) zijn hier niet te verwijderen. Na een verwijdering worden de groottes bijgewerkt zonder de schijf opnieuw te lezen.",
+     "Snelkoppelingen en junctions worden niet gevolgd, omdat ze dezelfde ruimte twee keer zouden tellen; op Linux en op de Mac ook geen andere schijven die in de map zijn gekoppeld. Mappen die door de rechten niet te lezen zijn, worden geteld en aan het eind gemeld."
+    ]
+   ],
+   [
     "Analyse",
     [
      "Toont wat ruimte inneemt in een map: per extensie hoeveel bestanden er zijn en hoeveel ze wegen, van zwaar naar licht, en daarna de 50 grootste bestanden. Druk op <strong>Analyseren</strong>. Het leest alleen: het raakt geen enkel bestand aan.",
@@ -627,7 +650,7 @@
      "Schrijft de tags van veel bestanden tegelijk: audiobestanden mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, en de metadata van pdf- en EPUB-bestanden. Het zoekt niets online op.",
      "Druk op <strong>Map lezen</strong> om de huidige tags te zien. <strong>Geselecteerde in de velden laden</strong> kopieert de tags van de gekozen rij naar de velden. De <strong>Bewerking</strong> is een van deze:",
      [
-      "<strong>vul de velden hierboven in</strong>: Titel, Artiest, Album, Albumartiest, Jaar, Nummer, Schijf, Genre, Componist, Opmerking. Een leeg veld verandert niets; om een tag te wissen typ je &lt;vuoto&gt;. In pdf's gelden titel, artiest (auteur), opmerking (onderwerp) en genre (trefwoorden); in EPUB's ook het jaar;",
+      "<strong>vul de velden hierboven in</strong>: Titel, Artiest, Album, Albumartiest, Jaar, Nummer, Discnummer, Genre, Componist, Opmerking. Een leeg veld verandert niets; om een tag te wissen typ je &lt;vuoto&gt;. In pdf's gelden titel, artiest (auteur), opmerking (onderwerp) en genre (trefwoorden); in EPUB's ook het jaar;",
       "<strong>uit de bestandsnaam</strong>: haalt de tags uit de naam volgens het <strong>model</strong>, standaard {artist} - {title};",
       "<strong>nummer de tracks</strong>: nummert de bestanden in elke map op naamvolgorde, vanaf het <strong>eerste nummer</strong>, met <strong>met totaal (3/12)</strong> als je ook het totaal wilt."
      ],
@@ -728,6 +751,7 @@
     [
      "Toont de programma's die op de computer zijn geïnstalleerd, met de huidige versie en de beschikbare: met winget op Windows, apt of pacman op Linux (met apt alleen handmatig geïnstalleerde pakketten), Homebrew op de Mac. De controle start vanzelf de eerste keer dat je de sectie opent; <strong>Controleren op updates</strong> voert hem opnieuw uit.",
      "<strong>Zoeken</strong> filtert op naam of id, <strong>Alleen met updates</strong> verbergt de andere. <strong>Aangevinkte bijwerken</strong> werkt de gekozen bij; <strong>Alles bijwerken</strong> werkt alles bij wat een nieuwe versie heeft. Op Windows opent het bijwerken in een apart venster. Aan het eind wordt de lijst opnieuw gelezen.",
+     "<strong>Aangevinkte de-installeren</strong> haalt de aangevinkte programma's van de computer, ook die zonder updates, na een vraag met de lijst. Op Windows opent de de-installatie in het aparte venster en sommige programma's stellen hun eigen vragen. Op Linux met apt wordt eerst een proefrun gedaan, en de vraag zegt ook welke andere pakketten mee zouden gaan omdat ze de aangevinkte nodig hebben; pacman en Homebrew weigeren uit zichzelf als een ander programma het nodig heeft.",
      "Een rij met een nieuwe versie maar een onzekere id (winget kort die soms in) kan niet worden aangevinkt: die wordt alleen bijgewerkt met <strong>Alles bijwerken</strong>."
     ]
    ],
@@ -777,7 +801,7 @@
       "Linux: ~/.local/share/organizer (of de map die XDG_DATA_HOME aangeeft)."
      ],
      "Privacy: geen account en geen telemetrie. Het programma gaat alleen online als jij dat vraagt: winget, apt, pacman of Homebrew om te installeren, de downloads van FFmpeg en ab-av1 vanaf GitHub, en de diensten van Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), die de gezochte titel en je IP-adres krijgen. Uit zichzelf leest het hooguit één keer per dag het nummer van de nieuwste versie op de website van Master Organizer: de website krijgt je IP-adres en de versie die je gebruikt. Dit kan worden uitgezet in Instellingen.",
-     "Als er een nieuwe versie uitkomt, verschijnt er in de balk onderaan een knop “Versie … beschikbaar”. Die toont de SHA-256-vingerafdruk van het bestand en opent de downloadpagina: Master Organizer downloadt of installeert niets uit zichzelf.",
+     "Als er een nieuwe versie uitkomt, verschijnt er in de balk onderaan een knop “Versie … beschikbaar”. Als deze installatie zichzelf kan bijwerken (Windows-installatieprogramma of enkel bestand, AppImage, enkel Linux-bestand, .deb-, Arch- of .rpm-pakket, Mac-app), vraagt het programma “Nu downloaden en installeren?”: bij “Ja” downloadt het het bestand van deze site, controleert de SHA-256-vingerafdruk en de digitale handtekening (Ed25519, met de in het programma opgenomen publieke sleutel) en, als een van beide niet klopt, verwijdert het bestand en opent het nooit. Daarna installeert het: het Windows-installatieprogramma sluit en opent zichzelf opnieuw, het enkele bestand en de AppImage worden vervangen, Linux-pakketten vragen het systeem om het wachtwoord (pkexec), de Mac-app wordt vervangen in Programma's. In Docker is er geen update: je haalt de nieuwe image op. Waar het niet voorzien is, toont het de SHA-256-vingerafdruk en opent het de downloadpagina.",
      "Master Organizer is vrije software (GPL-3.0-or-later), geleverd zoals hij is en zonder garantie. Houd een back-up van belangrijke bestanden, controleer de voorvertoning en gebruik hem alleen op bestanden die je mag beheren."
     ]
    ],

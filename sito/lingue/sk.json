@@ -29,7 +29,7 @@
   "f_sotto": "Každá sekcia najprv ukáže, čo urobí. Vykoná sa len to, čo necháte zaškrtnuté.",
   "prog": [
    "Aplikácie",
-   "Napíšte raz zoznam aplikácií; na každom novom PC ich nainštaluje všetky (winget vo Windowse, apt alebo pacman v Linuxe, Homebrew na Macu), potichu, a preskočí tie, ktoré už tam sú. Zoznam zostane vedľa exe a poslúži pre každý ďalší PC. Neskôr hľadá aktualizácie a aktualizuje tie, ktoré zaškrtnete."
+   "Napíšte raz zoznam aplikácií; na každom novom PC ich nainštaluje všetky (winget vo Windowse, apt alebo pacman v Linuxe, Homebrew na Macu), potichu, a preskočí tie, ktoré už tam sú. Zoznam zostane vedľa exe a poslúži pre každý ďalší PC. Potom hľadá aktualizácie, aktualizuje tie, ktoré zaškrtnete, a odinštaluje tie, ktoré už nepoužívate."
   ],
   "schede": [
    [
@@ -66,7 +66,7 @@
    ],
    [
     "Porovnanie a miesto",
-    "Porovná dva priečinky (len tu, len tam, rozdielne), skopíruje, čo chýba, alebo upraví druhý, aby sa rovnal prvému. Mapa z dlaždíc ukazuje, čo zapĺňa disk."
+    "Porovná dva priečinky (len tu, len tam, rozdielne), skopíruje, čo chýba, alebo upraví druhý, aby sa rovnal prvému. Celý disk v mape z dlaždíc, súbor po súbore, s najťažšími priečinkami a príponami."
    ],
    [
     "Sledovanie a plánovanie",
@@ -128,8 +128,8 @@
   "d_h2": "Stiahnutie",
   "d_sotto": "Pre Windows sú dve podoby: prenosná, len súbor .exe, ktorý otvoríte aj z USB kľúča, alebo inštalátor.",
   "d_per": {
-    "exe": "Prenosná verzia: len súbor .exe, nič sa neinštaluje.",
-    "setup": "Inštalátor: ponuka Štart, odstránenie v aplikáciách Windows, bez práv správcu."
+   "exe": "Prenosná verzia: len súbor .exe, nič sa neinštaluje.",
+   "setup": "Inštalátor: ponuka Štart, odstránenie v aplikáciách Windows, bez práv správcu."
   },
   "d_col": [
    "Verzia",
@@ -151,7 +151,8 @@
    "appimage": "AppImage: takmer každá distribúcia, aj staršia",
    "deb": "Ubuntu, Debian, Mint",
    "arch": "Arch, Manjaro, EndeavourOS",
-   "bin": "jediný súbor, novšie distribúcie"
+   "bin": "jediný súbor, novšie distribúcie",
+   "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
   },
   "l_cmd_t": "Inštalácia z terminála, v priečinku stiahnutého súboru:",
   "l_req": "AppImage je jediný súbor, ktorý beží takmer na každej 64-bitovej distribúcii, aj staršej: stačí mu glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 alebo novšie). Balíky vyžadujú glibc 2.35 (Ubuntu 22.04, Debian 12, Arch alebo novšie) a pridajú Master Organizer do ponuky aplikácií.",
@@ -189,6 +190,12 @@
   "m_avv": "Stáva sa to pri aplikáciách, ktoré Apple nepodpísal. Skontrolujte, či odtlačok SHA-256 zodpovedá tomu vyššie (v Termináli: <code>shasum -a 256 {f}</code>), potom otvorte Systémové nastavenia, Súkromie a bezpečnosť, a zvoľte „Napriek tomu otvoriť“."
  },
  "novita": {
+  "0.15.0": [
+   "Aktualizácia jedným kliknutím: keď vyjde nová verzia, «Stiahnuť a nainštalovať» ju stiahne z rovnakej stránky, overí digitálny podpis a nainštaluje ju (tichý inštalátor vo Windows, nahradený AppImage, balíky .deb, .rpm a Arch so systémovým heslom, .dmg na Macu). Len ak odpoviete Áno.",
+   "Nová karta Disk: mapa miesta ako vo WinDirStat, s najobjemnejšími priečinkami a súbormi, príponami a Košom; v Nainštalované programy sa teraz dá aj odinštalovať.",
+   "Spustenie pri zapnutí počítača: spustí sa skrytý, ak je zapnuté sledovanie (Sledovať), a vo Windows a na Macu sa zmenší na ikonu v oblasti oznámení.",
+   "Nové spôsoby, ako ho získať: balík .rpm pre Fedora, RHEL, AlmaLinux a openSUSE a obraz Docker, ktorý zobrazí Master Organizer v prehliadači (na GitHube)."
+  ],
   "0.14.0": [
    "Maximálna veľkosť pre video a zvuk: percento originálu alebo počet GB (napríklad z 10 na 3 GB). Najprv sa hľadá najsilnejšia kompresia bez viditeľnej straty (VMAF, s ab-av1), ktorá sa zmestí do limitu; ak žiadna nie je, súbor sa aj tak zmenší na limit a súhrn to uvedie.",
    "Nová Home so všetkými sekciami, rýchle hľadanie cez Ctrl+K (Cmd+K na Macu), pomocník v každej sekcii, nové vzhľady, medzi nimi Vysoký kontrast, a Veľkosť na zväčšenie textu a tlačidiel.",
@@ -327,7 +334,7 @@
     [
      "Program pracuje na vašom počítači: žiadny účet, žiadna telemetria, prevádzkovateľovi sa nič neodosiela. Protokoly na vrátenie zmien a nastavenia (vrátane vášho kľúča TMDB) zostávajú vo vašom používateľskom priečinku. K internetu sa pripája len v týchto prípadoch:",
      [
-      "oznámenie novej verzie: najviac raz denne program načíta z tohto webu malý súbor (<code>versione.json</code>), aby zistil, či vyšla novšia verzia. Neodosiela žiadne údaje ani identifikátory: web dostane len IP adresu a číslo verzie programu, ako pri akejkoľvek návšteve, za podmienok uvedených vyššie. Dá sa vypnúť v Nastaveniach programu; nič nesťahuje ani neinštaluje;",
+      "oznámenie novej verzie: najviac raz denne program načíta z tohto webu malý súbor (<code>versione.json</code>), aby zistil, či vyšla novšia verzia. Neodosiela žiadne údaje ani identifikátory: web dostane len IP adresu a číslo verzie programu, ako pri akejkoľvek návšteve, za podmienok uvedených vyššie. Dá sa vypnúť v Nastaveniach programu; novú verziu stiahne a nainštaluje, len ak odpoviete „Áno“, z toho istého webu a len ak digitálny podpis sedí;",
       "sekcia Aplikácie: winget (Microsoft) alebo apt/pacman sťahujú aplikácie, ktoré ste vybrali, a hľadajú aktualizácie, keď o to požiadate;",
       "sekcia Médiá, podrobnosti a obálky, keď o ne požiadate: hľadaný názov a autor sa spolu s vašou IP adresou dostanú k TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) alebo AniList, každý podľa vlastných zásad ochrany súkromia; niektoré sídlia mimo Európskej únie."
      ]
@@ -563,6 +570,22 @@
     ]
    ],
    [
+    "Disk",
+    [
+     "Analyzuje celý disk alebo priečinok, súbor po súbore. Hore je dlaždica pre každý disk počítača s voľným miestom a pruhom obsadeného miesta: kliknutie na dlaždicu analyzuje celý ten disk. Pre jeden priečinok ho napíšte do poľa <strong>Priečinok</strong> a stlačte <strong>Analyzovať</strong>. Čítanie používa niekoľko procesorov naraz: na disku s miliónmi súborov to trvá niekoľko desiatok sekúnd. <strong>Zastaviť</strong> ho preruší a veľkosti potom počítajú len to, čo už bolo prečítané.",
+     "Mapa z dlaždíc ukazuje každý súbor ako obdĺžnik taký veľký, aký veľký je súbor, zafarbený podľa prípony; priečinky sa otvárajú vnútri, kým je miesto ich nakresliť. Po prejdení myšou nad blokom sa zobrazí cesta a veľkosť. Kliknutie vyberie položku, dvojklik vojde do priečinka; cesta nad mapou a <strong>Nadradený priečinok</strong> vedú späť.",
+     "Pod mapou sú tri zoznamy:",
+     [
+      "<strong>Priečinky</strong>: strom od najťažšieho priečinka, s podielom na priečinku nad ním, veľkosťou a počtom súborov. Trojuholník otvára a zatvára, dvojklik ukáže priečinok v mape;",
+      "<strong>Prípony</strong>: koľko zaberá každý typ súboru, rovnakou farbou ako v mape;",
+      "<strong>Najväčšie súbory</strong>: 1000 najväčších súborov celej analýzy."
+     ],
+     "Aby sa nezaplnila pamäť, z každého priečinka zostáva ako samostatné položky len 24 najväčších súborov; ostatné sa stanú jedinou sivou položkou „Menšie súbory: N“. Veľkosti priečinkov vždy počítajú všetko.",
+     "S vybranou položkou: <strong>Otvoriť priečinok</strong> ho otvorí v správcovi súborov (pri súbore priečinok, ktorý ho obsahuje); <strong>Poslať do Koša</strong> pošle súbor alebo celý priečinok do Koša po otázke, ktorá povie jeho veľkosť, a dá sa obnoviť z Denníka; <strong>Zmazať navždy</strong> platí len pre súbory. Koreň disku, používateľský priečinok a systémové priečinky (Windows, Program Files, /usr a podobné) sa odtiaľto zmazať nedajú. Po zmazaní sa veľkosti aktualizujú bez nového čítania disku.",
+     "Do odkazov a spojení (junction) sa nevstupuje, pretože by rovnaké miesto započítali dvakrát; v Linuxe a na Macu ani do iných diskov pripojených vnútri priečinka. Priečinky, ktoré sa nedajú prečítať pre oprávnenia, sa spočítajú a uvedú na konci."
+    ]
+   ],
+   [
     "Analýza",
     [
      "Ukazuje, čo zaberá miesto v priečinku: pre každú príponu, koľko je súborov a koľko vážia, od najťažších, a potom 50 najväčších súborov. Stlačte <strong>Analyzovať</strong>. Iba číta: nedotkne sa žiadneho súboru.",
@@ -627,7 +650,7 @@
      "Zapisuje tagy mnohých súborov naraz: zvukové súbory mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc a metaúdaje súborov PDF a EPUB. Nič nevyhľadáva online.",
      "Stlačte <strong>Načítať priečinok</strong> a uvidíte aktuálne tagy. <strong>Načítať vybrané do polí</strong> skopíruje tagy zvoleného riadka do polí. <strong>Operácia</strong> je jedna z týchto:",
      [
-      "<strong>vyplň polia vyššie</strong>: Názov, Interpret, Album, Interpret albumu, Rok, Stopa, Disk, Žáner, Skladateľ, Komentár. Prázdne pole nič nemení; ak chcete tag vymazať, napíšte &lt;vuoto&gt;. V PDF platí názov, interpret (autor), komentár (predmet) a žáner (kľúčové slová); v EPUB aj rok;",
+      "<strong>vyplň polia vyššie</strong>: Názov, Interpret, Album, Interpret albumu, Rok, Stopa, Číslo disku, Žáner, Skladateľ, Komentár. Prázdne pole nič nemení; ak chcete tag vymazať, napíšte &lt;vuoto&gt;. V PDF platí názov, interpret (autor), komentár (predmet) a žáner (kľúčové slová); v EPUB aj rok;",
       "<strong>z názvu súboru</strong>: získa tagy z názvu podľa poľa <strong>vzor</strong>, predvolene {artist} - {title};",
       "<strong>očísluje stopy</strong>: očísluje súbory v každom priečinku v poradí podľa názvu, od hodnoty <strong>prvé číslo</strong>, s voľbou <strong>s celkom (3/12)</strong>, ak chcete aj celkový počet."
      ],
@@ -728,6 +751,7 @@
     [
      "Ukazuje programy nainštalované v počítači s aktuálnou a dostupnou verziou: pomocou winget vo Windows, apt alebo pacman v Linuxe (s apt len ručne nainštalované balíky), Homebrew na Macu. Kontrola sa spustí sama pri prvom otvorení sekcie; <strong>Skontrolovať aktualizácie</strong> ju spustí znova.",
      "<strong>Hľadať</strong> filtruje podľa názvu alebo id, <strong>Len s aktualizáciami</strong> skryje ostatné. <strong>Aktualizovať zaškrtnuté</strong> aktualizuje zvolené; <strong>Aktualizovať všetko</strong> aktualizuje všetko, čo má novú verziu. Vo Windows sa aktualizácia otvorí v samostatnom okne. Na konci sa zoznam znova načíta.",
+     "<strong>Odinštalovať zaškrtnuté</strong> odstráni z počítača zaškrtnuté programy, aj tie bez aktualizácií, po otázke s ich zoznamom. Vo Windows sa odinštalovanie otvorí v samostatnom okne a niektoré programy kladú vlastné otázky. V Linuxe s apt sa najprv urobí skúška naprázdno a otázka povie aj to, ktoré ďalšie balíky by zmizli, pretože potrebujú zaškrtnuté; pacman a Homebrew samy odmietnu, ak ich potrebuje iný program.",
      "Riadok s novou verziou, ale neistým id (winget ho niekedy skracuje) sa nedá zaškrtnúť: aktualizuje sa len pomocou <strong>Aktualizovať všetko</strong>."
     ]
    ],
@@ -777,7 +801,7 @@
       "Linux: ~/.local/share/organizer (alebo priečinok nastavený v XDG_DATA_HOME)."
      ],
      "Súkromie: žiadny účet a žiadna telemetria. Program ide online len vtedy, keď ho o to požiadate: winget, apt, pacman alebo Homebrew na inštaláciu, sťahovanie FFmpeg a ab-av1 z GitHubu a služby sekcie Médiá (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ktoré dostanú hľadaný názov a vašu IP adresu. Sám od seba, najviac raz denne, prečíta číslo najnovšej verzie z webovej stránky Master Organizer: stránka dostane vašu IP adresu a verziu, ktorú používate. Dá sa to vypnúť v Nastaveniach.",
-     "Keď vyjde nová verzia, v dolnej lište sa objaví tlačidlo „Verzia … je dostupná“. Ukáže kontrolný súčet SHA-256 súboru a otvorí stránku na stiahnutie: Master Organizer sám nič nesťahuje ani neinštaluje.",
+     "Keď vyjde nová verzia, v dolnej lište sa objaví tlačidlo „Verzia … je dostupná“. Ak sa táto inštalácia vie aktualizovať sama (inštalátor alebo jediný súbor pre Windows, AppImage, jediný súbor pre Linux, balík .deb, Arch alebo .rpm, aplikácia pre Mac), program sa opýta „Stiahnuť a nainštalovať teraz?“: po odpovedi „Áno“ stiahne súbor z tohto webu, skontroluje kontrolný súčet SHA-256 aj digitálny podpis (Ed25519, s verejným kľúčom zapísaným v programe) a ak niečo nesedí, súbor zmaže a neotvorí ho. Potom nainštaluje: inštalátor pre Windows sa zatvorí a sám znova otvorí, jediný súbor a AppImage sa nahradia, balíky pre Linux si od systému vypýtajú heslo (pkexec), aplikácia pre Mac sa nahradí v Aplikáciách. V Dockeri aktualizácia nie je: stiahne sa nový obraz. Tam, kde nie je predvídaná, zobrazí kontrolný súčet SHA-256 a otvorí stránku na stiahnutie.",
      "Master Organizer je slobodný softvér (GPL-3.0-or-later), poskytovaný tak, ako je, a bez záruky. Majte zálohu dôležitých súborov, kontrolujte náhľad a používajte ho len na súbory, s ktorými máte právo narábať."
     ]
    ],

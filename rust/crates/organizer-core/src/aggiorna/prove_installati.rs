@@ -296,6 +296,62 @@ fn comandi_per_aggiornare_tutto() {
     assert_eq!(comando_tutto("dnf", None).unwrap_err().to_string(), "sistema non supportato");
 }
 
+#[test]
+fn disinstallare_solo_id_validi() {
+    let p = crate::prova::Prova::nuova();
+    let w = comando_rimuovi("winget", &["Mozilla.Firefox", "7zip.7zip"], None).unwrap();
+    assert_eq!(w[..2], ["cmd.exe", "/k"]);
+    assert_eq!(
+        w[2],
+        "winget uninstall --id Mozilla.Firefox --exact --accept-source-agreements --disable-interactivity & winget uninstall --id 7zip.7zip --exact --accept-source-agreements --disable-interactivity"
+    );
+    assert!(!w[2].contains("--silent"));
+    // niente comandi infilati negli id
+    assert!(comando_rimuovi("winget", &["a & del x"], None).is_err());
+    assert!(comando_rimuovi("winget", &[r"ARP\Machine\X64\Foo"], None).is_err());
+    assert!(comando_rimuovi::<&str>("apt", &[], None).is_err());
+    assert!(comando_rimuovi("apt", &["vlc; rm -rf ~"], None).is_err());
+    let apt = comando_rimuovi("apt", &["vlc", "gimp"], Some(false)).unwrap();
+    assert_eq!(apt[..3], ["pkexec", "/bin/sh", "-c"]);
+    assert_eq!(apt[3], "export DEBIAN_FRONTEND=noninteractive; apt-get remove -y -- vlc gimp");
+    assert_eq!(comando_rimuovi("pacman", &["vlc"], Some(true)).unwrap(), ["pacman", "-R", "--noconfirm", "vlc"]);
+    p.innesta("pacchetti_linux.brew", Some("/opt/homebrew/bin/brew".to_string()));
+    assert_eq!(comando_rimuovi("brew", &["wget"], None).unwrap(), ["/opt/homebrew/bin/brew", "uninstall", "wget"]);
+    assert_eq!(comando_rimuovi("dnf", &["x"], None).unwrap_err().to_string(), "sistema non supportato");
+}
+
+#[test]
+fn simulazione_apt_dice_tutto_quello_che_se_ne_va() {
+    let uscita = [
+        "NOTE: This is only a simulation!",
+        "Reading package lists...",
+        "The following packages will be REMOVED:",
+        "  gimp gimp-plugins",
+        "Remv gimp-plugins [2.10.34-1]",
+        "Remv gimp [2.10.34-1]",
+        "Remv $(rm) [1]",
+    ]
+    .join("\n");
+    let uscita = uscita.as_str();
+    assert_eq!(analizza_simulazione_apt(uscita), ["gimp-plugins", "gimp"]);
+    assert_eq!(anteprima_rimozione("pacman", &["vlc"]).unwrap(), ["vlc"]);
+    assert!(anteprima_rimozione("apt", &["a;b"]).is_err());
+}
+
+#[test]
+fn rimovibili_solo_con_id_vero() {
+    let elenco = vec![
+        RigaWinget { nome: "Firefox".into(), id: "Mozilla.Firefox".into(), versione: "1".into(), resto: vec![] },
+        RigaWinget { nome: "Vecchio".into(), id: r"ARP\Machine\X64\Vecchio".into(), versione: "1".into(), resto: vec![] },
+    ];
+    let v = unisci_winget(&elenco, &[], &[]);
+    let f = v.iter().find(|x| x.nome == "Firefox").unwrap();
+    assert!(f.rimovibile && !f.aggiornabile);
+    assert!(!v.iter().find(|x| x.nome == "Vecchio").unwrap().rimovibile);
+    let pac = unisci_pacchetti(&[("vlc".into(), "3.0".into())], &[]);
+    assert!(pac[0].rimovibile);
+}
+
 /// Prova sul campo, a mano: le uscite vere di `winget list` e `winget upgrade` salvate in due
 /// file (`ORGANIZER_WINGET_ELENCO`, `ORGANIZER_WINGET_AGGIORNAMENTI`). Non lancia niente.
 #[test]
@@ -315,4 +371,19 @@ fn sul_campo_winget() {
     for x in &agg {
         assert!(versione_ok(x.resto.first().map(String::as_str).unwrap_or_default()), "{x:?}");
     }
+}
+
+#[test]
+fn i_pacchetti_del_sistema_non_si_tolgono() {
+    assert!(critico("apt", "linux-image-6.1.0-18-amd64"));
+    assert!(critico("apt", "libc6:i386"));
+    assert!(critico("pacman", "linux"));
+    assert!(critico("winget", "Microsoft.AppInstaller"));
+    assert!(!critico("apt", "vlc"));
+    assert!(!critico("winget", "VideoLAN.VLC"));
+    let e = comando_rimuovi("apt", &["vlc", "sudo"], Some(true)).unwrap_err().to_string();
+    assert!(e.contains("sudo") && !e.contains("vlc"), "{e}");
+    assert!(comando_rimuovi("apt", &["vlc"], Some(true)).is_ok());
+    // il multiarch conta come il suo pacchetto
+    assert_eq!(analizza_simulazione_apt("Remv libfoo:i386 [1.0]\nRemv vlc [3]\n"), ["libfoo", "vlc"]);
 }

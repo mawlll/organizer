@@ -14,7 +14,9 @@ workspace = true
 
 [dependencies]
 # solo le fondamenta del nucleo (elenco delle lingue, repr dei testi): nessun modulo
-organizer-core = { path = "../crates/organizer-core", default-features = false }
+organizer-core = { path = "../crates/organizer-core", default-features = false, features = ["versione"] }  # firma: formato del testo firmato
+ring = "0.17"
+sha2 = "0.11"
 serde_json = { version = "1", features = ["preserve_order"] }
 
 [dev-dependencies]

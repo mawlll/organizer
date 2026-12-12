@@ -29,7 +29,7 @@
   "f_sotto": "Każda sekcja najpierw pokazuje, co zrobi. Wykonane zostanie tylko to, co zostawisz zaznaczone.",
   "prog": [
    "Aplikacje",
-   "Napisz raz listę aplikacji; na każdym nowym komputerze instaluje je wszystkie (winget w Windows, apt lub pacman w Linuksie, Homebrew na Macu), po cichu, pomijając te, które już są. Lista zostaje obok pliku exe i służy na każdym kolejnym komputerze. Później szuka aktualizacji i aktualizuje te, które zaznaczysz."
+   "Napisz raz listę aplikacji; na każdym nowym komputerze instaluje je wszystkie (winget w Windows, apt lub pacman w Linuksie, Homebrew na Macu), po cichu, pomijając te, które już są. Lista zostaje obok pliku exe i służy na każdym kolejnym komputerze. Potem szuka aktualizacji, aktualizuje te, które zaznaczysz, i odinstalowuje te, których już nie używasz."
   ],
   "schede": [
    [
@@ -66,7 +66,7 @@
    ],
    [
     "Porównaj i miejsce",
-    "Porównaj dwa foldery (tylko tu, tylko tam, różne), skopiuj to, czego brakuje, albo zrób drugi taki sam jak pierwszy. Mapa kafelkowa tego, co zapełnia dysk."
+    "Porównaj dwa foldery (tylko tu, tylko tam, różne), skopiuj to, czego brakuje, albo zrób drugi taki sam jak pierwszy. Cały dysk na mapie kafelkowej, plik po pliku, z najcięższymi folderami i rozszerzeniami."
    ],
    [
     "Obserwuj i zaplanuj",
@@ -128,8 +128,8 @@
   "d_h2": "Pobierz",
   "d_sotto": "Dla Windows są dwie wersje: przenośna, sam plik .exe do otwarcia, nawet z pendrive'a, albo instalator.",
   "d_per": {
-    "exe": "Przenośna: sam plik .exe, nic do instalowania.",
-    "setup": "Instalator: menu Start, odinstalowanie z aplikacji Windows, bez uprawnień administratora."
+   "exe": "Przenośna: sam plik .exe, nic do instalowania.",
+   "setup": "Instalator: menu Start, odinstalowanie z aplikacji Windows, bez uprawnień administratora."
   },
   "d_col": [
    "Wersja",
@@ -151,7 +151,8 @@
    "appimage": "AppImage: prawie każda dystrybucja, także starsza",
    "deb": "Ubuntu, Debian, Mint",
    "arch": "Arch, Manjaro, EndeavourOS",
-   "bin": "jeden plik, nowsze dystrybucje"
+   "bin": "jeden plik, nowsze dystrybucje",
+   "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
   },
   "l_cmd_t": "Zainstaluj z terminala, w folderze pobranego pliku:",
   "l_req": "AppImage to jeden plik, który działa na prawie każdej 64-bitowej dystrybucji, także starszej: wystarczy glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 lub nowsze). Pakiety wymagają glibc 2.35 (Ubuntu 22.04, Debian 12, Arch lub nowsze) i dodają Master Organizer do menu aplikacji.",
@@ -189,6 +190,12 @@
   "m_avv": "Tak bywa z aplikacjami niepodpisanymi przez Apple. Sprawdź, czy odcisk SHA-256 zgadza się z podanym powyżej (w Terminalu: <code>shasum -a 256 {f}</code>), a potem otwórz Ustawienia systemowe, Prywatność i ochrona, i wybierz „Otwórz mimo to”."
  },
  "novita": {
+  "0.15.0": [
+   "Aktualizacja jednym kliknięciem: gdy pojawi się nowa wersja, «Pobierz i zainstaluj» pobiera ją z tej samej strony, sprawdza podpis cyfrowy i instaluje (cicha instalacja w Windows, podmiana AppImage, pakiety .deb, .rpm i Arch z hasłem systemowym, .dmg na Macu). Tylko jeśli odpowiesz Tak.",
+   "Nowa karta Dysk: mapa miejsca jak w WinDirStat, z największymi folderami i plikami, rozszerzeniami i Koszem; w Zainstalowane programy można teraz także odinstalowywać.",
+   "Uruchamianie przy włączeniu komputera: startuje ukryty, jeśli działa nadzór (Obserwuj), a w Windows i na Macu zmniejsza się do ikony w obszarze powiadomień.",
+   "Nowe sposoby zdobycia: pakiet .rpm dla Fedora, RHEL, AlmaLinux i openSUSE oraz obraz Docker, który pokazuje Master Organizer w przeglądarce (na GitHubie)."
+  ],
   "0.14.0": [
    "Maksymalny rozmiar wideo i audio: procent oryginału albo liczba GB (na przykład z 10 do 3 GB). Najpierw szukana jest najsilniejsza kompresja bez widocznej straty (VMAF, z ab-av1), która mieści się w limicie; jeśli jej nie ma, plik i tak jest sprowadzany do limitu, a podsumowanie o tym mówi.",
    "Nowa Home ze wszystkimi sekcjami, szybkie wyszukiwanie przez Ctrl+K (Cmd+K na Macu), pomoc w każdej sekcji, nowe wyglądy, w tym Wysoki kontrast, oraz Rozmiar do powiększania tekstu i przycisków.",
@@ -327,7 +334,7 @@
     [
      "Program działa na Twoim komputerze: bez konta, bez telemetrii, nic nie jest wysyłane administratorowi. Dzienniki cofania i ustawienia (w tym Twój klucz TMDB) zostają w Twoim folderze użytkownika. Łączy się z internetem tylko w tych przypadkach:",
      [
-      "powiadomienie o nowej wersji: najwyżej raz dziennie program czyta z tej strony mały plik (<code>versione.json</code>), aby sprawdzić, czy jest nowsza wersja. Nie wysyła żadnych danych ani identyfikatorów: strona otrzymuje tylko adres IP i numer wersji programu, jak przy każdej wizycie, na zasadach opisanych powyżej. Można to wyłączyć w Ustawieniach programu; niczego nie pobiera ani nie instaluje;",
+      "powiadomienie o nowej wersji: najwyżej raz dziennie program czyta z tej strony mały plik (<code>versione.json</code>), aby sprawdzić, czy jest nowsza wersja. Nie wysyła żadnych danych ani identyfikatorów: strona otrzymuje tylko adres IP i numer wersji programu, jak przy każdej wizycie, na zasadach opisanych powyżej. Można to wyłączyć w Ustawieniach programu; nową wersję pobiera i instaluje tylko wtedy, gdy odpowiesz „Tak”, z tej samej strony, i tylko jeśli podpis cyfrowy się zgadza;",
       "sekcja Programy: winget (Microsoft) lub apt/pacman pobierają wybrane aplikacje i szukają aktualizacji, gdy o to poprosisz;",
       "sekcja Media, dane i okładki, gdy o to poprosisz: szukany tytuł i autor wraz z Twoim adresem IP trafiają do TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) lub AniList, każdy na podstawie własnej polityki prywatności; część znajduje się poza Unią Europejską."
      ]
@@ -563,6 +570,22 @@
     ]
    ],
    [
+    "Dysk",
+    [
+     "Analizuje cały dysk lub folder, plik po pliku. Na górze jest kafelek dla każdego dysku komputera, z wolnym miejscem i paskiem zajętego miejsca: kliknięcie kafelka analizuje cały ten dysk. Aby przeanalizować jeden folder, wpisz go w polu <strong>Folder</strong> i naciśnij <strong>Analizuj</strong>. Odczyt używa kilku procesorów naraz: na dysku z milionami plików trwa to kilkadziesiąt sekund. <strong>Stop</strong> go przerywa, a rozmiary obejmują wtedy tylko to, co już odczytano.",
+     "Mapa kafelkowa pokazuje każdy plik jako prostokąt tak duży jak jego rozmiar, pokolorowany według rozszerzenia; foldery otwierają się w środku, dopóki jest miejsce, by je narysować. Po najechaniu na blok widać ścieżkę i rozmiar. Kliknięcie wybiera pozycję, dwukrotne kliknięcie wchodzi do folderu; ścieżka nad mapą i <strong>Folder nadrzędny</strong> prowadzą z powrotem.",
+     "Pod mapą są trzy listy:",
+     [
+      "<strong>Foldery</strong>: drzewo od najcięższego folderu, z udziałem w folderze wyżej, rozmiarem i liczbą plików. Trójkąt otwiera i zamyka, dwukrotne kliknięcie pokazuje folder na mapie;",
+      "<strong>Rozszerzenia</strong>: ile zajmuje każdy typ pliku, w tym samym kolorze co na mapie;",
+      "<strong>Największe pliki</strong>: 1000 największych plików z całej analizy."
+     ],
+     "Aby nie zapełniać pamięci, z każdego folderu jako osobne pozycje zostaje tylko 24 największych plików; pozostałe stają się jedną szarą pozycją „Mniejsze pliki: N”. Rozmiary folderów zawsze liczą wszystko.",
+     "Z wybraną pozycją: <strong>Otwórz folder</strong> otwiera go w menedżerze plików (dla pliku folder, który go zawiera); <strong>Wyślij do Kosza</strong> wysyła plik lub cały folder do Kosza po pytaniu, które podaje jego rozmiar, i można go odzyskać z Dziennika; <strong>Usuń na zawsze</strong> działa tylko dla plików. Katalogu głównego dysku, folderu użytkownika i folderów systemowych (Windows, Program Files, /usr i podobnych) nie można stąd usunąć. Po usunięciu rozmiary aktualizują się bez ponownego odczytu dysku.",
+     "Nie wchodzi się w dowiązania i połączenia (junction), które policzyłyby to samo miejsce dwa razy; w Linuksie i na Macu także w inne dyski zamontowane wewnątrz folderu. Foldery, których nie można odczytać z powodu uprawnień, są liczone i podawane na końcu."
+    ]
+   ],
+   [
     "Analiza",
     [
      "Pokazuje, co zajmuje miejsce w folderze: dla każdego rozszerzenia, ile jest plików i ile ważą, od najcięższych, a potem 50 największych plików. Naciśnij <strong>Analizuj</strong>. Działa tylko do odczytu: nie rusza żadnego pliku.",
@@ -627,7 +650,7 @@
      "Zapisuje tagi wielu plików naraz: pliki audio mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc oraz metadane plików PDF i EPUB. Niczego nie wyszukuje w sieci.",
      "Naciśnij <strong>Wczytaj folder</strong>, aby zobaczyć obecne tagi. <strong>Wczytaj zaznaczone do pól</strong> kopiuje do pól tagi wybranego wiersza. <strong>Operacja</strong> to jedna z tych:",
      [
-      "<strong>wpisz pola powyżej</strong>: Tytuł, Wykonawca, Album, Wykonawca albumu, Rok, Utwór, Dysk, Gatunek, Kompozytor, Komentarz. Puste pole niczego nie zmienia; aby wyczyścić tag, wpisz &lt;vuoto&gt;. W plikach PDF obowiązują tytuł, wykonawca (autor), komentarz (temat) i gatunek (słowa kluczowe); w plikach EPUB także rok;",
+      "<strong>wpisz pola powyżej</strong>: Tytuł, Wykonawca, Album, Wykonawca albumu, Rok, Utwór, Numer płyty, Gatunek, Kompozytor, Komentarz. Puste pole niczego nie zmienia; aby wyczyścić tag, wpisz &lt;vuoto&gt;. W plikach PDF obowiązują tytuł, wykonawca (autor), komentarz (temat) i gatunek (słowa kluczowe); w plikach EPUB także rok;",
       "<strong>z nazwy pliku</strong>: pobiera tagi z nazwy według <strong>wzorzec</strong>, domyślnie {artist} - {title};",
       "<strong>numeruj utwory</strong>: numeruje pliki w każdym folderze w kolejności nazw, od <strong>pierwszy numer</strong>, z <strong>z sumą (3/12)</strong>, jeśli chcesz też liczbę wszystkich utworów."
      ],
@@ -728,6 +751,7 @@
     [
      "Pokazuje programy zainstalowane na komputerze z obecną i dostępną wersją: za pomocą winget w Windows, apt lub pacman w Linuksie (z apt tylko pakiety zainstalowane ręcznie), Homebrew na Macu. Kontrola rusza sama przy pierwszym otwarciu sekcji; <strong>Szukaj aktualizacji</strong> uruchamia ją ponownie.",
      "<strong>Szukaj</strong> filtruje według nazwy lub identyfikatora, <strong>Tylko z aktualizacjami</strong> ukrywa pozostałe. <strong>Zaktualizuj zaznaczone</strong> aktualizuje wybrane; <strong>Aktualizuj wszystko</strong> aktualizuje wszystko, co ma nową wersję. W Windows aktualizacja otwiera się w osobnym oknie. Na końcu lista jest wczytywana ponownie.",
+     "<strong>Odinstaluj zaznaczone</strong> usuwa z komputera zaznaczone programy, także te bez aktualizacji, po pytaniu z ich listą. W Windows odinstalowanie otwiera się w osobnym oknie, a niektóre programy zadają własne pytania. W Linuksie z apt najpierw wykonywana jest próba na sucho, a pytanie podaje też, które inne pakiety zostałyby usunięte, bo potrzebują zaznaczonych; pacman i Homebrew same odmawiają, jeśli inny program ich potrzebuje.",
      "Wiersza z nową wersją, ale niepewnym identyfikatorem (winget czasem go skraca) nie można zaznaczyć: jest aktualizowany tylko przyciskiem <strong>Aktualizuj wszystko</strong>."
     ]
    ],
@@ -777,7 +801,7 @@
       "Linux: ~/.local/share/organizer (lub folder ustawiony przez XDG_DATA_HOME)."
      ],
      "Prywatność: bez konta i bez telemetrii. Program łączy się z siecią tylko wtedy, gdy go o to poprosisz: winget, apt, pacman lub Homebrew do instalacji, pobieranie FFmpeg i ab-av1 z GitHub oraz usługi sekcji Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), które otrzymują szukany tytuł i twój adres IP. Sam z siebie, najwyżej raz dziennie, odczytuje numer najnowszej wersji ze strony Master Organizer: strona otrzymuje twój adres IP i używaną przez ciebie wersję. Można to wyłączyć w Ustawieniach.",
-     "Gdy wyjdzie nowa wersja, na dolnym pasku pojawia się przycisk „Dostępna wersja …”. Pokazuje sumę kontrolną SHA-256 pliku i otwiera stronę pobierania: Master Organizer niczego sam nie pobiera ani nie instaluje.",
+     "Gdy wyjdzie nowa wersja, na dolnym pasku pojawia się przycisk „Dostępna wersja …”. Jeśli ta instalacja umie aktualizować się sama (instalator lub pojedynczy plik dla Windows, AppImage, pojedynczy plik dla Linuksa, pakiet .deb, Arch lub .rpm, aplikacja na Maca), program pyta „Pobrać i zainstalować teraz?”: po wybraniu „Tak” pobiera plik z tej strony, sprawdza sumę kontrolną SHA-256 i podpis cyfrowy (Ed25519, z kluczem publicznym wpisanym w program) i, jeśli któreś się nie zgadza, usuwa plik i nigdy go nie otwiera. Potem instaluje: instalator Windows sam się zamyka i otwiera ponownie, pojedynczy plik i AppImage są podmieniane, pakiety Linuksa proszą system o hasło (pkexec), aplikacja na Maca jest podmieniana w Programach. W Dockerze nie ma aktualizacji: pobiera się nowy obraz. Tam, gdzie nie jest to przewidziane, pokazuje sumę kontrolną SHA-256 i otwiera stronę pobierania.",
      "Master Organizer to wolne oprogramowanie (GPL-3.0-or-later), dostarczane w stanie, w jakim jest, i bez gwarancji. Miej kopię zapasową ważnych plików, sprawdzaj podgląd i używaj go tylko na plikach, którymi masz prawo zarządzać."
     ]
    ],

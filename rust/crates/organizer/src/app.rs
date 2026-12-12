@@ -10,6 +10,7 @@ use std::path::{Path, PathBuf};
 use egui::{Align, Frame, Id, Layout, Margin, RichText, Ui};
 use std::sync::mpsc;
 
+use organizer_core::versione::aggiorna::{self, Problema, Tipo};
 use organizer_core::versione::{self, Risposta};
 use organizer_core::{VERSIONE, ambiente, impostazioni, menu_esplora, processo, t, tf};
 use serde_json::{Map, Value};
@@ -20,6 +21,7 @@ use crate::navigazione::{self, Navigazione, Voce};
 use crate::pulsanti::{Pulsante, Stile};
 use crate::scheda::{Barra, Finestra, Richiesta, Scheda, TipoDialogo, testo_panico};
 use crate::tema::{self, Tema};
+use crate::vassoio::{self, Vassoio};
 
 /// Dimensioni della finestra (`geometry("1200x760")`, `minsize(900, 560)`).
 pub const DIMENSIONI: [f32; 2] = [1200.0, 760.0];
@@ -41,7 +43,7 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
             ("Nomi problematici", "nom"),
         ],
     ),
-    ("Controllo", &[("Confronto", "cmp"), ("Spazio", "spc"), ("Analisi", "ana")]),
+    ("Controllo", &[("Confronto", "cmp"), ("Spazio", "spc"), ("Disco", "dsk"), ("Analisi", "ana")]),
     ("Automatico", &[("Osserva", "eye"), ("Pianifica", "clk")]),
     ("Media", &[("Media", "med"), ("Tag", "tag"), ("Immagini", "img"), ("Converti video", "vid"), ("Converti audio", "aud"), ("PDF e fumetti", "pdf")]),
     ("Sistema", &[("Programmi", "app"), ("Programmi installati", "upd"), ("Registro", "reg"), ("Impostazioni", "set")]),
@@ -78,7 +80,7 @@ pub const INFORMAZIONI: &str = concat!(
     "e per dati e copertine TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList (ricevono il titolo ",
     "cercato e il tuo indirizzo IP). Da solo, una volta al giorno, legge dal sito di Master Organizer il numero ",
     "dell'ultima versione (il sito riceve il tuo indirizzo IP e la versione che usi); si spegne nelle ",
-    "Impostazioni.\n\n",
+    "Impostazioni. Scarica e installa una versione nuova solo se rispondi Sì, dallo stesso sito, e solo se la firma digitale del file torna.\n\n",
     "This product uses the TMDB API but is not endorsed or certified by TMDB.\n",
     "Informativa completa: https://organizer.multiutility.space/privacy.html"
 );
@@ -105,12 +107,23 @@ pub struct App {
     /// La versione nuova trovata sul sito (pulsante nella barra di stato).
     pub nuova: Option<Risposta>,
     versione_arriva: Option<mpsc::Receiver<(Option<Risposta>, bool)>>,
+    /// L'aggiornamento in corso: avanzamento e fine, dal filo che scarica e installa.
+    aggiorna_arriva: Option<mpsc::Receiver<Avanzo>>,
     versione_al_via: bool,
     /// Le preimpostazioni della sezione mostrata e quella scelta.
     pub pre_voci: Vec<String>,
     pub pre_nome: String,
     /// Ctrl+K (Cmd+K sul Mac): la ricerca rapida delle sezioni, col testo scritto.
     pub ricerca: Option<String>,
+    /// L'icona nell'area di notifica, se c'e'.
+    vassoio: Option<Vassoio>,
+    /// La finestra e' nascosta nell'area di notifica.
+    nascosta: bool,
+    /// «Esci» dall'icona: la chiusura non si trattiene piu'.
+    esci_davvero: bool,
+    /// All'avvio col computer eframe mostra la finestra dopo il primo disegno: la si nasconde
+    /// ancora per qualche passaggio.
+    da_nascondere: u8,
 }
 
 /// {sezione: valori} come lo vogliono `impostazioni` (lista in ordine).
@@ -151,10 +164,15 @@ impl App {
             dimenticati: false,
             nuova: None,
             versione_arriva: None,
+            aggiorna_arriva: None,
             versione_al_via: cfg!(test), // nei collaudi mai il sito vero
             pre_voci: Vec::new(),
             pre_nome: String::new(),
             ricerca: None,
+            vassoio: None,
+            nascosta: false,
+            esci_davvero: false,
+            da_nascondere: 0,
         };
         // gli ultimi valori ricordati, PRIMA della cartella aperta (che vince su quella ricordata)
         if impostazioni_vere() && impostazioni::generale_si_no("ricorda") {
@@ -184,8 +202,89 @@ impl App {
             && let Some(p) = ambiente::variabile_piena("ORGANIZER_SCHERMATA")
         {
             app.schermata = Some((PathBuf::from(p), 0));
+            // la sezione da fotografare (nome di salvataggio, es. «Disco»)
+            if let Some(i) = ambiente::variabile_piena("ORGANIZER_SCHERMATA_SEZIONE").and_then(|s| app.indice_di(&s)) {
+                app.scegli(i);
+            }
         }
         app
+    }
+
+    /// Partenza all'accensione del computer (`--sistema`): riaccende le automazioni ricordate.
+    /// Nessuna accesa = il programma se ne va subito; se ce n'e' una resta nell'area di
+    /// notifica, con la finestra nascosta (se l'icona non si puo' mettere, la finestra si apre).
+    pub fn da_sistema(&mut self, ctx: &egui::Context) {
+        for s in &mut self.schede {
+            s.riaccendi_da_sistema(&mut self.finestra);
+        }
+        if !self.schede.iter().any(|s| s.automazione_attiva()) {
+            self.esci_davvero = true;
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            return;
+        }
+        match Vassoio::nuovo(ctx) {
+            Some(v) => {
+                self.vassoio = Some(v);
+                self.nascosta = true;
+                self.da_nascondere = 5;
+            }
+            None => self.mostra_finestra(ctx),
+        }
+    }
+
+    fn mostra_finestra(&mut self, ctx: &egui::Context) {
+        self.nascosta = false;
+        ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
+        ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
+        ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+    }
+
+    fn nascondi_finestra(&mut self, ctx: &egui::Context) {
+        self.nascosta = true;
+        ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+    }
+
+    /// L'icona nell'area di notifica: i suoi comandi, la finestra minimizzata che si nasconde,
+    /// la chiusura che si trattiene finche' c'e' un'automazione accesa.
+    fn giro_vassoio(&mut self, ctx: &egui::Context) {
+        if !vassoio::disponibile() {
+            return;
+        }
+        let comandi = self.vassoio.as_ref().map(Vassoio::comandi).unwrap_or_default();
+        for c in comandi {
+            match c {
+                vassoio::Comando::Apri => self.mostra_finestra(ctx),
+                vassoio::Comando::Esci => {
+                    self.esci_davvero = true;
+                    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                }
+            }
+        }
+        let automazione = self.schede.iter().any(|s| s.automazione_attiva());
+        let (minimizzata, chiusura) = ctx.input(|i| (i.viewport().minimized == Some(true), i.viewport().close_requested()));
+        let voluto = impostazioni_vere() && impostazioni::generale_si_no("vassoio");
+        if chiusura && automazione && !self.esci_davvero && (self.vassoio.is_some() || voluto) {
+            // la finestra si chiude ma il lavoro continua: va nell'area di notifica
+            if self.vassoio.is_none() {
+                self.vassoio = Vassoio::nuovo(ctx);
+            }
+            if self.vassoio.is_some() {
+                ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+                self.nascondi_finestra(ctx);
+            }
+        } else if minimizzata && voluto && !self.nascosta {
+            if self.vassoio.is_none() {
+                self.vassoio = Vassoio::nuovo(ctx);
+            }
+            if self.vassoio.is_some() {
+                self.nascondi_finestra(ctx);
+            }
+        }
+        if self.nascosta && self.da_nascondere > 0 {
+            self.da_nascondere -= 1;
+            ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+            ctx.request_repaint();
+        }
     }
 
     /// L'indice della sezione mostrata.
@@ -318,6 +417,7 @@ impl App {
                 }
                 Richiesta::Dimenticati => self.dimenticati = true,
                 Richiesta::ControllaVersione => self.controlla_versione(true),
+                Richiesta::Aggiorna => self.avvia_aggiornamento(),
                 Richiesta::ElencaPreimpostate(n) => self.elenca_preimpostate(n),
                 Richiesta::Vai(titolo) => {
                     if let Some(i) = self.schede.iter().position(|s| s.titolo() == titolo) {
@@ -357,8 +457,11 @@ impl App {
     }
 
     fn versione(&mut self, ctx: &egui::Context) {
+        self.aggiornamento(ctx);
         if !self.versione_al_via && ctx.input(|i| i.time) >= 4.0 {
             self.versione_al_via = true;
+            // avanzi di un aggiornamento passato (l'exe «.old» di Windows, i file scaricati)
+            let _ = std::thread::Builder::new().name("organizer: pulizia aggiornamento".into()).spawn(aggiorna::pulisci);
             self.controlla_versione(false);
         } else if !self.versione_al_via {
             ctx.request_repaint_after(std::time::Duration::from_millis(500));
@@ -395,15 +498,95 @@ impl App {
     pub fn mostra_versione(&mut self) {
         let Some(r) = &self.nuova else { return };
         let mut testo = tf("È uscita la versione {0} (hai la {1}).\n\n", &[&r.versione, &VERSIONE]);
+        if let Some(tipo) = aggiorna::previsto(r) {
+            // questa installazione sa aggiornarsi da sola: si chiede, e il file e' controllato con la firma
+            testo.push_str(&t("Scaricarla e installarla adesso?\nPrima di aprirla controllo la firma del file: se non torna, lo cancello."));
+            testo.push_str("\n\n");
+            testo.push_str(&match tipo {
+                Tipo::WindowsSetup => t("Organizer si chiude, si aggiorna e si riapre da solo."),
+                Tipo::WindowsPortatile | Tipo::AppImage | Tipo::LinuxBinario => t("Organizer sostituisce il suo file e si riapre da solo."),
+                Tipo::Deb | Tipo::Arch | Tipo::Rpm => t("Il sistema chiede la password per installare il pacchetto."),
+                Tipo::MacArm64 | Tipo::MacX86_64 => t("L'app in Applicazioni viene sostituita e Organizer si riapre."),
+            });
+            self.finestra.chiedi_per(self.corrente, "Master Organizer", testo, |_, f| f.all_app(Richiesta::Aggiorna));
+            return;
+        }
         if let Some(sha) = r.sha256.get(versione::chiave_sistema()) {
             testo.push_str(&tf("Impronta SHA-256 del file:\n{0}\n\n", &[sha]));
         }
-        testo.push_str(&t("Aprire la pagina per scaricarla?\nMaster Organizer non scarica e non installa niente da solo."));
+        testo.push_str(&t("Aprire la pagina per scaricarla?\nQuesta installazione non si aggiorna da sola."));
         self.finestra.chiedi_per(self.corrente, "Master Organizer", testo, |_, f| {
             if let Err(e) = processo::apri(Path::new(versione::PAGINA)) {
                 f.errore("Master Organizer", e.to_string());
             }
         });
+    }
+
+    /// «Si'» all'aggiornamento: in un filo scarica, controlla la firma e installa. Chi chiama
+    /// (`aggiornamento`) segue l'avanzamento e, a fine lavoro, chiude questo programma.
+    pub fn avvia_aggiornamento(&mut self) {
+        if self.aggiorna_arriva.is_some() {
+            return;
+        }
+        let Some(r) = self.nuova.clone() else { return };
+        let Some(tipo) = aggiorna::previsto(&r) else { return };
+        let (manda, ricevi) = mpsc::channel();
+        let ctx = self.finestra.ctx().clone();
+        let filo = std::thread::Builder::new().name("organizer: aggiornamento".into()).spawn(move || {
+            let mut ultimo = u64::MAX;
+            let esito = catch_unwind(AssertUnwindSafe(|| {
+                let (file, sha) = aggiorna::scarica(&r, tipo, &mut |fatti, totale| {
+                    let per_cento = totale.filter(|t| *t > 0).map_or(0, |t| fatti.saturating_mul(100) / t);
+                    if per_cento != ultimo {
+                        ultimo = per_cento;
+                        let _ = manda.send(Avanzo::Scarico(per_cento));
+                        ctx.request_repaint();
+                    }
+                    true
+                })?;
+                let _ = manda.send(Avanzo::Installo);
+                ctx.request_repaint();
+                aggiorna::installa(tipo, &file, &sha)
+            }))
+            .unwrap_or_else(|_| Err(Problema::File("panic".into())));
+            let _ = manda.send(Avanzo::Fine(esito));
+            ctx.request_repaint();
+        });
+        if filo.is_ok() {
+            self.aggiorna_arriva = Some(ricevi);
+            self.finestra.stato(tf("Scarico l'aggiornamento: {0}%", &[&0]));
+        }
+    }
+
+    /// Segue l'aggiornamento: percentuale nella barra di stato; a fine lavoro chiude il programma
+    /// (quello nuovo e' gia' partito, o parte l'installatore) oppure dice cosa non e' andato.
+    fn aggiornamento(&mut self, ctx: &egui::Context) {
+        let Some(ricevi) = &self.aggiorna_arriva else { return };
+        let mut fine = None;
+        while let Ok(a) = ricevi.try_recv() {
+            match a {
+                Avanzo::Scarico(p) => self.finestra.stato(tf("Scarico l'aggiornamento: {0}%", &[&p])),
+                Avanzo::Installo => self.finestra.stato(t("Installo l'aggiornamento...")),
+                Avanzo::Fine(e) => fine = Some(e),
+            }
+        }
+        let Some(esito) = fine else { return };
+        self.aggiorna_arriva = None;
+        match esito {
+            Ok(()) => {
+                self.finestra.stato(t("Aggiornamento installato: chiudo."));
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            }
+            Err(Problema::Fermato) => self.finestra.stato(t("Aggiornamento fermato.")),
+            Err(Problema::NonPrevisto) => self.finestra.stato(t("Questa installazione non si aggiorna da sola.")),
+            Err(Problema::Rete) => self.finestra.errore("Master Organizer", t("Aggiornamento non riuscito: il file non è arrivato intero. Riprova più tardi.")),
+            Err(Problema::Firma) => {
+                self.finestra.errore("Master Organizer", t("Aggiornamento non riuscito: la firma del file non torna. L'ho cancellato."));
+            }
+            Err(Problema::File(m) | Problema::Installazione(m)) => {
+                self.finestra.errore("Master Organizer", tf("Aggiornamento non riuscito:\n{0}", &[&m]));
+            }
+        }
     }
 
     /// Il tema in uso.
@@ -473,6 +656,7 @@ impl App {
         self.tic();
         self.esegui_richieste();
         self.versione(&ctx);
+        self.giro_vassoio(&ctx);
         let p = self.finestra.palette();
 
         let fondo = if tema::vetro() { egui::Color32::TRANSPARENT } else { p.fondo };
@@ -872,6 +1056,11 @@ impl App {
 
     /// Prove vere: dopo qualche passaggio salva una schermata in PNG (`ORGANIZER_SCHERMATA`).
     fn forse_schermata(&mut self, ctx: &egui::Context) {
+        if self.finestra.occupato() {
+            // un lavoro in corso (analisi partita da sola): si fotografa quando ha finito
+            ctx.request_repaint();
+            return;
+        }
         let Some((percorso, passaggi)) = self.schermata.as_mut() else { return };
         *passaggi += 1;
         if *passaggi < 20 {
@@ -922,6 +1111,13 @@ fn gruppi(schede: &[Box<dyn Scheda>]) -> Vec<(String, Vec<Voce>)> {
     }
     out.extend(altri.into_iter().map(|(g, v)| (t(g), v)));
     out
+}
+
+/// Cosa dice il filo che aggiorna.
+enum Avanzo {
+    Scarico(u64),
+    Installo,
+    Fine(Result<(), Problema>),
 }
 
 impl eframe::App for App {

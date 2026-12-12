@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
-//! Programmi installati: tutti i programmi del computer, con la versione nuova quando c'e', e
-//! l'aggiornamento in un clic (gli spuntati o tutti). Windows con winget (in una finestra nera),
-//! Linux con apt o pacman (permessi da pkexec), macOS con Homebrew.
+//! Programmi installati: tutti i programmi del computer, con la versione nuova quando c'e',
+//! l'aggiornamento in un clic (gli spuntati o tutti) e la disinstallazione degli spuntati.
+//! Windows con winget (in una finestra nera), Linux con apt o pacman (permessi da pkexec),
+//! macOS con Homebrew. Con apt, prima di disinstallare si mostra TUTTO quello che se ne andrebbe.
 
 use std::collections::HashSet;
 
 use egui::{RichText, Ui};
 use organizer_core::aggiorna::{self, installati::Installato};
+use organizer_core::lingua::segna;
 use organizer_core::{ambiente, pacchetti_linux as pl, processo, t, tf};
 
 use crate::campi::Campi;
@@ -71,8 +73,10 @@ impl Installati {
             if !passa {
                 continue;
             }
-            let come = if v.aggiornabile {
-                Come::default().attivo(spuntati.contains(&v.id))
+            let come = if v.aggiornabile || v.rimovibile {
+                let c = Come::default().attivo(spuntati.contains(&v.id));
+                // la versione nuova c'e' ma l'id non e' sicuro sulla riga di comando: solo «Aggiorna tutto»
+                if v.nuova.is_some() && !v.aggiornabile { c.tag(Tag::Problema) } else { c }
             } else if v.nuova.is_some() {
                 // la versione nuova c'e' ma l'id non e' sicuro sulla riga di comando: solo «Aggiorna tutto»
                 Come::default().bloccato(true).tag(Tag::Problema)
@@ -118,12 +122,9 @@ impl Installati {
             f.avviso(&t("Programmi installati"), t("Sistema non supportato."));
             return;
         };
-        let firma = self.campi.firma();
-        let mut ids: Vec<String> = self.tab.scelti(f, &firma).into_iter().cloned().collect();
-        ids.sort();
-        ids.dedup();
+        let Some(ids) = self.spuntati_che(f, |v| v.aggiornabile) else { return };
         if ids.is_empty() {
-            f.avviso(&t("Programmi installati"), t("Niente di spuntato."));
+            f.avviso(&t("Programmi installati"), t("Nessuno degli spuntati ha un aggiornamento."));
             return;
         }
         let domanda = if fam == "pacman" {
@@ -132,7 +133,76 @@ impl Installati {
             tf("Aggiornare {0} programmi?", &[&ids.len()])
         };
         let cmd = aggiorna::comando(fam, &ids, None);
-        self.lancia(f, fam, domanda, cmd);
+        self.lancia(f, fam, domanda, cmd, false);
+    }
+
+    /// Gli id spuntati e visibili che passano `tiene` (quello che si vede e' quello che si fa);
+    /// `None`, con l'avviso gia' dato, se non c'e' niente di spuntato.
+    fn spuntati_che(&self, f: &mut Finestra, tiene: impl Fn(&Installato) -> bool) -> Option<Vec<String>> {
+        let firma = self.campi.firma();
+        let scelti: Vec<String> = self.tab.scelti(f, &firma).into_iter().cloned().collect();
+        if scelti.is_empty() {
+            // spunte c'erano ma le opzioni sono cambiate: l'avviso l'ha gia' dato la tabella
+            if !self.tab.righe.iter().any(|r| r.attivo) {
+                f.avviso(&t("Programmi installati"), t("Niente di spuntato."));
+            }
+            return None;
+        }
+        let mut ids: Vec<String> =
+            scelti.into_iter().filter(|id| self.voci.iter().any(|v| &v.id == id && tiene(v))).collect();
+        ids.sort();
+        ids.dedup();
+        Some(ids)
+    }
+
+    /// «Disinstalla gli spuntati»: chiede mostrando l'elenco (con apt: anche quello che apt
+    /// toglierebbe in piu'), poi disinstalla e rilegge l'elenco.
+    pub fn disinstalla_spuntati(&mut self, f: &mut Finestra) {
+        let Some(fam) = self.fam else {
+            f.avviso(&t("Programmi installati"), t("Sistema non supportato."));
+            return;
+        };
+        let Some(ids) = self.spuntati_che(f, |v| v.rimovibile) else { return };
+        if ids.is_empty() {
+            f.avviso(&t("Programmi installati"), t("Nessuno degli spuntati si può disinstallare da qui."));
+            return;
+        }
+        let nomi: Vec<String> = ids
+            .iter()
+            .map(|id| self.voci.iter().find(|v| &v.id == id).map_or_else(|| id.clone(), |v| v.nome.clone()))
+            .collect();
+        if fam != "apt" {
+            let mut domanda = tf("Disinstallare {0} programmi?", &[&ids.len()]) + "\n\n" + &elenco_breve(&nomi);
+            if fam == "winget" {
+                domanda.push_str("\n\n");
+                domanda.push_str(&t("Si apre la finestra nera: alcuni programmi fanno le loro domande."));
+            }
+            let cmd = aggiorna::installati::comando_rimuovi(fam, &ids, None);
+            self.lancia(f, fam, domanda, cmd, true);
+            return;
+        }
+        // apt: prima la prova a vuoto, per dire TUTTO quello che se ne va
+        let ids2 = ids.clone();
+        f.in_fondo::<Installati, Vec<String>>(
+            &t("Controllo dipendenze"),
+            false,
+            move |_, _| aggiorna::installati::anteprima_rimozione("apt", &ids2),
+            move |s, via, f| {
+                let extra: Vec<String> = via.iter().filter(|p| !ids.contains(p)).cloned().collect();
+                let mut domanda = tf("Disinstallare {0} programmi?", &[&ids.len()]) + "\n\n" + &elenco_breve(&nomi);
+                if !extra.is_empty() {
+                    domanda.push_str("\n\n");
+                    domanda.push_str(&tf(
+                        "ATTENZIONE: apt toglie anche {0} pacchetti che ne hanno bisogno:",
+                        &[&extra.len()],
+                    ));
+                    domanda.push('\n');
+                    domanda.push_str(&elenco_breve(&extra));
+                }
+                let cmd = aggiorna::installati::comando_rimuovi("apt", &ids, None);
+                s.lancia(f, "apt", domanda, cmd, true);
+            },
+        );
     }
 
     /// «Aggiorna tutto»: tutto quello che ha una versione nuova, in un clic.
@@ -152,12 +222,19 @@ impl Installati {
             tf("Aggiornare {0} programmi?", &[&n])
         };
         let cmd = aggiorna::installati::comando_tutto(fam, None);
-        self.lancia(f, fam, domanda, cmd);
+        self.lancia(f, fam, domanda, cmd, false);
     }
 
-    /// Chiede, poi aggiorna: winget nella finestra nera, gli altri qui (la password la chiede
-    /// pkexec), e alla fine rilegge l'elenco.
-    fn lancia(&mut self, f: &mut Finestra, fam: &'static str, domanda: String, cmd: organizer_core::Esito<Vec<String>>) {
+    /// Chiede, poi aggiorna (o disinstalla, con `via`): winget nella finestra nera, gli altri qui
+    /// (la password la chiede pkexec), e alla fine rilegge l'elenco.
+    fn lancia(
+        &mut self,
+        f: &mut Finestra,
+        fam: &'static str,
+        domanda: String,
+        cmd: organizer_core::Esito<Vec<String>>,
+        via: bool,
+    ) {
         let titolo = t("Programmi installati");
         let cmd = match cmd {
             Ok(c) => c,
@@ -173,23 +250,31 @@ impl Installati {
         f.chiedi::<Installati>(&titolo, domanda, move |_, f| {
             if fam == "winget" {
                 match processo::avvia_in_console(&cmd) {
+                    Ok(()) if via => f.stato(t("Disinstallazione avviata nella finestra nera.")),
                     Ok(()) => f.stato(t("Aggiornamento avviato nella finestra nera.")),
                     Err(e) => f.mostra_errore(&t("Programmi installati"), organizer_core::Errore::Io(e)),
                 }
                 return;
             }
             f.in_fondo::<Installati, (i32, String)>(
-                &t("Aggiornamento"),
+                &if via { t("Disinstallazione") } else { t("Aggiornamento") },
                 false,
                 move |_, _| Ok(super::programmi::esegui(&cmd)),
-                |s, (codice, coda), f| {
+                move |s, (codice, coda), f| {
                     let titolo = t("Programmi installati");
                     if codice == 126 || codice == 127 {
-                        f.avviso(&titolo, t("Password non data: niente aggiornato."));
+                        let testo = if via {
+                            t("Password non data: niente disinstallato.")
+                        } else {
+                            t("Password non data: niente aggiornato.")
+                        };
+                        f.avviso(&titolo, testo);
+                    } else if codice != 0 && via {
+                        f.attenzione(&titolo, tf("Disinstallazione non riuscita (codice {0}).\n\n{1}", &[&codice, &coda]));
                     } else if codice != 0 {
                         f.attenzione(&titolo, tf("Aggiornamento non riuscito (codice {0}).\n\n{1}", &[&codice, &coda]));
                     } else {
-                        f.stato(t("Aggiornamento finito."));
+                        f.stato(if via { t("Disinstallazione finita.") } else { t("Aggiornamento finito.") });
                     }
                     s.carica(f);
                 },
@@ -202,7 +287,7 @@ impl Installati {
         match self.fam {
             Some(fam) => (
                 tf(
-                    "Tutti i programmi installati ({0}). Spunta quelli da aggiornare, oppure «Aggiorna tutto». I permessi li chiede il sistema.",
+                    "Tutti i programmi installati ({0}). Spunta quelli da aggiornare o da disinstallare, oppure «Aggiorna tutto». I permessi li chiede il sistema.",
                     &[&fam],
                 ),
                 false,
@@ -242,15 +327,30 @@ impl Scheda for Installati {
         let (nota, errore) = self.nota();
         ui.label(RichText::new(nota).color(if errore { p.errore } else { p.tenue }));
         ui.add_space(6.0);
-        let voci = ["Controlla aggiornamenti", "Aggiorna gli spuntati", "Aggiorna tutto"];
+        let voci = [
+            segna("Controlla aggiornamenti"),
+            segna("Aggiorna gli spuntati"),
+            segna("Aggiorna tutto"),
+            segna("Disinstalla gli spuntati"),
+        ];
         match crate::tabella::Tabella::<()>::pulsanti(ui, p, &voci, !f.occupato()) {
             Some(0) => self.carica(f),
             Some(1) => self.aggiorna_spuntati(f),
             Some(2) => self.aggiorna_tutto(f),
+            Some(3) => self.disinstalla_spuntati(f),
             _ => {}
         }
         self.tab.disegna(ui, p, f);
     }
+}
+
+/// I primi 15 nomi, uno per riga, e «... e altri N».
+fn elenco_breve(nomi: &[String]) -> String {
+    let mut righe: Vec<String> = nomi.iter().take(15).map(|n| format!("• {n}")).collect();
+    if nomi.len() > 15 {
+        righe.push(tf("... e altri {0}", &[&(nomi.len() - 15)]));
+    }
+    righe.join("\n")
 }
 
 #[cfg(test)]

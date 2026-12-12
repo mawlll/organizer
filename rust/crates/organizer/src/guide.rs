@@ -16,6 +16,7 @@ const GUIDE: &[(&str, &str)] = &[
     ("Nomi problematici", segna("Trova nomi che danno guai: caratteri vietati, percorsi troppo lunghi, spazi in fondo.")),
     ("Confronto", segna("Mette due cartelle una accanto all'altra e mostra cosa manca, cosa è nuovo e cosa è cambiato.")),
     ("Spazio", segna("Mostra DOVE va lo spazio: una mappa a blocchi delle cartelle più pesanti, con il Cestino a portata di mano.")),
+    ("Disco", segna("Analizza un disco intero: mappa a blocchi di ogni file colorata per tipo, albero delle cartelle più pesanti e peso per estensione.")),
     ("Analisi", segna("Mostra COSA occupa spazio: totali per tipo di file, i file più grandi, e un CSV da salvare.")),
     ("Osserva", segna("Tiene d'occhio una cartella e smista da solo i file nuovi che arrivano, con le regole che scegli.")),
     ("Pianifica", segna("Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Mostra cosa ha trovato, non tocca i file.")),
@@ -26,7 +27,7 @@ const GUIDE: &[(&str, &str)] = &[
     ("Converti audio", segna("Cambia formato o qualità alla musica con ffmpeg, anche per una cartella intera.")),
     ("PDF e fumetti", segna("Riduce il peso dei PDF con Ghostscript e chiude le cartelle di immagini in fumetti .cbz.")),
     ("Programmi", segna("Installa e aggiorna i programmi di uso comune con un clic, scegliendoli da un elenco.")),
-    ("Programmi installati", segna("Mostra i programmi che hai sul computer e quelli che hanno un aggiornamento pronto.")),
+    ("Programmi installati", segna("Mostra i programmi che hai sul computer: aggiorna quelli che hanno una versione nuova o disinstalla quelli che non usi.")),
     ("Registro", segna("L'elenco di tutto quello che Organizer ha fatto sui tuoi file, con la possibilità di annullare.")),
     ("Impostazioni", segna("Lingua, aspetto, profili e avvisi. Qui scegli anche la grafica: vetro liquido, colori e chiaro o scuro.")),
 ];

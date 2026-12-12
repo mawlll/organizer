@@ -63,6 +63,15 @@ pub trait Scheda: Any {
     /// (in Python: la variabile `cartella` o `sorg`, se la sezione ce l'ha).
     fn apri_cartella(&mut self, _cartella: &Path) {}
 
+    /// La sezione ha un lavoro che va avanti da solo (Osserva accesa): chiudere la finestra
+    /// non deve fermarlo, e all'avvio del computer il programma resta nell'area di notifica.
+    fn automazione_attiva(&self) -> bool {
+        false
+    }
+
+    /// Partenza col computer: la sezione riaccende da sola quello che era acceso.
+    fn riaccendi_da_sistema(&mut self, _f: &mut Finestra) {}
+
     /// I campi della sezione da salvare (preimpostazioni, profili, ultimi valori); vuoto = la
     /// sezione non ha campi da ricordare. `ricordo` = sono gli ultimi valori scritti alla chiusura.
     fn valori(&self, _ricordo: bool) -> Map<String, Value> {
@@ -127,6 +136,8 @@ pub enum Richiesta {
     Dimenticati,
     /// «Controlla adesso» la versione.
     ControllaVersione,
+    /// Scarica e installa la versione nuova (dopo il «si'» di chi usa il programma).
+    Aggiorna,
     /// Rilegge le preimpostazioni della sezione mostrata; con un nome, sceglie quella.
     ElencaPreimpostate(Option<String>),
     /// Apre la sezione con questo titolo (le tessere della Home).

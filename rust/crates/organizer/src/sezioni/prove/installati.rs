@@ -94,8 +94,8 @@ fn winget_elenco_filtro_e_aggiornamenti_in_un_clic() {
     let s = banco::sezione::<Installati>(&mut h);
     let righe: Vec<(&str, &str, bool)> =
         s.tab.righe.iter().map(|r| (r.valori[0].as_str(), r.valori[3].as_str(), r.bloccato)).collect();
-    // prima quelli da aggiornare; VLC e' aggiornato: non si spunta
-    assert_eq!(righe, [("7-Zip", "26.06", false), ("Git", "2.41", false), ("VLC", "", true)]);
+    // prima quelli da aggiornare; VLC e' aggiornato ma si spunta lo stesso (per disinstallarlo)
+    assert_eq!(righe, [("7-Zip", "26.06", false), ("Git", "2.41", false), ("VLC", "", false)]);
     assert_eq!(s.tab.spuntati(), 0);
     // niente di spuntato
     premi(&mut h, &t("Aggiorna gli spuntati"));
@@ -138,6 +138,8 @@ fn apt_finto(c: &[String]) -> (i32, String) {
         Some("apt-mark") => (0, "vlc\ngit\n".into()),
         Some("dpkg-query") => (0, "ii \tvlc\t3.0.16-1\nii \tgit\t2.39\n".into()),
         Some("apt") => (0, "vlc/stable 3.0.20-1 amd64 [upgradable from: 3.0.16-1]\n".into()),
+        // la prova a vuoto della disinstallazione: se ne va anche un pacchetto che dipende da vlc
+        Some("apt-get") => (0, "Remv vlc-plugin-extra [3.0.16-1]\nRemv vlc [3.0.16-1]\n".into()),
         // pkexec: la password non data
         Some("pkexec") => (126, String::new()),
         _ => (0, String::new()),
@@ -161,6 +163,64 @@ fn apt_aggiorna_tutto_con_pkexec_e_password_non_data() {
     let visti = visti.lock().unwrap();
     let pk = visti.iter().find(|c| c[0] == "pkexec").unwrap();
     assert!(pk[3].contains("apt-get upgrade -y"));
+}
+
+#[test]
+fn winget_disinstalla_solo_gli_spuntati_nella_finestra_nera() {
+    let p = Prova::nuova();
+    let nere = console(&p);
+    let _ = comandi(&p, winget_finto);
+    let mut h = apri(Some("winget"));
+    premi(&mut h, &t("Disinstalla gli spuntati"));
+    assert!(banco::messaggio(&mut h).unwrap().contains(&t("Niente di spuntato.")));
+    banco::ok(&mut h);
+    let s = banco::sezione::<Installati>(&mut h);
+    let vlc = s.tab.righe.iter().position(|r| r.valori[0] == "VLC").unwrap();
+    s.tab.inverti(vlc);
+    premi(&mut h, &t("Aggiorna gli spuntati"));
+    assert!(banco::messaggio(&mut h).unwrap().contains(&t("Nessuno degli spuntati ha un aggiornamento.")));
+    banco::ok(&mut h);
+    premi(&mut h, &t("Disinstalla gli spuntati"));
+    let domanda = banco::messaggio(&mut h).unwrap();
+    assert!(domanda.starts_with(&tf("Disinstallare {0} programmi?", &[&1])) && domanda.contains("• VLC"), "{domanda}");
+    premi(&mut h, &t("No"));
+    h.run_ok();
+    assert!(nere.lock().unwrap().is_empty());
+    premi(&mut h, &t("Disinstalla gli spuntati"));
+    banco::si(&mut h);
+    let nere = nere.lock().unwrap();
+    assert_eq!(nere.len(), 1);
+    assert!(nere[0][2].starts_with("winget uninstall --id VideoLAN.VLC --exact"), "{:?}", nere[0]);
+    assert!(!nere[0][2].contains("Git") && !nere[0][2].contains("--silent"));
+    assert_eq!(banco::stato(&mut h).trim_end(), t("Disinstallazione avviata nella finestra nera."));
+}
+
+#[test]
+fn apt_disinstalla_dicendo_anche_le_dipendenze() {
+    let p = Prova::nuova();
+    p.innesta("pacchetti_linux.root", false);
+    p.innesta("processo.trova", Arc::new(|n: &str| (n == "pkexec").then(|| "/usr/bin/pkexec".into())) as TrovaFinto);
+    let visti = comandi(&p, apt_finto);
+    let mut h = apri(Some("apt"));
+    let s = banco::sezione::<Installati>(&mut h);
+    let vlc = s.tab.righe.iter().position(|r| r.valori[0] == "vlc").unwrap();
+    s.tab.inverti(vlc);
+    premi(&mut h, &t("Disinstalla gli spuntati"));
+    aspetta(&mut h); // la prova a vuoto
+    let domanda = banco::messaggio(&mut h).unwrap();
+    let attenzione = tf("ATTENZIONE: apt toglie anche {0} pacchetti che ne hanno bisogno:", &[&1]);
+    assert!(domanda.contains(&attenzione), "{domanda}");
+    assert!(domanda.contains("• vlc-plugin-extra"), "{domanda}");
+    banco::si(&mut h);
+    aspetta(&mut h);
+    assert!(banco::messaggio(&mut h).unwrap().contains(&t("Password non data: niente disinstallato.")));
+    banco::ok(&mut h);
+    aspetta(&mut h);
+    let visti = visti.lock().unwrap();
+    let prova = visti.iter().find(|c| c[0] == "apt-get").unwrap();
+    assert_eq!(prova[..], ["apt-get", "-s", "remove", "--", "vlc"]);
+    let pk = visti.iter().find(|c| c[0] == "pkexec").unwrap();
+    assert_eq!(pk[3], "export DEBIAN_FRONTEND=noninteractive; apt-get remove -y -- vlc");
 }
 
 #[test]

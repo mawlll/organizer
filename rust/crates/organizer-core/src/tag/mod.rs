@@ -75,7 +75,7 @@ pub fn etichetta(campo: &str) -> String {
         "album" => t("Album"),
         "date" => t("Anno"),
         "tracknumber" => t("Traccia"),
-        "discnumber" => t("Disco"),
+        "discnumber" => t("Numero disco"),
         "genre" => t("Genere"),
         "composer" => t("Compositore"),
         "comment" => t("Commento"),

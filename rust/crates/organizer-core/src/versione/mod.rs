@@ -3,7 +3,7 @@
 //! Avviso di versione nuova: al massimo una volta al giorno legge un piccolo file dal sito
 //! (`versione.json`) e dice se c'e' una versione piu' recente. Non manda niente: nessun dato,
 //! nessun identificativo; il sito vede solo quello che vede di ogni visita. Si spegne dalle
-//! Impostazioni. Non scarica e non installa: mostra versione, pagina e impronta SHA-256.
+//! Impostazioni. Scarica e installa solo se chi lo usa dice si' (vedi [`aggiorna`]: file firmato).
 
 use std::collections::BTreeMap;
 use std::sync::{Arc, LazyLock};
@@ -17,7 +17,7 @@ use crate::{ambiente, impostazioni};
 
 pub const INDIRIZZO: &str = "https://organizer.multiutility.space/versione.json";
 pub const PAGINA: &str = "https://organizer.multiutility.space/";
-pub const TETTO: usize = 4096;
+pub const TETTO: usize = 16384;
 /// Secondi fra un controllo e l'altro.
 pub const OGNI: u64 = 24 * 3600;
 pub const SISTEMI: [&str; 4] = ["windows", "linux", "mac-arm64", "mac-x86_64"];
@@ -28,11 +28,13 @@ static VERSIONE_OK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\A[0-9]{1,3}
 #[allow(clippy::unwrap_used)]
 static SHA_OK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\A[0-9a-f]{64}\z").unwrap());
 
-/// Una versione trovata sul sito: il numero e le impronte SHA-256 {sistema: impronta}.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// Una versione trovata sul sito: il numero, le impronte SHA-256 {sistema: impronta} e le firme
+/// dei file per l'aggiornamento {tipo: firma Ed25519} (vedi [`aggiorna::Tipo::chiave`]).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Risposta {
     pub versione: String,
     pub sha256: BTreeMap<String, String>,
+    pub firme: BTreeMap<String, Vec<u8>>,
 }
 
 /// La funzione finta dei collaudi al posto di [`scarica`] (`mock.patch.object(versione, "scarica")`).
@@ -70,7 +72,7 @@ pub fn piu_nuova(trovata: &str, attuale: &str) -> bool {
 }
 
 /// Il processore della macchina come lo dice `platform.machine()` sul Mac («arm64», «x86_64»).
-fn macchina() -> String {
+pub(crate) fn macchina() -> String {
     if let Some(finta) = crate::innesto!("versione.macchina", String) {
         return finta;
     }
@@ -112,7 +114,17 @@ pub fn leggi_risposta(dati: &[u8]) -> Option<Risposta> {
             }
         }
     }
-    Some(Risposta { versione: versione.to_string(), sha256 })
+    let mut firme = BTreeMap::new();
+    if let Some(Value::Object(f)) = d.get("firme") {
+        for (k, v) in f {
+            if let (Some(tipo), Some(v)) = (aggiorna::Tipo::da_chiave(k), v.as_str())
+                && let Some(firma) = aggiorna::da_esadecimale(v).filter(|b| b.len() == 64)
+            {
+                firme.insert(tipo.chiave().to_string(), firma);
+            }
+        }
+    }
+    Some(Risposta { versione: versione.to_string(), sha256, firme })
 }
 
 /// Legge il file dal sito. None se non raggiungibile o non valido: mai un errore a video.
@@ -128,7 +140,7 @@ pub fn scarica_con(attuale: &str, tempo: Duration) -> Option<Risposta> {
     if ambiente::senza_rete() {
         return None;
     }
-    let richiesta = Richiesta::get(INDIRIZZO)
+    let richiesta = Richiesta::get(&indirizzo())
         .intestazione("User-Agent", &format!("Organizer/{attuale}"))
         .intestazione("Accept", "application/json")
         .tempo(tempo)
@@ -136,6 +148,27 @@ pub fn scarica_con(attuale: &str, tempo: Duration) -> Option<Risposta> {
         .rimandi(Rimandi::Nessuno); // nessun rimando: il file sta li' o non c'e'
     let dati = rete::scarica(&richiesta).ok()?;
     leggi_risposta(&dati)
+}
+
+/// Da dove si legge `versione.json`: il sito, oppure (ambienti di prova, vedi
+/// `rust/linux/desktop`) `ORGANIZER_VERSIONE_PROVA` se e' un indirizzo di QUESTO computer
+/// (`http://127.0.0.1:<porta>/...` o `http://localhost:<porta>/...`): un sito finto che annuncia
+/// una versione nuova. Qualunque altro valore si ignora: la variabile non porta mai altrove.
+pub fn indirizzo() -> String {
+    match ambiente::variabile_piena("ORGANIZER_VERSIONE_PROVA") {
+        Some(u) if indirizzo_locale(&u) => u,
+        _ => INDIRIZZO.to_string(),
+    }
+}
+
+/// True per `http://127.0.0.1:<porta>/...` e `http://localhost:<porta>/...`, senza credenziali.
+pub fn indirizzo_locale(u: &str) -> bool {
+    let Some(resto) = u.strip_prefix("http://127.0.0.1:").or_else(|| u.strip_prefix("http://localhost:")) else {
+        return false;
+    };
+    let porta: String = resto.chars().take_while(char::is_ascii_digit).collect();
+    let dopo = &resto[porta.len()..];
+    !porta.is_empty() && porta.len() <= 5 && (dopo.is_empty() || dopo.starts_with('/')) && !u.contains('@') && u.len() <= 200
 }
 
 fn adesso() -> f64 {
@@ -171,6 +204,8 @@ pub fn controlla(attuale: &str, forza: bool) -> Option<Risposta> {
     let _ = impostazioni::metti("ultimo_controllo", Value::from(adesso() as i64));
     r.filter(|r| piu_nuova(&r.versione, attuale))
 }
+
+pub mod aggiorna;
 
 #[cfg(test)]
 mod prove;

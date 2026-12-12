@@ -1,0 +1,16 @@
+# Collaudi di Organizer (cargo test) su Arch Linux vero. Gemello di Dockerfile.collaudi (Debian/Ubuntu).
+# Solo per collaudare: niente servizi, niente porte. Utente normale (i collaudi sui permessi lo richiedono).
+FROM archlinux:latest
+# font CJK: il banco dei collaudi va in panic sui glifi mancanti apposta
+RUN pacman -Syu --noconfirm --needed \
+        base-devel git curl ca-certificates file \
+        xorg-server-xvfb mesa libglvnd libxkbcommon-x11 libxcursor libxi libxrandr wayland \
+        ttf-dejavu noto-fonts-cjk \
+    && pacman -Scc --noconfirm
+RUN useradd -m collaudo && mkdir -p /target /home/collaudo/.cargo/registry \
+    && chown -R collaudo:collaudo /target /home/collaudo/.cargo
+USER collaudo
+ENV PATH=/home/collaudo/.cargo/bin:$PATH CARGO_TARGET_DIR=/target ORGANIZER_SENZA_RETE=1 LIBGL_ALWAYS_SOFTWARE=1
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+    | sh -s -- -y --profile minimal --default-toolchain 1.100.1
+WORKDIR /src/rust

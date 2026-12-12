@@ -17,6 +17,12 @@ fn senza_argomenti_la_finestra() {
 }
 
 #[test]
+fn sistema_e_la_partenza_col_computer() {
+    assert_eq!(analizza(os(&["--sistema"]), false), Avvio::Sistema);
+    assert_eq!(analizza(os(&["--sistema"]), true), Avvio::Sistema);
+}
+
+#[test]
 fn con_argomenti_la_riga_di_comando() {
     assert_eq!(
         analizza(os(&["--json", "duplicati", "contenuto", "x"]), false),

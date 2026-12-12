@@ -48,6 +48,9 @@ pub struct Osserva {
     visti: Stato,
     cfg: Option<Cfg>,
     prossimo: Option<Instant>,
+    /// Riaccesa da sola all'avvio del computer: la domanda «sposto senza chiedere?» l'utente
+    /// l'aveva gia' avuta quando l'ha accesa.
+    senza_domanda: bool,
 }
 
 impl Default for Osserva {
@@ -69,8 +72,16 @@ impl Default for Osserva {
             visti: Stato::new(),
             cfg: None,
             prossimo: None,
+            senza_domanda: false,
         }
     }
+}
+
+/// Il file dove si ricorda che la sorveglianza e' accesa (e con quali campi): all'avvio del
+/// computer il programma riparte da qui. Mai nei collaudi senza una cartella dati di prova.
+fn file_acceso() -> Option<PathBuf> {
+    let vero = !cfg!(test) || organizer_core::ambiente::variabile_piena("ORGANIZER_DATI").is_some();
+    vero.then(|| organizer_core::ambiente::cartella_dati().join("autostart_watch.json"))
 }
 
 fn nome(p: &Path) -> String {
@@ -83,12 +94,37 @@ fn secondi(testo: &str) -> Option<f64> {
 }
 
 impl Osserva {
+    /// Scrive (o toglie) il ricordo «accesa». Un errore qui non ferma niente: al peggio non riparte.
+    fn ricorda_accesa(&self, si: bool) {
+        let Some(file) = file_acceso() else { return };
+        if si {
+            let dati = serde_json::Value::Object(self.campi.valori(false));
+            if let Ok(testo) = serde_json::to_string(&dati) {
+                let _ = std::fs::write(&file, testo);
+            }
+        } else {
+            let _ = std::fs::remove_file(&file);
+        }
+    }
+
+    /// All'avvio del computer: se la sorveglianza era accesa la riaccende con gli stessi campi.
+    pub fn riaccendi(&mut self, f: &mut Finestra) {
+        let Some(file) = file_acceso() else { return };
+        let Ok(testo) = std::fs::read_to_string(&file) else { return };
+        let Ok(serde_json::Value::Object(valori)) = serde_json::from_str::<serde_json::Value>(&testo) else { return };
+        self.campi.metti_valori(&valori, false);
+        self.senza_domanda = true;
+        self.alterna(f);
+        self.senza_domanda = false;
+    }
+
     /// «Avvia / Ferma».
     pub fn alterna(&mut self, f: &mut Finestra) {
         if self.attiva {
             self.attiva = false;
             self.prossimo = None;
             self.stato_testo = t("Spenta.");
+            self.ricorda_accesa(false);
             return;
         }
         let Some(c) = self.campi.cartella_valida("cartella", f, "cartella da osservare") else { return };
@@ -113,7 +149,7 @@ impl Osserva {
             stabile: stabile.max(0.0),
             auto,
         };
-        if auto {
+        if auto && !self.senza_domanda {
             f.chiedi::<Osserva>(
                 &t("Osserva"),
                 t("Ogni file nuovo e fermo verrà spostato senza chiedere.\nSi può annullare dal Registro. Avviare?"),
@@ -132,6 +168,7 @@ impl Osserva {
         self.prossimo = Some(Instant::now() + Duration::from_secs_f64(cfg.ogni));
         self.cfg = Some(cfg);
         self.attiva = true;
+        self.ricorda_accesa(true);
         self.stato_testo = t("Accesa: guardo la cartella.");
         f.ctx().request_repaint();
     }
@@ -234,6 +271,14 @@ impl Scheda for Osserva {
     }
 
     crate::usa_campi!();
+
+    fn automazione_attiva(&self) -> bool {
+        self.attiva
+    }
+
+    fn riaccendi_da_sistema(&mut self, f: &mut Finestra) {
+        self.riaccendi(f);
+    }
 
     fn tic(&mut self, f: &mut Finestra) {
         let (true, Some(quando), Some(cfg)) = (self.attiva, self.prossimo, self.cfg.as_ref()) else { return };

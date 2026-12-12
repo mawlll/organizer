@@ -27,7 +27,7 @@ tutto = [
     "sicuro", "impostazioni", "esporta", "rete", "versione", "aggiorna", "pacchetti_linux", "esterni", "menu_esplora",
     "documenti", "copertina", "analisi", "spazio", "pulizia", "nomi", "impronte", "integrita", "archivi",
     "media", "tmdb", "immagini", "duplicati", "confronto", "rinomina", "sposta", "osserva", "tag",
-    "pdf_cbz", "raccolte", "online", "cli", "pianifica", "ffmpeg", "video",
+    "pdf_cbz", "raccolte", "online", "cli", "pianifica", "avvio_sistema", "ffmpeg", "video",
 ]
 prova = ["dep:tempfile"]                 # l'attrezzo dei collaudi, anche per gli altri crate
 
@@ -43,7 +43,7 @@ sicuro = []
 impostazioni = []
 esporta = []
 rete = ["dep:ureq", "dep:rustls"]
-versione = ["impostazioni", "rete"]
+versione = ["impostazioni", "rete", "x_hash", "dep:ring"]
 pacchetti_linux = ["dep:libc"]
 esterni = ["pacchetti_linux"]
 aggiorna = ["pacchetti_linux"]
@@ -51,7 +51,7 @@ menu_esplora = []
 documenti = ["x_pdf", "x_zip", "dep:quick-xml"]
 copertina = ["x_immagini", "x_audio", "x_hash"]
 analisi = ["sicuro", "esporta"]
-spazio = ["sicuro", "analisi"]
+spazio = ["sicuro", "analisi", "dep:libc"]
 pulizia = ["sicuro"]
 nomi = ["sicuro"]
 impronte = ["sicuro", "x_hash"]
@@ -74,6 +74,7 @@ cli = [
     "pulizia", "sicuro", "sposta", "spazio", "x_hash", "dep:clap", "dep:ctrlc",
 ]
 pianifica = ["cli"]
+avvio_sistema = ["pianifica"]
 ffmpeg = ["impostazioni", "rete", "pacchetti_linux", "x_hash", "x_zip", "dep:tar", "dep:lzma-rust2"]
 video = ["sicuro", "ffmpeg", "rinomina", "analisi", "dep:ruzstd"]
 
@@ -92,6 +93,7 @@ lopdf = { version = "0.48", optional = true }
 lofty = { version = "0.26", optional = true }
 zip = { version = "9", optional = true, default-features = false, features = ["deflate", "bzip2", "lzma", "xz"] }
 sha2 = { version = "0.11", optional = true }
+ring = { version = "0.17", optional = true, default-features = false, features = ["alloc"] }  # versione: firma Ed25519 degli aggiornamenti (gia' usato da rustls)
 blake2 = { version = "0.11", optional = true }
 md-5 = { version = "0.11", optional = true }
 sha1 = { version = "0.11", optional = true }

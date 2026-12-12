@@ -29,7 +29,7 @@
   "f_sotto": "Katra sadaļa vispirms parāda, ko darīs. Tiek izdarīts tikai tas, ko atstājat atzīmētu.",
   "prog": [
    "Lietotnes",
-   "Uzrakstiet lietotņu sarakstu vienreiz; katrā jaunā datorā tas tās visas instalē (Windows – winget, Linux – apt vai pacman, Mac – Homebrew), klusi, izlaižot jau esošās. Saraksts paliek blakus exe un der katram nākamajam datoram. Vēlāk tas meklē atjauninājumus un atjaunina tās, kuras atzīmējat."
+   "Uzrakstiet lietotņu sarakstu vienreiz; katrā jaunā datorā tas tās visas instalē (Windows – winget, Linux – apt vai pacman, Mac – Homebrew), klusi, izlaižot jau esošās. Saraksts paliek blakus exe un der katram nākamajam datoram. Pēc tam tas meklē atjauninājumus, atjaunina tās, kuras atzīmējat, un atinstalē tās, kuras vairs neizmantojat."
   ],
   "schede": [
    [
@@ -66,7 +66,7 @@
    ],
    [
     "Salīdzinājums un vieta",
-    "Salīdziniet divas mapes (tikai šeit, tikai tur, atšķirīgi), nokopējiet trūkstošo vai padariet otro tādu pašu kā pirmā. Flīžu karte ar to, kas aizpilda disku."
+    "Salīdziniet divas mapes (tikai šeit, tikai tur, atšķirīgi), nokopējiet trūkstošo vai padariet otro tādu pašu kā pirmā. Viss disks flīžu kartē, failu pa failam, ar smagākajām mapēm un paplašinājumiem."
    ],
    [
     "Vērošana un plānošana",
@@ -151,7 +151,8 @@
    "appimage": "AppImage: gandrīz jebkuram izplatījumam, arī vecākam",
    "deb": "Ubuntu, Debian, Mint",
    "arch": "Arch, Manjaro, EndeavourOS",
-   "bin": "viens fails, jaunākiem izplatījumiem"
+   "bin": "viens fails, jaunākiem izplatījumiem",
+   "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
   },
   "l_cmd_t": "Instalēšana no termināļa, lejupielādētā faila mapē:",
   "l_req": "AppImage ir viens fails, kas darbojas gandrīz jebkurā 64 bitu izplatījumā, arī vecākā: tam pietiek ar glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 vai jaunāks). Pakotnēm nepieciešams glibc 2.35 (Ubuntu 22.04, Debian 12, Arch vai jaunāks), un tās pievieno Master Organizer lietotņu izvēlnei.",
@@ -189,6 +190,12 @@
   "m_avv": "Tā notiek ar lietotnēm, kuras nav parakstījis Apple. Pārbaudiet, vai SHA-256 pirkstu nospiedums sakrīt ar augstāk norādīto (Terminālī: <code>shasum -a 256 {f}</code>), tad atveriet Sistēmas iestatījumi, Privātums un drošība, un izvēlieties „Tomēr atvērt”."
  },
  "novita": {
+  "0.15.0": [
+   "Atjaunināšana ar vienu klikšķi: kad iznāk jauna versija, «Lejupielādēt un instalēt» to paņem no tās pašas vietnes, pārbauda digitālo parakstu un instalē (klusais instalētājs sistēmā Windows, nomainīta AppImage, pakotnes .deb, .rpm un Arch ar sistēmas paroli, .dmg sistēmā Mac). Tikai tad, ja atbildi Jā.",
+   "Jauna cilne Disks: vietas karte kā WinDirStat, ar lielākajām mapēm un failiem, paplašinājumiem un Atkritni; sadaļā «Instalētās programmas» tagad var arī atinstalēt.",
+   "Palaišana, ieslēdzot datoru: startē paslēpta, ja ir ieslēgta novērošana (Vērot), bet sistēmās Windows un Mac samazinās līdz ikonai paziņojumu apgabalā.",
+   "Jauni ieguves veidi: .rpm pakotne priekš Fedora, RHEL, AlmaLinux un openSUSE, un Docker attēls, kas rāda Master Organizer pārlūkā (vietnē GitHub)."
+  ],
   "0.14.0": [
    "Maksimālais video un audio izmērs: procents no oriģināla vai GB skaits (piemēram, no 10 uz 3 GB). Vispirms tiek meklēta spēcīgākā saspiešana bez redzama zuduma (VMAF, ar ab-av1), kas iekļaujas robežā; ja tādas nav, fails tik un tā tiek novests līdz robežai, un kopsavilkums to pasaka.",
    "Jauns Home ar visām sadaļām, ātrā meklēšana ar Ctrl+K (Mac datorā Cmd+K), palīdzība katrā sadaļā, jauni izskati, tostarp Augsts kontrasts, un Izmērs teksta un pogu palielināšanai.",
@@ -327,7 +334,7 @@
     [
      "Programma darbojas jūsu datorā: nav konta, nav telemetrijas, pārzinim netiek nosūtīts nekas. Atsaukšanas žurnāli un iestatījumi (arī jūsu TMDB atslēga) paliek jūsu lietotāja mapē. Uz internetu tā savienojas tikai šādos gadījumos:",
      [
-      "paziņojums par jaunu versiju: ne biežāk kā reizi dienā programma nolasa nelielu failu no šīs vietnes (<code>versione.json</code>), lai uzzinātu, vai ir iznākusi jaunāka versija. Tā nenosūta nekādus datus un identifikatorus: vietne saņem tikai IP adresi un programmas versijas numuru, tāpat kā pie jebkura apmeklējuma, augstāk rakstītajos noteikumos. To var izslēgt programmas Iestatījumos; tā neko nelejupielādē un neinstalē;",
+      "paziņojums par jaunu versiju: ne biežāk kā reizi dienā programma nolasa nelielu failu no šīs vietnes (<code>versione.json</code>), lai uzzinātu, vai ir iznākusi jaunāka versija. Tā nenosūta nekādus datus un identifikatorus: vietne saņem tikai IP adresi un programmas versijas numuru, tāpat kā pie jebkura apmeklējuma, augstāk rakstītajos noteikumos. To var izslēgt programmas Iestatījumos; jauno versiju tā lejupielādē un instalē tikai tad, ja atbildi „Jā”, no tās pašas vietnes, un tikai tad, ja digitālais paraksts sakrīt;",
       "sadaļa Programmas: winget (Microsoft) vai apt/pacman lejupielādē jūsu izvēlētās lietotnes un meklē atjauninājumus, kad to pieprasāt;",
       "sadaļa Mediji, informācija un vāki, kad to pieprasāt: meklētais nosaukums un autors kopā ar jūsu IP adresi nonāk pie TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) vai AniList, katram ar savu privātuma paziņojumu; daži atrodas ārpus Eiropas Savienības."
      ]
@@ -563,6 +570,22 @@
     ]
    ],
    [
+    "Disks",
+    [
+     "Analizē visu disku vai mapi, failu pa failam. Augšā ir flīze katram datora diskam ar brīvo vietu un aizņemtās vietas joslu: klikšķis uz flīzes analizē visu šo disku. Vienai mapei ierakstiet to laukā <strong>Mape</strong> un nospiediet <strong>Analizēt</strong>. Lasīšana izmanto vairākus procesorus vienlaikus: diskā ar miljoniem failu tā aizņem dažus desmitus sekunžu. <strong>Apturēt</strong> to pārtrauc, un izmēri tad ietver tikai jau nolasīto.",
+     "Flīžu karte rāda katru failu kā taisnstūri, kas ir tik liels kā fails, iekrāsotu pēc paplašinājuma; mapes atveras iekšā, kamēr ir vieta tās uzzīmēt. Novietojot kursoru virs bloka, redzams ceļš un izmērs. Klikšķis izvēlas vienumu, dubultklikšķis ieiet mapē; ceļš virs kartes un <strong>Augšējā mape</strong> ved atpakaļ.",
+     "Zem kartes ir trīs saraksti:",
+     [
+      "<strong>Mapes</strong>: koks no smagākās mapes, ar daļu no augstākās mapes, izmēru un failu skaitu. Trijstūris atver un aizver, dubultklikšķis parāda mapi kartē;",
+      "<strong>Paplašinājumi</strong>: cik daudz aizņem katrs failu veids, ar tādu pašu krāsu kā kartē;",
+      "<strong>Lielākie faili</strong>: visas analīzes 1000 lielākie faili."
+     ],
+     "Lai nepiepildītu atmiņu, no katras mapes kā atsevišķi vienumi paliek tikai 24 lielākie faili; pārējie kļūst par vienu pelēku vienumu „Mazāki faili: N”. Mapju izmēri vienmēr ietver visu.",
+     "Ar izvēlēto vienumu: <strong>Atvērt mapi</strong> to atver failu pārvaldniekā (failam – mapi, kurā tas atrodas); <strong>Sūtīt uz Atkritni</strong> nosūta failu vai visu mapi uz Atkritni pēc jautājuma, kas pasaka tās izmēru, un to var atgūt no Žurnāla; <strong>Dzēst uz visiem laikiem</strong> darbojas tikai failiem. Diska sakni, lietotāja mapi un sistēmas mapes (Windows, Program Files, /usr un līdzīgas) no šejienes izdzēst nevar. Pēc dzēšanas izmēri tiek atjaunināti, disku nenolasot no jauna.",
+     "Saitēs un savienojumos (junction) neieiet, jo tie to pašu vietu saskaitītu divreiz; Linux un Mac datorā arī ne citos diskos, kas pievienoti mapes iekšienē. Mapes, kuras nevar nolasīt atļauju dēļ, tiek saskaitītas un paziņotas beigās."
+    ]
+   ],
+   [
     "Analīze",
     [
      "Parāda, kas aizņem vietu mapē: katram paplašinājumam – cik failu ir un cik tie sver, sākot ar smagākajiem, un pēc tam 50 lielākos failus. Nospiediet <strong>Analizēt</strong>. Tā tikai lasa: neviens fails netiek aiztikts.",
@@ -627,7 +650,7 @@
      "Ieraksta daudzu failu tagus vienlaikus: audio faili mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, kā arī PDF un EPUB failu metadati. Tiešsaistē neko nemeklē.",
      "Nospiediet <strong>Nolasīt mapi</strong>, lai redzētu pašreizējos tagus. <strong>Ielādēt izvēlēto laukos</strong> nokopē izvēlētās rindas tagus laukos. <strong>Darbība</strong> ir viena no šīm:",
      [
-      "<strong>aizpildiet laukus augstāk</strong>: Nosaukums, Izpildītājs, Albums, Albuma izpildītājs, Gads, Ieraksts, Disks, Žanrs, Komponists, Komentārs. Tukšs lauks neko nemaina; lai notīrītu tagu, ierakstiet &lt;vuoto&gt;. PDF failos tiek izmantots nosaukums, izpildītājs (autors), komentārs (temats) un žanrs (atslēgvārdi); EPUB failos arī gads;",
+      "<strong>aizpildiet laukus augstāk</strong>: Nosaukums, Izpildītājs, Albums, Albuma izpildītājs, Gads, Ieraksts, Diska numurs, Žanrs, Komponists, Komentārs. Tukšs lauks neko nemaina; lai notīrītu tagu, ierakstiet &lt;vuoto&gt;. PDF failos tiek izmantots nosaukums, izpildītājs (autors), komentārs (temats) un žanrs (atslēgvārdi); EPUB failos arī gads;",
       "<strong>no faila nosaukuma</strong>: iegūst tagus no nosaukuma pēc lauka <strong>veidne</strong>, pēc noklusējuma {artist} - {title};",
       "<strong>numurēt ierakstus</strong>: numurē failus katrā mapē nosaukumu secībā, sākot no lauka <strong>pirmais skaitlis</strong>, ar <strong>ar kopskaitu (3/12)</strong>, ja vēlaties arī kopskaitu."
      ],
@@ -728,6 +751,7 @@
     [
      "Parāda datorā instalētās programmas ar pašreizējo un pieejamo versiju: ar winget sistēmā Windows, apt vai pacman sistēmā Linux (ar apt tikai manuāli instalētās pakotnes), Homebrew Mac datorā. Pārbaude sākas pati, kad sadaļu atverat pirmo reizi; <strong>Pārbaudīt atjauninājumus</strong> to palaiž vēlreiz.",
      "<strong>Meklēt</strong> filtrē pēc nosaukuma vai identifikatora, <strong>Tikai ar atjauninājumiem</strong> paslēpj pārējās. <strong>Atjaunināt atzīmētos</strong> atjaunina izvēlētās; <strong>Atjaunināt visu</strong> atjaunina visu, kam ir jauna versija. Windows sistēmā atjaunināšana atveras atsevišķā logā. Beigās saraksts tiek nolasīts vēlreiz.",
+     "<strong>Atinstalēt atzīmētās</strong> noņem no datora atzīmētās programmas, arī tās, kurām nav atjauninājumu, pēc jautājuma ar to sarakstu. Windows sistēmā atinstalēšana atveras atsevišķā logā, un dažas programmas uzdod savus jautājumus. Linux sistēmā ar apt vispirms tiek veikts izmēģinājums, un jautājums pasaka arī, kuras citas pakotnes tiktu noņemtas, jo tām vajag atzīmētās; pacman un Homebrew paši atsakās, ja kādai citai programmai tās vajag.",
      "Rindu ar jaunu versiju, bet neskaidru identifikatoru (winget to dažreiz saīsina) nevar atzīmēt: to atjaunina tikai ar <strong>Atjaunināt visu</strong>."
     ]
    ],
@@ -777,7 +801,7 @@
       "Linux: ~/.local/share/organizer (vai mape, ko nosaka XDG_DATA_HOME)."
      ],
      "Privātums: nav konta un nav telemetrijas. Programma izmanto internetu tikai tad, kad jūs to lūdzat: winget, apt, pacman vai Homebrew instalēšanai, FFmpeg un ab-av1 lejupielādēm no GitHub un sadaļas Mediji pakalpojumiem (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kas saņem meklēto nosaukumu un jūsu IP adresi. Pati no sevis, ne biežāk kā reizi dienā, tā nolasa jaunākās versijas numuru no Master Organizer vietnes: vietne saņem jūsu IP adresi un jūsu izmantoto versiju. To var izslēgt sadaļā Iestatījumi.",
-     "Kad iznāk jauna versija, apakšējā joslā parādās poga „Pieejama versija …”. Tā parāda faila SHA-256 kontrolsummu un atver lejupielādes lapu: Master Organizer pats neko nelejupielādē un neinstalē.",
+     "Kad iznāk jauna versija, apakšējā joslā parādās poga „Pieejama versija …”. Ja šī instalācija prot atjaunināties pati (Windows instalētājs vai viens fails, AppImage, Linux viens fails, pakotne .deb, Arch vai .rpm, Mac lietotne), programma jautā „Lejupielādēt un instalēt tagad?”: ar „Jā” tā lejupielādē failu no šīs vietnes, pārbauda SHA-256 kontrolsummu un digitālo parakstu (Ed25519, ar programmā ierakstīto publisko atslēgu) un, ja kaut kas nesakrīt, izdzēš failu un nekad to neatver. Pēc tam instalē: Windows instalētājs pats aizveras un atkal atveras, viens fails un AppImage tiek aizstāti, Linux pakotnes prasa sistēmai paroli (pkexec), Mac lietotne tiek aizstāta mapē Applications. Docker iekšienē atjauninājuma nav: tiek lejupielādēts jaunais attēls. Kur tas nav paredzēts, tā parāda SHA-256 kontrolsummu un atver lejupielādes lapu.",
      "Master Organizer ir brīva programmatūra (GPL-3.0-or-later), kas tiek nodrošināta tāda, kāda tā ir, un bez garantijas. Glabājiet svarīgu failu rezerves kopiju, pārbaudiet priekšskatījumu un izmantojiet to tikai ar failiem, kurus jums ir tiesības pārvaldīt."
     ]
    ],

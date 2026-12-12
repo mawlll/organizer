@@ -34,6 +34,22 @@
  },
  "versioni": [
   {
+   "versione": "0.15.0",
+   "data": "2026-12-12",
+   "it": [
+    "Aggiornamento in un clic: quando esce una versione nuova, «Scarica e installa» la prende dallo stesso sito, controlla la firma digitale e la installa (installatore silenzioso su Windows, AppImage sostituita, pacchetti .deb, .rpm e Arch con la password di sistema, .dmg sul Mac). Solo se rispondi Sì.",
+    "Nuova scheda Disco: la mappa dello spazio come WinDirStat, con le cartelle e i file più pesanti, le estensioni e il Cestino; in Programmi installati ora si può anche disinstallare.",
+    "Avvia all'accensione del computer: parte nascosto se hai una sorveglianza (Osserva) accesa, e su Windows e Mac si riduce a icona nell'area di notifica.",
+    "Nuovi modi di averlo: pacchetto .rpm per Fedora, RHEL, AlmaLinux e openSUSE, e un'immagine Docker che mostra Master Organizer nel browser (su GitHub)."
+   ],
+   "en": [
+    "One-click update: when a new version comes out, «Download and install» takes it from the same site, checks its digital signature and installs it (silent installer on Windows, AppImage replaced, .deb, .rpm and Arch packages with the system password, .dmg on a Mac). Only if you answer Yes.",
+    "New Disk tab: a space map like WinDirStat, with the heaviest folders and files, extensions and the Recycle Bin; Installed programs can now uninstall too.",
+    "Start with the computer: it starts hidden if you have a watch (Watch folder) turned on, and on Windows and Mac it shrinks to an icon in the notification area.",
+    "New ways to get it: an .rpm package for Fedora, RHEL, AlmaLinux and openSUSE, and a Docker image that shows Master Organizer in the browser (on GitHub)."
+   ]
+  },
+  {
    "versione": "0.14.0",
    "data": "2026-12-12",
    "it": [
@@ -317,7 +333,7 @@
     "f_sotto": "Ogni sezione mostra prima cosa farà. Si esegue solo quello che lasci spuntato.",
     "prog": [
      "Programmi",
-     "Scrivi una volta l'elenco dei tuoi programmi; su ogni PC nuovo li installa tutti (winget su Windows, apt o pacman su Linux, Homebrew sul Mac), in silenzio, saltando quelli già presenti. L'elenco resta accanto all'exe e vale per tutti i PC successivi. Poi cerca gli aggiornamenti e aggiorna quelli che spunti."
+     "Scrivi una volta l'elenco dei tuoi programmi; su ogni PC nuovo li installa tutti (winget su Windows, apt o pacman su Linux, Homebrew sul Mac), in silenzio, saltando quelli già presenti. L'elenco resta accanto all'exe e vale per tutti i PC successivi. Poi cerca gli aggiornamenti, aggiorna quelli che spunti e disinstalla quelli che non usi più."
     ],
     "schede": [
      [
@@ -354,7 +370,7 @@
      ],
      [
       "Confronto e spazio",
-      "Confronta due cartelle (solo di qua, solo di là, diversi), copia i mancanti o rende la seconda uguale alla prima. Mappa a riquadri di cosa riempie il disco."
+      "Confronta due cartelle (solo di qua, solo di là, diversi), copia i mancanti o rende la seconda uguale alla prima. Un disco intero in una mappa a blocchi, file per file, con le cartelle e le estensioni più pesanti."
      ],
      [
       "Osserva e pianifica",
@@ -424,7 +440,7 @@
     ],
     "d_attuale": "attuale",
     "l_h3": "Linux",
-    "l_sotto": "La stessa finestra su Ubuntu, Debian e Arch. La scheda Programmi installa con apt o pacman.",
+    "l_sotto": "La stessa finestra su Ubuntu, Debian, Fedora e Arch. La scheda Programmi installa con apt o pacman.",
     "l_col": [
      "File",
      "Per",
@@ -447,7 +463,8 @@
      "appimage": "AppImage: quasi ogni distribuzione, anche non recente",
      "deb": "Ubuntu, Debian, Mint",
      "arch": "Arch, Manjaro, EndeavourOS",
-     "bin": "un solo file, distribuzioni recenti"
+     "bin": "un solo file, distribuzioni recenti",
+     "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
     },
     "l_cmd_t": "Installazione dal terminale, nella cartella del file scaricato:",
     "l_req": "L'AppImage è un file solo che parte su quasi ogni distribuzione a 64 bit, anche non recente: basta glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 o successive). I pacchetti chiedono glibc 2.35 (Ubuntu 22.04, Debian 12, Arch o successive) e aggiungono Master Organizer al menu delle applicazioni.",
@@ -519,7 +536,7 @@
       [
        "Il programma lavora sul tuo computer: non ha account né telemetria e non invia niente al titolare. Registri di annullamento e impostazioni (compresa la tua chiave TMDB) restano nella tua cartella utente. Si collega a internet solo in questi casi:",
        [
-        "avviso di versione nuova: al massimo una volta al giorno il programma legge da questo sito un piccolo file (<code>versione.json</code>) per sapere se è uscita una versione più recente. Non invia dati né identificativi: il sito riceve solo l'indirizzo IP e il numero di versione del programma, come per ogni visita, alle condizioni scritte sopra. Si spegne dalle Impostazioni del programma; non scarica e non installa niente;",
+        "avviso di versione nuova: al massimo una volta al giorno il programma legge da questo sito un piccolo file (<code>versione.json</code>) per sapere se è uscita una versione più recente. Non invia dati né identificativi: il sito riceve solo l'indirizzo IP e il numero di versione del programma, come per ogni visita, alle condizioni scritte sopra. Si spegne dalle Impostazioni del programma; scarica e installa la versione nuova solo se rispondi «Sì», dallo stesso sito, e solo se la firma digitale torna;",
         "scheda Programmi: winget (Microsoft) oppure apt/pacman scaricano i programmi scelti e cercano gli aggiornamenti, quando lo chiedi;",
         "scheda Media, dati e copertine, quando lo chiedi: il titolo e l'autore cercati, insieme al tuo indirizzo IP, arrivano a TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) o AniList, ciascuno con la propria informativa; alcuni sono fuori dall'Unione europea."
        ]
@@ -755,6 +772,22 @@
       ]
      ],
      [
+      "Disco",
+      [
+       "Analizza un disco intero, o una cartella, file per file. In alto c'è un riquadro per ogni disco del computer, con lo spazio libero e una barra dell'occupato: un clic sul riquadro analizza tutto quel disco. Per una cartella sola scrivila nel campo <strong>Cartella</strong> e premi <strong>Analizza</strong>. La lettura usa più processori insieme: su un disco con milioni di file ci vogliono alcune decine di secondi. <strong>Ferma</strong> la interrompe, e i pesi contano allora solo quello già letto.",
+       "La mappa a blocchi mostra ogni file come un rettangolo grande quanto il suo peso, colorato secondo l'estensione; le cartelle si aprono dentro, finché c'è spazio per disegnarle. Passando sopra un blocco si vedono percorso e peso. Un clic sceglie la voce, un doppio clic entra nella cartella; il percorso sopra la mappa e <strong>Cartella superiore</strong> riportano indietro.",
+       "Sotto la mappa ci sono tre elenchi:",
+       [
+        "<strong>Cartelle</strong>: l'albero dalla cartella più pesante, con la quota sulla cartella sopra, il peso e il numero di file. Il triangolo apre e chiude, il doppio clic mostra la cartella nella mappa;",
+        "<strong>Estensioni</strong>: quanto pesa ogni tipo di file, con lo stesso colore della mappa;",
+        "<strong>File più grandi</strong>: i 1000 file più grandi di tutta l'analisi."
+       ],
+       "Per non riempire la memoria, di ogni cartella restano voci a sé solo i 24 file più grandi; gli altri diventano una voce sola, «N file più piccoli», in grigio. I pesi delle cartelle contano sempre tutto.",
+       "Con la voce scelta: <strong>Apri la cartella</strong> la apre nel gestore dei file (per un file, la cartella che lo contiene); <strong>Manda al Cestino</strong> manda al Cestino il file o la cartella intera, dopo una domanda che dice quanto pesa, e si recupera dal Registro; <strong>Elimina per sempre</strong> vale solo per i file. La radice di un disco, la cartella utente e quelle del sistema (Windows, Programmi, /usr e simili) da qui non si cancellano. Dopo una cancellazione i pesi si aggiornano senza rileggere il disco.",
+       "Non si entra nei collegamenti e nelle giunzioni, che farebbero contare due volte lo stesso spazio; su Linux e sul Mac nemmeno negli altri dischi montati dentro la cartella. Le cartelle che non si possono leggere per i permessi si contano e si dicono alla fine."
+      ]
+     ],
+     [
       "Analisi",
       [
        "Mostra cosa occupa spazio in una cartella: per ogni estensione quanti file ci sono e quanto pesano, dalla più pesante, e poi i 50 file più grandi. Premi <strong>Analizza</strong>. È solo lettura: non tocca nessun file.",
@@ -819,7 +852,7 @@
        "Scrive i tag di molti file insieme: file audio mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, e i dati di PDF ed EPUB. Non cerca niente in rete.",
        "Premi <strong>Leggi la cartella</strong> per vedere i tag attuali. <strong>Carica il selezionato nei campi</strong> copia nei campi i tag della riga scelta. L'<strong>Operazione</strong> è una di queste:",
        [
-        "<strong>scrivi i campi qui sopra</strong>: Titolo, Artista, Album, Artista album, Anno, Traccia, Disco, Genere, Compositore, Commento. Un campo vuoto non cambia niente; per cancellare un tag scrivi &lt;vuoto&gt;. Nei PDF valgono titolo, artista (autore), commento (oggetto) e genere (parole chiave); negli EPUB anche l'anno;",
+        "<strong>scrivi i campi qui sopra</strong>: Titolo, Artista, Album, Artista album, Anno, Traccia, Numero disco, Genere, Compositore, Commento. Un campo vuoto non cambia niente; per cancellare un tag scrivi &lt;vuoto&gt;. Nei PDF valgono titolo, artista (autore), commento (oggetto) e genere (parole chiave); negli EPUB anche l'anno;",
         "<strong>dal nome del file</strong>: ricava i tag dal nome secondo il <strong>modello</strong>, di partenza {artist} - {title};",
         "<strong>numera le tracce</strong>: numera i file di ogni cartella in ordine di nome, dal <strong>primo numero</strong>, con <strong>con totale (3/12)</strong> se vuoi anche il totale."
        ],
@@ -920,6 +953,7 @@
       [
        "Mostra i programmi installati sul computer con la versione attuale e quella disponibile: con winget su Windows, apt o pacman su Linux (su apt solo i pacchetti installati a mano), Homebrew sul Mac. Il controllo parte da solo la prima volta che apri la sezione; <strong>Controlla aggiornamenti</strong> lo rifà.",
        "<strong>Cerca</strong> filtra per nome o id, <strong>Solo con aggiornamenti</strong> nasconde gli altri. <strong>Aggiorna gli spuntati</strong> aggiorna quelli scelti; <strong>Aggiorna tutto</strong> aggiorna tutto quello che ha una versione nuova. Su Windows l'aggiornamento si apre in una finestra a parte. Alla fine l'elenco si rilegge.",
+       "<strong>Disinstalla gli spuntati</strong> toglie dal computer i programmi spuntati, anche quelli senza aggiornamenti, dopo una domanda con l'elenco. Su Windows la disinstallazione si apre nella finestra a parte e alcuni programmi fanno le loro domande. Su Linux con apt prima si prova a vuoto, e la domanda dice anche quali altri pacchetti se ne andrebbero perché hanno bisogno di quelli spuntati; pacman e Homebrew si rifiutano da soli se un altro programma ne ha bisogno.",
        "Una riga con una versione nuova ma un id incerto (winget a volte lo accorcia) non si può spuntare: si aggiorna solo con <strong>Aggiorna tutto</strong>."
       ]
      ],
@@ -969,7 +1003,7 @@
         "Linux: ~/.local/share/organizer (o la cartella indicata da XDG_DATA_HOME)."
        ],
        "Privacy: niente account e niente telemetria. Il programma va in rete solo quando lo chiedi: winget, apt, pacman o Homebrew per installare, i download di FFmpeg e ab-av1 da GitHub, e i servizi di Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), che ricevono il titolo cercato e il tuo indirizzo IP. Da solo, al massimo una volta al giorno, legge dal sito di Master Organizer il numero dell'ultima versione: il sito riceve il tuo indirizzo IP e la versione che usi. Si spegne nelle Impostazioni.",
-       "Quando esce una versione nuova compare il pulsante «Versione … disponibile» nella barra in basso. Mostra l'impronta SHA-256 del file e apre la pagina per scaricarla: Master Organizer non scarica e non installa niente da solo.",
+       "Quando esce una versione nuova compare il pulsante «Versione … disponibile» nella barra in basso. Se questa installazione sa aggiornarsi da sola (installatore o file unico di Windows, AppImage, file unico di Linux, pacchetto .deb, Arch o .rpm, app del Mac), il programma chiede «Scaricarla e installarla adesso?»: con «Sì» scarica il file da questo sito, controlla l'impronta SHA-256 e la firma digitale (Ed25519, con la chiave pubblica scritta nel programma) e, se non tornano, lo cancella e non lo apre. Poi installa: l'installatore di Windows si chiude e si riapre da solo, il file unico e l'AppImage si sostituiscono, i pacchetti Linux chiedono la password al sistema (pkexec), l'app del Mac si sostituisce in Applicazioni. Dentro Docker non c'è l'aggiornamento: si scarica l'immagine nuova. Dove non è previsto, mostra l'impronta SHA-256 e apre la pagina per scaricarla.",
        "Master Organizer è software libero (GPL-3.0-or-later), fornito così com'è e senza garanzia. Fai una copia dei file importanti, controlla l'anteprima e usalo solo su file che hai diritto di gestire."
       ]
      ],
@@ -1071,7 +1105,7 @@
     "f_sotto": "Every section shows what it will do first. Only what you leave ticked gets done.",
     "prog": [
      "Apps",
-     "Write your list of apps once; on every new PC it installs them all (winget on Windows, apt or pacman on Linux, Homebrew on a Mac), silently, skipping the ones already there. The list stays next to the exe and works for every later PC. Later it looks for updates and updates the ones you tick."
+     "Write your list of apps once; on every new PC it installs them all (winget on Windows, apt or pacman on Linux, Homebrew on a Mac), silently, skipping the ones already there. The list stays next to the exe and works for every later PC. Later it looks for updates, updates the ones you tick and uninstalls the ones you no longer use."
     ],
     "schede": [
      [
@@ -1108,7 +1142,7 @@
      ],
      [
       "Compare and space",
-      "Compare two folders (only here, only there, different), copy what is missing or make the second equal to the first. Tile map of what fills the disk."
+      "Compare two folders (only here, only there, different), copy what is missing or make the second equal to the first. A whole disk in one block map, file by file, with the heaviest folders and extensions."
      ],
      [
       "Watch and schedule",
@@ -1178,7 +1212,7 @@
     ],
     "d_attuale": "current",
     "l_h3": "Linux",
-    "l_sotto": "The same window on Ubuntu, Debian and Arch. The Programs tab installs with apt or pacman.",
+    "l_sotto": "The same window on Ubuntu, Debian, Fedora and Arch. The Programs tab installs with apt or pacman.",
     "l_col": [
      "File",
      "For",
@@ -1201,7 +1235,8 @@
      "appimage": "AppImage: almost any distribution, older ones too",
      "deb": "Ubuntu, Debian, Mint",
      "arch": "Arch, Manjaro, EndeavourOS",
-     "bin": "single file, recent distributions"
+     "bin": "single file, recent distributions",
+     "rpm": "Fedora, RHEL, AlmaLinux, openSUSE"
     },
     "l_cmd_t": "Install from the terminal, in the folder of the downloaded file:",
     "l_req": "The AppImage is a single file that runs on almost any 64-bit distribution, older ones too: it only needs glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 or later). The packages need glibc 2.35 (Ubuntu 22.04, Debian 12, Arch or later) and add Master Organizer to the applications menu.",
@@ -1273,7 +1308,7 @@
       [
        "The program works on your computer: no account, no telemetry, nothing is sent to the controller. Undo logs and settings (including your TMDB key) stay in your user folder. It connects to the internet only in these cases:",
        [
-        "new-version notice: at most once a day the program reads a small file from this site (<code>versione.json</code>) to learn whether a newer version is out. It sends no data and no identifiers: the site only receives the IP address and the program's version number, as for any visit, under the terms written above. It can be turned off in the program's Settings; it downloads and installs nothing;",
+        "new-version notice: at most once a day the program reads a small file from this site (<code>versione.json</code>) to learn whether a newer version is out. It sends no data and no identifiers: the site only receives the IP address and the program's version number, as for any visit, under the terms written above. It can be turned off in the program's Settings; it downloads and installs the new version only if you answer “Yes”, from the same site, and only if the digital signature matches;",
         "Apps section: winget (Microsoft) or apt/pacman download the apps you picked and look for updates, when you ask;",
         "Media section, details and artwork, when you ask: the searched title and author, with your IP address, reach TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) or AniList, each under its own privacy notice; some are outside the European Union."
        ]
@@ -1509,6 +1544,22 @@
       ]
      ],
      [
+      "Disk",
+      [
+       "Analyzes a whole disk, or a folder, file by file. At the top there is a tile for each disk of the computer, with the free space and a bar of the used space: a click on the tile analyzes that whole disk. For a single folder write it in the <strong>Folder</strong> field and press <strong>Analyze</strong>. The scan uses several processors at once: on a disk with millions of files it takes a few tens of seconds. <strong>Stop</strong> interrupts it, and the sizes then count only what was already read.",
+       "The block map shows every file as a rectangle as big as its size, colored by extension; folders open inside, as long as there is room to draw them. Hovering over a block shows path and size. A click chooses the item, a double click goes into the folder; the path above the map and <strong>Parent folder</strong> take you back.",
+       "Below the map there are three lists:",
+       [
+        "<strong>Folders</strong>: the tree from the heaviest folder, with the share of the folder above, the size and the number of files. The triangle opens and closes, a double click shows the folder in the map;",
+        "<strong>Extensions</strong>: how much each type of file weighs, with the same color as in the map;",
+        "<strong>Largest files</strong>: the 1000 largest files of the whole analysis."
+       ],
+       "To avoid filling the memory, only the 24 largest files of each folder stay separate items; the others become a single item, “N smaller files”, in gray. Folder sizes always count everything.",
+       "With the chosen item: <strong>Open folder</strong> opens it in the file manager (for a file, the folder that contains it); <strong>Send to Recycle Bin</strong> sends the file or the whole folder to the Recycle Bin, after a question that says how big it is, and it can be recovered from the Log; <strong>Delete permanently</strong> works only for files. The root of a disk, the user folder and the system folders (Windows, Program Files, /usr and the like) cannot be deleted from here. After a deletion the sizes are updated without reading the disk again.",
+       "Links and junctions are not followed, since they would count the same space twice; on Linux and on the Mac neither are other disks mounted inside the folder. Folders that cannot be read because of permissions are counted and reported at the end."
+      ]
+     ],
+     [
       "Analysis",
       [
        "Shows what takes up space in a folder: for each extension how many files there are and how much they weigh, from the heaviest, and then the 50 largest files. Press <strong>Analyze</strong>. It is read-only: it does not touch any file.",
@@ -1573,7 +1624,7 @@
        "Writes the tags of many files at once: audio files mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, and the metadata of PDF and EPUB files. It does not look up anything online.",
        "Press <strong>Read the folder</strong> to see the current tags. <strong>Load the selected one into the fields</strong> copies the tags of the chosen row into the fields. The <strong>Operation</strong> is one of these:",
        [
-        "<strong>write the fields above</strong>: Title, Artist, Album, Album artist, Year, Track, Disk, Genre, Composer, Comment. An empty field changes nothing; to clear a tag type &lt;vuoto&gt;. In PDFs title, artist (author), comment (subject) and genre (keywords) apply; in EPUBs the year too;",
+        "<strong>write the fields above</strong>: Title, Artist, Album, Album artist, Year, Track, Disc number, Genre, Composer, Comment. An empty field changes nothing; to clear a tag type &lt;vuoto&gt;. In PDFs title, artist (author), comment (subject) and genre (keywords) apply; in EPUBs the year too;",
         "<strong>from the file name</strong>: gets the tags from the name following the <strong>template</strong>, {artist} - {title} by default;",
         "<strong>number the tracks</strong>: numbers the files in each folder in name order, from the <strong>first number</strong>, with <strong>with total (3/12)</strong> if you also want the total."
        ],
@@ -1674,6 +1725,7 @@
       [
        "Shows the programs installed on the computer with the current version and the available one: with winget on Windows, apt or pacman on Linux (with apt only manually installed packages), Homebrew on the Mac. The check starts by itself the first time you open the section; <strong>Check for updates</strong> runs it again.",
        "<strong>Search</strong> filters by name or id, <strong>Only with updates</strong> hides the others. <strong>Update checked</strong> updates the chosen ones; <strong>Update all</strong> updates everything that has a new version. On Windows the update opens in a separate window. At the end the list is read again.",
+       "<strong>Uninstall checked</strong> removes the checked programs from the computer, also those without updates, after a question with the list. On Windows the uninstall opens in the separate window and some programs ask their own questions. On Linux with apt there is a dry run first, and the question also says which other packages would go because they need the checked ones; pacman and Homebrew refuse by themselves if another program needs it.",
        "A row with a new version but an uncertain id (winget sometimes shortens it) cannot be checked: it is only updated with <strong>Update all</strong>."
       ]
      ],
@@ -1723,7 +1775,7 @@
         "Linux: ~/.local/share/organizer (or the folder set by XDG_DATA_HOME)."
        ],
        "Privacy: no account and no telemetry. The program goes online only when you ask it to: winget, apt, pacman or Homebrew to install, the FFmpeg and ab-av1 downloads from GitHub, and the Media services (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), which receive the title searched for and your IP address. On its own, at most once a day, it reads the latest version number from the Master Organizer website: the website receives your IP address and the version you use. This can be turned off in Settings.",
-       "When a new version comes out, a “Version … available” button appears in the bottom bar. It shows the SHA-256 checksum of the file and opens the download page: Master Organizer does not download or install anything by itself.",
+       "When a new version comes out, a “Version … available” button appears in the bottom bar. If this installation can update itself (Windows installer or single file, AppImage, Linux single file, .deb, Arch or .rpm package, Mac app), the program asks “Download and install it now?”: on “Yes” it downloads the file from this site, checks its SHA-256 checksum and its digital signature (Ed25519, with the public key built into the program) and, if either does not match, deletes it and never opens it. Then it installs: the Windows installer closes and reopens the program by itself, the single file and the AppImage are replaced, Linux packages ask the system for the password (pkexec), the Mac app is replaced in Applications. Inside Docker there is no update: you pull the new image. Where it is not available, it shows the SHA-256 checksum and opens the download page.",
        "Master Organizer is free software (GPL-3.0-or-later), provided as is and without warranty. Keep a backup of important files, check the preview and use it only on files you have the right to manage."
       ]
      ],

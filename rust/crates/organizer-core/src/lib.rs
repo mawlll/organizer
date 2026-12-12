@@ -101,6 +101,8 @@ pub mod tmdb;
 pub mod cli;
 #[cfg(feature = "pianifica")]
 pub mod pianifica;
+#[cfg(feature = "avvio_sistema")]
+pub mod avvio_sistema;
 
 // --- video: ffmpeg gestito e convertitore ---
 #[cfg(feature = "ffmpeg")]

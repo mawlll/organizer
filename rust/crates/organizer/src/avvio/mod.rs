@@ -22,6 +22,9 @@ pub enum Avvio {
     Finestra { cartella: Option<PathBuf> },
     /// La riga di comando con questi argomenti (senza il nome del programma).
     RigaDiComando(Vec<OsString>),
+    /// Partito da solo all'accensione del computer (`--sistema`): finestra nascosta, se ci sono
+    /// automazioni accese; altrimenti se ne va subito.
+    Sistema,
 }
 
 /// Decide cosa fare dagli argomenti (senza il nome del programma). `mac` = gira sul Mac.
@@ -35,6 +38,7 @@ pub fn analizza(argomenti: Vec<OsString>, mac: bool) -> Avvio {
     match argomenti.split_first() {
         None => Avvio::Finestra { cartella: None },
         // dal menu delle cartelle: finestra gia' su quella cartella
+        Some((primo, _)) if primo == OsStr::new(organizer_core::avvio_sistema::ARGOMENTO) => Avvio::Sistema,
         Some((primo, resto)) if primo == OsStr::new("apri") => {
             Avvio::Finestra { cartella: cartella_da_argomenti(resto) }
         }
@@ -91,7 +95,8 @@ pub fn principale() -> ExitCode {
             let codice = riga_di_comando(argomenti);
             ExitCode::from(u8::try_from(codice.clamp(0, 255)).unwrap_or(1))
         }
-        Avvio::Finestra { cartella } => grafica::apri(cartella),
+        Avvio::Finestra { cartella } => grafica::apri(cartella, false),
+        Avvio::Sistema => grafica::apri(None, true),
     }
 }
 

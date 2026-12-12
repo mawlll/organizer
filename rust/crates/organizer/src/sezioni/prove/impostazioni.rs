@@ -142,7 +142,7 @@ fn controlla_adesso_col_sito_finto() {
     let p = Prova::nuova();
     p.innesta(
         "versione.scarica",
-        Arc::new(|_: &str| Some(Risposta { versione: "99.0.0".into(), sha256: Default::default() })) as ScaricaFinto,
+        Arc::new(|_: &str| Some(Risposta { versione: "99.0.0".into(), ..Default::default() })) as ScaricaFinto,
     );
     let mut h = banco::apri("Impostazioni");
     premi(&mut h, &t("Controlla adesso"));

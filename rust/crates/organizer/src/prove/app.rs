@@ -108,6 +108,7 @@ fn test_finestra_e_schede() {
             "Analisi",
             "Confronto",
             "Spazio",
+            "Disco",
             "Osserva",
             "Pianifica",
             "Registro",
@@ -127,7 +128,7 @@ fn test_finestra_e_schede() {
         gruppi.iter().map(|(g, _)| g.as_str()).collect::<Vec<_>>(),
         ["Panoramica", "Strumenti file", "Controllo", "Automatico", "Media", "Sistema", "Prova"]
     );
-    assert_eq!(app.menu.chiavi().len(), 25);
+    assert_eq!(app.menu.chiavi().len(), 26);
     assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Inizio"));
     h.get_by_label("Master Organizer");
     h.get_by_label("Pronto");
@@ -571,4 +572,122 @@ fn ricerca_rapida_trova_per_titolo_e_per_aiuto() {
     h.run_ok();
     assert_eq!(h.state_mut().app().scheda_corrente().map(|s| s.titolo()), Some("Tag"));
     assert!(h.state_mut().app().ricerca.is_none());
+}
+
+// ---- aggiornamento dal programma: domanda, scarico, firma, installazione ----
+
+mod aggiornamento {
+    use std::sync::{Arc, Mutex};
+
+    use organizer_core::ambiente::Sistema;
+    use organizer_core::processo;
+    use organizer_core::rete::ScaricaFinto;
+    use organizer_core::versione::Risposta;
+    use organizer_core::versione::aggiorna::{LanciaFinto, Tipo};
+    use ring::signature::{Ed25519KeyPair, KeyPair};
+    use sha2::{Digest, Sha256};
+
+    use super::*;
+
+    const PROGRAMMA: &[u8] = b"programma nuovo";
+
+    fn hex(d: &[u8]) -> String {
+        d.iter().map(|b| format!("{b:02x}")).collect()
+    }
+
+    /// Un Linux con file unico, un sito finto che da' `scaricato` e la firma di `PROGRAMMA`.
+    fn prepara(p: &Prova, scaricato: &'static [u8]) -> (Risposta, Arc<Mutex<Vec<Vec<String>>>>, PathBuf) {
+        let chiavi = Ed25519KeyPair::from_seed_unchecked(&[7u8; 32]).unwrap();
+        p.ambiente("ORGANIZER_VERSIONE_PROVA", Some("http://127.0.0.1:8099/versione.json"));
+        p.ambiente("ORGANIZER_CHIAVE_PROVA", Some(&hex(chiavi.public_key().as_ref())));
+        p.sistema(Sistema::Linux);
+        p.innesta("aggiorna.radice", p.t.join("radice"));
+        let exe = p.file("prog/organizer", "vecchio");
+        p.innesta("aggiorna.eseguibile", exe.clone());
+        let lanci: Arc<Mutex<Vec<Vec<String>>>> = Arc::default();
+        let l = lanci.clone();
+        let lancia: LanciaFinto = Arc::new(move |c: &[String]| {
+            l.lock().unwrap().push(c.to_vec());
+            Ok(())
+        });
+        p.innesta("aggiorna.lancia", lancia);
+        let rete: ScaricaFinto = Arc::new(move |_r| Ok(scaricato.to_vec()));
+        p.innesta("rete.scarica", rete);
+        let sha = hex(&Sha256::digest(PROGRAMMA));
+        let testo = organizer_core::versione::aggiorna::messaggio("9.0.0", Tipo::LinuxBinario, &sha);
+        let mut r = Risposta { versione: "9.0.0".into(), ..Default::default() };
+        r.firme.insert("linux-binario".into(), chiavi.sign(testo.as_bytes()).as_ref().to_vec());
+        (r, lanci, exe)
+    }
+
+    fn testo_dialogo(h: &mut Harness<'static, Banco>) -> String {
+        h.state_mut().app().finestra.dialogo().map(|d| d.testo.clone()).unwrap_or_default()
+    }
+
+    #[test]
+    fn si_scarica_si_controlla_e_si_installa() {
+        let p = Prova::nuova();
+        let (r, lanci, exe) = prepara(&p, PROGRAMMA);
+        let mut h = finestra(None);
+        h.state_mut().app().nuova = Some(r);
+        h.state_mut().app().mostra_versione();
+        h.run_ok();
+        let d = testo_dialogo(&mut h);
+        assert!(d.contains("9.0.0") && d.contains("Scaricarla e installarla adesso?"), "{d}");
+        assert!(d.contains("sostituisce il suo file"), "{d}");
+        // «No»: non parte niente
+        premi(&mut h, &t("No"));
+        h.run_ok();
+        assert!(h.state_mut().app().aggiorna_arriva.is_none());
+        assert_eq!(std::fs::read(&exe).unwrap(), b"vecchio");
+        // «Si'»: scaricato, firmato, sostituito e riaperto
+        h.state_mut().app().mostra_versione();
+        h.run_ok();
+        premi(&mut h, &t("Sì"));
+        aspetta(&mut h, |a| a.aggiorna_arriva.is_none());
+        assert_eq!(std::fs::read(&exe).unwrap(), PROGRAMMA);
+        assert_eq!(lanci.lock().unwrap().last().unwrap(), &[exe.to_string_lossy().into_owned()]);
+        assert_eq!(h.state_mut().app().finestra.testo_stato(), t("Aggiornamento installato: chiudo."));
+    }
+
+    #[test]
+    fn file_con_firma_che_non_torna_non_si_apre() {
+        let p = Prova::nuova();
+        let (r, lanci, exe) = prepara(&p, b"programma cambiato per strada");
+        let mut h = finestra(None);
+        h.state_mut().app().nuova = Some(r);
+        h.state_mut().app().mostra_versione();
+        h.run_ok();
+        premi(&mut h, &t("Sì"));
+        aspetta(&mut h, |a| a.aggiorna_arriva.is_none());
+        h.run_ok();
+        assert_eq!(std::fs::read(&exe).unwrap(), b"vecchio");
+        assert!(lanci.lock().unwrap().is_empty());
+        let d = testo_dialogo(&mut h);
+        assert!(d.contains(&t("Aggiornamento non riuscito: la firma del file non torna. L'ho cancellato.")), "{d}");
+        assert!(!organizer_core::versione::aggiorna::cartella().join("Master-Organizer-9.0.0-linux-x86_64").exists());
+    }
+
+    #[test]
+    fn senza_firma_sul_sito_si_apre_la_pagina() {
+        let p = Prova::nuova();
+        let (mut r, _lanci, _exe) = prepara(&p, PROGRAMMA);
+        r.firme.clear();
+        let aperti: Arc<Mutex<Vec<PathBuf>>> = Arc::default();
+        let a = aperti.clone();
+        let apri: processo::ApriFinto = Arc::new(move |p: &Path| {
+            a.lock().unwrap().push(p.to_path_buf());
+            Ok(())
+        });
+        p.innesta("processo.apri", apri);
+        let mut h = finestra(None);
+        h.state_mut().app().nuova = Some(r);
+        h.state_mut().app().mostra_versione();
+        h.run_ok();
+        let d = testo_dialogo(&mut h);
+        assert!(d.contains("Aprire la pagina per scaricarla?") && d.contains("non si aggiorna da sola"), "{d}");
+        premi(&mut h, &t("Sì"));
+        h.run_ok();
+        assert_eq!(aperti.lock().unwrap().len(), 1);
+    }
 }
