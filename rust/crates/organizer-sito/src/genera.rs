@@ -180,6 +180,26 @@ pub enum Quale {
 
 pub const QUALI: [Quale; 2] = [Quale::Privacy, Quale::Note];
 
+/// Il file della documentazione, uguale in ogni lingua.
+pub const FILE_DOC: &str = "docs.html";
+
+/// La documentazione di una lingua: titolo, introduzione, titolo dell'indice e le sezioni.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Doc {
+    pub titolo: String,
+    pub intro: String,
+    pub indice: String,
+    pub sezioni: Sezioni,
+}
+
+/// Quale pagina di una lingua: per il menu delle lingue, che porta alla stessa pagina.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Dove {
+    Casa,
+    Legale(Quale),
+    Doc,
+}
+
 /// Una lingua del sito pronta per le pagine.
 #[derive(Debug, Clone)]
 pub struct Lingua {
@@ -192,6 +212,7 @@ pub struct Lingua {
     /// {versione: [righe]}
     pub novita: HashMap<String, Vec<String>>,
     pub legale: Legale,
+    pub doc: Doc,
 }
 
 impl Lingua {
@@ -228,6 +249,7 @@ struct LegaleScritto {
 struct LinguaScritta {
     pagina: Value,
     legale: LegaleScritto,
+    doc: Value,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -367,6 +389,7 @@ impl Sito {
                 privacy: da_valore(&self.titolare_in(&g.privacy), codice)?,
                 note: da_valore(&self.titolare_in(&g.note), codice)?,
             },
+            doc: da_valore(&s.doc, codice)?,
         })
     }
 
@@ -393,6 +416,7 @@ impl Sito {
                 privacy: da_valore(&self.titolare_in(g.get("privacy").unwrap_or(&vuoto)), codice)?,
                 note: da_valore(&self.titolare_in(g.get("note").unwrap_or(&vuoto)), codice)?,
             },
+            doc: da_valore(d.get("doc").unwrap_or(&vuoto), codice)?,
         })
     }
 
@@ -421,6 +445,7 @@ impl Sito {
                 "privacy": g.privacy,
                 "note": g.note,
             },
+            "doc": s.doc,
         })
     }
 
@@ -672,12 +697,16 @@ impl Sito {
         }
     }
 
-    /// Menu delle lingue senza JavaScript (<details>). `quale`: la pagina legale, senno' la pagina principale.
-    pub fn menu_lingue(&self, lingua: &Lingua, quale: Option<Quale>) -> String {
+    /// Menu delle lingue senza JavaScript (<details>): ogni voce porta alla pagina `dove` della lingua.
+    pub fn menu_lingue(&self, lingua: &Lingua, dove: Dove) -> String {
         let mut voci = Vec::new();
         for c in &self.lingue {
             let (nome, attr) = lingue_sito::lingua(&c.codice).unwrap_or(("", ""));
-            let file = quale.map_or("", |q| c.legale.nome(q).0);
+            let file = match dove {
+                Dove::Casa => "",
+                Dove::Legale(q) => c.legale.nome(q).0,
+                Dove::Doc => FILE_DOC,
+            };
             let href = format!("/{}{file}", c.dir);
             let qui = if c.codice == lingua.codice { " aria-current=\"page\"" } else { "" };
             voci.push(format!(
@@ -693,8 +722,8 @@ impl Sito {
 
     fn piede(&self, l: &Lingua, v: &str) -> String {
         let base = format!("/{}", l.dir);
-        let mut legali: Vec<String> =
-            QUALI.iter().map(|q| l.legale.nome(*q)).map(|(f, n)| format!("<a href=\"{base}{f}\">{n}</a>")).collect();
+        let mut legali = vec![format!("<a href=\"{base}{FILE_DOC}\">{}</a>", escape(&l.doc.titolo))];
+        legali.extend(QUALI.iter().map(|q| l.legale.nome(*q)).map(|(f, n)| format!("<a href=\"{base}{f}\">{n}</a>")));
         // il codice sorgente: nome proprio, uguale in ogni lingua
         legali.push(format!("<a href=\"{REPO_GITHUB}\" rel=\"noopener\">GitHub</a>"));
         [
@@ -737,7 +766,7 @@ impl Sito {
         let lang = lingue_sito::lingua(&l.codice).map_or("", |x| x.1);
         let titolo_esc = escape(titolo);
         let casa = &l.casa;
-        let menu = self.menu_lingue(l, Some(quale));
+        let menu = self.menu_lingue(l, Dove::Legale(quale));
         let tema = escape(&t.tema);
         let corpo = corpo.join("\n");
         let piede = self.piede(l, self.versione_attuale()?);
@@ -768,6 +797,81 @@ impl Sito {
   <article class="giro legale">
       <h1>{titolo}</h1>
       <p class="requisiti">{agg} {quando}</p>{fede}
+{corpo}
+  </article>
+</main>
+
+{piede}
+</body>
+</html>
+"#
+        ))
+    }
+
+    /// La documentazione di una lingua: indice in alto, poi una sezione per voce. I testi sono
+    /// nostri (testi.json e le traduzioni controllate): l'HTML ammesso passa com'e', come nelle legali.
+    pub fn pagina_doc(&self, l: &Lingua) -> Esito<String> {
+        let t = &l.pagina;
+        let d = &l.doc;
+        let mut indice = Vec::new();
+        let mut corpo = Vec::new();
+        for (i, (h, parti)) in d.sezioni.iter().enumerate() {
+            let id = format!("s{}", i + 1);
+            indice.push(format!("        <li><a href=\"#{id}\">{h}</a></li>"));
+            corpo.push(format!("      <h2 id=\"{id}\">{h}</h2>"));
+            for p in parti {
+                corpo.push(match p {
+                    Parte::Elenco(x) => {
+                        format!("      <ul>{}</ul>", x.iter().map(|x| format!("<li>{x}</li>")).collect::<String>())
+                    }
+                    Parte::Testo(p) => format!("      <p>{p}</p>"),
+                });
+            }
+        }
+        let lang = lingue_sito::lingua(&l.codice).map_or("", |x| x.1);
+        let titolo = &d.titolo;
+        let titolo_esc = escape(titolo);
+        let intro = &d.intro;
+        let nome_indice = &d.indice;
+        let casa = &l.casa;
+        let menu = self.menu_lingue(l, Dove::Doc);
+        let tema = escape(&t.tema);
+        let indice = indice.join("\n");
+        let corpo = corpo.join("\n");
+        let piede = self.piede(l, self.versione_attuale()?);
+        Ok(format!(
+            r#"<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titolo_esc} · Master Organizer</title>
+<link rel="stylesheet" href="/stile.css">
+<script src="/anima.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+</head>
+<body>
+
+<header>
+  <div class="giro">
+    <a class="marchio" href="{casa}"><img src="/icona.png" alt="" width="24" height="24">Master Organizer</a>
+    <nav>
+      {menu}
+      <button class="tema" type="button" hidden aria-label="{tema}" title="{tema}">{LUNA}{SOLE}</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="giro legale doc">
+      <h1>{titolo}</h1>
+      <p class="requisiti">{intro}</p>
+      <nav class="indice" aria-label="{nome_indice}">
+        <h2>{nome_indice}</h2>
+        <ol>
+{indice}
+        </ol>
+      </nav>
 {corpo}
   </article>
 </main>
@@ -863,7 +967,8 @@ impl Sito {
         let titolo = escape(&t.titolo);
         let descr = escape(&t.descr);
         let casa = &l.casa;
-        let menu = self.menu_lingue(l, None);
+        let menu = self.menu_lingue(l, Dove::Casa);
+        let doc_nav = format!("<a href=\"{}{FILE_DOC}\">{}</a>", l.casa, escape(&l.doc.titolo));
         let tema = escape(&t.tema);
         let sezioni = escape(&t.sezioni);
         let v_h2 = &t.v_h2;
@@ -935,6 +1040,7 @@ impl Sito {
       <a href="#uso">{u_h2}</a>
       <a href="#novita">{n_h2}</a>
       <a href="#opensource">{os_nav}</a>
+      {doc_nav}
     </div>
   </nav>
 </header>
@@ -1104,6 +1210,7 @@ impl Sito {
             for q in QUALI {
                 metti(cartella.join(l.legale.nome(q).0), &self.pagina_legale(l, q)?, &mut fatti)?;
             }
+            metti(cartella.join(FILE_DOC), &self.pagina_doc(l)?, &mut fatti)?;
         }
         Ok(fatti)
     }

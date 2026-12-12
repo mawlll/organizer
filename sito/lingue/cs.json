@@ -86,7 +86,7 @@
    ],
    [
     "Obrázky",
-    "Změna formátu (JPG, PNG, WebP, čte HEIC), zmenšení rozměrů, odstranění polohy GPS nebo všech skrytých údajů. Odstranění údajů z JPG ho znovu nekomprimuje."
+    "Změna formátu (JPG, PNG, WebP), zmenšení rozměrů, odstranění polohy GPS nebo všech skrytých údajů. Odstranění údajů z JPG ho znovu nekomprimuje."
    ],
    [
     "Analýza",
@@ -109,8 +109,8 @@
     "Uvidíte každý soubor, jeho nový název a kam se přesune, dřív než se čehokoli dotkneme."
    ],
    [
-    "Jen do Koše",
-    "Nic se nemaže natrvalo: co odstraníte, čeká v systémovém Koši."
+    "Nejdřív do Koše",
+    "Co odstraníte, jde do systémového Koše (na Macu do Koše Finderu). Natrvalo se maže jen tam, kde to sami zvolíte, a až po další otázce."
    ],
    [
     "Nikdy nepřepisovat",
@@ -128,8 +128,8 @@
   "d_h2": "Stažení",
   "d_sotto": "Pro Windows jsou dvě podoby: přenosná, jen soubor .exe, který otevřete klidně i z USB flash disku, nebo instalátor.",
   "d_per": {
-    "exe": "Přenosná verze: jen soubor .exe, nic se neinstaluje.",
-    "setup": "Instalátor: nabídka Start, odebrání v aplikacích Windows, bez práv správce."
+   "exe": "Přenosná verze: jen soubor .exe, nic se neinstaluje.",
+   "setup": "Instalátor: nabídka Start, odebrání v aplikacích Windows, bez práv správce."
   },
   "d_col": [
    "Verze",
@@ -384,6 +384,462 @@
     [
      "Web funguje s klávesnicí, splňuje kontrast AA a zastaví animace, když systém žádá omezený pohyb; o problémech nám dejte vědět.",
      "Neneseme odpovědnost za externí weby, na které odkazujeme. Platí italské právo; spotřebitelé si ponechávají soudy místa svého bydliště."
+    ]
+   ]
+  ]
+ },
+ "doc": {
+  "titolo": "Dokumentace",
+  "intro": "Jak používat Master Organizer, sekci po sekci, ve Windows, macOS a Linuxu. Každá sekce nejdřív ukáže, co udělá, a změní jen to, co necháte zaškrtnuté.",
+  "indice": "Na této stránce",
+  "sezioni": [
+   [
+    "Instalace a první spuštění",
+    [
+     "Master Organizer je jeden program pro Windows, macOS a Linux. Funkce jsou ve všech třech systémech stejné; kde se něco liší, tato stránka to uvádí.",
+     [
+      "Windows 10 (verze 1809 nebo novější) nebo Windows 11, 64bitové. Existují dvě podoby: přenosná, jediný soubor .exe, který otevřete i z USB disku, a instalační program, který přidá program do nabídky Start, dá se odebrat z aplikací Windows a nežádá oprávnění správce.",
+      "64bitový Linux: AppImage (jediný soubor, běží téměř v každé distribuci s glibc 2.28 nebo novější), balíček .deb pro Ubuntu, Debian a Mint, balíček pro Arch, Manjaro a EndeavourOS nebo samotný program. Balíčky potřebují glibc 2.35 a přidají Master Organizer do nabídky aplikací.",
+      "macOS 12 Monterey nebo novější, pro Macy s čipy Apple nebo procesory Intel: otevřete soubor .dmg a přetáhněte Master Organizer do složky Aplikace."
+     ],
+     "Při prvním spuštění může Windows zobrazit „Systém Windows ochránil váš počítač“: to se stává u nových programů bez digitálního podpisu. Zkontrolujte, že kontrolní součet SHA-256 staženého souboru odpovídá tomu, který je zveřejněn na stránce ke stažení, a potom zvolte „Další informace“ a „Přesto spustit“.",
+     "Na Macu může macOS při prvním spuštění říct, že nemůže ověřit vývojáře: to se stává u aplikací, které Apple nepodepsal. Zkontrolujte kontrolní součet SHA-256 (v Terminálu: shasum -a 256 a za tím název souboru), potom otevřete Nastavení systému, Soukromí a zabezpečení a zvolte „Přesto otevřít“.",
+     "Přenosná verze pro Windows ukládá nastavení a historii do složky data vedle souboru .exe. Pokud do této složky nelze zapisovat (například na disku jen pro čtení), použije uživatelskou složku stejně jako nainstalovaná verze."
+    ]
+   ],
+   [
+    "Okno a způsob práce",
+    [
+     "Vlevo je nabídka rozdělená do skupin: Přehled, Nástroje pro soubory, Kontrola, Automaticky, Média a Systém. Vpravo je zvolená sekce s názvem a řádkem nápovědy. Dole je stavový řádek s průběhem, tlačítkem <strong>Zastavit</strong>, zprávami, tlačítkem <strong>Světlé téma</strong> nebo <strong>Tmavé téma</strong> a <strong>Informace a licence</strong>.",
+     "Po otevření programu začínáte na stránce <strong>Úvod</strong>: jedna dlaždice pro každou sekci, se dvěma řádky o tom, k čemu slouží. Kliknutím na dlaždici sekci otevřete.",
+     "Chcete-li přejít rovnou do sekce, stiskněte <kbd>Ctrl</kbd>+<kbd>K</kbd> (na Macu <kbd>Cmd</kbd>+<kbd>K</kbd>) a napište část jejího názvu nebo toho, co chcete udělat. <kbd>Enter</kbd> otevře první nalezenou sekci, <kbd>Esc</kbd> hledání zavře.",
+     "Téměř každá sekce pracuje se složkou. Můžete ji zvolit třemi způsoby:",
+     [
+      "napište cestu do pole <strong>Složka</strong> nebo ji vyberte tlačítkem vedle něj;",
+      "přetáhněte složku do okna (soubor platí jako jeho složka). Uvnitř sekce jde složka do této sekce; z Úvodu jde do všech sekcí a otevře se první z nich, Přejmenovat;",
+      "ve Windows klikněte pravým tlačítkem na složku v Průzkumníku a zvolte „Otevřít v Master Organizeru“, pokud jste to zapnuli v Nastavení: okno se otevře rovnou na této složce."
+     ],
+     "Práce má vždy stejný postup: nejdřív náhled, potom provedení. Tlačítko náhledu (<strong>Náhled</strong>, <strong>Hledat</strong>, <strong>Zkontrolovat</strong> podle sekce) ukáže v tabulce, co by se stalo s každým souborem, aniž by se čehokoli dotklo. Provede se jen to, co zůstane zaškrtnuté. Řádky s problémem (název už je obsazený, soubor nelze přečíst) zůstanou zamčené a sloupec poznámek říká proč. Před provedením program žádá o potvrzení.",
+     "Úlohy běží na pozadí: okno zůstává použitelné a lišta dole ukazuje průběh. <strong>Zastavit</strong> přeruší aktuální úlohu. Co už bylo hotové, zůstává hotové a zapíše se do Protokolu; zbytku se program nedotkne.",
+     "Pokud úloha trvá aspoň 20 sekund a okno mezitím není v popředí, program může po dokončení poslat systémové oznámení. Oznámení se zapíná v Nastavení (ve výchozím stavu je vypnuté).",
+     "Vpravo nahoře v každé sekci s poli jsou <strong>Předvolby</strong>: <strong>Uložit...</strong> si zapamatuje hodnoty sekce pod názvem, výběr názvu z nabídky je vrátí zpět, <strong>Odebrat</strong> smaže zvolenou předvolbu."
+    ]
+   ],
+   [
+    "Přejmenovat",
+    [
+     "Změní název mnoha souborů najednou. Zvolte složku a pravidla, stiskněte <strong>Náhled</strong> a zkontrolujte sloupec s novým názvem, potom <strong>Přejmenovat zaškrtnuté</strong>.",
+     "Které soubory:",
+     [
+      "<strong>i podsložky</strong> zahrne soubory v podsložkách;",
+      "<strong>jen přípony</strong> omezí výběr na uvedené typy;",
+      "<strong>pořadí</strong> (název, datum, velikost) určí pořadí souborů složku po složce, hodí se pro číslování. „název“ používá přirozené řazení (soubor 2 před souborem 10)."
+     ],
+     "Pravidla se vždy použijí v tomto pořadí: vzor, najít a nahradit, čištění, velikost písmen, předpona a přípona názvu, číslování, přípona.",
+     [
+      "<strong>Vzor</strong>: nový název, ve výchozím stavu {nome}. Můžete použít {nome} (název), {n} (číslo), {cartella} (složka), {ext}, {data:%Y-%m-%d} (datum pořízení fotky, nebo datum změny, pokud chybí), {mdata:%Y-%m-%d} (datum změny), tagy skladeb {artista}, {titolo}, {album}, {traccia:2}, {anno} a {autore} a {titolo} souborů epub a PDF.",
+      "<strong>Najít</strong> a <strong>nahradit čím</strong>: nahradí kus textu. <strong>regex</strong> ho bere jako regulární výraz; bez <strong>rozlišovat velká a malá písmena</strong> hledání velikost písmen nerozlišuje.",
+      "<strong>Vyčistit</strong>: <strong>odstranit diakritiku</strong>, <strong>dvojité mezery</strong> (zredukuje dvojité mezery a odstraní mezery na okrajích), podtržítka nechat, jak jsou, změnit na mezery nebo mezery změnit na podtržítka, <strong>odstranit znaky</strong> pro smazání zvolených znaků a <strong>velká písmena</strong>: beze změny, malá, velká, počáteční písmena, jako věta.",
+      "<strong>Přidat</strong>: <strong>předpona</strong>, <strong>přípona názvu</strong> a <strong>přípona</strong> (beze změny, malými písmeny nebo vlastní, kterou napíšete).",
+      "<strong>Očíslovat</strong>: ne, jako předpona nebo jako přípona; <strong>od</strong>, <strong>krok</strong>, <strong>číslic</strong> (s úvodními nulami) a <strong>oddělovač</strong>. <strong>začíná znovu v každé složce</strong> začne číslovat znovu v každé podsložce."
+     ],
+     "Řádek zůstane zamčený, pokud je nový název stejný jako u jiného souboru, pokud soubor s tímto názvem už existuje (i když se liší jen velikostí písmen), pokud obsahuje nepovolené znaky, končí mezerou nebo tečkou, je vyhrazeným názvem Windows (CON, NUL, COM1 a podobné) nebo je delší než 240 znaků. Tyto kontroly platí ve všech systémech, takže soubory zůstanou použitelné i ve Windows.",
+     "Přejmenování probíhá přes dočasné názvy, takže fungují i výměny názvů a změny jen velikosti písmen. Žádný soubor neskončí přes jiný. Když práci zastavíte nebo nastane chyba, názvy se vrátí do původního stavu. Vše lze vrátit zpět v sekci Protokol."
+    ]
+   ],
+   [
+    "Duplikáty",
+    [
+     "Najde duplicitní soubory a nechá vám jedinou kopii. Zvolte <strong>Režim</strong> a stiskněte <strong>Hledat</strong>: v každé skupině je zeleně soubor, který zůstane, ostatní jsou zaškrtnuté.",
+     [
+      "<strong>identický obsah (jisté)</strong>: soubory shodné bajt po bajtu, i s různými názvy. Prázdné soubory (0 bajtů) se neberou v úvahu.",
+      "<strong>podobný název: x (1), x_compressed</strong>: kopie jako „x (1).pdf“ nebo „x_compressed.pdf“ vedle „x.pdf“. Kopie s jiným obsahem se nahlásí a zůstanou nedotčené.",
+      "<strong>stejné složky mezi dvěma cestami</strong>: porovná podsložky se stejným názvem ve <strong>Složka</strong> a ve <strong>Druhá složka</strong>. Pokud obsahují stejné soubory se stejným obsahem, duplikát ve druhé cestě jde celý do Koše; ten v první cestě vždy zůstane.",
+      "<strong>e-knihy: stejný název, různé formáty</strong>: stejná kniha v několika formátech (název se bere z názvu souboru). Ponechá se oblíbený formát podle pořadí v <strong>formáty, oblíbený první</strong> (ve výchozím stavu epub, azw3, mobi, azw, pdf, fb2), jen pokud je soubor neporušený. <strong>i mezi různými složkami</strong> rozšíří hledání, <strong>důkladná kontrola (pomalu)</strong> zkontroluje soubory celé.",
+      "<strong>duplikáty druhé složky, které už jsou v první</strong>: navrhne odebrat z druhé složky soubory, které v první existují ve stejné podobě. První složky se program nikdy nedotkne; obě složky nemohou být stejné ani jedna uvnitř druhé.",
+      "<strong>podobné fotky (stejná fotka, jiné rozlišení)</strong>: najde stejnou fotku uloženou v různých velikostech nebo kompresích a ponechá tu s nejvíce pixely. <strong>podobnost 0-12</strong>: vyšší číslo znamená širší skupiny a větší riziko chyb (ve výchozím stavu 6). <strong>Zobrazit fotky skupiny</strong> ukáže až 6 náhledů vedle sebe."
+     ],
+     "V režimech podle obsahu a podle podobného názvu rozbalovací seznam <strong>ponechat</strong> určuje, která kopie zůstane: nejstarší, nejnovější, nejkratší cesta, nejmenší, největší. <strong>u x_compressed ponechat</strong> volí mezi originálem a komprimovanou verzí. Chcete-li to změnit ručně, vyberte řádek a stiskněte <strong>Ponechat vybraný</strong>.",
+     "Nakonec zvolte <strong>Zaškrtnuté do Koše</strong> (lze je obnovit z Protokolu) nebo <strong>Smazat navždy zaškrtnuté</strong> (nelze je obnovit). Těsně před odebráním každého souboru program znovu ověří, že kopie, která má zůstat, stále existuje a její obsah se nezměnil; jinak tento soubor přeskočí."
+    ]
+   ],
+   [
+    "Přesunout a třídit",
+    [
+     "Uloží soubory do správných složek. Zvolte složku <strong>Od</strong>, složku <strong>Do</strong> a <strong>Režim</strong>:",
+     [
+      "<strong>sebrat do jedné složky</strong>: všechny nalezené soubory skončí ve stejné složce;",
+      "<strong>třídit A-Z (#)</strong>: jedna složka pro každé počáteční písmeno; číslice, symboly a jiné abecedy jdou do „#“;",
+      "<strong>třídit podle přípony</strong>: složky jako PDF nebo EPUB; soubory bez přípony jdou do SENZA_ESTENSIONE;",
+      "<strong>třídit podle data pořízení (Rok/Měsíc)</strong>: složky jako 2026/2026-12, podle data pořízení fotky, nebo když chybí, podle data změny."
+     ],
+     "<strong>i podsložky</strong> a <strong>jen přípony (např. pdf, epub)</strong> určují soubory. <strong>kopírovat místo přesunu</strong> nechá originály tam, kde jsou.",
+     "Stiskněte <strong>Náhled</strong>, abyste viděli, kam který soubor půjde, potom <strong>Provést u zaškrtnutých</strong>. Pokud v cíli už je soubor se stejným názvem, řádek je červený a soubor dorazí jako „název (2)“: nic se nepřepíše. Mezi různými disky se soubor nejdřív zkopíruje, zkontroluje a teprve potom se originál odebere.",
+     "Přesuny lze vrátit zpět z Protokolu; kopie ne (originály zůstaly tam, kde byly).",
+     "<strong>odebrat zbylé prázdné složky</strong> platí jen při přesunu: na konci odebere všechny prázdné podsložky ve složce <strong>Od</strong>, včetně těch, které byly prázdné už předtím. Prázdné složky se odebírají přímo, nejdou přes Koš."
+    ]
+   ],
+   [
+    "Úklid",
+    [
+     "Najde soubory a složky k odebrání. Tři režimy:",
+     [
+      "<strong>ponechat jen tyto přípony</strong>: navrhne všechny soubory, které NEMAJÍ přípony napsané v poli <strong>přípony</strong> (ve výchozím stavu pdf, epub). Pole nesmí být prázdné;",
+      "<strong>soubory změněné mezi dvěma daty</strong>: soubory změněné mezi <strong>od</strong> a <strong>do</strong> (den/měsíc/rok, oba konce včetně);",
+      "<strong>prázdné složky</strong>: prázdné složky, včetně těch, které obsahují jen další prázdné složky."
+     ],
+     "Stiskněte <strong>Náhled</strong>: všechny řádky přijdou zaškrtnuté; odškrtněte, co si chcete ponechat. Potom <strong>Zaškrtnuté do Koše</strong> (lze obnovit z Protokolu) nebo <strong>Smazat navždy zaškrtnuté</strong> (nelze obnovit). Složka, která mezitím přestala být prázdná, se přeskočí."
+    ]
+   ],
+   [
+    "Integrita",
+    [
+     "Zkontroluje, že soubory nejsou poškozené ani useknuté: PDF, EPUB, CBZ a ZIP, MOBI, AZW a AZW3, obrázky JPG, PNG, GIF a BMP. <strong>jen přípony</strong> omezí kontrolu na tyto typy.",
+     "Běžná kontrola se dívá na začátek a konec souboru a na index archivů. <strong>důkladně (čte vše, pomalu)</strong> přečte vše: ověří obsah archivů a dekóduje obrázky.",
+     "Stiskněte <strong>Zkontrolovat</strong>: soubory s problémem se zobrazí červeně, s důvodem. Žádný není zaškrtnutý: o odebrání rozhodnete sami pomocí <strong>Zaškrtnuté do Koše</strong> nebo <strong>Smazat navždy zaškrtnuté</strong>. Soubor, který program nedokáže zkontrolovat (neznámý formát, šifrované PDF, soubor zamčený jiným programem), se nikdy neoznačí jako poškozený."
+    ]
+   ],
+   [
+    "Kontrolní součty",
+    [
+     "Uloží kontrolní součet SHA-256 každého souboru ve složce a později najde soubory, které poškodil disk, aniž by na ně kdo sáhl. Nic nemaže ani nepřesouvá.",
+     [
+      "<strong>Vytvořit nebo aktualizovat kontrolní součty</strong> zapíše soubor .organizer_impronte.json do složky, takže kontrolní součty cestují spolu s diskem. Soubor se stejnou velikostí a stejným datem si ponechá předchozí kontrolní součet a znovu se nečte: soubor poškozený mezitím tak nedostane nový součet. Když práci zastavíte v polovině, předchozí soubor s kontrolními součty zůstane neporušený.",
+      "<strong>Ověřit</strong> přečte soubory znovu a porovná je s uloženými kontrolními součty (s volbou podsložek z doby, kdy jste je vytvořili)."
+     ],
+     "Co může ověření nahlásit:",
+     [
+      "„POŠKOZENO: obsah se změnil sám od sebe“: stejná velikost a stejné datum, ale jiný obsah. To je známka poškození disku;",
+      "„změněno někým“: změnilo se datum nebo velikost, tedy běžná úprava;",
+      "„chybějící“, „nelze přečíst“, „nový, bez kontrolního součtu“."
+     ]
+    ]
+   ],
+   [
+    "Archivy",
+    [
+     "Pracuje s mnoha archivy najednou. <strong>Režim</strong> je jeden z těchto:",
+     [
+      "<strong>rozbalit každý archiv do složky s jeho názvem</strong>: z „foto.tar.gz“ vznikne složka „foto“ vedle archivu. Pokud je tento název už obsazený, složka bude „foto (2)“;",
+      "<strong>zabalit každou podsložku do zipu</strong>: z každé přímé podsložky vznikne vedle ní „název.zip“. Nově zapsaný zip se znovu přečte a zkontroluje."
+     ],
+     "Formáty: zip, cbz a tar (i .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) se otevřou vždy. 7z, rar a cbr potřebují 7-Zip; pokud 7-Zip chybí, soubory rar se otevřou také pomocí UnRAR nebo Rar z WinRARu. Vytváří se jen zip.",
+     "Řádek nad tabulkou říká, zda byl 7-Zip nalezen. Tlačítka <strong>Nainstalovat 7-Zip</strong> nebo <strong>Aktualizovat 7-Zip</strong> a <strong>Nainstalovat WinRAR</strong> nebo <strong>Aktualizovat WinRAR</strong> ukážou příkaz a před spuštěním žádají o potvrzení: winget ve Windows, Homebrew na Macu, apt nebo pacman v Linuxu. Pro Linux WinRAR neexistuje: 7-Zip z distribucí už soubory rar otevře.",
+     "<strong>Náhled</strong> přečte každý archiv celý a zkontroluje jeho obsah; řádky s problémy zůstanou zamčené. <strong>Provést u zaškrtnutých</strong> rozbalí nebo zabalí. S volbou <strong>originál do Koše, jen pokud se zdařilo</strong> jdou správně rozbalené archivy (nebo správně zabalené složky) do Koše a lze je obnovit z Protokolu; vytvořené složky a zipy však z Protokolu vrátit zpět nelze.",
+     "Bezpečnostní pravidla: rozbalení probíhá do dočasné složky, která dostane skutečný název až na konci; nic se nezapíše přes existující soubory; cesty, které by vedly mimo cílovou složku, a odkazy se odmítnou nebo přeskočí; pokud se deklarovaný obsah plus rezerva 200 MB nevejde do volného místa na disku, archiv se nerozbalí. Archivy chráněné heslem se neotevřou: zobrazí se jako „poškozeno nebo s heslem“."
+    ]
+   ],
+   [
+    "Problematické názvy",
+    [
+     "Najde názvy, které dělají potíže, hlavně ve Windows a s jinými programy: příliš dlouhá cesta (260 znaků nebo víc), název končící tečkou nebo mezerou, znak nepovolený ve Windows, vyhrazený název Windows, prázdný soubor (0 bajtů, s volbou <strong>i prázdné soubory (0 bajtů)</strong>), odkaz, který nikam nevede.",
+     "Stiskněte <strong>Hledat</strong>, potom <strong>Opravit zaškrtnuté</strong>:",
+     [
+      "zakázané znaky se změní na „_“, tečky a mezery na konci se odstraní, vyhrazený název se změní na „_NÁZEV“;",
+      "prázdné soubory jdou do Koše: jejich řádky na začátku nejsou zaškrtnuté, zaškrtnete je sami;",
+      "příliš dlouhé cesty a nefunkční odkazy se jen nahlásí."
+     ],
+     "Pokud je nový název už obsazený, změní se na „název (2)“, nikdy přes jiný soubor. Přejmenování lze vrátit zpět z Protokolu, prázdné soubory lze obnovit z Koše."
+    ]
+   ],
+   [
+    "Porovnání",
+    [
+     "Porovná <strong>Složka A</strong> a <strong>Složka B</strong> soubor po souboru, podle umístění: stejná cesta uvnitř obou složek. Každý rozdíl je řádek: „jen v A“, „jen v B“ nebo „jiné“. Dole vidíte, kolik mají obě složky společného.",
+     "Dva soubory se považují za stejné, pokud mají stejnou velikost a stejný začátek; s volbou <strong>důkladně (čte vše, pomalu)</strong> se porovná celý obsah. <strong>jen přípony</strong> omezí porovnání.",
+     "Řádky začínají nezaškrtnuté. Potom můžete zvolit:",
+     [
+      "<strong>Zkopírovat zaškrtnuté do druhé složky</strong>: soubory „jen v A“ jdou do B a soubory „jen v B“ jdou do A. Soubory „jiné“ se ignorují, soubor, který už tam je, se nepřepíše, nic se nemaže;",
+      "<strong>Zrcadlo: udělat B stejné jako A (zaškrtnuté)</strong>: zkopíruje do B, co chybí; u souborů „jiné“ verze z A nahradí tu z B a stará verze z B jde do Koše; soubory „jen v B“ jdou do Koše. Složky A se program nedotkne. Vše, co z B odejde, lze obnovit z Protokolu."
+     ],
+     "Pokud porovnání nebylo úplné (zastavené nebo složky, které nelze přečíst), zrcadlo soubory „jen v B“ neodebere a řekne to. Ve Windows a na discích FAT jsou „Foto.jpg“ a „foto.jpg“ stejný soubor."
+    ]
+   ],
+   [
+    "Místo",
+    [
+     "Ukáže, kam se ztrácí místo. <strong>Změřit</strong> spočítá velikost každé podsložky (volné soubory v samotné složce jsou položka „(soubory zde)“) a nakreslí mapu z bloků, s většími bloky pro těžší složky. Dvojklik na blok přejde do této podsložky, <strong>Nadřazená složka</strong> se vrátí o úroveň výš.",
+     "Pod tabulkou složek je 100 největších souborů. Zaškrtnout lze jen tyto (na začátku není zaškrtnutý žádný), abyste je poslali do Koše pomocí <strong>Zaškrtnuté soubory do Koše</strong> (lze je obnovit z Protokolu) nebo je odebrali pomocí <strong>Smazat navždy zaškrtnuté</strong>. Ve Windows nemůže velmi dlouhá cesta (259 znaků nebo víc) jít do Koše."
+    ]
+   ],
+   [
+    "Analýza",
+    [
+     "Ukáže, co ve složce zabírá místo: pro každou příponu, kolik je souborů a kolik váží, od nejtěžších, a potom 50 největších souborů. Stiskněte <strong>Analyzovat</strong>. Jen čte: nedotkne se žádného souboru.",
+     "<strong>Exportovat CSV</strong> uloží výsledek do souboru CSV (navržený název analysis_YYYYMMDD.csv), který otevřete v tabulkovém procesoru."
+    ]
+   ],
+   [
+    "Sledovat",
+    [
+     "Hlídá složku (například Stažené soubory) a třídí nové soubory, které do ní přijdou. Zvolte <strong>Sledovaná složka</strong>, složku <strong>Třídit do</strong> a <strong>Jak</strong>: podle přípony, od A do Z, vše do jedné složky, podle data pořízení. <strong>jen přípony</strong> omezí typy souborů.",
+     "Dva způsoby práce:",
+     [
+      "<strong>upozornit mě a počkat na mé potvrzení</strong>: nové soubory se hromadí v tabulce a přesunete je sami pomocí <strong>Přesunout zaškrtnuté</strong>;",
+      "<strong>přesouvá samo (lze vrátit zpět z Protokolu)</strong>: každý nový soubor se přesune bez ptaní. Při spuštění program žádá o potvrzení."
+     ],
+     "<strong>Spustit / Zastavit</strong> zapíná a vypíná sledování. <strong>kontrolovat každých (s)</strong> je počet sekund mezi pohledy do složky (ve výchozím stavu 10). <strong>soubor beze změny po dobu (s)</strong> je počet sekund, po který se soubor nesmí změnit, aby se považoval za hotový (ve výchozím stavu 10); ve Windows navíc nesmí být otevřený pro zápis jiným programem.",
+     "Co se vynechává: soubory, které tam byly už při zapnutí sledování, podsložky, rozpracovaná stahování (.part, .crdownload, .tmp a podobné), soubory začínající na „~$“ nebo tečkou, odkazy a ve Windows skryté nebo systémové soubory. Nejvýše 50 souborů na jedno kolo. Pokud je název už obsazený, soubor dorazí jako „název (2)“.",
+     "Sledování funguje jen tehdy, když je Master Organizer otevřený (i když používáte jinou sekci). Se zavřeným programem se nic neděje: pro kontroly se zavřeným programem je tu Naplánovat."
+    ]
+   ],
+   [
+    "Naplánovat",
+    [
+     "Spustí kontrolu každý den v pevný čas, i se zavřeným programem. Zvolte <strong>Kontrola</strong> (duplikáty podle obsahu, podobné fotky, poškozené soubory (rychlá kontrola), velikost složek, analýza podle přípony), <strong>Složka</strong> a čas v <strong>každý den v</strong> (24hodinový formát HH:MM, ve výchozím stavu 03:00), potom <strong>Přidat</strong>.",
+     "Plánovaná kontrola vytvoří jen náhled: nikdy nic nemaže ani nepřesouvá. <strong>Zobrazit poslední výsledek</strong> ukáže, co našla minule; chcete-li jednat, otevřete příslušnou sekci a potvrďte to sami. <strong>Provést teď</strong> spustí kontrolu hned, <strong>Odebrat</strong> ji smaže.",
+     "Kde je plán zaregistrovaný:",
+     [
+      "Windows: Plánovač úloh, ve složce Organizer;",
+      "Linux: uživatelský časovač systemd (pokud byl počítač v plánovaný čas vypnutý, kontrola se spustí co nejdříve). Bez systemd to program řekne a navrhne použít cron;",
+      "macOS: uživatelský agent launchd."
+     ]
+    ]
+   ],
+   [
+    "Média",
+    [
+     "Uspořádá sbírky filmů a seriálů, hudby, audioknih, knih, komiksů a mangy, fotek. Zvolte <strong>Co</strong>, <strong>akce</strong> a <strong>Složka</strong>, stiskněte <strong>Náhled</strong>, potom <strong>Provést u zaškrtnutých</strong>.",
+     "<strong>uspořádat do složek</strong> přesune soubory do struktury, kterou používají mediální servery (Jellyfin, Emby, Plex, Audiobookshelf, Komga), ve složce <strong>Uspořádat do (prázdné = sem)</strong>, která musí být na stejném disku. Název, rok a epizoda se čtou z názvu souboru a ze souboru .nfo vedle něj, ne z internetu. Příklady:",
+     [
+      "filmy: Název (Rok)/Název (Rok).mkv;",
+      "seriály: Název (Rok)/Season 01/Název - S01E02.mkv;",
+      "hudba: Interpret/Album (Rok)/01 - Název.mp3 (potřebuje tagy interpreta a alba);",
+      "audioknihy: Autor/Název; knihy: Autor/Název/Název - Autor.epub;",
+      "komiksy: Série/Série #001.cbz; fotky: rok a datum."
+     ],
+     "Titulky, soubory .nfo a obrázky se stejným názvem jako video se přesunou spolu s ním. Řádky s nerozpoznaným názvem nebo s už obsazeným cílem zůstanou zamčené. Přesun lze vrátit zpět z Protokolu.",
+     "<strong>data a obaly z internetu</strong> vyhledá údaje online a zapíše vedle souborů informační soubory a obaly, které mediální servery čtou. Existujících souborů se nedotkne a nic se nepřepíše. Řádek se zaškrtne automaticky jen tehdy, když je nalezený název shodný (u filmů i rok); ostatní mají „ke kontrole“ nebo „nenalezeno“ a <strong>Změnit přiřazení</strong> vám umožní vybrat z výsledků.",
+     [
+      "filmy a seriály: TMDB. Potřebujete bezplatný klíč, o který požádáte na themoviedb.org a zadáte ho do pole <strong>klíč TMDB</strong>; <strong>jazyk</strong> volí mezi it-IT a en-US. Zapisuje soubory .nfo, plakát a pozadí;",
+      "hudba: MusicBrainz a Cover Art Archive (album.nfo a cover.jpg, jen pokud složka ještě nemá obal);",
+      "knihy a audioknihy: Open Library (informační soubor .opf a obal);",
+      "komiksy a manga: AniList. Údaje jdou do souboru ComicInfo.xml uvnitř .cbz: vytvoří se nový zkontrolovaný archiv a originál jde do Koše;",
+      "fotky: žádné údaje z internetu."
+     ],
+     "Online služby dostanou jen hledaný název (a podle potřeby autora nebo rok) a vaši IP adresu.",
+     "<strong>kontrola sbírky</strong> vypíše, co chybí, přeskočená čísla a duplikáty; <strong>technické info</strong> ukáže délku, formát, rozlišení, stránky. Ani jedno nic nemění. <strong>Uložit seznam CSV</strong> uloží tabulku."
+    ]
+   ],
+   [
+    "Tag",
+    [
+     "Zapíše tagy mnoha souborů najednou: zvukové soubory mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc a metadata souborů PDF a EPUB. Nic nehledá online.",
+     "Stiskněte <strong>Načíst složku</strong>, abyste viděli současné tagy. <strong>Načíst vybrané do polí</strong> zkopíruje tagy zvoleného řádku do polí. <strong>Operace</strong> je jedna z těchto:",
+     [
+      "<strong>vyplň pole výše</strong>: Název, Interpret, Album, Interpret alba, Rok, Stopa, Disk, Žánr, Skladatel, Komentář. Prázdné pole nic nemění; chcete-li tag vymazat, napište &lt;vuoto&gt;. V PDF platí název, interpret (autor), komentář (předmět) a žánr (klíčová slova); v EPUB i rok;",
+      "<strong>z názvu souboru</strong>: získá tagy z názvu podle pole <strong>vzor</strong>, ve výchozím stavu {artist} - {title};",
+      "<strong>očísluje stopy</strong>: očísluje soubory v každé složce podle názvu, od čísla <strong>první číslo</strong>, s volbou <strong>s celkem (3/12)</strong>, pokud chcete i celkový počet."
+     ],
+     "<strong>Obal</strong> s tlačítkem <strong>Vybrat obrázek...</strong> vloží obrázek JPG nebo PNG (nejvýše 10 MB) do souborů mp3, flac, ogg, opus, m4a a m4b.",
+     "Stiskněte <strong>Náhled</strong>, abyste viděli každou změnu (starou a novou hodnotu), potom <strong>Provést u zaškrtnutých</strong>. Pokud po náhledu změníte pole, musí se náhled udělat znovu. Každý zvukový soubor se upravuje na kopii, zkontroluje se a teprve potom nahradí originál; pokud něco nesedí, originál zůstane, jak byl. U PDF a EPUB se úplná kopie uchová v datech programu. Vše lze vrátit zpět z Protokolu, pokud se soubor mezitím nezměnil."
+    ]
+   ],
+   [
+    "Obrázky",
+    [
+     "Mění formát a velikost obrázků a odstraňuje skrytá data. Čte JPG, PNG, WebP, BMP, TIFF a GIF; zapisuje JPG, PNG a WebP. Soubory HEIC zatím přečíst nelze.",
+     [
+      "<strong>formát</strong>: stejný formát, JPG, PNG, WebP. Průhlednost se v JPG změní na bílé pozadí;",
+      "<strong>maximální delší strana (pixely, prázdné = nezmenšovat)</strong>: zmenšuje, nikdy nezvětšuje;",
+      "<strong>kvalita</strong>: od 30 do 100, ve výchozím stavu 90;",
+      "data fotky: <strong>ponechat data fotky</strong>, <strong>odebrat polohu (GPS)</strong> nebo <strong>odebrat všechna skrytá data</strong> (EXIF, XMP, IPTC a komentáře; orientace zůstane). Odstranění dat z JPG ho znovu nekomprimuje: obrázek zůstane stejný;",
+      "<strong>výsledek</strong>: <strong>nový soubor vedle originálu</strong> nebo <strong>nahradit (originál v Koši)</strong>."
+     ],
+     "Stiskněte <strong>Náhled</strong>, potom <strong>Provést u zaškrtnutých</strong>. Nový soubor nikdy nedostane název existujícího souboru (bude „název (2)“). Při „nahradit“ jde originál do Koše až poté, co je nový soubor zapsaný a zkontrolovaný. Animované obrázky, 16bitové obrázky, soubory s několika obrázky uvnitř a obrázky, které už jsou podle požadavku, se přeskočí, s důvodem."
+    ]
+   ],
+   [
+    "Převést videa",
+    [
+     "Převádí videa pomocí FFmpeg. Nahoře v sekci je stav FFmpeg: pokud chybí, <strong>Nainstalovat FFmpeg</strong> ho stáhne a nainstaluje pro Master Organizer (viz Externí programy). Zvolte složku, stiskněte <strong>Najít videa</strong>, zaškrtněte soubory, potom <strong>Převést zaškrtnuté</strong>. <strong>Náhled</strong> ukáže snímek, <strong>Otevřít</strong> otevře video v systémovém přehrávači, <strong>Info</strong> ukáže stopy, kodeky, datový tok a jazyky, připravené ke zkopírování.",
+     "<strong>Formát</strong>:",
+     [
+      "MP4 (H.264): otevře se všude;",
+      "MP4 (H.265/HEVC): poloviční místo, pomalejší;",
+      "MP4 (AV1): nejmenší, pro novější přehrávače;",
+      "WebM (VP9 + Opus): pro web;",
+      "MKV (H.264), které zachová všechny titulky;",
+      "MKV bez překódování (rychlé, stejná kvalita): zkopíruje video, zvuk a titulky tak, jak jsou. Pokud je nainstalovaný MKVToolNix, kopii vytvoří mkvmerge, který zachová kapitoly, jazyky a titulky;",
+      "MP3 a M4A (AAC): jen zvuk;",
+      "animovaný GIF, bez zvuku;",
+      "Blu-ray (složka BDMV nebo obraz ISO) a DVD-Video (složka VIDEO_TS nebo obraz ISO)."
+     ],
+     "V MP4 se zvuk změní na AAC a titulky se odstraní; WebM titulky nemá.",
+     "<strong>Kvalita</strong>: Vysoká, Střední, Nízká (malý soubor). <strong>Maximální rozlišení</strong>: Originál, 2160p (4K), 1080p, 720p, 480p; video se zmenší, nikdy nezvětší.",
+     "<strong>Použít grafickou kartu (rychlejší, o něco větší soubory)</strong> nechá kódování na grafické kartě, pro H.264, H.265 a AV1: NVIDIA, Intel nebo AMD ve Windows a Linuxu, Apple na Macu. AV1 s grafickou kartou funguje jen s NVIDIA a Intel. Před začátkem program kartu vyzkouší; pokud vhodná karta není nebo některý soubor nepřijme, tato úloha se provede procesorem a souhrn to uvede.",
+     "<strong>Automatická kvalita (VMAF, s ab-av1: pomalejší)</strong> hledá pro každé video nejsilnější kompresi, která zůstane bez viditelné ztráty, měřenou pomocí VMAF: cílové skóre je 95 při Vysoké kvalitě, 93 při Střední, 90 při Nízké. Potřebuje ab-av1 (<strong>Nainstalovat ab-av1</strong>) a funguje s procesorem a s H.264, H.265, AV1 a WebM. Pokud hodnotu nenajde, použije zvolenou kvalitu.",
+     "<strong>Maximální velikost</strong> omezí velikost každého převedeného souboru, pro H.264, H.265 a AV1:",
+     [
+      "zvolíte procento originálu (70 %, 50 %, 40 %, 30 %, 25 %, 20 %) nebo „zvolená velikost v GB“ a číslo v poli <strong>GB na soubor</strong> (například 3 nebo 2.5). Hodnota v GB se soubor po souboru převede na odpovídající procento; pokud je větší než soubor, nezvětší ho;",
+      "nejdřív, pokud je k dispozici ab-av1, program hledá nejsilnější kompresi bez viditelné ztráty, která zůstane kousek pod limitem;",
+      "pokud k dispozici není, program spočítá datový tok z délky souboru tak, aby se vešel do limitu, a kvalita může klesnout. Zvuk si ponechá svůj datový tok; pokud na video zbude příliš málo, zvuk klesne na 96 kbit/s na stopu, a pokud ani to nestačí, program požádá o vyšší procento;",
+      "s limitem se práce vždy provádí procesorem, i když je zaškrtnutá volba grafické karty. Souhrn uvede, které soubory se dostaly na limit a které zůstaly kousek nad ním."
+     ],
+     "<strong>Vyrovnaná hlasitost (EBU R128)</strong> přivede hlasitost první zvukové stopy na stálou úroveň. <strong>NTSC (Amerika, Japonsko) místo PAL</strong> platí pro DVD.",
+     "Disky: DVD (VIDEO_TS) a Blu-ray (BDMV) se čtou jen bez ochrany proti kopírování; Master Organizer neodstraňuje CSS ani AACS. K vytvoření Blu-ray potřebujete tsMuxer (a v Linuxu pro obraz ISO xorriso); pro DVD-Video potřebujete dvdauthor, v Linuxu a na Macu. V rámečku „CD a vypalování“ je <strong>Vypálit</strong> pro zápis obrazu .iso.",
+     "Kam soubory skončí: do <strong>Cílová složka (prázdná = vedle originálů)</strong>. Soubor se zapisuje pod dočasným názvem a skutečný název dostane, až když se úloha zdaří; pokud je název už obsazený, bude „název (2)“. Originály zůstanou, kde jsou; s volbou <strong>Smazat originály po převodu (půjdou do Koše)</strong> jdou na konci běhu do Koše, jen ty správně převedené. <strong>Zastavit</strong> zahodí rozpracovaný soubor; hotové zůstanou. Zastavený převod nepokračuje od místa, kde skončil."
+    ]
+   ],
+   [
+    "Převést audio",
+    [
+     "Převádí hudbu a jiné zvukové soubory pomocí FFmpeg. Funguje jako Převést videa: složka, <strong>Najít audio</strong>, <strong>Převést zaškrtnuté</strong>. S volbou <strong>i zvuk z videí</strong> se vezme i zvuk z video souborů; video soubory zůstanou, kde jsou.",
+     "<strong>Formát</strong>:",
+     [
+      "MP3: otevře se všude;",
+      "M4A (AAC): telefony a Apple;",
+      "Opus: nejmenší při stejné kvalitě;",
+      "OGG (Vorbis);",
+      "FLAC: bezztrátový, komprimovaný;",
+      "WAV: bezztrátový, nekomprimovaný (16bitový)."
+     ],
+     "<strong>Kvalita</strong> (Vysoká, Střední, Nízká) se u FLAC a WAV nepoužívá. Všechny tagy se zkopírují. Obal zůstane v MP3, M4A a FLAC, když je originál zvukový soubor. Převádí se první zvuková stopa každého souboru.",
+     "<strong>Maximální velikost</strong> platí i zde (MP3, M4A, Opus, OGG): datový tok se spočítá z délky každého souboru tak, aby se vešel do limitu, mezi 32 a 320 kbit/s. <strong>Vyrovnaná hlasitost (EBU R128)</strong> přivede všechny stopy na stejnou hlasitost.",
+     "V rámečku „CD a vypalování“: <strong>Importovat zvukové CD</strong> načte stopy CD z mechaniky <strong>Mechanika</strong> (pomocí cyanrip, ve Windows a Linuxu; na Macu stačí převést soubory AIFF z CD), s názvy stop z MusicBrainz a kontrolou AccurateRip, pokud zaškrtnete online volbu; <strong>Připravit zvukové CD</strong> připraví soubory pro zvukové CD (až 80 minut); <strong>Vypálit</strong> zapíše zvolený obraz nebo složku.",
+     "Názvy, cílová složka, originály a Koš se řídí stejnými pravidly jako Převést videa."
+    ]
+   ],
+   [
+    "PDF a komiksy",
+    [
+     "Dvě úlohy, které se volí v poli <strong>Režim</strong>:",
+     [
+      "<strong>komprimovat PDF</strong>: zmenší velikost PDF pomocí Ghostscriptu. <strong>kvalita</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Výsledek se ponechá, jen pokud je menší, otevře se a má stejný počet stránek; jinak originál zůstane, jak je. <strong>výsledek</strong>: <strong>vedle x_compressed.pdf</strong> (nový soubor vedle, nikdy přes jiný) nebo <strong>nahradit (originál do Koše)</strong>. Soubory, které už mají v názvu „_compressed“, se přeskočí;",
+      "<strong>složky na komiksy .cbz</strong>: z každé podsložky vznikne vedle ní soubor .cbz, s obrázky vloženými bez nové komprese. Archiv se před ponecháním zkontroluje. S volbou <strong>složka do Koše po ověřeném archivu</strong> jde složka do Koše."
+     ],
+     "Pokud Ghostscript chybí, sekce to řekne a nabídne <strong>Nainstalovat Ghostscript</strong> (winget ve Windows, Homebrew na Macu, apt nebo pacman v Linuxu)."
+    ]
+   ],
+   [
+    "Programy",
+    [
+     "Nainstaluje programy, které používáte, najednou, například na nově nastaveném počítači. Seznam napíšete jednou: <strong>Otevřít seznam</strong> otevře soubor se seznamem (a vytvoří ho, pokud chybí), <strong>Znovu načíst</strong> ho přečte znovu. Na začátku je seznam prázdný.",
+     [
+      "Windows: používá se winget. Seznam je vedle programu a každá položka potřebuje id z wingetu, které najdete příkazem winget search a za ním název. Windows žádá o oprávnění správce jen jednou. Pokud winget chybí, program se ho pokusí nainstalovat od Microsoftu. Už nainstalované programy se přeskočí;",
+      "Linux: apt (Ubuntu, Debian a odvozené) nebo pacman (Arch a odvozené). Heslo se žádá pomocí pkexec, který musí být nainstalovaný;",
+      "macOS: Homebrew, který musí být nainstalovaný (brew.sh). Heslo nežádá."
+     ],
+     "<strong>Zkouška (neinstaluje)</strong> ukáže, co by udělal, aniž by cokoli nainstaloval. <strong>Nainstalovat zaškrtnuté</strong> instaluje. <strong>Hledat aktualizace</strong> a <strong>Aktualizovat zaškrtnuté</strong> aktualizují programy ze seznamu. V Archu aktualizace vždy zahrne celý systém najednou a program na to upozorní."
+    ]
+   ],
+   [
+    "Nainstalované programy",
+    [
+     "Ukáže programy nainstalované v počítači se současnou a dostupnou verzí: pomocí winget ve Windows, apt nebo pacman v Linuxu (u apt jen ručně nainstalované balíčky), Homebrew na Macu. Kontrola se spustí sama při prvním otevření sekce; <strong>Zkontrolovat aktualizace</strong> ji spustí znovu.",
+     "<strong>Hledat</strong> filtruje podle názvu nebo id, <strong>Jen s aktualizacemi</strong> skryje ostatní. <strong>Aktualizovat zaškrtnuté</strong> aktualizuje zvolené; <strong>Aktualizovat vše</strong> aktualizuje vše, co má novou verzi. Ve Windows se aktualizace otevře v samostatném okně. Na konci se seznam načte znovu.",
+     "Řádek s novou verzí, ale nejistým id (winget ho někdy zkracuje) nelze zaškrtnout: aktualizuje se jen pomocí <strong>Aktualizovat vše</strong>."
+    ]
+   ],
+   [
+    "Protokol",
+    [
+     "Zde je seznam toho, co Master Organizer udělal s vašimi soubory, od nejnovějšího: přejmenování, přesuny, tagy, soubory poslané do Koše. Nejsou v něm kopie, trvalá smazání, vytvořené nebo rozbalené archivy a převedené soubory: ty odsud vrátit zpět nelze.",
+     [
+      "<strong>Vrátit vybrané zpět</strong> vrátí soubory řádku do původního stavu: přejmenování a přesuny se obrátí, včetně výměn a řetězců názvů, aniž by se kdy zapsalo přes jiný soubor. Pokud soubor zmizel nebo je jeho místo obsazené, přeskočí se a můžete to zkusit později; řádek bude „vráceno zpět“ až tehdy, když je vše zpět na svém místě;",
+      "<strong>Soubory běhu v Koši...</strong> otevře seznam souborů, které úloha poslala do Koše; <strong>Vrátit vybrané tam, kde byly</strong> je vrátí na jejich místo, i jen některé, nikdy přes existující soubor;",
+      "<strong>Obnovit</strong> seznam přečte znovu, <strong>Otevřít složku protokolu</strong> otevře složku, kde je uložený."
+     ]
+    ]
+   ],
+   [
+    "Nastavení",
+    [
+     [
+      "<strong>Jazyk</strong>: automaticky (jazyk systému) nebo jeden z 27 jazyků. Projeví se při dalším spuštění;",
+      "<strong>Vzhled</strong>: Tekuté sklo (výchozí), Klasický, Oceán, Západ slunce, Les, Levandule, Vysoký kontrast. Vysoký kontrast používá plnou černou a bílou a výrazné okraje, pro lidi se slabým zrakem. Světlé nebo tmavé téma se mění tlačítkem vpravo dole; na začátku se řídí tématem systému;",
+      "<strong>Velikost</strong>: větší nebo menší text a tlačítka, od 80 % do 175 %;",
+      "<strong>Při spuštění</strong>: <strong>pamatuje si poslední hodnoty každé sekce</strong> (ve výchozím stavu zapnuto) vrátí pole tak, jak byla při zavření; <strong>Zapomenout zapamatované hodnoty</strong> je smaže a ponechá předvolby a profily;",
+      "<strong>Oznámení</strong>: <strong>upozornit, až skončí dlouhá úloha (když je okno na pozadí)</strong>, ve výchozím stavu vypnuto;",
+      "<strong>Cloud</strong>: <strong>nečíst soubory pouze v cloudu (OneDrive, iCloud...): čtení je stáhne</strong>, ve výchozím stavu zapnuto (viz níže);",
+      "<strong>Verze</strong>: <strong>upozornit, když vyjde nová verze</strong> a <strong>Zkontrolovat hned</strong>;",
+      "<strong>Průzkumník</strong>, jen Windows: položka „Otevřít v Master Organizeru“ v nabídce složky (pravé tlačítko);",
+      "<strong>Profily</strong>: <strong>Uložit všechny sekce jako profil...</strong> si zapamatuje pole všech sekcí najednou pod názvem; <strong>Načíst</strong> je vrátí, <strong>Smazat</strong> smaže zvolený profil."
+     ],
+     "Soubory pouze v cloudu: u OneDrive (Soubory na vyžádání), iCloud Drive a podobných služeb je na disku jen název souboru a čtení jeho obsahu ho stáhne, někdy gigabajty. Se zapnutou volbou sekce, které čtou obsah (kontrolní součty, integrita, duplikáty, tagy, obrázky, archivy, náhledy), tyto soubory přeskočí a řeknou, kolik jich přeskočily. Přejmenovat, Přesunout, Úklid, Místo a Analýza obsah nečtou a zacházejí s nimi jako s ostatními. Rozpoznání funguje ve Windows a na Macu; v Linuxu neexistuje společný způsob, jak je rozpoznat."
+    ]
+   ],
+   [
+    "Bezpečnost a data",
+    [
+     "Pravidla, která platí v každé sekci:",
+     [
+      "nejdřív náhled: ničeho se nedotkne, dokud nestisknete tlačítko pro provedení a nepotvrdíte;",
+      "nikdy nepřepisovat: pokud je název už obsazený, soubor bude „název (2)“;",
+      "odebrané soubory obvykle jdou do systémového Koše (na Macu do Koše Finderu, v Linuxu do Koše prostředí), odkud lze soubor obnovit i přes Protokol. Tam, kde je tlačítko <strong>Smazat navždy zaškrtnuté</strong>, soubor nejde přes Koš a nelze ho obnovit, ani z Protokolu;",
+      "přejmenování, přesuny a tagy lze vrátit zpět z Protokolu."
+     ],
+     "Kde jsou uložena data programu (nastavení, předvolby, profily, klíč TMDB v souboru settings.json; Protokol ve složce history; výsledky plánovaných kontrol):",
+     [
+      "Windows: %LOCALAPPDATA%\\organizer;",
+      "přenosná verze pro Windows: složka data vedle souboru .exe;",
+      "macOS: ~/Library/Application Support/organizer;",
+      "Linux: ~/.local/share/organizer (nebo složka nastavená v XDG_DATA_HOME)."
+     ],
+     "Soukromí: žádný účet a žádná telemetrie. Program jde online jen tehdy, když ho o to požádáte: winget, apt, pacman nebo Homebrew pro instalaci, stahování FFmpeg a ab-av1 z GitHubu a služby sekce Média (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), které dostanou hledaný název a vaši IP adresu. Sám od sebe, nejvýše jednou denně, načte číslo nejnovější verze z webu Master Organizeru: web dostane vaši IP adresu a verzi, kterou používáte. To lze vypnout v Nastavení.",
+     "Když vyjde nová verze, v dolní liště se objeví tlačítko „Dostupná verze …“. Ukáže kontrolní součet SHA-256 souboru a otevře stránku ke stažení: Master Organizer sám nic nestahuje ani neinstaluje.",
+     "Master Organizer je svobodný software (GPL-3.0-or-later), poskytovaný tak, jak je, a bez záruky. Mějte zálohu důležitých souborů, kontrolujte náhled a používejte ho jen na soubory, se kterými máte právo nakládat."
+    ]
+   ],
+   [
+    "Příkazový řádek a zkratky",
+    [
+     "Klávesové zkratky:",
+     [
+      "<kbd>Ctrl</kbd>+<kbd>K</kbd> (na Macu <kbd>Cmd</kbd>+<kbd>K</kbd>): hledat sekci; <kbd>Enter</kbd> otevře první nalezenou, <kbd>Esc</kbd> zavře;",
+      "v nabídce vlevo šipky nahoru a dolů přejdou na další položku, <kbd>Enter</kbd> nebo <kbd>Space</kbd> ji otevře; <kbd>Tab</kbd> přejde z jednoho ovládacího prvku na další."
+     ],
+     "Při spuštění s argumenty Master Organizer pracuje bez okna, se stejnými funkcemi. Bez --applica jen ukáže náhled a ničeho se nedotkne; co se odebírá, jde vždy do Koše; <kbd>Ctrl</kbd>+<kbd>C</kbd> zastaví úlohu a ponechá částečný výsledek. --help vypíše příkazy, --version ukáže verzi, --json dá výstup ve formátu JSON. Návratové kódy: 0 vše v pořádku, 1 chyby během úlohy, 2 chybný příkaz.",
+     "Příkazy: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Každý příkaz má vlastní --help. Příkaz apri a za ním složka naopak otevře okno, rovnou na této složce.",
+     "Ve Windows program zapisuje do terminálu, ze kterého jste ho spustili."
+    ]
+   ],
+   [
+    "Externí programy",
+    [
+     "Některé úlohy používají programy jiných autorů. Nejsou součástí Master Organizeru: najde je, pokud už jsou v počítači, nebo je nainstaluje, když o to požádáte, tlačítkem v sekci, která je používá. Před instalací program ukáže, co udělá, a požádá o potvrzení. Tlačítka <strong>Odebrat</strong> odeberou jen kopie nainstalované Master Organizerem.",
+     [
+      "FFmpeg (LGPL-2.1+ / GPL-2.0+): převádí video a zvuk. Ve Windows a Linuxu <strong>Nainstalovat FFmpeg</strong> stáhne sestavení GPL z BtbN/FFmpeg-Builds z GitHubu, zkontroluje jeho kontrolní součet SHA-256 a uloží ho do dat programu; na Macu používá Homebrew. Funguje i FFmpeg, který už je v systému. <strong>Kontrolovat aktualizace samo jednou denně</strong> platí pro ten nainstalovaný Master Organizerem;",
+      "ab-av1 (MIT): automatická kvalita s VMAF a hledání pro maximální velikost. Ve Windows a Linuxu (64bitové Intel/AMD) se stahuje z GitHubu s kontrolou SHA-256; na Macu a na počítačích ARM se instaluje pomocí Homebrew;",
+      "MKVToolNix (GPL-2.0): mkvmerge pro „MKV bez překódování“. winget ve Windows, Homebrew na Macu, apt nebo pacman v Linuxu. Tlačítko se objeví u tohoto formátu;",
+      "7-Zip (LGPL-2.1 + unRAR): otevírá 7z a rar v sekci Archivy. winget, Homebrew, apt (p7zip-full) nebo pacman (p7zip);",
+      "WinRAR / UnRAR (proprietární): otevírá soubory rar, když chybí 7-Zip. winget ve Windows, Homebrew na Macu; v Linuxu ne;",
+      "Ghostscript (AGPL-3.0): komprimuje PDF. winget, Homebrew, apt nebo pacman;",
+      "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): používají se pro disky a zvuková CD."
+     ],
+     "V macOS je Homebrew nutný: pokud chybí, program to řekne (instaluje se z brew.sh). V Linuxu instalace žádá heslo pomocí pkexec. Seznam s licencemi je také v <strong>Informace a licence</strong>, v části <strong>Programy třetích stran a licence</strong>."
+    ]
+   ],
+   [
+    "Časté problémy",
+    [
+     [
+      "Sekce říká, že přeskočila některé soubory pouze v cloudu: jsou to soubory OneDrive, iCloud nebo podobné, které ještě nejsou stažené. Nejdřív je stáhněte, nebo volbu v Nastavení vypněte s vědomím, že jejich čtení je stáhne.",
+      "Jazyk se nemění: projeví se při dalším spuštění programu.",
+      "Archiv se zobrazuje jako „poškozeno nebo s heslem“: archivy chráněné heslem se neotevřou. 7z a rar potřebují 7-Zip (nebo WinRAR pro rar).",
+      "Převést videa skončí chybou u AV1: používaný FFmpeg nemá kodér SVT-AV1. Nainstalujte FFmpeg tlačítkem v sekci.",
+      "„Maximální velikost je pro tento soubor příliš malá“: zvolte vyšší procento nebo více GB. Maximální velikost také potřebuje, aby FFmpeg dokázal přečíst délku souboru.",
+      "Soubor ve Windows nejde do Koše, protože cesta je příliš dlouhá: zkraťte názvy složek (najde je sekce Problematické názvy).",
+      "Obrázky HEIC se v sekci Obrázky nezobrazují: tento formát zatím přečíst nelze.",
+      "V Linuxu sekce Programy říká, že chybí pkexec: nainstalujte balíček polkit (pkexec). V Linuxu bez systemd nemůže Naplánovat kontrolu zaregistrovat: použijte cron s příkazem, který navrhne.",
+      "Na Macu tlačítko instalace říká „Je potřeba Homebrew“: nainstalujte Homebrew z brew.sh a zkuste to znovu.",
+      "Sekce místo svého obsahu ukazuje „chyba“: zvolte ji znovu v nabídce a zkuste to znovu, a pokud problém trvá, nahlaste ho."
+     ]
+    ]
+   ],
+   [
+    "Nahlásit problém",
+    [
+     "V <strong>Informace a licence</strong> (vpravo dole) je <strong>Kopírovat informace pro nahlášení</strong> a odkaz <strong>Nahlásit problém</strong>, který otevře stránku s hlášeními projektu na GitHubu. Program sám nic neposílá: text zkopírujete a vložíte do hlášení.",
+     "Zkopírovaný text obsahuje:",
+     [
+      "verzi Master Organizeru, systém a architekturu;",
+      "jazyk, vzhled a téma;",
+      "zda jde o přenosnou nebo nainstalovanou verzi;",
+      "zda byly nalezeny FFmpeg, Ghostscript a 7-Zip (na Macu i Homebrew);",
+      "chyby sekcí v této relaci."
+     ],
+     "Neobsahuje žádné osobní cesty: domovská složka se změní na ~ a vaše uživatelské jméno na &lt;user&gt;. Přesto si ho před vložením přečtěte."
     ]
    ]
   ]

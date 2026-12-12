@@ -86,7 +86,7 @@
    ],
    [
     "Kuvat",
-    "Vaihda muotoa (JPG, PNG, WebP, lukee HEIC:n), pienennä kokoa, poista GPS-sijainti tai kaikki piilotetut tiedot. Tietojen poistaminen JPG:stä ei pakkaa sitä uudelleen."
+    "Vaihda muotoa (JPG, PNG, WebP), pienennä kokoa, poista GPS-sijainti tai kaikki piilotetut tiedot. Tietojen poistaminen JPG:stä ei pakkaa sitä uudelleen."
    ],
    [
     "Analyysi",
@@ -109,8 +109,8 @@
     "Näet jokaisen tiedoston, sen uuden nimen ja minne se päätyy, ennen kuin mihinkään koskee."
    ],
    [
-    "Vain roskakoriin",
-    "Mitään ei poisteta lopullisesti: kaikki poistamasi odottaa järjestelmän roskakorissa."
+    "Ensin roskakoriin",
+    "Kaikki poistamasi menee järjestelmän roskakoriin (Macissa Finderin roskakoriin). Lopullinen poisto tapahtuu vain siellä, missä itse valitset sen, ja lisäkysymyksen jälkeen."
    ],
    [
     "Ei koskaan ylikirjoitusta",
@@ -384,6 +384,462 @@
     [
      "Sivusto toimii näppäimistöllä, täyttää AA-kontrastivaatimuksen ja pysäyttää animaatiot, kun järjestelmä pyytää vähennettyä liikettä; kerro meille ongelmista.",
      "Emme vastaa ulkoisista sivustoista, joihin linkitämme. Sovelletaan Italian lakia; kuluttajat säilyttävät asuinpaikkansa tuomioistuimet."
+    ]
+   ]
+  ]
+ },
+ "doc": {
+  "titolo": "Ohjeet",
+  "intro": "Master Organizerin käyttö osio kerrallaan Windowsissa, macOS:ssä ja Linuxissa. Jokainen osio näyttää ensin, mitä se aikoo tehdä, ja käsittelee vain sen, minkä jätät valituksi.",
+  "indice": "Tällä sivulla",
+  "sezioni": [
+   [
+    "Asennus ja ensimmäinen käynnistys",
+    [
+     "Master Organizer on yksi ohjelma Windowsille, macOS:lle ja Linuxille. Toiminnot ovat samat kaikissa kolmessa järjestelmässä; kun jokin eroaa, tämä sivu kertoo sen.",
+     [
+      "Windows 10 (versio 1809 tai uudempi) tai Windows 11, 64-bittinen. Vaihtoehtoja on kaksi: siirrettävä versio, yksi .exe-tiedosto, jonka voit avata vaikka USB-muistilta, ja asennusohjelma, joka lisää ohjelman Käynnistä-valikkoon, jonka voi poistaa Windowsin sovelluksista ja joka ei pyydä järjestelmänvalvojan oikeuksia.",
+      "64-bittinen Linux: AppImage (yksi tiedosto, toimii lähes kaikissa jakeluissa, joissa on glibc 2.28 tai uudempi), .deb-paketti Ubuntulle, Debianille ja Mintille, paketti Archille, Manjarolle ja EndeavourOS:lle tai pelkkä ohjelma. Paketit tarvitsevat glibc 2.35:n ja lisäävät Master Organizerin sovellusvalikkoon.",
+      "macOS 12 Monterey tai uudempi, Maceille, joissa on Apple-siru tai Intel-suoritin: avaa .dmg-tiedosto ja vedä Master Organizer Ohjelmat-kansioon."
+     ],
+     "Ensimmäisellä käynnistyskerralla Windows voi sanoa ”Windows suojasi tietokonettasi”: näin käy uusille ohjelmille, joilla ei ole digitaalista allekirjoitusta. Tarkista, että ladatun tiedoston SHA-256-tarkistussumma on sama kuin lataussivulla julkaistu, ja valitse sitten ”Lisätietoja” ja ”Suorita silti”.",
+     "Macissa macOS voi ensimmäisellä käynnistyskerralla sanoa, ettei se pysty vahvistamaan kehittäjää: näin käy sovelluksille, joita Apple ei ole allekirjoittanut. Tarkista SHA-256-tarkistussumma (Päätteessä: shasum -a 256 ja perään tiedoston nimi), avaa sitten Järjestelmäasetukset, Tietosuoja ja turvallisuus, ja valitse ”Avaa silti”.",
+     "Windowsin siirrettävä versio pitää asetukset ja historian data-kansiossa .exe-tiedoston vieressä. Jos kansioon ei voi kirjoittaa (esimerkiksi vain luku -asemalla), se käyttää käyttäjäkansiota kuten asennettu versio."
+    ]
+   ],
+   [
+    "Ikkuna ja työskentelytapa",
+    [
+     "Vasemmalla on valikko, joka on jaettu ryhmiin: Yleiskatsaus, Tiedostotyökalut, Tarkistus, Automaattinen, Media ja Järjestelmä. Oikealla on valittu osio otsikkoineen ja ohjerivi. Alhaalla on tilapalkki, jossa näkyvät edistyminen, <strong>Pysäytä</strong>-painike, viestit, <strong>Vaalea teema</strong>- tai <strong>Tumma teema</strong> -painike ja <strong>Tietoja ja lisenssi</strong>.",
+     "Kun ohjelma avautuu, aloitat <strong>Etusivu</strong>-näkymästä: jokaisella osiolla on oma ruutu ja kaksi riviä siitä, mihin osio on tarkoitettu. Ruudun napsauttaminen avaa osion.",
+     "Siirtyäksesi suoraan osioon paina <kbd>Ctrl</kbd>+<kbd>K</kbd> (Macissa <kbd>Cmd</kbd>+<kbd>K</kbd>) ja kirjoita osa sen nimestä tai siitä, mitä haluat tehdä. <kbd>Enter</kbd> avaa ensimmäisen löytyneen osion, <kbd>Esc</kbd> sulkee haun.",
+     "Lähes jokainen osio käsittelee kansiota. Voit valita sen kolmella tavalla:",
+     [
+      "kirjoita polku <strong>Kansio</strong>-kenttään tai valitse se viereisellä painikkeella;",
+      "vedä kansio ikkunaan (tiedosto tarkoittaa sen kansiota). Osion sisällä kansio menee kyseiseen osioon; Etusivulta se menee kaikkiin osioihin ja ensimmäinen, Nimeä uudelleen, avautuu;",
+      "Windowsissa napsauta kansiota hiiren oikealla painikkeella Resurssienhallinnassa ja valitse ”Avaa Master Organizerilla”, jos olet ottanut sen käyttöön asetuksissa: ikkuna avautuu valmiiksi siihen kansioon."
+     ],
+     "Työ etenee aina samalla tavalla: ensin esikatselu, sitten suoritus. Esikatselupainike (<strong>Esikatselu</strong>, <strong>Hae</strong> tai <strong>Tarkista</strong> osiosta riippuen) näyttää taulukossa, mitä kullekin tiedostolle tapahtuisi, koskematta mihinkään. Vain valituksi jäänyt suoritetaan. Rivit, joissa on ongelma (nimi on jo käytössä, tiedostoa ei voi lukea), pysyvät lukittuina ja huomautussarake kertoo syyn. Ennen toimintaa ohjelma pyytää vahvistuksen.",
+     "Työt tehdään taustalla: ikkunaa voi käyttää koko ajan ja alhaalla oleva palkki näyttää edistymisen. <strong>Pysäytä</strong> keskeyttää meneillään olevan työn. Jo tehty pysyy tehtynä ja menee Lokiin; muuhun ei kosketa.",
+     "Jos työ kestää vähintään 20 sekuntia eikä ikkuna ole sillä välin etualalla, ohjelma voi lähettää järjestelmäilmoituksen, kun työ valmistuu. Ilmoitus otetaan käyttöön asetuksissa (oletuksena se on pois päältä).",
+     "Jokaisen kentällisen osion oikeassa yläkulmassa on <strong>Esiasetukset</strong>: <strong>Tallenna...</strong> muistaa osion arvot nimellä, nimen valitseminen valikosta palauttaa ne ja <strong>Poista</strong> poistaa valitun."
+    ]
+   ],
+   [
+    "Nimeä uudelleen",
+    [
+     "Muuttaa monen tiedoston nimen kerralla. Valitse kansio ja säännöt, paina <strong>Esikatselu</strong> ja tarkista uuden nimen sarake, sitten <strong>Nimeä valitut uudelleen</strong>.",
+     "Mitkä tiedostot:",
+     [
+      "<strong>myös alikansiot</strong> ottaa mukaan alikansioiden tiedostot;",
+      "<strong>vain tiedostopäätteet</strong> rajaa luetellut tyypit;",
+      "<strong>järjestys</strong> (nimi, päivämäärä, koko) määrää tiedostojen järjestyksen kansio kerrallaan, mikä on hyödyllistä numeroinnissa. ”nimi” noudattaa luonnollista järjestystä (tiedosto 2 ennen tiedostoa 10)."
+     ],
+     "Säännöt sovelletaan aina tässä järjestyksessä: malli, etsi ja korvaa, siivous, kirjainkoko, etuliite ja pääte, numerointi, tiedostopääte.",
+     [
+      "<strong>Malli</strong>: uusi nimi, oletuksena {nome}. Voit käyttää merkintöjä {nome} (nimi), {n} (numero), {cartella} (kansio), {ext}, {data:%Y-%m-%d} (valokuvan kuvauspäivä tai muokkauspäivä, jos sitä ei ole), {mdata:%Y-%m-%d} (muokkauspäivä), kappaleiden tunnisteita {artista}, {titolo}, {album}, {traccia:2}, {anno} sekä epub- ja PDF-tiedostojen {autore} ja {titolo}.",
+      "<strong>Etsi</strong> ja <strong>korvaa kohteella</strong>: korvaa tekstin osan. <strong>regex</strong> käsittelee sen säännöllisenä lausekkeena; ilman valintaa <strong>erota isot ja pienet kirjaimet</strong> haku ei välitä kirjainkoosta.",
+      "<strong>Siivoa</strong>: <strong>poista aksentit</strong>, <strong>kaksoisvälilyönnit</strong> (vähentää kaksoisvälilyönnit ja poistaa reunoilla olevat), alaviivat ennallaan, muutettuna välilyönneiksi tai välilyönnit muutettuna alaviivoiksi, <strong>poista merkit</strong> poistaa valitsemasi merkit, ja <strong>isot kirjaimet</strong>: ennallaan, pienet kirjaimet, isot kirjaimet, alkukirjaimet, lause.",
+      "<strong>Lisää</strong>: <strong>etuliite</strong>, <strong>pääte</strong> ja <strong>tiedostopääte</strong> (ennallaan, pienillä kirjaimilla tai itse kirjoittamasi).",
+      "<strong>Numeroi</strong>: ei, etuliitteenä tai päätteenä; <strong>alkaen</strong>, <strong>askel</strong>, <strong>numeroiden määrä</strong> (etunollilla) ja <strong>erotin</strong>. <strong>alkaa alusta jokaisessa kansiossa</strong> aloittaa numeroinnin alusta jokaisessa alikansiossa."
+     ],
+     "Rivi pysyy lukittuna, jos uusi nimi on sama kuin toisen tiedoston, jos samanniminen tiedosto on jo olemassa (vaikka ero olisi vain kirjainkoossa), jos nimessä on kiellettyjä merkkejä, se päättyy välilyöntiin tai pisteeseen, on Windowsin varattu nimi (CON, NUL, COM1 ja vastaavat) tai on yli 240 merkkiä pitkä. Nämä tarkistukset tehdään kaikissa järjestelmissä, jotta tiedostot toimivat myös Windowsissa.",
+     "Uudelleennimeäminen kulkee väliaikaisten nimien kautta, joten nimien vaihtaminen keskenään ja pelkän kirjainkoon muutokset toimivat myös. Mikään tiedosto ei päädy toisen päälle. Jos pysäytät tai tulee virhe, nimet palaavat ennalleen. Kaiken voi kumota Loki-osiosta."
+    ]
+   ],
+   [
+    "Kaksoiskappaleet",
+    [
+     "Etsii kaksoiskappaleet ja jättää sinulle yhden kopion. Valitse <strong>Tila</strong> ja paina <strong>Hae</strong>: kussakin ryhmässä vihreä tiedosto on se, joka jää, muut ovat valittuina.",
+     [
+      "<strong>identtinen sisältö (varma)</strong>: tiedostot, jotka ovat tavu tavulta samat, vaikka niiden nimet eroaisivat. Tyhjiä tiedostoja (0 tavua) ei huomioida.",
+      "<strong>samankaltainen nimi: x (1), x_compressed</strong>: kopiot kuten ”x (1).pdf” tai ”x_compressed.pdf” tiedoston ”x.pdf” vieressä. Kopiot, joiden sisältö eroaa, ilmoitetaan eikä niihin kosketa.",
+      "<strong>samat kansiot kahden polun välillä</strong>: vertaa samannimisiä alikansioita <strong>Kansio</strong>-kentässä ja <strong>Toinen kansio</strong> -kentässä. Jos niissä on samat tiedostot samalla sisällöllä, toisen polun kaksoiskappale menee kokonaisena Roskakoriin; ensimmäisen polun kansio jää aina.",
+      "<strong>e-kirja: sama nimike, eri muodot</strong>: sama kirja useassa muodossa (nimike otetaan tiedoston nimestä). Suosituin muoto säilytetään kentän <strong>muodot, suosituin ensin</strong> järjestyksessä (oletuksena epub, azw3, mobi, azw, pdf, fb2), vain jos tiedosto on ehjä. <strong>myös eri kansioiden välillä</strong> laajentaa hakua, <strong>perusteellinen tarkistus (hidas)</strong> tarkistaa tiedostot kokonaan.",
+      "<strong>toisen kansion kaksoiskappaleet, jotka ovat jo ensimmäisessä</strong>: ehdottaa poistettavaksi toisesta kansiosta tiedostot, jotka ovat identtisinä ensimmäisessä. Ensimmäiseen ei koskaan kosketa; kansiot eivät voi olla samat eikä toinen voi olla toisen sisällä.",
+      "<strong>samankaltaiset valokuvat (sama kuva, eri tarkkuus)</strong>: löytää saman kuvan eri kokoisina tai eri tavoin pakattuina ja säilyttää sen, jossa on eniten pikseleitä. <strong>samankaltaisuus 0–12</strong>: suurempi arvo tarkoittaa väljempiä ryhmiä ja suurempaa virheiden riskiä (oletuksena 6). <strong>Näytä ryhmän valokuvat</strong> näyttää enintään 6 pikkukuvaa vierekkäin."
+     ],
+     "Sisältö- ja samankaltainen nimi -tiloissa <strong>säilytä</strong>-pudotusvalikko valitsee, mikä kopio jää: vanhin, uusin, lyhyempi polku, pienin, suurin. <strong>x_compressedin kanssa säilytä</strong> valitsee alkuperäisen ja pakatun version väliltä. Muuttaaksesi valintaa käsin valitse rivi ja paina <strong>Säilytä valittu</strong>.",
+     "Lopuksi valitse <strong>Valitut Roskakoriin</strong> (ne voi palauttaa Lokista) tai <strong>Poista valitut pysyvästi</strong> (niitä ei voi palauttaa). Juuri ennen kunkin tiedoston poistamista ohjelma tarkistaa uudelleen, että säilytettävä kopio on yhä paikallaan eikä sen sisältö ole muuttunut; muuten se ohittaa tiedoston."
+    ]
+   ],
+   [
+    "Siirrä ja lajittele",
+    [
+     "Laittaa tiedostot oikeisiin kansioihin. Valitse <strong>Alkaen</strong>-kansio, <strong>Kohde</strong>-kansio ja <strong>Tila</strong>:",
+     [
+      "<strong>kerää yhteen kansioon</strong>: kaikki löydetyt tiedostot päätyvät samaan kansioon;",
+      "<strong>lajittele A–Ö (#)</strong>: yksi kansio kutakin alkukirjainta kohden; numerot, symbolit ja muut aakkostot menevät kansioon ”#”;",
+      "<strong>lajittele tiedostopäätteen mukaan</strong>: kansiot kuten PDF tai EPUB; tiedostot ilman päätettä menevät kansioon SENZA_ESTENSIONE;",
+      "<strong>lajittele kuvauspäivän mukaan (Vuosi/Kuukausi)</strong>: kansiot kuten 2026/2026-12, valokuvan kuvauspäivän mukaan tai, jos sitä ei ole, muokkauspäivän mukaan."
+     ],
+     "<strong>myös alikansiot</strong> ja <strong>vain tiedostopäätteet (esim. pdf, epub)</strong> valitsevat tiedostot. <strong>kopioi siirtämisen sijaan</strong> jättää alkuperäiset paikoilleen.",
+     "Paina <strong>Esikatselu</strong> nähdäksesi, minne kukin tiedosto menee, sitten <strong>Suorita valitut</strong>. Jos kohteessa on jo samanniminen tiedosto, rivi on punainen ja tiedosto tulee nimellä ”nimi (2)”: mitään ei korvata. Eri asemien välillä tiedosto ensin kopioidaan ja tarkistetaan, ja vasta sitten alkuperäinen poistetaan.",
+     "Siirrot voi kumota Lokista; kopioita ei (alkuperäiset jäivät paikoilleen).",
+     "<strong>poista tyhjiksi jääneet kansiot</strong> koskee vain siirtämistä: lopuksi se poistaa kaikki tyhjät alikansiot <strong>Alkaen</strong>-kansion sisältä, myös ne, jotka olivat tyhjiä jo ennestään. Tyhjät kansiot poistetaan suoraan, ne eivät kulje Roskakorin kautta."
+    ]
+   ],
+   [
+    "Siivous",
+    [
+     "Etsii poistettavia tiedostoja ja kansioita. Kolme tilaa:",
+     [
+      "<strong>säilytä vain nämä tiedostopäätteet</strong>: ehdottaa kaikkia tiedostoja, joilla EI ole <strong>tiedostopäätteet</strong>-kenttään kirjoitettuja päätteitä (oletuksena pdf, epub). Kenttä ei voi olla tyhjä;",
+      "<strong>kahden päivämäärän välillä muuttuneet tiedostot</strong>: tiedostot, joita on muokattu päivien <strong>alkaen</strong> ja <strong>asti</strong> välillä (päivä/kuukausi/vuosi, molemmat päivät mukaan lukien);",
+      "<strong>tyhjät kansiot</strong>: tyhjät kansiot, myös ne, joissa on vain muita tyhjiä kansioita."
+     ],
+     "Paina <strong>Esikatselu</strong>: rivit tulevat kaikki valittuina; poista valinta niistä, jotka haluat säilyttää. Sitten <strong>Valitut Roskakoriin</strong> (voi palauttaa Lokista) tai <strong>Poista valitut pysyvästi</strong> (ei voi palauttaa). Kansio, joka ei ole enää tyhjä, ohitetaan."
+    ]
+   ],
+   [
+    "Eheys",
+    [
+     "Tarkistaa, etteivät tiedostot ole vioittuneita tai katkenneita: PDF, EPUB, CBZ ja ZIP, MOBI, AZW ja AZW3, JPG-, PNG-, GIF- ja BMP-kuvat. <strong>vain tiedostopäätteet</strong> rajaa tarkistuksen näihin tyyppeihin.",
+     "Tavallinen tarkistus katsoo tiedoston alun ja lopun sekä arkistojen hakemiston. <strong>perusteellinen (lukee kaiken, hidas)</strong> lukee kaiken: se tarkistaa arkistojen sisällön ja purkaa kuvat.",
+     "Paina <strong>Tarkista</strong>: ongelmalliset tiedostot näkyvät punaisina syyn kanssa. Yksikään ei ole valittuna: päätät itse, mitä poistat painikkeella <strong>Valitut Roskakoriin</strong> tai <strong>Poista valitut pysyvästi</strong>. Tiedostoa, jota ohjelma ei pysty tarkistamaan (tuntematon muoto, salattu PDF, toisen ohjelman lukitsema tiedosto), ei koskaan merkitä vioittuneeksi."
+    ]
+   ],
+   [
+    "Tarkistussummat",
+    [
+     "Tallentaa kansion jokaisen tiedoston SHA-256-tarkistussumman ja löytää myöhemmin tiedostot, jotka levy on vioittanut kenenkään koskematta niihin. Se ei poista eikä siirrä mitään.",
+     [
+      "<strong>Luo tai päivitä tarkistussummat</strong> kirjoittaa tiedoston .organizer_impronte.json kansion sisään, joten tarkistussummat kulkevat aseman mukana. Tiedosto, jonka koko ja päivämäärä ovat samat, säilyttää aiemman tarkistussummansa lukematta sitä uudelleen: näin välillä vioittunut tiedosto ei saa uutta tarkistussummaa. Jos pysäytät kesken, aiempi tarkistussummatiedosto pysyy ehjänä.",
+      "<strong>Vahvista</strong> lukee tiedostot uudelleen ja vertaa niitä tallennettuihin tarkistussummiin (samalla alikansiovalinnalla, joka tehtiin niitä luotaessa)."
+     ],
+     "Mitä vahvistus voi ilmoittaa:",
+     [
+      "”VIOITTUNUT: sisältö on muuttunut itsestään”: sama koko ja sama päivämäärä, mutta eri sisältö. Tämä on merkki levyn vauriosta;",
+      "”jonkun muokkaama”: päivämäärä tai koko on muuttunut, eli tavallinen muokkaus;",
+      "”puuttuu”, ”ei luettavissa”, ”uusi, ilman tarkistussummaa”."
+     ]
+    ]
+   ],
+   [
+    "Arkistot",
+    [
+     "Käsittelee monta arkistoa kerralla. <strong>Tila</strong> on jokin näistä:",
+     [
+      "<strong>pura jokainen arkisto omannimiseensä kansioon</strong>: ”foto.tar.gz” muuttuu kansioksi ”foto” arkiston viereen. Jos nimi on jo käytössä, kansiosta tulee ”foto (2)”;",
+      "<strong>sulje jokainen alikansio zip-tiedostoon</strong>: jokaisesta suorasta alikansiosta tulee sen viereen ”nimi.zip”. Juuri kirjoitettu zip luetaan uudelleen tarkistusta varten."
+     ],
+     "Muodot: zip, cbz ja tar (myös .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) avautuvat aina. 7z, rar ja cbr tarvitsevat 7-Zipin; jos 7-Zip puuttuu, rar-tiedostot avautuvat myös UnRARilla tai WinRARin Rarilla. Luoda voi vain zip-tiedostoja.",
+     "Taulukon yläpuolella oleva rivi kertoo, löytyikö 7-Zip. Painikkeet <strong>Asenna 7-Zip</strong> tai <strong>Päivitä 7-Zip</strong> ja <strong>Asenna WinRAR</strong> tai <strong>Päivitä WinRAR</strong> näyttävät komennon ja pyytävät vahvistuksen ennen sen suorittamista: winget Windowsissa, Homebrew Macissa, apt tai pacman Linuxissa. Linuxissa ei ole WinRARia: jakelujen 7-Zip avaa jo rar-tiedostot.",
+     "<strong>Esikatselu</strong> lukee jokaisen arkiston kokonaan ja tarkistaa sen sisällön; ongelmalliset rivit pysyvät lukittuina. <strong>Suorita valituille</strong> purkaa tai pakkaa. Valinnalla <strong>alkuperäinen Roskakoriin, vain jos onnistui</strong> oikein puretut arkistot (tai oikein pakatut kansiot) menevät Roskakoriin ja ne voi palauttaa Lokista; luotuja kansioita ja zip-tiedostoja ei kuitenkaan voi kumota Lokista.",
+     "Turvasäännöt: purku tehdään väliaikaiseen kansioon, joka saa oikean nimensä vasta lopuksi; mitään ei kirjoiteta olemassa olevien tiedostojen päälle; polut, jotka johtaisivat kohdekansion ulkopuolelle, ja linkit hylätään tai ohitetaan; jos ilmoitettu sisältö ja 200 Mt:n varmuusvara eivät mahdu levyn vapaaseen tilaan, arkistoa ei pureta. Salasanalla suojatut arkistot eivät avaudu: ne näkyvät tilassa ”vioittunut tai salasanalla suojattu”."
+    ]
+   ],
+   [
+    "Ongelmalliset nimet",
+    [
+     "Etsii nimet, jotka aiheuttavat ongelmia etenkin Windowsissa ja muissa ohjelmissa: liian pitkä polku (260 merkkiä tai enemmän), nimi, joka päättyy pisteeseen tai välilyöntiin, Windowsissa kielletty merkki, Windowsin varattu nimi, tyhjä tiedosto (0 tavua, valinnalla <strong>myös tyhjät tiedostot (0 tavua)</strong>), linkki, joka ei osoita mihinkään.",
+     "Paina <strong>Hae</strong>, sitten <strong>Korjaa valitut</strong>:",
+     [
+      "kielletyistä merkeistä tulee ”_”, lopussa olevat pisteet ja välilyönnit poistetaan, varatusta nimestä tulee ”_NIMI”;",
+      "tyhjät tiedostot menevät Roskakoriin: niiden rivit eivät ole aluksi valittuina, valitset ne itse;",
+      "liian pitkistä poluista ja rikkinäisistä linkeistä vain ilmoitetaan."
+     ],
+     "Jos uusi nimi on jo käytössä, siitä tulee ”nimi (2)”, ei koskaan toisen tiedoston päälle. Uudelleennimeämiset voi kumota Lokista, tyhjät tiedostot voi palauttaa Roskakorista."
+    ]
+   ],
+   [
+    "Vertailu",
+    [
+     "Vertaa kansioita <strong>Kansio A</strong> ja <strong>Kansio B</strong> tiedosto tiedostolta sijainnin mukaan: sama polku kummankin kansion sisällä. Jokainen ero on oma rivinsä: ”vain A:ssa”, ”vain B:ssä” tai ”erilainen”. Alhaalla näet, kuinka paljon kansioilla on yhteistä.",
+     "Kaksi tiedostoa lasketaan samoiksi, jos niillä on sama koko ja sama alku; valinnalla <strong>perusteellinen (lukee kaiken, hidas)</strong> verrataan koko sisältöä. <strong>vain tiedostopäätteet</strong> rajaa vertailua.",
+     "Rivit ovat aluksi valitsematta. Sitten voit valita:",
+     [
+      "<strong>Kopioi valitut toiseen kansioon</strong>: ”vain A:ssa” -tiedostot menevät B:hen ja ”vain B:ssä” -tiedostot A:han. ”erilainen”-tiedostot ohitetaan, jo olemassa olevaa tiedostoa ei korvata eikä mitään poisteta;",
+      "<strong>Peili: tee B:stä A:n kaltainen (valitut)</strong>: kopioi B:hen sen, mitä puuttuu; ”erilainen”-tiedostoissa A:n versio korvaa B:n version ja vanha B:n versio menee Roskakoriin; ”vain B:ssä” -tiedostot menevät Roskakoriin. A:han ei kosketa. Kaiken, mikä lähtee B:stä, voi palauttaa Lokista."
+     ],
+     "Jos vertailu ei ollut täydellinen (pysäytetty tai kansioita ei voinut lukea), peili ei poista ”vain B:ssä” -tiedostoja ja kertoo sen. Windowsissa ja FAT-asemilla ”Foto.jpg” ja ”foto.jpg” ovat sama tiedosto."
+    ]
+   ],
+   [
+    "Tila",
+    [
+     "Näyttää, mihin levytila kuluu. <strong>Mittaa</strong> laskee jokaisen alikansion koon (kansiossa itsessään olevat irralliset tiedostot ovat kohta ”(tiedosto tässä)”) ja piirtää lohkokartan, jossa raskaammilla kansioilla on suuremmat lohkot. Lohkon kaksoisnapsautus vie kyseiseen alikansioon, <strong>Ylempi kansio</strong> palaa ylöspäin.",
+     "Kansiotaulukon alla ovat 100 suurinta tiedostoa. Vain ne voi valita (aluksi mitään ei ole valittu), jotta ne voi lähettää Roskakoriin painikkeella <strong>Siirrä valitut tiedostot Roskakoriin</strong> (ne voi palauttaa Lokista) tai poistaa painikkeella <strong>Poista valitut pysyvästi</strong>. Windowsissa hyvin pitkää polkua (259 merkkiä tai enemmän) ei voi siirtää Roskakoriin."
+    ]
+   ],
+   [
+    "Analyysi",
+    [
+     "Näyttää, mikä vie tilaa kansiossa: kunkin tiedostopäätteen osalta, montako tiedostoa on ja paljonko ne vievät, raskaimmasta alkaen, ja sitten 50 suurinta tiedostoa. Paina <strong>Analysoi</strong>. Se vain lukee: se ei koske yhteenkään tiedostoon.",
+     "<strong>Vie CSV</strong> tallentaa tuloksen CSV-tiedostoon (ehdotettu nimi analysis_YYYYMMDD.csv), jonka voi avata taulukkolaskentaohjelmalla."
+    ]
+   ],
+   [
+    "Tarkkaile",
+    [
+     "Pitää silmällä kansiota (esimerkiksi Lataukset) ja lajittelee sinne saapuvat uudet tiedostot. Valitse <strong>Tarkkailtava kansio</strong>, <strong>Lajittele kohteeseen</strong> -kansio ja <strong>Miten</strong>: tiedostopäätteen mukaan, A:sta Ö:hön, kaikki yhteen kansioon, kuvauspäivän mukaan. <strong>vain tiedostopäätteet</strong> rajaa tiedostotyyppejä.",
+     "Kaksi toimintatapaa:",
+     [
+      "<strong>ilmoita minulle ja odota hyväksyntääni</strong>: uudet tiedostot kertyvät taulukkoon ja siirrät ne itse painikkeella <strong>Siirrä valitut</strong>;",
+      "<strong>siirtää itse (voi kumota Lokista)</strong>: jokainen uusi tiedosto siirretään kysymättä. Käynnistettäessä ohjelma pyytää vahvistuksen."
+     ],
+     "<strong>Käynnistä / Pysäytä</strong> kytkee tarkkailun päälle ja pois. <strong>tarkista joka (s)</strong> on sekuntimäärä, joka kuluu kansion tarkistusten välillä (oletuksena 10). <strong>tiedosto ennallaan (s)</strong> on sekuntimäärä, jonka tiedoston täytyy pysyä muuttumattomana ennen kuin se katsotaan valmiiksi (oletuksena 10); Windowsissa se ei myöskään saa olla toisen ohjelman auki kirjoittamista varten.",
+     "Mitä jätetään pois: tiedostot, jotka olivat jo paikalla, kun kytket tarkkailun päälle, alikansiot, keskeneräiset lataukset (.part, .crdownload, .tmp ja vastaavat), tiedostot, jotka alkavat merkeillä ”~$” tai pisteellä, linkit sekä Windowsissa piilotetut tiedostot ja järjestelmätiedostot. Enintään 50 tiedostoa kierrosta kohden. Jos nimi on jo käytössä, tiedosto tulee nimellä ”nimi (2)”.",
+     "Tarkkailu toimii vain, kun Master Organizer on auki (vaikka käyttäisit toista osiota). Kun ohjelma on suljettu, mitään ei tapahdu: tarkistuksiin ohjelman ollessa suljettuna on Ajasta."
+    ]
+   ],
+   [
+    "Ajasta",
+    [
+     "Suorittaa tarkistuksen joka päivä samaan aikaan, myös ohjelman ollessa suljettuna. Valitse <strong>Tarkistus</strong> (kaksoiskappaleet sisällön mukaan, samankaltaiset valokuvat, vioittuneet tiedostot (nopea tarkistus), kansioiden koko, analyysi tiedostopäätteen mukaan), <strong>Kansio</strong> ja kellonaika kentässä <strong>joka päivä klo</strong> (24 tunnin muoto HH:MM, oletuksena 03:00), sitten <strong>Lisää</strong>.",
+     "Ajastus tuottaa vain esikatselun: se ei koskaan poista eikä siirrä mitään. <strong>Näytä viimeisin tulos</strong> näyttää, mitä se löysi viimeksi; toimiaksesi avaa vastaava osio ja vahvista itse. <strong>Suorita nyt</strong> käynnistää tarkistuksen heti, <strong>Poista</strong> poistaa sen.",
+     "Mihin ajastus rekisteröidään:",
+     [
+      "Windows: Tehtävien ajoitus, Organizer-kansiossa;",
+      "Linux: käyttäjän systemd-ajastin (jos tietokone oli sammuksissa ajastettuna aikana, tarkistus käynnistyy heti kun mahdollista). Ilman systemd:tä ohjelma kertoo sen ja ehdottaa cronin käyttöä;",
+      "macOS: käyttäjän launchd-agentti."
+     ]
+    ]
+   ],
+   [
+    "Media",
+    [
+     "Järjestää elokuva- ja sarjakokoelmat, musiikin, äänikirjat, kirjat, sarjakuvat ja mangat sekä valokuvat. Valitse <strong>Mitä</strong>, <strong>toiminto</strong> ja <strong>Kansio</strong>, paina <strong>Esikatselu</strong> ja sitten <strong>Suorita valitut</strong>.",
+     "<strong>järjestä kansioihin</strong> siirtää tiedostot mediapalvelinten (Jellyfin, Emby, Plex, Audiobookshelf, Komga) käyttämään rakenteeseen kansion <strong>Järjestä kohteeseen (tyhjä = tähän)</strong> sisälle, jonka täytyy olla samalla asemalla. Nimike, vuosi ja jakso luetaan tiedoston nimestä ja sen vieressä olevasta .nfo-tiedostosta, ei internetistä. Esimerkkejä:",
+     [
+      "elokuvat: Nimike (Vuosi)/Nimike (Vuosi).mkv;",
+      "sarjat: Nimike (Vuosi)/Season 01/Nimike - S01E02.mkv;",
+      "musiikki: Esittäjä/Albumi (Vuosi)/01 - Nimike.mp3 (tarvitsee esittäjä- ja albumitunnisteet);",
+      "äänikirjat: Kirjailija/Nimike; kirjat: Kirjailija/Nimike/Nimike - Kirjailija.epub;",
+      "sarjakuvat: Sarja/Sarja #001.cbz; valokuvat: vuosi ja päivämäärä."
+     ],
+     "Tekstitykset, .nfo-tiedostot ja videon kanssa samannimiset kuvat siirretään yhdessä. Rivit, joiden nimikettä ei tunnistettu tai joiden kohde on jo varattu, pysyvät lukittuina. Siirron voi kumota Lokista.",
+     "<strong>tiedot ja kansikuvat internetistä</strong> hakee tietoja verkosta ja kirjoittaa tiedostojen viereen tietotiedostot ja kansikuvat, joita mediapalvelimet lukevat. Olemassa oleviin tiedostoihin ei kosketa eikä mitään korvata. Rivi valitaan automaattisesti vain, kun löydetty nimike on identtinen (elokuvissa myös vuosi); muissa lukee ”tarkistettava” tai ”ei löytynyt”, ja <strong>Vaihda vastaavuus</strong> antaa valita tulosten joukosta.",
+     [
+      "elokuvat ja sarjat: TMDB. Tarvitset ilmaisen avaimen, jonka pyydät sivustolta themoviedb.org ja kirjoitat kenttään <strong>TMDB-avain</strong>; <strong>kieli</strong> valitsee it-IT:n ja en-US:n väliltä. Kirjoittaa .nfo-tiedostot, julisteen ja taustakuvan;",
+      "musiikki: MusicBrainz ja Cover Art Archive (album.nfo ja cover.jpg, vain jos kansiossa ei vielä ole kansikuvaa);",
+      "kirjat ja äänikirjat: Open Library (.opf-tietotiedosto ja kansikuva);",
+      "sarjakuvat ja mangat: AniList. Tiedot menevät .cbz-tiedoston sisällä olevaan ComicInfo.xml-tiedostoon: luodaan uusi tarkistettu arkisto ja alkuperäinen menee Roskakoriin;",
+      "valokuvat: ei tietoja internetistä."
+     ],
+     "Verkkopalvelut saavat vain haetun nimikkeen (ja tarvittaessa kirjailijan tai vuoden) sekä IP-osoitteesi.",
+     "<strong>kokoelman tarkistus</strong> luettelee puuttuvat, väliin jääneet numerot ja kaksoiskappaleet; <strong>tekniset tiedot</strong> näyttää keston, muodon, tarkkuuden ja sivumäärän. Kumpikaan ei muuta mitään. <strong>Tallenna CSV-luettelo</strong> tallentaa taulukon."
+    ]
+   ],
+   [
+    "Tunnisteet",
+    [
+     "Kirjoittaa monen tiedoston tunnisteet kerralla: äänitiedostot mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc sekä PDF- ja EPUB-tiedostojen metatiedot. Se ei hae mitään verkosta.",
+     "Paina <strong>Lue kansio</strong> nähdäksesi nykyiset tunnisteet. <strong>Lataa valittu kenttiin</strong> kopioi valitun rivin tunnisteet kenttiin. <strong>Toiminto</strong> on jokin näistä:",
+     [
+      "<strong>kirjoita kentät yllä</strong>: Nimike, Esittäjä, Albumi, Albumin esittäjä, Vuosi, Raita, Levy, Tyylilaji, Säveltäjä, Kommentti. Tyhjä kenttä ei muuta mitään; tyhjentääksesi tunnisteen kirjoita &lt;vuoto&gt;. PDF-tiedostoissa käytetään nimikettä, esittäjää (tekijä), kommenttia (aihe) ja tyylilajia (avainsanat); EPUB-tiedostoissa myös vuotta;",
+      "<strong>tiedoston nimestä</strong>: ottaa tunnisteet nimestä <strong>malli</strong>-kentän mukaan, oletuksena {artist} - {title};",
+      "<strong>numeroi raidat</strong>: numeroi kunkin kansion tiedostot nimijärjestyksessä alkaen kentän <strong>ensimmäinen numero</strong> arvosta, ja valinnalla <strong>kokonaismäärän kanssa (3/12)</strong>, jos haluat myös kokonaismäärän."
+     ],
+     "<strong>Kansikuva</strong> ja <strong>Valitse kuva...</strong> lisää JPG- tai PNG-kuvan (enintään 10 Mt) mp3-, flac-, ogg-, opus-, m4a- ja m4b-tiedostoihin.",
+     "Paina <strong>Esikatselu</strong> nähdäksesi jokaisen muutoksen (vanha ja uusi arvo), sitten <strong>Suorita valitut</strong>. Jos muutat kenttiä esikatselun jälkeen, esikatselu on tehtävä uudelleen. Jokaista äänitiedostoa muokataan kopiona, kopio tarkistetaan ja se korvaa sitten alkuperäisen; jos jokin ei täsmää, alkuperäinen jää ennalleen. PDF- ja EPUB-tiedostoista säilytetään täysi kopio ohjelman tiedoissa. Kaiken voi kumota Lokista, jos tiedosto ei ole sillä välin muuttunut."
+    ]
+   ],
+   [
+    "Kuvat",
+    [
+     "Muuttaa kuvien muotoa ja kokoa ja poistaa piilotetut tiedot. Lukee JPG-, PNG-, WebP-, BMP-, TIFF- ja GIF-tiedostoja; kirjoittaa JPG-, PNG- ja WebP-tiedostoja. HEIC-tiedostoja ei toistaiseksi voi lukea.",
+     [
+      "<strong>muoto</strong>: sama muoto, JPG, PNG, WebP. Läpinäkyvyydestä tulee JPG:ssä valkoinen tausta;",
+      "<strong>pitkän sivun enimmäismitta (pikseleinä, tyhjä = älä pienennä)</strong>: pienentää, ei koskaan suurenna;",
+      "<strong>laatu</strong>: 30–100, oletuksena 90;",
+      "kuvan tiedot: <strong>säilytä valokuvan tiedot</strong>, <strong>poista sijainti (GPS)</strong> tai <strong>poista kaikki piilotetut tiedot</strong> (EXIF, XMP, IPTC ja kommentit; suunta säilyy). Tietojen poistaminen JPG:stä ei pakkaa sitä uudelleen: kuva pysyy identtisenä;",
+      "<strong>tulos</strong>: <strong>uusi tiedosto alkuperäisen viereen</strong> tai <strong>korvaa (alkuperäinen Roskakorissa)</strong>."
+     ],
+     "Paina <strong>Esikatselu</strong>, sitten <strong>Suorita valituille</strong>. Uusi tiedosto ei koskaan saa olemassa olevan tiedoston nimeä (siitä tulee ”nimi (2)”). Korvaavassa tilassa alkuperäinen menee Roskakoriin vasta, kun uusi tiedosto on kirjoitettu ja tarkistettu. Animoidut kuvat, 16-bittiset kuvat, tiedostot, joissa on useita kuvia, ja kuvat, jotka ovat jo pyydetyssä muodossa, ohitetaan syyn kanssa."
+    ]
+   ],
+   [
+    "Muunna videot",
+    [
+     "Muuntaa videoita FFmpegillä. Osion yläosassa näkyy FFmpegin tila: jos se puuttuu, <strong>Asenna FFmpeg</strong> lataa ja asentaa sen Master Organizeria varten (katso Ulkoiset ohjelmat). Valitse kansio, paina <strong>Hae videot</strong>, valitse tiedostot ja sitten <strong>Muunna valitut</strong>. <strong>Esikatselu</strong> näyttää ruudun, <strong>Avaa</strong> avaa videon järjestelmän soittimessa, <strong>Tiedot</strong> näyttää raidat, koodekit, bittinopeuden ja kielet kopioitavassa muodossa.",
+     "<strong>Muoto</strong>:",
+     [
+      "MP4 (H.264): avautuu kaikkialla;",
+      "MP4 (H.265/HEVC): puolet tilasta, hitaampi;",
+      "MP4 (AV1): pienin, uusille soittimille;",
+      "WebM (VP9 + Opus): verkkoon;",
+      "MKV (H.264), joka säilyttää kaikki tekstitykset;",
+      "MKV ilman uudelleenkoodausta (nopea, sama laatu): kopioi videon, äänen ja tekstitykset sellaisinaan. Jos MKVToolNix on asennettu, kopion tekee mkvmerge, joka säilyttää kappaleet, kielet ja tekstitykset;",
+      "MP3 ja M4A (AAC): vain ääni;",
+      "animoitu GIF, ilman ääntä;",
+      "Blu-ray (BDMV-kansio tai ISO-levykuva) ja DVD-Video (VIDEO_TS-kansio tai ISO-levykuva)."
+     ],
+     "MP4:ssä äänestä tulee AAC ja tekstitykset poistetaan; WebM:ssä ei ole tekstityksiä.",
+     "<strong>Laatu</strong>: Korkea, Keskitaso, Matala (pieni tiedosto). <strong>Enimmäisresoluutio</strong>: Alkuperäinen, 2160p (4K), 1080p, 720p, 480p; videota pienennetään, ei koskaan suurenneta.",
+     "<strong>Käytä näytönohjainta (nopeampi, hieman suuremmat tiedostot)</strong> antaa näytönohjaimen hoitaa koodauksen H.264:lle, H.265:lle ja AV1:lle: NVIDIA, Intel tai AMD Windowsissa ja Linuxissa, Apple Macissa. AV1 näytönohjaimella toimii vain NVIDIAlla ja Intelillä. Ennen aloittamista ohjelma testaa näytönohjaimen; jos sopivaa ei ole tai jos tiedostoa ei hyväksytä, työ tehdään suorittimella ja yhteenveto kertoo sen.",
+     "<strong>Automaattinen laatu (VMAF, ab-av1:llä: hitaampi)</strong> etsii kullekin videolle voimakkaimman pakkauksen, jossa ei ole näkyvää laadun heikkenemistä, VMAF-mittauksella: tavoitepistemäärä on 95 Korkealla laadulla, 93 Keskitasolla ja 90 Matalalla. Se tarvitsee ab-av1:n (<strong>Asenna ab-av1</strong>) ja toimii suorittimella sekä H.264:n, H.265:n, AV1:n ja WebM:n kanssa. Jos se ei löydä arvoa, se käyttää valittua laatua.",
+     "<strong>Enimmäiskoko</strong> rajoittaa kunkin muunnetun tiedoston kokoa H.264:lle, H.265:lle ja AV1:lle:",
+     [
+      "valitset prosenttiosuuden alkuperäisestä (70 %, 50 %, 40 %, 30 %, 25 %, 20 %) tai ”valittu koko, GB:nä” ja luvun kenttään <strong>GB tiedostoa kohden</strong> (esimerkiksi 3 tai 2.5). GB-arvo muutetaan tiedosto kerrallaan vastaavaksi prosenttiosuudeksi; jos se on tiedostoa suurempi, se ei kasvata tiedostoa;",
+      "ensin, jos ab-av1 on käytettävissä, ohjelma etsii voimakkaimman pakkauksen ilman näkyvää laadun heikkenemistä, joka jää hieman rajan alle;",
+      "jos sitä ei ole, ohjelma laskee bittinopeuden tiedoston kestosta pysyäkseen rajan sisällä, ja laatu voi heiketä. Ääni säilyttää bittinopeutensa; jos videolle jää liian vähän, ääni laskee 96 kbit/s:iin raitaa kohden, ja jos sekään ei riitä, ohjelma pyytää suurempaa prosenttiosuutta;",
+      "rajan kanssa työ tehdään aina suorittimella, vaikka näytönohjainvalinta olisi valittuna. Yhteenveto kertoo, mitkä tiedostot saatiin rajaan ja mitkä jäivät hieman sen yli."
+     ],
+     "<strong>Tasainen äänenvoimakkuus (EBU R128)</strong> tuo ensimmäisen ääniraidan äänenvoimakkuuden tasaiselle tasolle. <strong>NTSC (Amerikka, Japani) eikä PAL</strong> koskee DVD-levyjä.",
+     "Levyt: DVD-levyt (VIDEO_TS) ja Blu-ray-levyt (BDMV) luetaan vain, jos niissä ei ole kopiosuojausta; Master Organizer ei poista CSS- tai AACS-suojausta. Blu-rayn luomiseen tarvitset tsMuxerin (ja Linuxissa ISO-levykuvaa varten xorrison); DVD-Videoon tarvitset dvdauthorin Linuxissa ja Macissa. ”CD ja polttaminen” -ruudussa on <strong>Polta</strong>, jolla kirjoitetaan .iso-levykuva.",
+     "Mihin tiedostot päätyvät: kansioon <strong>Kohdekansio (tyhjä = alkuperäisten viereen)</strong>. Tiedosto kirjoitetaan väliaikaisella nimellä ja saa oikean nimensä vasta, kun työ onnistuu; jos nimi on jo käytössä, siitä tulee ”nimi (2)”. Alkuperäiset jäävät paikoilleen; valinnalla <strong>Poista alkuperäiset muunnoksen jälkeen (siirretään Roskakoriin)</strong> ne menevät ajon lopussa Roskakoriin, vain oikein muunnetut. <strong>Pysäytä</strong> hylkää keskeneräisen tiedoston; valmiit jäävät. Pysäytetty muunnos ei jatku siitä, mihin se jäi."
+    ]
+   ],
+   [
+    "Muunna ääni",
+    [
+     "Muuntaa musiikkia ja muita äänitiedostoja FFmpegillä. Toimii kuten Muunna videot: kansio, <strong>Hae äänet</strong>, <strong>Muunna valitut</strong>. Valinnalla <strong>myös videoiden ääni</strong> otetaan mukaan myös videotiedostojen ääni; videotiedostot jäävät paikoilleen.",
+     "<strong>Muoto</strong>:",
+     [
+      "MP3: avautuu kaikkialla;",
+      "M4A (AAC): puhelimet ja Apple;",
+      "Opus: pienin samalla laadulla;",
+      "OGG (Vorbis);",
+      "FLAC: häviötön, pakattu;",
+      "WAV: häviötön, pakkaamaton (16-bittinen)."
+     ],
+     "<strong>Laatu</strong> (Korkea, Keskitaso, Matala) ei koske FLACia ja WAVia. Kaikki tunnisteet kopioidaan. Kansikuva säilyy MP3-, M4A- ja FLAC-tiedostoissa, kun alkuperäinen on äänitiedosto. Kunkin tiedoston ensimmäinen ääniraita muunnetaan.",
+     "<strong>Enimmäiskoko</strong> toimii myös täällä (MP3, M4A, Opus, OGG): bittinopeus lasketaan kunkin tiedoston kestosta pysyäkseen rajan sisällä, välillä 32–320 kbit/s. <strong>Tasainen äänenvoimakkuus (EBU R128)</strong> tuo kaikki raidat samaan äänenvoimakkuuteen.",
+     "”CD ja polttaminen” -ruudussa: <strong>Tuo ääni-CD</strong> lukee CD-levyn raidat <strong>Asema</strong>-kentän asemasta (cyanripillä Windowsissa ja Linuxissa; Macissa muunna vain CD-levyn AIFF-tiedostot), raitojen nimet MusicBrainzista ja AccurateRip-tarkistuksella, jos valitset verkkovalinnan; <strong>Valmistele ääni-CD</strong> valmistelee tiedostot ääni-CD:tä varten (enintään 80 minuuttia); <strong>Polta</strong> kirjoittaa valitun levykuvan tai kansion.",
+     "Nimet, kohdekansio, alkuperäiset ja Roskakori noudattavat samoja sääntöjä kuin Muunna videot."
+    ]
+   ],
+   [
+    "PDF ja sarjakuvat",
+    [
+     "Kaksi työtä, jotka valitaan kohdassa <strong>Tila</strong>:",
+     [
+      "<strong>pakkaa PDF</strong>: pienentää PDF-tiedostojen kokoa Ghostscriptillä. <strong>laatu</strong>: näyttö (72 dpi), e-kirja (150 dpi), tulostus (300 dpi), prepress. Tulos säilytetään vain, jos se on pienempi, avautuu ja siinä on sama sivumäärä; muuten alkuperäinen jää ennalleen. <strong>tulos</strong>: <strong>x_compressed.pdf:n viereen</strong> (uusi tiedosto viereen, ei koskaan toisen päälle) tai <strong>korvaa (alkuperäinen Roskakoriin)</strong>. Tiedostot, joiden nimessä on jo ”_compressed”, ohitetaan;",
+      "<strong>kansiot .cbz-sarjakuviksi</strong>: jokaisesta alikansiosta tulee sen viereen .cbz-tiedosto, johon kuvat laitetaan pakkaamatta niitä uudelleen. Arkisto tarkistetaan ennen kuin se säilytetään. Valinnalla <strong>kansio Roskakoriin vahvistetun arkiston jälkeen</strong> kansio menee Roskakoriin."
+     ],
+     "Jos Ghostscript puuttuu, osio kertoo sen ja tarjoaa painiketta <strong>Asenna Ghostscript</strong> (winget Windowsissa, Homebrew Macissa, apt tai pacman Linuxissa)."
+    ]
+   ],
+   [
+    "Ohjelmat",
+    [
+     "Asentaa käyttämäsi ohjelmat kerralla, esimerkiksi juuri asennettuun tietokoneeseen. Kirjoitat luettelon kerran: <strong>Avaa luettelo</strong> avaa luettelotiedoston (ja luo sen, jos sitä ei ole), <strong>Lataa uudelleen</strong> lukee sen uudelleen. Aluksi luettelo on tyhjä.",
+     [
+      "Windows: käytetään wingetiä. Luettelo on ohjelman vieressä ja jokainen rivi tarvitsee winget-tunnuksen, jonka löydät komennolla winget search ja perään nimi. Windows pyytää järjestelmänvalvojan oikeudet vain kerran. Jos winget puuttuu, ohjelma yrittää asentaa sen Microsoftilta. Jo asennetut ohjelmat ohitetaan;",
+      "Linux: apt (Ubuntu, Debian ja johdannaiset) tai pacman (Arch ja johdannaiset). Salasana kysytään pkexecillä, jonka täytyy olla asennettuna;",
+      "macOS: Homebrew, jonka täytyy olla asennettuna (brew.sh). Se ei kysy salasanaa."
+     ],
+     "<strong>Kokeilu (ei asenna)</strong> näyttää, mitä tehtäisiin, asentamatta mitään. <strong>Asenna valitut</strong> asentaa. <strong>Tarkista päivitykset</strong> ja <strong>Päivitä valitut</strong> päivittävät luettelon ohjelmat. Archissa päivitys koskee aina koko järjestelmää kerralla, ja ohjelma varoittaa siitä."
+    ]
+   ],
+   [
+    "Asennetut ohjelmat",
+    [
+     "Näyttää tietokoneelle asennetut ohjelmat nykyisen ja saatavilla olevan version kanssa: wingetillä Windowsissa, aptilla tai pacmanilla Linuxissa (aptilla vain käsin asennetut paketit), Homebrew’lla Macissa. Tarkistus käynnistyy itsestään, kun avaat osion ensimmäisen kerran; <strong>Tarkista päivitykset</strong> suorittaa sen uudelleen.",
+     "<strong>Hae</strong> suodattaa nimen tai tunnuksen mukaan, <strong>Vain päivitettävät</strong> piilottaa muut. <strong>Päivitä valitut</strong> päivittää valitsemasi; <strong>Päivitä kaikki</strong> päivittää kaiken, jolle on uusi versio. Windowsissa päivitys avautuu erilliseen ikkunaan. Lopuksi luettelo luetaan uudelleen.",
+     "Riviä, jolla on uusi versio mutta epävarma tunnus (winget lyhentää sen joskus), ei voi valita: se päivitetään vain painikkeella <strong>Päivitä kaikki</strong>."
+    ]
+   ],
+   [
+    "Loki",
+    [
+     "Tässä on luettelo siitä, mitä Master Organizer on tehnyt tiedostoillesi, uusin ensin: uudelleennimeämiset, siirrot, tunnisteet, Roskakoriin lähetetyt tiedostot. Kopiot, pysyvät poistot, luodut tai puretut arkistot ja muunnetut tiedostot eivät ole mukana: niitä ei voi kumota täältä.",
+     [
+      "<strong>Kumoa valittu</strong> palauttaa rivin tiedostot ennalleen: uudelleennimeämiset ja siirrot perutaan, myös nimien vaihdot ja nimiketjut, kirjoittamatta koskaan tiedoston päälle. Jos tiedosto on kadonnut tai sen paikka on varattu, se ohitetaan ja voit yrittää myöhemmin uudelleen; rivistä tulee ”kumottu” vasta, kun kaikki on palannut paikalleen;",
+      "<strong>Ajon tiedostot Roskakorissa...</strong> avaa luettelon tiedostoista, jotka työ lähetti Roskakoriin; <strong>Palauta valitut alkuperäiseen paikkaansa</strong> palauttaa ne paikoilleen, myös vain osan niistä, ei koskaan olemassa olevan tiedoston päälle;",
+      "<strong>Päivitä</strong> lukee luettelon uudelleen, <strong>Avaa lokikansio</strong> avaa kansion, johon se on tallennettu."
+     ]
+    ]
+   ],
+   [
+    "Asetukset",
+    [
+     [
+      "<strong>Kieli</strong>: automaattinen (järjestelmän kieli) tai jokin 27 kielestä. Tulee voimaan seuraavalla käynnistyskerralla;",
+      "<strong>Ulkoasu</strong>: Nestemäinen lasi (oletus), Perinteinen, Valtameri, Auringonlasku, Metsä, Laventeli, Suuri kontrasti. Suuri kontrasti käyttää puhdasta mustaa ja valkoista sekä vahvoja reunoja heikkonäköisille. Vaalea tai tumma vaihdetaan oikean alakulman painikkeella; aluksi noudatetaan järjestelmän teemaa;",
+      "<strong>Koko</strong>: suurempi tai pienempi teksti ja painikkeet, 80 %:sta 175 %:iin;",
+      "<strong>Käynnistyksessä</strong>: <strong>muistaa kunkin osion viimeisimmät arvot</strong> (oletuksena päällä) palauttaa kentät sellaisiksi kuin ne olivat sulkiessasi; <strong>Unohda muistetut arvot</strong> poistaa ne mutta säilyttää esiasetukset ja profiilit;",
+      "<strong>Ilmoitukset</strong>: <strong>ilmoita, kun pitkä työ valmistuu (kun ikkuna on taustalla)</strong>, oletuksena pois päältä;",
+      "<strong>Pilvi</strong>: <strong>älä lue vain pilvessä olevia tiedostoja (OneDrive, iCloud...): lukeminen lataa ne</strong>, oletuksena päällä (katso alta);",
+      "<strong>Versio</strong>: <strong>ilmoita, kun uusi versio ilmestyy</strong> ja <strong>Tarkista nyt</strong>;",
+      "<strong>Resurssienhallinta</strong>, vain Windows: kohta ”Avaa Master Organizerilla” kansion valikossa (hiiren oikea painike);",
+      "<strong>Profiilit</strong>: <strong>Tallenna kaikki osiot profiiliksi...</strong> muistaa kaikkien osioiden kentät yhdessä nimellä; <strong>Lataa</strong> palauttaa ne, <strong>Poista</strong> poistaa valitun profiilin."
+     ],
+     "Vain pilvessä olevat tiedostot: OneDrivessa (Tiedostot tarvittaessa), iCloud Drivessa ja vastaavissa palveluissa levyllä on vain tiedoston nimi, ja sisällön lukeminen lataa sen, joskus gigatavuja. Kun valinta on päällä, sisältöä lukevat osiot (tarkistussummat, eheys, kaksoiskappaleet, tunnisteet, kuvat, arkistot, esikatselut) ohittavat nämä tiedostot ja kertovat, montako ne ohittivat. Nimeä uudelleen, Siirrä, Siivous, Tila ja Analyysi eivät lue sisältöä ja käsittelevät niitä kuten muita. Tunnistus toimii Windowsissa ja Macissa; Linuxissa niiden tunnistamiseen ei ole yhteistä tapaa."
+    ]
+   ],
+   [
+    "Turvallisuus ja tiedot",
+    [
+     "Säännöt, jotka pätevät jokaisessa osiossa:",
+     [
+      "ensin esikatselu: mihinkään ei kosketa ennen kuin painat suorituspainiketta ja vahvistat;",
+      "ei koskaan korvaamista: jos nimi on jo käytössä, tiedostosta tulee ”nimi (2)”;",
+      "poistetut tiedostot menevät yleensä järjestelmän Roskakoriin (Macissa Finderin roskakoriin, Linuxissa työpöydän roskakoriin), josta tiedoston voi palauttaa myös Lokin kautta. Kun käytössä on <strong>Poista valitut pysyvästi</strong> -painike, tiedosto ei kulje Roskakorin kautta eikä sitä voi palauttaa, ei edes Lokista;",
+      "uudelleennimeämiset, siirrot ja tunnisteet voi kumota Lokista."
+     ],
+     "Missä ohjelman tiedot säilytetään (asetukset, esiasetukset, profiilit ja TMDB-avain tiedostossa settings.json; Loki history-kansiossa; ajastusten tulokset):",
+     [
+      "Windows: %LOCALAPPDATA%\\organizer;",
+      "Windowsin siirrettävä versio: data-kansio .exe-tiedoston vieressä;",
+      "macOS: ~/Library/Application Support/organizer;",
+      "Linux: ~/.local/share/organizer (tai XDG_DATA_HOME-muuttujan määräämä kansio)."
+     ],
+     "Yksityisyys: ei tiliä eikä telemetriaa. Ohjelma muodostaa verkkoyhteyden vain, kun pyydät sitä: winget, apt, pacman tai Homebrew asennuksiin, FFmpegin ja ab-av1:n lataukset GitHubista sekä Media-osion palvelut (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), jotka saavat haetun nimikkeen ja IP-osoitteesi. Itsestään, enintään kerran päivässä, se lukee uusimman versionumeron Master Organizerin sivustolta: sivusto saa IP-osoitteesi ja käyttämäsi version. Tämän voi kytkeä pois asetuksissa.",
+     "Kun uusi versio ilmestyy, alapalkkiin tulee painike ”Versio … saatavilla”. Se näyttää tiedoston SHA-256-tarkistussumman ja avaa lataussivun: Master Organizer ei lataa eikä asenna mitään itsestään.",
+     "Master Organizer on vapaa ohjelma (GPL-3.0-or-later), joka tarjotaan sellaisenaan ja ilman takuuta. Pidä tärkeistä tiedostoista varmuuskopio, tarkista esikatselu ja käytä ohjelmaa vain tiedostoihin, joita sinulla on oikeus hallita."
+    ]
+   ],
+   [
+    "Komentorivi ja pikanäppäimet",
+    [
+     "Pikanäppäimet:",
+     [
+      "<kbd>Ctrl</kbd>+<kbd>K</kbd> (Macissa <kbd>Cmd</kbd>+<kbd>K</kbd>): hae osiota; <kbd>Enter</kbd> avaa ensimmäisen löytyneen, <kbd>Esc</kbd> sulkee;",
+      "vasemman reunan valikossa nuolet ylös ja alas siirtävät seuraavaan kohtaan, <kbd>Enter</kbd> tai <kbd>Space</kbd> avaa sen; <kbd>Tab</kbd> siirtyy säätimestä seuraavaan."
+     ],
+     "Kun Master Organizer käynnistetään argumenttien kanssa, se toimii ilman ikkunaa samoilla toiminnoilla. Ilman valitsinta --applica se näyttää vain esikatselun eikä koske mihinkään; poistettu menee aina Roskakoriin; <kbd>Ctrl</kbd>+<kbd>C</kbd> pysäyttää työn ja säilyttää osittaisen tuloksen. --help luettelee komennot, --version näyttää version, --json antaa tulosteen JSON-muodossa. Paluukoodit: 0 kaikki kunnossa, 1 virheitä työn aikana, 2 väärä komento.",
+     "Komennot: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Jokaisella komennolla on oma --help. Komento apri ja perään kansio avaa sen sijaan ikkunan valmiiksi siihen kansioon.",
+     "Windowsissa ohjelma kirjoittaa siihen päätteeseen, josta se käynnistettiin."
+    ]
+   ],
+   [
+    "Ulkoiset ohjelmat",
+    [
+     "Jotkin työt käyttävät muiden tekijöiden ohjelmia. Ne eivät sisälly Master Organizeriin: se löytää ne, jos ne ovat jo tietokoneella, tai asentaa ne pyynnöstäsi sen osion painikkeesta, joka niitä käyttää. Ennen asentamista ohjelma näyttää, mitä se tekee, ja pyytää vahvistuksen. <strong>Poista</strong>-painikkeet poistavat vain Master Organizerin asentamat kopiot.",
+     [
+      "FFmpeg (LGPL-2.1+ / GPL-2.0+): muuntaa videota ja ääntä. Windowsissa ja Linuxissa <strong>Asenna FFmpeg</strong> lataa BtbN/FFmpeg-Buildsin GPL-version GitHubista, tarkistaa sen SHA-256-tarkistussumman ja tallentaa sen ohjelman tietoihin; Macissa se käyttää Homebrew’ta. Myös järjestelmässä jo oleva FFmpeg toimii. <strong>Tarkista päivitykset itse kerran päivässä</strong> koskee Master Organizerin asentamaa versiota;",
+      "ab-av1 (MIT): automaattinen laatu VMAF:llä ja enimmäiskoon haku. Windowsissa ja Linuxissa (64-bittinen Intel/AMD) se ladataan GitHubista SHA-256-tarkistuksella; Macissa ja ARM-tietokoneissa se asennetaan Homebrew’lla;",
+      "MKVToolNix (GPL-2.0): mkvmerge muotoa ”MKV ilman uudelleenkoodausta” varten. winget Windowsissa, Homebrew Macissa, apt tai pacman Linuxissa. Painike tulee näkyviin, kun valitset sen muodon;",
+      "7-Zip (LGPL-2.1 + unRAR): avaa 7z- ja rar-tiedostot Arkistot-osiossa. winget, Homebrew, apt (p7zip-full) tai pacman (p7zip);",
+      "WinRAR / UnRAR (suljettu ohjelma): avaa rar-tiedostot, kun 7-Zip puuttuu. winget Windowsissa, Homebrew Macissa; ei Linuxissa;",
+      "Ghostscript (AGPL-3.0): pakkaa PDF-tiedostoja. winget, Homebrew, apt tai pacman;",
+      "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): käytetään levyihin ja ääni-CD-levyihin."
+     ],
+     "macOS:ssä Homebrew on pakollinen: jos se puuttuu, ohjelma kertoo sen (se asennetaan osoitteesta brew.sh). Linuxissa asennus kysyy salasanaa pkexecillä. Lisenssiluettelo on myös kohdassa <strong>Tietoja ja lisenssi</strong>, otsikon <strong>Kolmansien osapuolten ohjelmat ja lisenssit</strong> alla."
+    ]
+   ],
+   [
+    "Yleisiä ongelmia",
+    [
+     [
+      "Osio kertoo ohittaneensa joitakin vain pilvessä olevia tiedostoja: ne ovat OneDriven, iCloudin tai vastaavan palvelun tiedostoja, joita ei ole vielä ladattu. Lataa ne ensin tai kytke valinta pois asetuksissa, tietäen, että niiden lukeminen lataa ne.",
+      "Kieli ei vaihdu: muutos tulee voimaan ohjelman seuraavalla käynnistyskerralla.",
+      "Arkisto näkyy tilassa ”vioittunut tai salasanalla suojattu”: salasanalla suojatut arkistot eivät avaudu. 7z ja rar tarvitsevat 7-Zipin (tai rar-tiedostoille WinRARin).",
+      "Muunna videot pysähtyy virheeseen AV1:n kanssa: käytössä olevassa FFmpegissä ei ole SVT-AV1-kooderia. Asenna FFmpeg osion painikkeesta.",
+      "”Enimmäiskoko liian pieni tälle tiedostolle”: valitse suurempi prosenttiosuus tai enemmän GB:tä. Enimmäiskoko edellyttää myös, että FFmpeg pystyy lukemaan tiedoston keston.",
+      "Tiedosto ei mene Roskakoriin Windowsissa, koska polku on liian pitkä: lyhennä kansioiden nimiä (Ongelmalliset nimet -osio löytää ne).",
+      "HEIC-kuvat eivät näy Kuvat-osiossa: tätä muotoa ei toistaiseksi voi lukea.",
+      "Linuxissa Ohjelmat sanoo, että pkexec puuttuu: asenna polkit-paketti (pkexec). Linuxissa ilman systemd:tä Ajasta ei voi rekisteröidä tarkistusta: käytä cronia sen ehdottamalla komennolla.",
+      "Macissa asennuspainike sanoo ”Homebrew tarvitaan”: asenna Homebrew osoitteesta brew.sh ja yritä uudelleen.",
+      "Osio näyttää sisältönsä sijaan ”virhe”: valitse se uudelleen valikosta yrittääksesi uudelleen, ja jos ongelma jatkuu, ilmoita siitä."
+     ]
+    ]
+   ],
+   [
+    "Ilmoita ongelmasta",
+    [
+     "Kohdassa <strong>Tietoja ja lisenssi</strong> (oikealla alhaalla) ovat <strong>Kopioi tiedot ilmoitusta varten</strong> ja linkki <strong>Ilmoita ongelmasta</strong>, joka avaa projektin ongelmasivun GitHubissa. Ohjelma ei lähetä mitään itsestään: kopioit tekstin ja liität sen ilmoitukseen.",
+     "Kopioitu teksti sisältää:",
+     [
+      "Master Organizerin version, järjestelmän ja arkkitehtuurin;",
+      "kielen, ulkoasun ja teeman;",
+      "onko kyseessä siirrettävä vai asennettu versio;",
+      "löytyivätkö FFmpeg, Ghostscript ja 7-Zip (Macissa myös Homebrew);",
+      "osioiden virheet tämän istunnon aikana."
+     ],
+     "Se ei sisällä henkilökohtaisia polkuja: kotikansiosta tulee ~ ja käyttäjänimestäsi &lt;user&gt;. Lue se silti ennen liittämistä."
     ]
    ]
   ]

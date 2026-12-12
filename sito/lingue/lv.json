@@ -86,7 +86,7 @@
    ],
    [
     "Attēli",
-    "Mainiet formātu (JPG, PNG, WebP, lasa HEIC), samaziniet izmēru, noņemiet GPS atrašanās vietu vai visus slēptos datus. Datu noņemšana no JPG to nesaspiež atkārtoti."
+    "Mainiet formātu (JPG, PNG, WebP), samaziniet izmēru, noņemiet GPS atrašanās vietu vai visus slēptos datus. Datu noņemšana no JPG to nesaspiež atkārtoti."
    ],
    [
     "Analīze",
@@ -109,8 +109,8 @@
     "Redziet katru failu, tā jauno nosaukumu un kur tas nonāks, pirms kaut kas tiek aizskarts."
    ],
    [
-    "Tikai atkritne",
-    "Nekas netiek neatgriezeniski dzēsts: viss, ko noņemat, gaida sistēmas atkritnē."
+    "Vispirms atkritnē",
+    "Viss, ko noņemat, nonāk sistēmas atkritnē (Mac datorā – Trash). Neatgriezeniska dzēšana notiek tikai tur, kur jūs to izvēlaties, pēc papildu jautājuma."
    ],
    [
     "Nekad nepārrakstīt",
@@ -128,8 +128,8 @@
   "d_h2": "Lejupielāde",
   "d_sotto": "Windows ir divi veidi: pārnēsājamā versija, tikai .exe fails, ko var atvērt pat no USB zibatmiņas, vai instalētājs.",
   "d_per": {
-    "exe": "Pārnēsājamā: tikai .exe fails, nekas nav jāinstalē.",
-    "setup": "Instalētājs: izvēlne Sākt, noņemams Windows lietotņu sarakstā, bez administratora tiesībām."
+   "exe": "Pārnēsājamā: tikai .exe fails, nekas nav jāinstalē.",
+   "setup": "Instalētājs: izvēlne Sākt, noņemams Windows lietotņu sarakstā, bez administratora tiesībām."
   },
   "d_col": [
    "Versija",
@@ -384,6 +384,462 @@
     [
      "Vietne darbojas ar tastatūru, atbilst AA kontrastam un aptur animācijas, kad sistēma lūdz samazinātu kustību; pastāstiet mums par problēmām.",
      "Mēs neatbildam par ārējām vietnēm, uz kurām veidojam saites. Piemērojami Itālijas tiesību akti; patērētājiem saglabājas tiesības vērsties savas dzīvesvietas tiesās."
+    ]
+   ]
+  ]
+ },
+ "doc": {
+  "titolo": "Dokumentācija",
+  "intro": "Kā lietot Master Organizer, sadaļu pa sadaļai, sistēmās Windows, macOS un Linux. Katra sadaļa vispirms parāda, ko tā darīs, un aiztiek tikai to, ko atstājat atzīmētu.",
+  "indice": "Šajā lapā",
+  "sezioni": [
+   [
+    "Instalēšana un pirmā palaišana",
+    [
+     "Master Organizer ir viena programma operētājsistēmām Windows, macOS un Linux. Funkcijas visās trīs sistēmās ir vienādas; kur kas atšķiras, šajā lapā tas ir norādīts.",
+     [
+      "Windows 10 (versija 1809 vai jaunāka) vai Windows 11, 64 bitu. Ir divi veidi: pārnēsājamā versija – viens .exe fails, ko var atvērt pat no USB zibatmiņas, un instalētājs, kas pievieno programmu izvēlnei Sākt, ko var noņemt no Windows lietotnēm un kas neprasa administratora tiesības.",
+      "64 bitu Linux: AppImage (viens fails, darbojas gandrīz jebkurā distribūcijā ar glibc 2.28 vai jaunāku), .deb pakotne sistēmām Ubuntu, Debian un Mint, pakotne sistēmām Arch, Manjaro un EndeavourOS vai tikai pati programma. Pakotnēm vajadzīgs glibc 2.35, un tās pievieno Master Organizer lietotņu izvēlnei.",
+      "macOS 12 Monterey vai jaunāka, Mac datoriem ar Apple mikroshēmām vai Intel procesoriem: atveriet .dmg failu un ievelciet Master Organizer mapē Applications (Lietotnes)."
+     ],
+     "Pirmajā palaišanā Windows var parādīt paziņojumu „Windows aizsargāja datoru”: tā notiek ar jaunām programmām bez digitālā paraksta. Pārbaudiet, vai lejupielādētā faila SHA-256 kontrolsumma sakrīt ar lejupielādes lapā publicēto, tad izvēlieties „Papildinformācija” un „Tāpat palaist”.",
+     "Mac datorā pirmajā palaišanā macOS var paziņot, ka nevar pārbaudīt izstrādātāju: tā notiek ar lietotnēm, ko nav parakstījis Apple. Pārbaudiet SHA-256 kontrolsummu (terminālī: shasum -a 256, aiz tā faila nosaukums), tad atveriet System Settings (Sistēmas iestatījumi), Privacy & Security (Privātums un drošība) un izvēlieties „Tomēr atvērt”.",
+     "Pārnēsājamā Windows versija glabā iestatījumus un vēsturi mapē data blakus .exe failam. Ja šajā mapē nevar rakstīt (piemēram, diskā, kas paredzēts tikai lasīšanai), tā izmanto lietotāja mapi tāpat kā instalētā versija."
+    ]
+   ],
+   [
+    "Logs un darba gaita",
+    [
+     "Kreisajā pusē ir izvēlne, sadalīta grupās: Pārskats, Failu rīki, Pārbaude, Automātiski, Mediji un Sistēma. Labajā pusē ir izvēlētā sadaļa ar virsrakstu un palīdzības rindu. Apakšā ir statusa josla ar progresu, pogu <strong>Apturēt</strong>, ziņojumiem, pogu <strong>Gaišā tēma</strong> vai <strong>Tumšā tēma</strong> un <strong>Informācija un licence</strong>.",
+     "Kad programma atveras, jūs sākat no sadaļas <strong>Sākums</strong>: katrai sadaļai ir flīze ar divām rindām, kas paskaidro, kam tā paredzēta. Noklikšķinot uz flīzes, sadaļa atveras.",
+     "Lai uzreiz pārietu uz sadaļu, nospiediet <kbd>Ctrl</kbd>+<kbd>K</kbd> (Mac datorā <kbd>Cmd</kbd>+<kbd>K</kbd>) un ierakstiet daļu no tās nosaukuma vai no tā, ko vēlaties izdarīt. <kbd>Enter</kbd> atver pirmo atrasto sadaļu, <kbd>Esc</kbd> aizver meklēšanu.",
+     "Gandrīz katra sadaļa strādā ar mapi. To var izvēlēties trīs veidos:",
+     [
+      "ierakstiet ceļu laukā <strong>Mape</strong> vai izvēlieties to ar blakus esošo pogu;",
+      "ievelciet mapi logā (fails nozīmē tā mapi). Sadaļas iekšienē mape nonāk šajā sadaļā; no sākuma ekrāna tā nonāk visās sadaļās un atveras pirmā – Pārdēvēt;",
+      "Windows sistēmā ar peles labo pogu noklikšķiniet uz mapes failu pārlūkā un izvēlieties „Atvērt ar Master Organizer”, ja to esat ieslēguši sadaļā Iestatījumi: logs atveras jau ar šo mapi."
+     ],
+     "Darbs vienmēr notiek pēc viena parauga: vispirms priekšskatījums, tad izpilde. Priekšskatījuma poga (<strong>Priekšskatījums</strong>, <strong>Meklēt</strong>, <strong>Pārbaudīt</strong> atkarībā no sadaļas) tabulā parāda, kas notiktu ar katru failu, neko neaiztiekot. Tiek izpildīts tikai tas, kas paliek atzīmēts. Rindas ar problēmu (nosaukums jau aizņemts, fails nav nolasāms) paliek bloķētas, un piezīmju kolonna paskaidro, kāpēc. Pirms darbības programma lūdz apstiprinājumu.",
+     "Darbi notiek fonā: logu var turpināt lietot, un josla apakšā rāda progresu. <strong>Apturēt</strong> pārtrauc pašreizējo darbu. Tas, kas jau izdarīts, paliek izdarīts un tiek ierakstīts Žurnālā; pārējais netiek aiztikts.",
+     "Ja darbs ilgst vismaz 20 sekundes un tikmēr logs nav priekšplānā, programma, darbu pabeidzot, var nosūtīt sistēmas paziņojumu. Paziņojumu ieslēdz sadaļā Iestatījumi (pēc noklusējuma tas ir izslēgts).",
+     "Katras sadaļas ar laukiem augšējā labajā stūrī ir <strong>Sagataves</strong>: <strong>Saglabāt...</strong> atceras sadaļas vērtības ar nosaukumu, nosaukuma izvēle izvēlnē tās atjauno, <strong>Noņemt</strong> izdzēš izvēlēto."
+    ]
+   ],
+   [
+    "Pārdēvēt",
+    [
+     "Maina daudzu failu nosaukumus vienlaikus. Izvēlieties mapi un noteikumus, nospiediet <strong>Priekšskatījums</strong> un pārbaudiet jaunā nosaukuma kolonnu, tad <strong>Pārdēvēt atzīmētos</strong>.",
+     "Kuri faili:",
+     [
+      "<strong>arī apakšmapes</strong> iekļauj apakšmapēs esošos failus;",
+      "<strong>tikai paplašinājumi</strong> ierobežo ar uzskaitītajiem tipiem;",
+      "<strong>secība</strong> (nosaukums, datums, izmērs) nosaka failu secību katrā mapē, noder numurēšanai. „nosaukums” ievēro dabisko secību (fails 2 pirms faila 10)."
+     ],
+     "Noteikumi vienmēr tiek piemēroti šādā secībā: veidne, atrast un aizvietot, tīrīšana, burtu reģistrs, priedēklis un piedēklis, numurēšana, paplašinājums.",
+     [
+      "<strong>Veidne</strong>: jaunais nosaukums, pēc noklusējuma {nome}. Var izmantot {nome} (nosaukums), {n} (numurs), {cartella} (mape), {ext}, {data:%Y-%m-%d} (foto uzņemšanas datums vai, ja tā nav, izmaiņu datums), {mdata:%Y-%m-%d} (izmaiņu datums), dziesmu tagus {artista}, {titolo}, {album}, {traccia:2}, {anno}, kā arī epub un PDF failu {autore} un {titolo}.",
+      "<strong>Atrast</strong> un <strong>aizvietot ar</strong>: aizvieto teksta daļu. <strong>regex</strong> to uztver kā regulāro izteiksmi; bez <strong>starp lielajiem un mazajiem burtiem</strong> meklēšana neņem vērā lielos un mazos burtus.",
+      "<strong>Tīrīt</strong>: <strong>noņemt diakritiskās zīmes</strong>, <strong>dubultas atstarpes</strong> (samazina dubultas atstarpes un noņem atstarpes malās), pasvītras atstāt kā ir, pārvērst atstarpēs vai atstarpes pārvērst pasvītrās, <strong>noņemt rakstzīmes</strong>, lai izdzēstu izvēlētas rakstzīmes, un <strong>lielie burti</strong>: bez izmaiņām, mazie burti, lielie burti, sākumburti, teikums.",
+      "<strong>Pievienot</strong>: <strong>priedēklis</strong>, <strong>piedēklis</strong> un <strong>paplašinājums</strong> (bez izmaiņām, mazie burti vai paša ierakstīts).",
+      "<strong>Numurēt</strong>: nē, priedēklis vai piedēklis; <strong>no</strong>, <strong>solis</strong>, <strong>cipari</strong> (ar nullēm sākumā) un <strong>atdalītājs</strong>. <strong>sākt no jauna katrā mapē</strong> sāk skaitīšanu no sākuma katrā apakšmapē."
+     ],
+     "Rinda paliek bloķēta, ja jaunais nosaukums sakrīt ar cita faila nosaukumu, ja fails ar šādu nosaukumu jau pastāv (pat ja atšķiras tikai burtu lielums), ja tas satur neatļautas rakstzīmes, beidzas ar atstarpi vai punktu, ir rezervēts Windows nosaukums (CON, NUL, COM1 un līdzīgi) vai ir garāks par 240 rakstzīmēm. Šīs pārbaudes darbojas visās sistēmās, lai faili būtu lietojami arī Windows vidē.",
+     "Pārdēvēšana notiek caur pagaidu nosaukumiem, tāpēc darbojas arī nosaukumu apmaiņa un tikai burtu lieluma maiņa. Neviens fails nenonāk virs cita. Ja apturat darbu vai rodas kļūda, nosaukumi atgriežas iepriekšējā stāvoklī. Visu var atsaukt sadaļā Žurnāls."
+    ]
+   ],
+   [
+    "Dublikāti",
+    [
+     "Atrod failu dublikātus un atstāj tikai vienu kopiju. Izvēlieties <strong>Režīms</strong> un nospiediet <strong>Meklēt</strong>: katrā grupā zaļais fails ir tas, kas paliek, pārējie ir atzīmēti.",
+     [
+      "<strong>identisks saturs (droši)</strong>: faili, kas ir vienādi baitu pa baitam, pat ar dažādiem nosaukumiem. Tukši faili (0 baitu) netiek ņemti vērā.",
+      "<strong>līdzīgs nosaukums: x (1), x_compressed</strong>: kopijas, piemēram, „x (1).pdf” vai „x_compressed.pdf” blakus „x.pdf”. Kopijas ar atšķirīgu saturu tiek parādītas, bet netiek aiztiktas.",
+      "<strong>vienādas mapes divos ceļos</strong>: salīdzina vienāda nosaukuma apakšmapes laukā <strong>Mape</strong> un laukā <strong>Otra mape</strong>. Ja tajās ir vieni un tie paši faili ar vienādu saturu, dublikāts otrajā ceļā visā kopumā nonāk Atkritnē; tas, kas ir pirmajā ceļā, vienmēr paliek.",
+      "<strong>e-grāmatas: tas pats nosaukums, dažādi formāti</strong>: viena un tā pati grāmata vairākos formātos (nosaukums ņemts no faila nosaukuma). Tiek paturēts vēlamākais formāts secībā, kas ierakstīta laukā <strong>formāti, vispirms vēlamākais</strong> (pēc noklusējuma epub, azw3, mobi, azw, pdf, fb2), tikai ja fails ir vesels. <strong>arī starp dažādām mapēm</strong> paplašina meklēšanu, <strong>rūpīga pārbaude (lēna)</strong> pārbauda failus pilnībā.",
+      "<strong>otrās mapes dublikāti, kas jau ir pirmajā</strong>: piedāvā noņemt no otrās mapes failus, kas identiski ir arī pirmajā. Pirmā mape nekad netiek aiztikta; abas mapes nedrīkst būt viena un tā pati, un viena nedrīkst atrasties otrā.",
+      "<strong>līdzīgi foto (viens un tas pats foto, dažāda izšķirtspēja)</strong>: atrod vienu un to pašu foto, kas saglabāts dažādos izmēros vai ar dažādu saspiešanu, un patur to, kurā ir visvairāk pikseļu. <strong>līdzība 0-12</strong>: lielāka vērtība nozīmē plašākas grupas un lielāku kļūdu risku (pēc noklusējuma 6). <strong>Skatīt grupas foto</strong> parāda līdz 6 sīktēliem blakus."
+     ],
+     "Satura un līdzīgu nosaukumu režīmos nolaižamais saraksts <strong>paturēt</strong> nosaka, kura kopija paliek: vecākā, jaunākā, ar īsāko ceļu, mazākā, lielākā. <strong>ar x_compressed paturēt</strong> izvēlas starp oriģinālu un saspiesto versiju. Lai to mainītu manuāli, atlasiet rindu un nospiediet <strong>Paturēt izvēlēto</strong>.",
+     "Beigās izvēlieties <strong>Atzīmētos uz Atkritni</strong> (tos var atjaunot no Žurnāla) vai <strong>Dzēst atzīmētos uz visiem laikiem</strong> (tos nevar atjaunot). Tieši pirms katra faila noņemšanas programma vēlreiz pārbauda, vai paturamā kopija joprojām ir vietā un vai tās saturs nav mainījies; pretējā gadījumā šo failu izlaiž."
+    ]
+   ],
+   [
+    "Pārvietot un kārtot",
+    [
+     "Saliek failus pareizajās mapēs. Izvēlieties mapi <strong>No</strong>, mapi <strong>Uz</strong> un <strong>Režīms</strong>:",
+     [
+      "<strong>savākt vienā mapē</strong>: visi atrastie faili nonāk vienā mapē;",
+      "<strong>kārtot A-Z (#)</strong>: viena mape katram pirmajam burtam; cipari, simboli un citi alfabēti nonāk mapē „#”;",
+      "<strong>kārtot pēc paplašinājuma</strong>: mapes, piemēram, PDF vai EPUB; faili bez paplašinājuma nonāk mapē SENZA_ESTENSIONE;",
+      "<strong>kārtot pēc uzņemšanas datuma (Gads/Mēnesis)</strong>: mapes, piemēram, 2026/2026-12, izmantojot foto uzņemšanas datumu vai, ja tā nav, izmaiņu datumu."
+     ],
+     "<strong>arī apakšmapes</strong> un <strong>tikai paplašinājumi (piem., pdf, epub)</strong> nosaka, kuri faili tiek ņemti. <strong>kopēt, nevis pārvietot</strong> atstāj oriģinālus savā vietā.",
+     "Nospiediet <strong>Priekšskatījums</strong>, lai redzētu, kur nonāks katrs fails, tad <strong>Izpildīt atzīmētos</strong>. Ja mērķa vietā jau ir fails ar tādu pašu nosaukumu, rinda ir sarkana un fails tiks saglabāts kā „nosaukums (2)”: nekas netiek pārrakstīts. Starp dažādiem diskiem fails vispirms tiek nokopēts, pārbaudīts un tikai tad oriģināls tiek noņemts.",
+     "Pārvietošanu var atsaukt no Žurnāla; kopēšanu nevar (oriģināli palika savā vietā).",
+     "<strong>noņemt palikušās tukšās mapes</strong> darbojas tikai pārvietojot: beigās tas noņem visas tukšās apakšmapes mapē <strong>No</strong>, arī tās, kas bija tukšas jau iepriekš. Tukšās mapes tiek noņemtas uzreiz, tās nenonāk Atkritnē."
+    ]
+   ],
+   [
+    "Tīrīšana",
+    [
+     "Atrod noņemamus failus un mapes. Trīs režīmi:",
+     [
+      "<strong>paturēt tikai šos paplašinājumus</strong>: piedāvā visus failus, kuriem NAV laukā <strong>paplašinājumi</strong> ierakstīto paplašinājumu (pēc noklusējuma pdf, epub). Lauks nedrīkst būt tukšs;",
+      "<strong>faili, kas mainīti starp diviem datumiem</strong>: faili, kas mainīti laikā starp <strong>no</strong> un <strong>līdz</strong> (diena/mēnesis/gads, abi gali ieskaitot);",
+      "<strong>tukšas mapes</strong>: tukšas mapes, arī tās, kurās ir tikai citas tukšas mapes."
+     ],
+     "Nospiediet <strong>Priekšskatījums</strong>: visas rindas ir atzīmētas; noņemiet atzīmi no tā, ko vēlaties paturēt. Tad <strong>Atzīmētos uz Atkritni</strong> (var atjaunot no Žurnāla) vai <strong>Dzēst atzīmētos uz visiem laikiem</strong> (nevar atjaunot). Mape, kas pa to laiku vairs nav tukša, tiek izlaista."
+    ]
+   ],
+   [
+    "Integritāte",
+    [
+     "Pārbauda, vai faili nav bojāti vai nepilnīgi: PDF, EPUB, CBZ un ZIP, MOBI, AZW un AZW3, JPG, PNG, GIF un BMP attēli. <strong>tikai paplašinājumi</strong> ierobežo pārbaudi ar šiem tipiem.",
+     "Parastā pārbaude aplūko faila sākumu un beigas un arhīvu rādītāju. <strong>rūpīgi (nolasa visu, lēni)</strong> nolasa visu: pārbauda arhīvu saturu un atkodē attēlus.",
+     "Nospiediet <strong>Pārbaudīt</strong>: faili ar problēmu tiek parādīti sarkanā krāsā kopā ar iemeslu. Neviens nav atzīmēts: jūs paši izlemjat, ko noņemt ar <strong>Atzīmētos uz Atkritni</strong> vai <strong>Dzēst atzīmētos uz visiem laikiem</strong>. Fails, ko programma nevar pārbaudīt (nezināms formāts, šifrēts PDF, fails, ko bloķē cita programma), nekad netiek atzīmēts kā bojāts."
+    ]
+   ],
+   [
+    "Kontrolsummas",
+    [
+     "Saglabā katra mapē esošā faila SHA-256 kontrolsummu un vēlāk atrod failus, ko disks ir sabojājis, lai gan neviens tos nav aiztikis. Neko neizdzēš un nepārvieto.",
+     [
+      "<strong>Izveidot vai atjaunināt kontrolsummas</strong> ieraksta failu .organizer_impronte.json mapes iekšienē, tāpēc kontrolsummas ceļo kopā ar disku. Fails ar tādu pašu izmēru un datumu patur iepriekšējo kontrolsummu un netiek nolasīts vēlreiz: tā pa to laiku sabojāts fails nesaņem jaunu kontrolsummu. Ja apturat darbu pusceļā, iepriekšējais kontrolsummu fails paliek neskarts.",
+      "<strong>Pārbaude</strong> vēlreiz nolasa failus un salīdzina tos ar saglabātajām kontrolsummām (ar to apakšmapju izvēli, kas bija, kad tās tika izveidotas)."
+     ],
+     "Ko pārbaude var parādīt:",
+     [
+      "„BOJĀTS: saturs mainījies pats no sevis”: tas pats izmērs un tas pats datums, bet cits saturs. Tā ir diska bojājuma pazīme;",
+      "„kāds mainījis”: mainījies datums vai izmērs, tātad parasta labošana;",
+      "„trūkst”, „nevar nolasīt”, „jauns, bez kontrolsummas”."
+     ]
+    ]
+   ],
+   [
+    "Arhīvi",
+    [
+     "Strādā ar daudziem arhīviem vienlaikus. <strong>Režīms</strong> ir viens no šiem:",
+     [
+      "<strong>izpakot katru arhīvu mapē ar tā nosaukumu</strong>: „foto.tar.gz” kļūst par mapi „foto” blakus arhīvam. Ja šis nosaukums jau ir aizņemts, mape kļūst par „foto (2)”;",
+      "<strong>ievietot katru apakšmapi zip failā</strong>: katra tiešā apakšmape kļūst par „nosaukums.zip” blakus tai. Tikko ierakstītais zip tiek nolasīts vēlreiz, lai to pārbaudītu."
+     ],
+     "Formāti: zip, cbz un tar (arī .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) atveras vienmēr. 7z, rar un cbr vajadzīgs 7-Zip; ja 7-Zip nav, rar failus var atvērt arī ar UnRAR vai WinRAR rīku Rar. Tiek izveidoti tikai zip faili.",
+     "Rinda virs tabulas norāda, vai 7-Zip ir atrasts. Pogas <strong>Instalēt 7-Zip</strong> vai <strong>Atjaunināt 7-Zip</strong> un <strong>Instalēt WinRAR</strong> vai <strong>Atjaunināt WinRAR</strong> parāda komandu un pirms tās izpildes lūdz apstiprinājumu: winget sistēmā Windows, Homebrew Mac datorā, apt vai pacman sistēmā Linux. Linux sistēmai WinRAR nav: distribūciju 7-Zip jau atver rar failus.",
+     "<strong>Priekšskatījums</strong> pilnībā nolasa katru arhīvu un pārbauda tā saturu; rindas ar problēmām paliek bloķētas. <strong>Izpildīt atzīmētajiem</strong> izpako vai saspiež. Ar <strong>oriģināls Atkritnē, tikai ja izdevās</strong> pareizi izpakotie arhīvi (vai pareizi saspiestās mapes) nonāk Atkritnē, un tos var atjaunot no Žurnāla; izveidotās mapes un zip failus gan nevar atsaukt no Žurnāla.",
+     "Drošības noteikumi: izpakošana notiek pagaidu mapē, kas savu īsto nosaukumu saņem tikai beigās; nekas netiek rakstīts virs esošiem failiem; ceļi, kas izietu ārpus mērķa mapes, un saites tiek noraidīti vai izlaisti; ja deklarētais saturs kopā ar 200 MB rezervi neietilpst brīvajā vietā diskā, arhīvs netiek izpakots. Ar paroli aizsargāti arhīvi neatveras: tie tiek parādīti kā „bojāts vai aizsargāts ar paroli”."
+    ]
+   ],
+   [
+    "Problemātiski nosaukumi",
+    [
+     "Atrod nosaukumus, kas rada problēmas, it īpaši Windows sistēmā un ar citām programmām: pārāk garš ceļš (260 rakstzīmes vai vairāk), nosaukums, kas beidzas ar punktu vai atstarpi, Windows sistēmā neatļauta rakstzīme, rezervēts Windows nosaukums, tukšs fails (0 baitu, ar <strong>arī tukšie faili (0 baitu)</strong>), saite, kas nenorāda uz neko.",
+     "Nospiediet <strong>Meklēt</strong>, tad <strong>Sakārtot atzīmētos</strong>:",
+     [
+      "aizliegtās rakstzīmes kļūst par „_”, punkti un atstarpes beigās tiek noņemti, rezervēts nosaukums kļūst par „_NOSAUKUMS”;",
+      "tukšie faili nonāk Atkritnē: to rindas sākumā nav atzīmētas, jūs tās atzīmējat paši;",
+      "pārāk gari ceļi un bojātas saites tiek tikai parādīti."
+     ],
+     "Ja jaunais nosaukums jau ir aizņemts, tas kļūst par „nosaukums (2)”, nekad netiek rakstīts virs cita faila. Pārdēvēšanu var atsaukt no Žurnāla, tukšos failus var atjaunot no Atkritnes."
+    ]
+   ],
+   [
+    "Salīdzinājums",
+    [
+     "Salīdzina <strong>Mape A</strong> un <strong>Mape B</strong> failu pa failam pēc atrašanās vietas: tas pats ceļš abās mapēs. Katra atšķirība ir rinda: „tikai A”, „tikai B” vai „atšķirīgs”. Apakšā redzams, cik daudz abām mapēm ir kopīga.",
+     "Divi faili tiek uzskatīti par vienādiem, ja tiem ir vienāds izmērs un vienāds sākums; ar <strong>rūpīgi (nolasa visu, lēni)</strong> tiek salīdzināts viss saturs. <strong>tikai paplašinājumi</strong> ierobežo salīdzināšanu.",
+     "Rindas sākumā nav atzīmētas. Tad varat izvēlēties:",
+     [
+      "<strong>Atzīmētos nokopēt uz otru mapi</strong>: faili „tikai A” nonāk B, un faili „tikai B” nonāk A. „atšķirīgie” faili tiek ignorēti, jau esošs fails netiek pārrakstīts, nekas netiek izdzēsts;",
+      "<strong>Spogulis: padarīt B tādu pašu kā A (atzīmētie)</strong>: nokopē uz B to, kā trūkst; „atšķirīgajiem” failiem A versija aizstāj B versiju, un vecā B versija nonāk Atkritnē; faili „tikai B” nonāk Atkritnē. A netiek aiztikta. Visu, kas pamet B, var atjaunot no Žurnāla."
+     ],
+     "Ja salīdzināšana nebija pilnīga (apturēta vai mapes, ko nevar nolasīt), spogulis nenoņem failus „tikai B” un par to paziņo. Windows sistēmā un FAT diskos „Foto.jpg” un „foto.jpg” ir viens un tas pats fails."
+    ]
+   ],
+   [
+    "Vieta",
+    [
+     "Parāda, kur paliek vieta. <strong>Mērīt</strong> aprēķina katras apakšmapes izmēru (atsevišķie faili pašā mapē ir ieraksts „(faili šeit)”) un uzzīmē bloku karti, kurā smagākām mapēm ir lielāki bloki. Dubultklikšķis uz bloka atver šo apakšmapi, <strong>Augšējā mape</strong> atgriež līmeni augstāk.",
+     "Zem mapju tabulas ir 100 lielākie faili. Tikai tos var atzīmēt (sākumā neviens nav atzīmēts), lai nosūtītu uz Atkritni ar <strong>Atzīmētos failus uz Atkritni</strong> (tos var atjaunot no Žurnāla) vai noņemtu ar <strong>Dzēst atzīmētos uz visiem laikiem</strong>. Windows sistēmā ļoti garš ceļš (259 rakstzīmes vai vairāk) nevar nonākt Atkritnē."
+    ]
+   ],
+   [
+    "Analīze",
+    [
+     "Parāda, kas aizņem vietu mapē: katram paplašinājumam – cik failu ir un cik tie sver, sākot ar smagākajiem, un pēc tam 50 lielākos failus. Nospiediet <strong>Analizēt</strong>. Tā tikai lasa: neviens fails netiek aiztikts.",
+     "<strong>Eksportēt CSV</strong> saglabā rezultātu CSV failā (ieteiktais nosaukums analysis_YYYYMMDD.csv), ko var atvērt ar izklājlapu programmu."
+    ]
+   ],
+   [
+    "Vērot",
+    [
+     "Uzrauga mapi (piemēram, Lejupielādes) un sakārto jaunos failus, kas tajā nonāk. Izvēlieties <strong>Vērojamā mape</strong>, mapi <strong>Kārtot uz</strong> un <strong>Kā</strong>: pēc paplašinājuma, no A līdz Z, visus vienā mapē, pēc uzņemšanas datuma. <strong>tikai paplašinājumi</strong> ierobežo failu tipus.",
+     "Divi darba veidi:",
+     [
+      "<strong>paziņot man un gaidīt manu apstiprinājumu</strong>: jaunie faili uzkrājas tabulā, un jūs tos pārvietojat paši ar <strong>Pārvietot atzīmētos</strong>;",
+      "<strong>pārvieto pats (var atsaukt no Žurnāla)</strong>: katrs jauns fails tiek pārvietots, neko nejautājot. Sākot programma lūdz apstiprinājumu."
+     ],
+     "<strong>Sākt / Apturēt</strong> ieslēdz un izslēdz vērošanu. <strong>pārbaudīt ik pēc (s)</strong> ir sekunžu skaits starp mapes pārbaudēm (pēc noklusējuma 10). <strong>fails nemainīgs vismaz (s)</strong> ir sekunžu skaits, cik ilgi failam jāpaliek nemainīgam, lai to uzskatītu par pabeigtu (pēc noklusējuma 10); Windows sistēmā tas arī nedrīkst būt atvērts rakstīšanai citā programmā.",
+     "Kas netiek ņemts: faili, kas jau bija mapē, kad ieslēdzāt vērošanu, apakšmapes, notiekošas lejupielādes (.part, .crdownload, .tmp un līdzīgi), faili, kuru nosaukums sākas ar „~$” vai ar punktu, saites un Windows sistēmā slēptie vai sistēmas faili. Vienā reizē ne vairāk kā 50 faili. Ja nosaukums jau ir aizņemts, fails tiek saglabāts kā „nosaukums (2)”.",
+     "Vērošana darbojas tikai tad, kad Master Organizer ir atvērts (arī ja izmantojat citu sadaļu). Kad programma ir aizvērta, nekas nenotiek: pārbaudēm ar aizvērtu programmu ir sadaļa Plānot."
+    ]
+   ],
+   [
+    "Plānot",
+    [
+     "Izpilda pārbaudi katru dienu noteiktā laikā, arī kad programma ir aizvērta. Izvēlieties <strong>Pārbaude</strong> (dublikāti pēc satura, līdzīgi foto, bojāti faili (ātrā pārbaude), mapju izmērs, analīze pēc paplašinājuma), <strong>Mape</strong> un laiku laukā <strong>katru dienu plkst.</strong> (24 stundu formāts HH:MM, pēc noklusējuma 03:00), tad <strong>Pievienot</strong>.",
+     "Plānota pārbaude veido tikai priekšskatījumu: tā nekad neko neizdzēš un nepārvieto. <strong>Skatīt pēdējo rezultātu</strong> parāda, ko tā atrada pēdējo reizi; lai rīkotos, atveriet atbilstošo sadaļu un apstipriniet paši. <strong>Izpildīt tagad</strong> uzreiz sāk pārbaudi, <strong>Noņemt</strong> to izdzēš.",
+     "Kur plānotā pārbaude tiek reģistrēta:",
+     [
+      "Windows: Uzdevumu plānotājs, mapē Organizer;",
+      "Linux: lietotāja systemd taimeris (ja dators plānotajā laikā bija izslēgts, pārbaude sākas, tiklīdz iespējams). Bez systemd programma par to paziņo un iesaka izmantot cron;",
+      "macOS: lietotāja launchd aģents."
+     ]
+    ]
+   ],
+   [
+    "Mediji",
+    [
+     "Sakārto filmu un seriālu, mūzikas, audiogrāmatu, grāmatu, komiksu un mangas, foto kolekcijas. Izvēlieties <strong>Kas</strong>, <strong>darbība</strong> un <strong>Mape</strong>, nospiediet <strong>Priekšskatījums</strong>, tad <strong>Izpildīt atzīmētos</strong>.",
+     "<strong>kārtot mapēs</strong> pārvieto failus struktūrā, ko izmanto mediju serveri (Jellyfin, Emby, Plex, Audiobookshelf, Komga), mapē <strong>Kārtot uz (tukšs = šeit)</strong>, kurai jāatrodas tajā pašā diskā. Nosaukums, gads un sērija tiek nolasīti no faila nosaukuma un blakus esošā .nfo faila, nevis no interneta. Piemēri:",
+     [
+      "filmas: Nosaukums (Gads)/Nosaukums (Gads).mkv;",
+      "seriāli: Nosaukums (Gads)/Season 01/Nosaukums - S01E02.mkv;",
+      "mūzika: Izpildītājs/Albums (Gads)/01 - Nosaukums.mp3 (vajadzīgi izpildītāja un albuma tagi);",
+      "audiogrāmatas: Autors/Nosaukums; grāmatas: Autors/Nosaukums/Nosaukums - Autors.epub;",
+      "komiksi: Sērija/Sērija #001.cbz; foto: gads un datums."
+     ],
+     "Subtitri, .nfo faili un attēli ar tādu pašu nosaukumu kā video tiek pārvietoti kopā. Rindas ar neatpazītu nosaukumu vai jau aizņemtu mērķi paliek bloķētas. Pārvietošanu var atsaukt no Žurnāla.",
+     "<strong>dati un vāciņi no interneta</strong> meklē datus tiešsaistē un ieraksta blakus failiem informācijas failus un vāciņus, ko nolasa mediju serveri. Esošie faili netiek aiztikti, un nekas netiek pārrakstīts. Rinda tiek atzīmēta automātiski tikai tad, ja atrastais nosaukums ir identisks (filmām arī gads); pārējām ir norāde „jāpārbauda” vai „nav atrasts”, un <strong>Mainīt atbilstību</strong> ļauj izvēlēties starp rezultātiem.",
+     [
+      "filmas un seriāli: TMDB. Vajadzīga bezmaksas atslēga, ko var pieprasīt vietnē themoviedb.org un ievadīt laukā <strong>TMDB atslēga</strong>; <strong>valoda</strong> ļauj izvēlēties starp it-IT un en-US. Ieraksta .nfo failus, plakātu un fonu;",
+      "mūzika: MusicBrainz un Cover Art Archive (album.nfo un cover.jpg, tikai ja mapē vēl nav vāciņa);",
+      "grāmatas un audiogrāmatas: Open Library (.opf informācijas fails un vāciņš);",
+      "komiksi un manga: AniList. Dati tiek ierakstīti failā ComicInfo.xml .cbz iekšienē: tiek izveidots jauns, pārbaudīts arhīvs, un oriģināls nonāk Atkritnē;",
+      "foto: datu no interneta nav."
+     ],
+     "Tiešsaistes pakalpojumi saņem tikai meklēto nosaukumu (un vajadzības gadījumā autoru vai gadu) un jūsu IP adresi.",
+     "<strong>kolekcijas pārbaude</strong> uzskaita, kā trūkst, izlaistos numurus un dublikātus; <strong>tehniskā informācija</strong> parāda ilgumu, formātu, izšķirtspēju, lappuses. Neviena no tām neko nemaina. <strong>Saglabāt sarakstu CSV</strong> saglabā tabulu."
+    ]
+   ],
+   [
+    "Tagi",
+    [
+     "Ieraksta daudzu failu tagus vienlaikus: audio faili mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, kā arī PDF un EPUB failu metadati. Tiešsaistē neko nemeklē.",
+     "Nospiediet <strong>Nolasīt mapi</strong>, lai redzētu pašreizējos tagus. <strong>Ielādēt izvēlēto laukos</strong> nokopē izvēlētās rindas tagus laukos. <strong>Darbība</strong> ir viena no šīm:",
+     [
+      "<strong>aizpildiet laukus augstāk</strong>: Nosaukums, Izpildītājs, Albums, Albuma izpildītājs, Gads, Ieraksts, Disks, Žanrs, Komponists, Komentārs. Tukšs lauks neko nemaina; lai notīrītu tagu, ierakstiet &lt;vuoto&gt;. PDF failos tiek izmantots nosaukums, izpildītājs (autors), komentārs (temats) un žanrs (atslēgvārdi); EPUB failos arī gads;",
+      "<strong>no faila nosaukuma</strong>: iegūst tagus no nosaukuma pēc lauka <strong>veidne</strong>, pēc noklusējuma {artist} - {title};",
+      "<strong>numurēt ierakstus</strong>: numurē failus katrā mapē nosaukumu secībā, sākot no lauka <strong>pirmais skaitlis</strong>, ar <strong>ar kopskaitu (3/12)</strong>, ja vēlaties arī kopskaitu."
+     ],
+     "<strong>Vāciņš</strong> ar <strong>Izvēlēties attēlu...</strong> ievieto JPG vai PNG attēlu (ne vairāk kā 10 MB) failos mp3, flac, ogg, opus, m4a un m4b.",
+     "Nospiediet <strong>Priekšskatījums</strong>, lai redzētu katru izmaiņu (veco un jauno vērtību), tad <strong>Izpildīt atzīmētos</strong>. Ja pēc priekšskatījuma maināt laukus, tas jāveic vēlreiz. Katrs audio fails tiek labots kopijā, pārbaudīts un tikai tad aizstāj oriģinālu; ja kaut kas nesakrīt, oriģināls paliek, kāds bija. PDF un EPUB failiem pilna kopija tiek glabāta programmas datos. Visu var atsaukt no Žurnāla, ja fails pa to laiku nav mainījies."
+    ]
+   ],
+   [
+    "Attēli",
+    [
+     "Maina attēlu formātu un izmēru un noņem slēptos datus. Nolasa JPG, PNG, WebP, BMP, TIFF un GIF; ieraksta JPG, PNG un WebP. HEIC failus pagaidām nevar nolasīt.",
+     [
+      "<strong>formāts</strong>: tas pats formāts, JPG, PNG, WebP. JPG formātā caurspīdīgums kļūst par baltu fonu;",
+      "<strong>maksimālā garākā mala (pikseļi, tukšs = nesamazināt)</strong>: samazina, nekad nepalielina;",
+      "<strong>kvalitāte</strong>: no 30 līdz 100, pēc noklusējuma 90;",
+      "foto dati: <strong>paturēt foto datus</strong>, <strong>noņemt atrašanās vietu (GPS)</strong> vai <strong>noņemt visus slēptos datus</strong> (EXIF, XMP, IPTC un komentāri; orientācija paliek). Datu noņemšana no JPG to nesaspiež atkārtoti: attēls paliek identisks;",
+      "<strong>rezultāts</strong>: <strong>jauns fails blakus oriģinālam</strong> vai <strong>aizvietot (oriģināls Atkritnē)</strong>."
+     ],
+     "Nospiediet <strong>Priekšskatījums</strong>, tad <strong>Izpildīt atzīmētajiem</strong>. Jaunais fails nekad nesaņem esoša faila nosaukumu (tas kļūst par „nosaukums (2)”). Ar „aizvietot” oriģināls nonāk Atkritnē tikai pēc tam, kad jaunais fails ir ierakstīts un pārbaudīts. Animēti attēli, 16 bitu attēli, faili ar vairākiem attēliem iekšā un attēli, kas jau atbilst prasītajam, tiek izlaisti, norādot iemeslu."
+    ]
+   ],
+   [
+    "Konvertēt video",
+    [
+     "Konvertē video ar FFmpeg. Sadaļas augšā ir redzams FFmpeg stāvoklis: ja tā nav, <strong>Instalēt FFmpeg</strong> to lejupielādē un instalē programmai Master Organizer (skatiet Ārējās programmas). Izvēlieties mapi, nospiediet <strong>Meklēt video</strong>, atzīmējiet failus, tad <strong>Konvertēt atzīmētos</strong>. <strong>Priekšskatījums</strong> parāda kadru, <strong>Atvērt</strong> atver video sistēmas atskaņotājā, <strong>Info</strong> parāda celiņus, kodekus, bitu pārraides ātrumu un valodas, gatavus kopēšanai.",
+     "<strong>Formāts</strong>:",
+     [
+      "MP4 (H.264): atveras visur;",
+      "MP4 (H.265/HEVC): uz pusi mazāk vietas, lēnāk;",
+      "MP4 (AV1): vismazākais, jauniem atskaņotājiem;",
+      "WebM (VP9 + Opus): tīmeklim;",
+      "MKV (H.264), kas patur visus subtitrus;",
+      "MKV bez pārkodēšanas (ātri, tā pati kvalitāte): nokopē video, audio un subtitrus tādus, kādi tie ir. Ja ir instalēts MKVToolNix, kopiju veido mkvmerge, kas patur nodaļas, valodas un subtitrus;",
+      "MP3 un M4A (AAC): tikai audio;",
+      "animēts GIF, bez audio;",
+      "Blu-ray (mape BDMV vai ISO attēls) un DVD-Video (mape VIDEO_TS vai ISO attēls)."
+     ],
+     "MP4 formātā audio kļūst par AAC, un subtitri tiek noņemti; WebM nav subtitru.",
+     "<strong>Kvalitāte</strong>: augsta, vidēja, zema (mazs fails). <strong>Maksimālā izšķirtspēja</strong>: oriģinālā, 2160p (4K), 1080p, 720p, 480p; video tiek samazināts, nekad palielināts.",
+     "<strong>Izmantot videokarti (ātrāk, nedaudz lielāki faili)</strong> uztic kodēšanu videokartei – H.264, H.265 un AV1: NVIDIA, Intel vai AMD sistēmās Windows un Linux, Apple Mac datorā. AV1 ar videokarti darbojas tikai ar NVIDIA un Intel. Pirms sākšanas programma pārbauda karti; ja piemērotas nav vai ja kāds fails netiek pieņemts, šo darbu veic procesors, un kopsavilkumā tas ir norādīts.",
+     "<strong>Automātiskā kvalitāte (VMAF, ar ab-av1: lēnāk)</strong> katram video meklē spēcīgāko saspiešanu, kas paliek bez redzama kvalitātes zuduma, mērot ar VMAF: mērķa vērtējums ir 95 ar augstu kvalitāti, 93 ar vidēju, 90 ar zemu. Tai vajadzīgs ab-av1 (<strong>Instalēt ab-av1</strong>), un tā darbojas ar procesoru un ar H.264, H.265, AV1 un WebM. Ja vērtību neatrod, tiek izmantota izvēlētā kvalitāte.",
+     "<strong>Maksimālais izmērs</strong> ierobežo katra konvertētā faila izmēru – H.264, H.265 un AV1:",
+     [
+      "jūs izvēlaties procentus no oriģināla (70%, 50%, 40%, 30%, 25%, 20%) vai „izvēlēts izmērs, GB” un skaitli laukā <strong>GB vienam failam</strong> (piemēram, 3 vai 2.5). Vērtība GB katram failam tiek pārvērsta atbilstošos procentos; ja tā ir lielāka par failu, fails nepalielinās;",
+      "vispirms, ja ir ab-av1, programma meklē spēcīgāko saspiešanu bez redzama kvalitātes zuduma, kas paliek nedaudz zem ierobežojuma;",
+      "ja tā nav, programma aprēķina bitu pārraides ātrumu no faila ilguma, lai iekļautos ierobežojumā, un kvalitāte var pazemināties. Audio patur savu bitu pārraides ātrumu; ja video paliek par maz, audio tiek samazināts līdz 96 kbit/s katram celiņam, un, ja ar to joprojām nepietiek, programma lūdz lielāku procentuālo vērtību;",
+      "ar ierobežojumu darbu vienmēr veic procesors, pat ja videokartes opcija ir atzīmēta. Kopsavilkumā norādīts, kuri faili tika samazināti līdz ierobežojumam un kuri palika nedaudz virs tā."
+     ],
+     "<strong>Vienmērīgs skaļums (EBU R128)</strong> pirmā audio celiņa skaļumu padara nemainīgu. <strong>NTSC (Amerika, Japāna) PAL vietā</strong> attiecas uz DVD.",
+     "Diski: DVD (VIDEO_TS) un Blu-ray (BDMV) tiek nolasīti tikai bez aizsardzības pret kopēšanu; Master Organizer nenoņem CSS vai AACS. Lai izveidotu Blu-ray, vajadzīgs tsMuxer (un Linux sistēmā ISO attēlam – xorriso); DVD-Video izveidei vajadzīgs dvdauthor, Linux un Mac sistēmā. Lodziņā „CD un ierakstīšana” ir poga <strong>Ierakstīt</strong>, lai ierakstītu .iso attēlu.",
+     "Kur nonāk faili: mapē <strong>Mērķa mape (tukša = blakus oriģināliem)</strong>. Fails tiek ierakstīts ar pagaidu nosaukumu un īsto nosaukumu saņem tikai tad, kad darbs izdevies; ja nosaukums jau ir aizņemts, tas kļūst par „nosaukums (2)”. Oriģināli paliek savā vietā; ar <strong>Dzēst oriģinālus pēc konvertēšanas (tie nonāk Atkritnē)</strong> tie palaišanas beigās nonāk Atkritnē – tikai tie, kas konvertēti pareizi. <strong>Apturēt</strong> atmet pašlaik apstrādājamo failu; pabeigtie paliek. Apturēta konvertēšana neturpinās no vietas, kur tā tika pārtraukta."
+    ]
+   ],
+   [
+    "Konvertēt audio",
+    [
+     "Konvertē mūziku un citus audio failus ar FFmpeg. Tā darbojas tāpat kā Konvertēt video: mape, <strong>Meklēt audio</strong>, <strong>Konvertēt atzīmētos</strong>. Ar <strong>arī video skaņa</strong> tiek ņemta arī video failu skaņa; video faili paliek savā vietā.",
+     "<strong>Formāts</strong>:",
+     [
+      "MP3: atveras visur;",
+      "M4A (AAC): tālruņiem un Apple;",
+      "Opus: vismazākais ar tādu pašu kvalitāti;",
+      "OGG (Vorbis);",
+      "FLAC: bez zudumiem, saspiests;",
+      "WAV: bez zudumiem, nesaspiests (16 bitu)."
+     ],
+     "<strong>Kvalitāte</strong> (augsta, vidēja, zema) netiek izmantota FLAC un WAV formātam. Visi tagi tiek nokopēti. Vāciņš paliek MP3, M4A un FLAC failos, ja oriģināls ir audio fails. Tiek konvertēts katra faila pirmais audio celiņš.",
+     "<strong>Maksimālais izmērs</strong> darbojas arī šeit (MP3, M4A, Opus, OGG): bitu pārraides ātrums tiek aprēķināts no katra faila ilguma, lai iekļautos ierobežojumā, no 32 līdz 320 kbit/s. <strong>Vienmērīgs skaļums (EBU R128)</strong> visiem ierakstiem nodrošina vienādu skaļumu.",
+     "Lodziņā „CD un ierakstīšana”: <strong>Importēt audio CD</strong> nolasa CD ierakstus no lauka <strong>Diskdzinis</strong> (ar cyanrip, sistēmās Windows un Linux; Mac datorā vienkārši konvertējiet CD AIFF failus), ar celiņu nosaukumiem no MusicBrainz un AccurateRip pārbaudi, ja atzīmējat tiešsaistes opciju; <strong>Sagatavot audio CD</strong> sagatavo failus audio CD (līdz 80 minūtēm); <strong>Ierakstīt</strong> ieraksta izvēlēto attēlu vai mapi.",
+     "Nosaukumiem, mērķa mapei, oriģināliem un Atkritnei ir tie paši noteikumi kā sadaļā Konvertēt video."
+    ]
+   ],
+   [
+    "PDF un komiksi",
+    [
+     "Divi darbi, ko izvēlas laukā <strong>Režīms</strong>:",
+     [
+      "<strong>saspiest PDF</strong>: samazina PDF failu izmēru ar Ghostscript. <strong>kvalitāte</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Rezultāts tiek paturēts tikai tad, ja tas ir mazāks, atveras un tajā ir tikpat lappušu; pretējā gadījumā oriģināls paliek, kāds bija. <strong>rezultāts</strong>: <strong>blakus x_compressed.pdf</strong> (jauns fails blakus, nekad virs cita) vai <strong>aizvietot (oriģināls uz Atkritni)</strong>. Faili, kuru nosaukumā jau ir „_compressed”, tiek izlaisti;",
+      "<strong>mapes uz .cbz komiksiem</strong>: katra apakšmape kļūst par .cbz failu blakus tai, attēli tiek ievietoti bez atkārtotas saspiešanas. Arhīvs tiek pārbaudīts, pirms to patur. Ar <strong>mape uz Atkritni pēc pārbaudītā arhīva</strong> mape nonāk Atkritnē."
+     ],
+     "Ja Ghostscript nav, sadaļa par to paziņo un piedāvā <strong>Instalēt Ghostscript</strong> (winget sistēmā Windows, Homebrew Mac datorā, apt vai pacman sistēmā Linux)."
+    ]
+   ],
+   [
+    "Programmas",
+    [
+     "Instalē jūsu lietotās programmas vienā piegājienā, piemēram, tikko iestatītā datorā. Sarakstu uzrakstāt vienreiz: <strong>Atvērt sarakstu</strong> atver saraksta failu (un izveido to, ja tā nav), <strong>Pārlādēt</strong> to nolasa vēlreiz. Sākumā saraksts ir tukšs.",
+     [
+      "Windows: tiek izmantots winget. Saraksts atrodas blakus programmai, un katram ierakstam vajadzīgs winget identifikators, ko var atrast ar komandu winget search, aiz kuras ieraksta nosaukumu. Windows administratora tiesības prasa tikai vienreiz. Ja winget nav, programma mēģina to instalēt no Microsoft. Jau instalētās programmas tiek izlaistas;",
+      "Linux: apt (Ubuntu, Debian un atvasinājumi) vai pacman (Arch un atvasinājumi). Parole tiek prasīta ar pkexec, kam jābūt instalētam;",
+      "macOS: Homebrew, kam jābūt instalētam (brew.sh). Paroli neprasa."
+     ],
+     "<strong>Tests (neinstalē)</strong> parāda, ko tas darītu, neko neinstalējot. <strong>Instalēt atzīmētos</strong> instalē. <strong>Meklēt atjauninājumus</strong> un <strong>Atjaunināt atzīmētos</strong> atjaunina saraksta programmas. Arch sistēmā atjaunināšana vienmēr aptver visu sistēmu uzreiz, un programma par to brīdina."
+    ]
+   ],
+   [
+    "Instalētās programmas",
+    [
+     "Parāda datorā instalētās programmas ar pašreizējo un pieejamo versiju: ar winget sistēmā Windows, apt vai pacman sistēmā Linux (ar apt tikai manuāli instalētās pakotnes), Homebrew Mac datorā. Pārbaude sākas pati, kad sadaļu atverat pirmo reizi; <strong>Pārbaudīt atjauninājumus</strong> to palaiž vēlreiz.",
+     "<strong>Meklēt</strong> filtrē pēc nosaukuma vai identifikatora, <strong>Tikai ar atjauninājumiem</strong> paslēpj pārējās. <strong>Atjaunināt atzīmētos</strong> atjaunina izvēlētās; <strong>Atjaunināt visu</strong> atjaunina visu, kam ir jauna versija. Windows sistēmā atjaunināšana atveras atsevišķā logā. Beigās saraksts tiek nolasīts vēlreiz.",
+     "Rindu ar jaunu versiju, bet neskaidru identifikatoru (winget to dažreiz saīsina) nevar atzīmēt: to atjaunina tikai ar <strong>Atjaunināt visu</strong>."
+    ]
+   ],
+   [
+    "Žurnāls",
+    [
+     "Šeit ir saraksts ar to, ko Master Organizer ir darījis ar jūsu failiem, sākot ar jaunākajiem: pārdēvēšana, pārvietošana, tagi, uz Atkritni nosūtīti faili. Kopijas, neatgriezeniska dzēšana, izveidoti vai izpakoti arhīvi un konvertēti faili netiek iekļauti: tos šeit nevar atsaukt.",
+     [
+      "<strong>Atsaukt izvēlēto</strong> atjauno rindas failus iepriekšējā stāvoklī: pārdēvēšana un pārvietošana tiek atsaukta, ieskaitot nosaukumu apmaiņu un ķēdes, nekad nerakstot virs cita faila. Ja fails ir pazudis vai tā vieta ir aizņemta, tas tiek izlaists, un varat mēģināt vēlāk; rinda kļūst par „atsaukts” tikai tad, kad viss ir atpakaļ vietā;",
+      "<strong>Palaišanas faili Atkritnē...</strong> atver sarakstu ar failiem, ko darbs nosūtīja uz Atkritni; <strong>Atjaunot izvēlētos to vietās</strong> atgriež tos savā vietā, arī tikai dažus, nekad virs esoša faila;",
+      "<strong>Atsvaidzināt</strong> nolasa sarakstu vēlreiz, <strong>Atvērt žurnāla mapi</strong> atver mapi, kurā tas saglabāts."
+     ]
+    ]
+   ],
+   [
+    "Iestatījumi",
+    [
+     [
+      "<strong>Valoda</strong>: automātiski (sistēmas valoda) vai viena no 27 valodām. Stājas spēkā nākamajā palaišanā;",
+      "<strong>Izskats</strong>: Šķidrais stikls (noklusējums), Klasisks, Okeāns, Saulriets, Mežs, Lavanda, Augsts kontrasts. Augsts kontrasts izmanto tīri melnu un baltu krāsu un izteiktas malas cilvēkiem ar vāju redzi. Gaišo vai tumšo režīmu maina ar pogu apakšējā labajā stūrī; sākumā tiek ievērota sistēmas tēma;",
+      "<strong>Izmērs</strong>: lielāks vai mazāks teksts un pogas, no 80% līdz 175%;",
+      "<strong>Startējot</strong>: <strong>atcerēties katras sadaļas pēdējās vērtības</strong> (pēc noklusējuma ieslēgts) atjauno laukus tādus, kādi tie bija aizverot; <strong>Aizmirst atcerētās vērtības</strong> tās izdzēš, paturot sagataves un profilus;",
+      "<strong>Paziņojumi</strong>: <strong>paziņot, kad beidzas ilgs darbs (ja logs ir fonā)</strong>, pēc noklusējuma izslēgts;",
+      "<strong>Mākonis</strong>: <strong>nelasīt tikai mākonī esošos failus (OneDrive, iCloud...): lasīšana tos lejupielādē</strong>, pēc noklusējuma ieslēgts (skatiet zemāk);",
+      "<strong>Versija</strong>: <strong>paziņo, kad iznāk jauna versija</strong> un <strong>Pārbaudīt tagad</strong>;",
+      "<strong>Failu pārlūks</strong>, tikai Windows: ieraksts „Atvērt ar Master Organizer” mapes izvēlnē (peles labā poga);",
+      "<strong>Profili</strong>: <strong>Saglabāt visas sadaļas kā profilu...</strong> atceras visu sadaļu laukus kopā ar vienu nosaukumu; <strong>Ielādēt</strong> tos atjauno, <strong>Dzēst</strong> izdzēš izvēlēto profilu."
+     ],
+     "Tikai mākonī esoši faili: ar OneDrive (Files On-Demand), iCloud Drive un līdzīgiem pakalpojumiem diskā ir tikai faila nosaukums, un tā satura nolasīšana to lejupielādē, dažreiz gigabaitiem. Kad opcija ir ieslēgta, sadaļas, kas lasa saturu (kontrolsummas, integritāte, dublikāti, tagi, attēli, arhīvi, priekšskatījumi), šos failus izlaiž un paziņo, cik daudz izlaida. Pārdēvēt, Pārvietot, Tīrīšana, Vieta un Analīze saturu nelasa un apstrādā tos tāpat kā citus. Atpazīšana darbojas sistēmā Windows un Mac datorā; Linux sistēmā nav vienota veida, kā tos atpazīt."
+    ]
+   ],
+   [
+    "Drošība un dati",
+    [
+     "Noteikumi, kas darbojas katrā sadaļā:",
+     [
+      "vispirms priekšskatījums: nekas netiek aiztikts, kamēr nenospiežat izpildes pogu un neapstiprināt;",
+      "nekad nepārrakstīt: ja nosaukums jau ir aizņemts, fails kļūst par „nosaukums (2)”;",
+      "noņemtie faili parasti nonāk sistēmas Atkritnē (Mac datorā – Finder atkritnē, Linux sistēmā – darbvirsmas atkritnē), no kuras failu var atjaunot arī caur Žurnālu. Kur ir poga <strong>Dzēst atzīmētos uz visiem laikiem</strong>, fails nenonāk Atkritnē un to nevar atjaunot, pat ne no Žurnāla;",
+      "pārdēvēšanu, pārvietošanu un tagus var atsaukt no Žurnāla."
+     ],
+     "Kur tiek glabāti programmas dati (iestatījumi, sagataves, profili, TMDB atslēga failā settings.json; Žurnāls mapē history; plānoto pārbaužu rezultāti):",
+     [
+      "Windows: %LOCALAPPDATA%\\organizer;",
+      "pārnēsājamā Windows versija: mape data blakus .exe failam;",
+      "macOS: ~/Library/Application Support/organizer;",
+      "Linux: ~/.local/share/organizer (vai mape, ko nosaka XDG_DATA_HOME)."
+     ],
+     "Privātums: nav konta un nav telemetrijas. Programma izmanto internetu tikai tad, kad jūs to lūdzat: winget, apt, pacman vai Homebrew instalēšanai, FFmpeg un ab-av1 lejupielādēm no GitHub un sadaļas Mediji pakalpojumiem (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kas saņem meklēto nosaukumu un jūsu IP adresi. Pati no sevis, ne biežāk kā reizi dienā, tā nolasa jaunākās versijas numuru no Master Organizer vietnes: vietne saņem jūsu IP adresi un jūsu izmantoto versiju. To var izslēgt sadaļā Iestatījumi.",
+     "Kad iznāk jauna versija, apakšējā joslā parādās poga „Pieejama versija …”. Tā parāda faila SHA-256 kontrolsummu un atver lejupielādes lapu: Master Organizer pats neko nelejupielādē un neinstalē.",
+     "Master Organizer ir brīva programmatūra (GPL-3.0-or-later), kas tiek nodrošināta tāda, kāda tā ir, un bez garantijas. Glabājiet svarīgu failu rezerves kopiju, pārbaudiet priekšskatījumu un izmantojiet to tikai ar failiem, kurus jums ir tiesības pārvaldīt."
+    ]
+   ],
+   [
+    "Komandrinda un īsinājumtaustiņi",
+    [
+     "Īsinājumtaustiņi:",
+     [
+      "<kbd>Ctrl</kbd>+<kbd>K</kbd> (Mac datorā <kbd>Cmd</kbd>+<kbd>K</kbd>): meklēt sadaļu; <kbd>Enter</kbd> atver pirmo atrasto, <kbd>Esc</kbd> aizver;",
+      "kreisajā izvēlnē bultiņas uz augšu un uz leju pāriet uz nākamo ierakstu, <kbd>Enter</kbd> vai <kbd>Space</kbd> to atver; <kbd>Tab</kbd> pāriet no vienas vadīklas uz nākamo."
+     ],
+     "Palaists ar argumentiem, Master Organizer strādā bez loga, ar tām pašām funkcijām. Bez --applica tas tikai parāda priekšskatījumu un neko neaiztiek; noņemtais vienmēr nonāk Atkritnē; <kbd>Ctrl</kbd>+<kbd>C</kbd> aptur darbu un patur daļējo rezultātu. --help uzskaita komandas, --version parāda versiju, --json sniedz izvadi JSON formātā. Izejas kodi: 0 viss kārtībā, 1 kļūdas darba laikā, 2 nepareiza komanda.",
+     "Komandas: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Katrai komandai ir savs --help. Komanda apri, aiz kuras norādīta mape, tā vietā atver logu, jau ar šo mapi.",
+     "Windows sistēmā programma raksta terminālī, no kura tā palaista."
+    ]
+   ],
+   [
+    "Ārējās programmas",
+    [
+     "Daži darbi izmanto citu autoru programmas. Tās nav iekļautas Master Organizer: programma tās atrod, ja tās jau ir datorā, vai instalē, kad to lūdzat, ar pogu sadaļā, kas tās izmanto. Pirms instalēšanas programma parāda, ko tā darīs, un lūdz apstiprinājumu. Pogas <strong>Noņemt</strong> noņem tikai Master Organizer instalētās kopijas.",
+     [
+      "FFmpeg (LGPL-2.1+ / GPL-2.0+): konvertē video un audio. Sistēmās Windows un Linux <strong>Instalēt FFmpeg</strong> lejupielādē BtbN/FFmpeg-Builds GPL būvējumu no GitHub, pārbauda tā SHA-256 kontrolsummu un ievieto to programmas datos; Mac datorā tiek izmantots Homebrew. Der arī sistēmā jau esošs FFmpeg. <strong>Pārbaudīt atjauninājumus automātiski reizi dienā</strong> attiecas uz Master Organizer instalēto;",
+      "ab-av1 (MIT): automātiskā kvalitāte ar VMAF un maksimālā izmēra meklēšana. Sistēmās Windows un Linux (64 bitu Intel/AMD) tas tiek lejupielādēts no GitHub ar SHA-256 pārbaudi; Mac datorā un ARM datoros tas tiek instalēts ar Homebrew;",
+      "MKVToolNix (GPL-2.0): mkvmerge formātam „MKV bez pārkodēšanas”. winget sistēmā Windows, Homebrew Mac datorā, apt vai pacman sistēmā Linux. Poga parādās, izvēloties šo formātu;",
+      "7-Zip (LGPL-2.1 + unRAR): atver 7z un rar sadaļā Arhīvi. winget, Homebrew, apt (p7zip-full) vai pacman (p7zip);",
+      "WinRAR / UnRAR (patentēta programmatūra): atver rar failus, ja nav 7-Zip. winget sistēmā Windows, Homebrew Mac datorā; Linux sistēmā nav;",
+      "Ghostscript (AGPL-3.0): saspiež PDF failus. winget, Homebrew, apt vai pacman;",
+      "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): tiek izmantoti diskiem un audio CD."
+     ],
+     "macOS sistēmā Homebrew ir obligāts: ja tā nav, programma par to paziņo (to instalē no brew.sh). Linux sistēmā instalēšana prasa paroli ar pkexec. Saraksts ar licencēm ir arī sadaļā <strong>Informācija un licence</strong>, zem <strong>Trešo pušu programmas un licences</strong>."
+    ]
+   ],
+   [
+    "Biežākās problēmas",
+    [
+     [
+      "Sadaļa paziņo, ka izlaida dažus tikai mākonī esošus failus: tie ir OneDrive, iCloud vai līdzīgi faili, kas vēl nav lejupielādēti. Vispirms tos lejupielādējiet vai izslēdziet opciju sadaļā Iestatījumi, zinot, ka to nolasīšana tos lejupielādē.",
+      "Valoda nemainās: tā stājas spēkā nākamajā programmas palaišanā.",
+      "Arhīvs tiek parādīts kā „bojāts vai aizsargāts ar paroli”: ar paroli aizsargāti arhīvi neatveras. 7z un rar vajadzīgs 7-Zip (vai rar failiem WinRAR).",
+      "Konvertēt video apstājas ar kļūdu AV1 formātā: izmantotajam FFmpeg nav SVT-AV1 kodētāja. Instalējiet FFmpeg ar pogu sadaļā.",
+      "„Maksimālais izmērs šim failam ir par mazu”: izvēlieties lielāku procentuālo vērtību vai vairāk GB. Maksimālajam izmēram arī vajadzīgs, lai FFmpeg varētu nolasīt faila ilgumu.",
+      "Windows sistēmā fails nenonāk Atkritnē, jo ceļš ir pārāk garš: saīsiniet mapju nosaukumus (tos atrod sadaļa Problemātiski nosaukumi).",
+      "HEIC attēli neparādās sadaļā Attēli: šo formātu pagaidām nevar nolasīt.",
+      "Linux sistēmā sadaļa Programmas paziņo, ka trūkst pkexec: instalējiet pakotni polkit (pkexec). Linux sistēmā bez systemd sadaļa Plānot nevar reģistrēt pārbaudi: izmantojiet cron ar ieteikto komandu.",
+      "Mac datorā instalēšanas poga paziņo „Vajadzīgs Homebrew”: instalējiet Homebrew no brew.sh un mēģiniet vēlreiz.",
+      "Sadaļa satura vietā parāda „kļūda”: izvēlieties to izvēlnē vēlreiz, lai mēģinātu atkārtoti, un, ja problēma saglabājas, ziņojiet par to."
+     ]
+    ]
+   ],
+   [
+    "Ziņot par problēmu",
+    [
+     "Sadaļā <strong>Informācija un licence</strong> (apakšējā labajā stūrī) ir <strong>Kopēt informāciju ziņojumam</strong> un saite <strong>Ziņot par problēmu</strong>, kas atver projekta problēmu lapu vietnē GitHub. Programma pati neko nesūta: jūs nokopējat tekstu un ielīmējat to ziņojumā.",
+     "Nokopētais teksts satur:",
+     [
+      "Master Organizer versiju, sistēmu un arhitektūru;",
+      "valodu, izskatu un tēmu;",
+      "vai tā ir pārnēsājamā vai instalētā versija;",
+      "vai tika atrasts FFmpeg, Ghostscript un 7-Zip (Mac datorā arī Homebrew);",
+      "sadaļu kļūdas šajā sesijā."
+     ],
+     "Tas nesatur personiskus ceļus: mājas mape kļūst par ~ un jūsu lietotājvārds kļūst par &lt;user&gt;. Tomēr izlasiet to, pirms ielīmējat."
     ]
    ]
   ]

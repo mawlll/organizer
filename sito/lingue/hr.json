@@ -86,7 +86,7 @@
    ],
    [
     "Slike",
-    "Promjena formata (JPG, PNG, WebP, čita i HEIC), smanjivanje veličine, uklanjanje GPS lokacije ili svih skrivenih podataka. Uklanjanje podataka iz JPG-a ne sažima ga ponovno."
+    "Promjena formata (JPG, PNG, WebP), smanjivanje veličine, uklanjanje GPS lokacije ili svih skrivenih podataka. Uklanjanje podataka iz JPG-a ne sažima ga ponovno."
    ],
    [
     "Analiza",
@@ -109,8 +109,8 @@
     "Vidite svaku datoteku, njezin novi naziv i kamo će ići, prije nego što se išta dotakne."
    ],
    [
-    "Samo koš za smeće",
-    "Ništa se ne briše zauvijek: sve što uklonite čeka u košu za smeće sustava (Smeće na Macu)."
+    "Najprije koš za smeće",
+    "Sve što uklonite ide u koš za smeće sustava (Smeće na Macu). Trajno brisanje događa se samo tamo gdje ga sami odaberete, nakon dodatnog pitanja."
    ],
    [
     "Nikad prepisivanje",
@@ -384,6 +384,462 @@
     [
      "Stranica radi s tipkovnicom, zadovoljava kontrast AA i zaustavlja animacije kad sustav zatraži smanjeno kretanje; javite nam probleme.",
      "Ne odgovaramo za vanjske stranice na koje vodimo poveznice. Primjenjuje se talijansko pravo; potrošači zadržavaju sudove svog prebivališta."
+    ]
+   ]
+  ]
+ },
+ "doc": {
+  "titolo": "Dokumentacija",
+  "intro": "Kako koristiti Master Organizer, odjeljak po odjeljak, na sustavima Windows, macOS i Linux. Svaki odjeljak najprije pokaže što će učiniti i dira samo ono što ostavite označeno.",
+  "indice": "Na ovoj stranici",
+  "sezioni": [
+   [
+    "Instalacija i prvo pokretanje",
+    [
+     "Master Organizer je jedan program za Windows, macOS i Linux. Mogućnosti su iste na sva tri sustava; gdje se nešto razlikuje, ova stranica to navodi.",
+     [
+      "Windows 10 (verzija 1809 ili novija) ili Windows 11, 64-bitni. Postoje dva oblika: prijenosni, jedna .exe datoteka koju možete otvoriti i s USB memorije, i instalacijski program, koji dodaje program u izbornik Start, može se ukloniti iz aplikacija sustava Windows i ne traži administratorska prava.",
+      "64-bitni Linux: AppImage (jedna datoteka, radi na gotovo svakoj distribuciji s glibc 2.28 ili novijim), paket .deb za Ubuntu, Debian i Mint, paket za Arch, Manjaro i EndeavourOS ili sam program. Paketi trebaju glibc 2.35 i dodaju Master Organizer u izbornik aplikacija.",
+      "macOS 12 Monterey ili noviji, za Mac računala s Apple čipom ili Intel procesorom: otvorite datoteku .dmg i povucite Master Organizer u mapu Applications."
+     ],
+     "Pri prvom pokretanju Windows može prikazati poruku „Windows je zaštitio vaše računalo”: to se događa s novim programima bez digitalnog potpisa. Provjerite odgovara li SHA-256 otisak preuzete datoteke onome objavljenom na stranici za preuzimanje, zatim odaberite „Dodatne informacije” i „Ipak pokreni”.",
+     "Na Macu, pri prvom pokretanju, macOS može javiti da ne može provjeriti razvojnog programera: to se događa s aplikacijama koje Apple nije potpisao. Provjerite SHA-256 otisak (u Terminalu: shasum -a 256 i zatim naziv datoteke), zatim otvorite Postavke sustava, Privatnost i sigurnost, i odaberite „Ipak otvori”.",
+     "Prijenosna verzija za Windows drži postavke i povijest u mapi data pokraj .exe datoteke. Ako se u tu mapu ne može pisati (na primjer na disku samo za čitanje), koristi korisničku mapu kao instalirana verzija."
+    ]
+   ],
+   [
+    "Prozor i način rada",
+    [
+     "Lijevo je izbornik, podijeljen u skupine: Pregled, Alati za datoteke, Provjera, Automatski, Mediji i Sustav. Desno je odabrani odjeljak, s naslovom i retkom pomoći. Na dnu je traka stanja s napretkom, gumbom <strong>Zaustavi</strong>, porukama, gumbom <strong>Svijetla tema</strong> ili <strong>Tamna tema</strong> i <strong>Informacije i licenca</strong>.",
+     "Kad se program otvori, počinjete od <strong>Početna</strong>: jedna pločica za svaki odjeljak, s dva retka o tome čemu služi. Klik na pločicu otvara odjeljak.",
+     "Za izravan skok na odjeljak pritisnite <kbd>Ctrl</kbd>+<kbd>K</kbd> (na Macu <kbd>Cmd</kbd>+<kbd>K</kbd>) i upišite dio njegova naziva ili onoga što želite učiniti. <kbd>Enter</kbd> otvara prvi pronađeni odjeljak, <kbd>Esc</kbd> zatvara pretragu.",
+     "Gotovo svaki odjeljak radi na nekoj mapi. Možete je odabrati na tri načina:",
+     [
+      "upišite putanju u polje <strong>Mapa</strong> ili je odaberite gumbom pokraj njega;",
+      "povucite mapu na prozor (datoteka vrijedi kao njezina mapa). Unutar odjeljka mapa ide tom odjeljku; s Početne ide svim odjeljcima i otvara se prvi, Preimenuj;",
+      "na Windowsu desnom tipkom kliknite mapu u Upravitelju datoteka i odaberite „Otvori s Master Organizerom”, ako ste to uključili u Postavkama: prozor se otvara već na toj mapi."
+     ],
+     "Rad uvijek slijedi isti obrazac: najprije pregled, zatim izvršavanje. Gumb za pregled (<strong>Pregled</strong>, <strong>Traži</strong>, <strong>Provjeri</strong>, ovisno o odjeljku) u tablici pokazuje što bi se dogodilo sa svakom datotekom, bez ikakvih promjena. Izvršava se samo ono što ostane označeno. Retci s problemom (naziv već zauzet, nečitljiva datoteka) ostaju zaključani, a stupac napomena kaže zašto. Prije bilo koje radnje program traži potvrdu.",
+     "Poslovi se izvode u pozadini: prozor ostaje upotrebljiv, a traka na dnu pokazuje napredak. <strong>Zaustavi</strong> prekida trenutačni posao. Ono što je već učinjeno ostaje učinjeno i upisuje se u Dnevnik; ostalo se ne dira.",
+     "Ako posao traje najmanje 20 sekundi, a prozor za to vrijeme nije u prvom planu, program po završetku može poslati obavijest sustava. Obavijest se uključuje u Postavkama (prema zadanim postavkama isključena je).",
+     "Gore desno u svakom odjeljku s poljima nalazi se <strong>Predlošci postavki</strong>: <strong>Spremi...</strong> pamti vrijednosti odjeljka pod nekim nazivom, odabir naziva iz izbornika vraća ih, <strong>Ukloni</strong> briše odabrani."
+    ]
+   ],
+   [
+    "Preimenuj",
+    [
+     "Mijenja naziv mnogim datotekama odjednom. Odaberite mapu i pravila, pritisnite <strong>Pregled</strong> i provjerite stupac s novim nazivom, zatim <strong>Preimenuj označene</strong>.",
+     "Koje datoteke:",
+     [
+      "<strong>i podmape</strong> uključuje datoteke u podmapama;",
+      "<strong>samo ekstenzije</strong> ograničava na navedene vrste;",
+      "<strong>redoslijed</strong> (naziv, datum, veličina) određuje redoslijed datoteka mapu po mapu, korisno za numeriranje. „naziv” slijedi prirodni redoslijed (datoteka 2 prije datoteke 10)."
+     ],
+     "Pravila se uvijek primjenjuju ovim redom: predložak, traženje i zamjena, čišćenje, velika i mala slova, prefiks i sufiks, numeriranje, ekstenzija.",
+     [
+      "<strong>Predložak</strong>: novi naziv, prema zadanim postavkama {nome}. Možete koristiti {nome} (naziv), {n} (broj), {cartella} (mapa), {ext}, {data:%Y-%m-%d} (datum snimanja fotografije, ili datum izmjene ako ga nema), {mdata:%Y-%m-%d} (datum izmjene), oznake pjesama {artista}, {titolo}, {album}, {traccia:2}, {anno}, te {autore} i {titolo} datoteka epub i PDF.",
+      "<strong>Pronađi</strong> i <strong>zamijeni s</strong>: zamjenjuje dio teksta. <strong>regex</strong> ga tretira kao regularni izraz; bez <strong>razlikuj velika i mala slova</strong> pretraga ne razlikuje velika i mala slova.",
+      "<strong>Očisti</strong>: <strong>ukloni naglaske</strong>, <strong>dvostruki razmaci</strong> (smanjuje dvostruke razmake i uklanja one na rubovima), podvlake ostavljene kakve jesu, pretvorene u razmake ili razmaci pretvoreni u podvlake, <strong>ukloni znakove</strong> za brisanje odabranih znakova, i <strong>velika slova</strong>: bez promjene, mala slova, velika slova, početna slova, rečenica.",
+      "<strong>Dodaj</strong>: <strong>prefiks</strong>, <strong>sufiks</strong> i <strong>ekstenzija</strong> (bez promjene, malim slovima ili ona koju upišete).",
+      "<strong>Numeriraj</strong>: ne, prefiks ili sufiks; <strong>od</strong>, <strong>korak</strong>, <strong>znamenke</strong> (s vodećim nulama) i <strong>razdjelnik</strong>. <strong>kreće ispočetka u svakoj mapi</strong> počinje iznova u svakoj podmapi."
+     ],
+     "Redak ostaje zaključan ako je novi naziv isti kao naziv druge datoteke, ako datoteka s tim nazivom već postoji (čak i ako se razlikuje samo veličinom slova), ako sadrži nedopuštene znakove, završava razmakom ili točkom, rezervirani je naziv sustava Windows (CON, NUL, COM1 i slični) ili je dulji od 240 znakova. Ove provjere vrijede na svim sustavima, tako da datoteke ostaju upotrebljive i na Windowsu.",
+     "Preimenovanje prolazi kroz privremene nazive, pa rade i zamjene naziva i promjene samo velikih i malih slova. Nijedna datoteka ne završava preko druge. Ako zaustavite posao ili dođe do pogreške, nazivi se vraćaju kakvi su bili. Sve se može poništiti iz odjeljka Dnevnik."
+    ]
+   ],
+   [
+    "Duplikati",
+    [
+     "Pronalazi duplikate datoteka i ostavlja vam jednu kopiju. Odaberite <strong>Način</strong> i pritisnite <strong>Traži</strong>: u svakoj skupini zelena datoteka je ona koja ostaje, ostale su označene.",
+     [
+      "<strong>identičan sadržaj (sigurno)</strong>: datoteke koje su iste bajt po bajt, čak i s različitim nazivima. Prazne datoteke (0 bajtova) ne uzimaju se u obzir.",
+      "<strong>sličan naziv: x (1), x_compressed</strong>: kopije poput „x (1).pdf” ili „x_compressed.pdf” pokraj „x.pdf”. Kopije s različitim sadržajem se prijavljuju i ne diraju.",
+      "<strong>iste mape na dvije putanje</strong>: uspoređuje podmape istog naziva u polju <strong>Mapa</strong> i u polju <strong>Druga mapa</strong>. Ako sadrže iste datoteke s istim sadržajem, duplikat na drugoj putanji ide u koš za smeće u cijelosti; onaj na prvoj putanji uvijek ostaje.",
+      "<strong>e-knjige: isti naslov, različiti formati</strong>: ista knjiga u više formata (naslov se uzima iz naziva datoteke). Zadržava se omiljeni format, redom upisanim u <strong>formati, omiljeni prvi</strong> (prema zadanim postavkama epub, azw3, mobi, azw, pdf, fb2), samo ako je datoteka neoštećena. <strong>i između različitih mapa</strong> proširuje pretragu, <strong>temeljita provjera (sporo)</strong> provjerava datoteke u cijelosti.",
+      "<strong>duplikati iz druge mape koji su već u prvoj</strong>: predlaže uklanjanje iz druge mape datoteka koje identične postoje u prvoj. Prva se nikad ne dira; dvije mape ne mogu biti iste ni jedna unutar druge.",
+      "<strong>slične fotografije (ista fotografija, druga razlučivost)</strong>: pronalazi istu fotografiju spremljenu u različitim veličinama ili sažimanjima i zadržava onu s najviše piksela. <strong>sličnost 0-12</strong>: veći broj znači šire skupine i veći rizik od pogrešaka (prema zadanim postavkama 6). <strong>Pogledaj fotografije skupine</strong> prikazuje do 6 sličica jednu pokraj druge."
+     ],
+     "U načinima prema sadržaju i sličnom nazivu padajući izbornik <strong>zadrži</strong> bira koja kopija ostaje: najstarija, najnovija, najkraća putanja, najmanja, najveća. <strong>uz x_compressed zadrži</strong> bira između originala i komprimirane verzije. Za ručnu promjenu odaberite redak i pritisnite <strong>Zadrži odabrano</strong>.",
+     "Na kraju odaberite <strong>U Koš označene</strong> (mogu se vratiti iz Dnevnika) ili <strong>Izbriši označene zauvijek</strong> (ne mogu se vratiti). Neposredno prije uklanjanja svake datoteke program ponovno provjerava da kopija koja ostaje još postoji i da joj se sadržaj nije promijenio; inače tu datoteku preskače."
+    ]
+   ],
+   [
+    "Premjesti i razvrstaj",
+    [
+     "Stavlja datoteke u prave mape. Odaberite mapu <strong>Od</strong>, mapu <strong>Do</strong> i <strong>Način</strong>:",
+     [
+      "<strong>skupi u jednu mapu</strong>: sve pronađene datoteke završavaju u istoj mapi;",
+      "<strong>razvrstaj A-Z (#)</strong>: jedna mapa po početnom slovu; znamenke, simboli i druga pisma idu u „#”;",
+      "<strong>razvrstaj po ekstenziji</strong>: mape poput PDF ili EPUB; datoteke bez ekstenzije idu u SENZA_ESTENSIONE;",
+      "<strong>razvrstaj po datumu snimanja (Godina/Mjesec)</strong>: mape poput 2026/2026-12, prema datumu snimanja fotografije ili, ako ga nema, prema datumu izmjene."
+     ],
+     "<strong>i podmape</strong> i <strong>samo ekstenzije (npr. pdf, epub)</strong> biraju datoteke. <strong>kopiraj umjesto premještanja</strong> ostavlja originale gdje jesu.",
+     "Pritisnite <strong>Pregled</strong> da vidite kamo ide svaka datoteka, zatim <strong>Izvrši označene</strong>. Ako na odredištu već postoji datoteka istog naziva, redak je crven, a datoteka će stići kao „naziv (2)”: ništa se ne prepisuje. Između različitih diskova datoteka se najprije kopira, provjeri, i tek tada se original uklanja.",
+     "Premještanja se mogu poništiti iz Dnevnika; kopiranja ne (originali su ostali gdje su bili).",
+     "<strong>ukloni preostale prazne mape</strong> vrijedi samo pri premještanju: na kraju uklanja sve prazne podmape unutar mape <strong>Od</strong>, uključujući one koje su bile prazne i prije. Prazne mape uklanjaju se izravno, ne prolaze kroz koš za smeće."
+    ]
+   ],
+   [
+    "Čišćenje",
+    [
+     "Pronalazi datoteke i mape za uklanjanje. Tri načina:",
+     [
+      "<strong>zadrži samo ove ekstenzije</strong>: predlaže sve datoteke koje NEMAJU ekstenzije upisane u polje <strong>ekstenzije</strong> (prema zadanim postavkama pdf, epub). Polje ne smije biti prazno;",
+      "<strong>datoteke izmijenjene između dva datuma</strong>: datoteke izmijenjene između <strong>od</strong> i <strong>do</strong> (dan/mjesec/godina, oba kraja uključena);",
+      "<strong>prazne mape</strong>: prazne mape, uključujući one koje sadrže samo druge prazne mape."
+     ],
+     "Pritisnite <strong>Pregled</strong>: svi retci stižu označeni; uklonite oznaku s onoga što želite zadržati. Zatim <strong>U Koš označene</strong> (može se vratiti iz Dnevnika) ili <strong>Izbriši označene zauvijek</strong> (ne može se vratiti). Mapa koja u međuvremenu više nije prazna se preskače."
+    ]
+   ],
+   [
+    "Cjelovitost",
+    [
+     "Provjerava da datoteke nisu oštećene ili skraćene: PDF, EPUB, CBZ i ZIP, MOBI, AZW i AZW3, slike JPG, PNG, GIF i BMP. <strong>samo ekstenzije</strong> ograničava provjeru na te vrste.",
+     "Obična provjera gleda početak i kraj datoteke i sadržaj arhiva. <strong>temeljito (čita sve, sporo)</strong> čita sve: provjerava sadržaj arhiva i dekodira slike.",
+     "Pritisnite <strong>Provjeri</strong>: datoteke s problemom pojavljuju se crveno, s razlogom. Nijedna nije označena: sami odlučujete što ukloniti gumbom <strong>U Koš označene</strong> ili <strong>Izbriši označene zauvijek</strong>. Datoteka koju program ne može provjeriti (nepoznat format, šifrirani PDF, datoteka koju je zaključao drugi program) nikad se ne označava kao oštećena."
+    ]
+   ],
+   [
+    "Otisci",
+    [
+     "Sprema SHA-256 otisak svake datoteke u mapi i kasnije pronalazi datoteke koje je disk oštetio, a da ih nitko nije dirao. Ništa ne briše niti premješta.",
+     [
+      "<strong>Stvori ili ažuriraj otiske</strong> zapisuje datoteku .organizer_impronte.json unutar mape, pa otisci putuju zajedno s diskom. Datoteka iste veličine i istog datuma zadržava prethodni otisak bez ponovnog čitanja: tako datoteka oštećena u međuvremenu ne dobiva novi otisak. Ako zaustavite posao na pola puta, prethodna datoteka s otiscima ostaje netaknuta.",
+      "<strong>Provjeri</strong> ponovno čita datoteke i uspoređuje ih sa spremljenim otiscima (uz izbor podmapa napravljen pri njihovu stvaranju)."
+     ],
+     "Što provjera može prijaviti:",
+     [
+      "„OŠTEĆENO: sadržaj se sam promijenio”: ista veličina i isti datum, ali drugačiji sadržaj. To je znak oštećenja diska;",
+      "„izmijenio netko”: datum ili veličina su se promijenili, dakle obična izmjena;",
+      "„nedostaje”, „ne čita se”, „novo, bez otiska”."
+     ]
+    ]
+   ],
+   [
+    "Arhive",
+    [
+     "Radi s mnogo arhiva odjednom. <strong>Način</strong> je jedan od ovih:",
+     [
+      "<strong>raspakiraj svaku arhivu u mapu s njezinim imenom</strong>: „foto.tar.gz” postaje mapa „foto”, pokraj arhive. Ako je taj naziv već zauzet, mapa postaje „foto (2)”;",
+      "<strong>zatvori svaku podmapu u zip</strong>: svaka izravna podmapa postaje „naziv.zip” pokraj nje. Upravo zapisani zip ponovno se čita radi provjere."
+     ],
+     "Formati: zip, cbz i tar (također .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) uvijek se otvaraju. 7z, rar i cbr trebaju 7-Zip; ako 7-Zip nedostaje, datoteke rar otvaraju se i s UnRAR ili s Rar iz WinRAR-a. Stvara se samo zip.",
+     "Redak iznad tablice kaže je li 7-Zip pronađen. Gumbi <strong>Instaliraj 7-Zip</strong> ili <strong>Ažuriraj 7-Zip</strong> i <strong>Instaliraj WinRAR</strong> ili <strong>Ažuriraj WinRAR</strong> prikazuju naredbu i traže potvrdu prije izvršavanja: winget na Windowsu, Homebrew na Macu, apt ili pacman na Linuxu. Na Linuxu nema WinRAR-a: 7-Zip iz distribucija već otvara datoteke rar.",
+     "<strong>Pregled</strong> čita svaku arhivu u cijelosti i provjerava njezin sadržaj; retci s problemima ostaju zaključani. <strong>Izvrši na označenima</strong> raspakirava ili komprimira. Uz <strong>original u Koš za smeće, samo ako uspije</strong> ispravno raspakirane arhive (ili ispravno komprimirane mape) idu u koš za smeće i mogu se vratiti iz Dnevnika; stvorene mape i zip datoteke, međutim, ne mogu se poništiti iz Dnevnika.",
+     "Sigurnosna pravila: raspakiravanje ide u privremenu mapu koja svoj pravi naziv dobiva tek na kraju; ništa se ne zapisuje preko postojećih datoteka; putanje koje bi izašle iz odredišne mape i poveznice se odbijaju ili preskaču; ako navedeni sadržaj, uz rezervu od 200 MB, ne stane u slobodan prostor na disku, arhiva se ne raspakirava. Arhive zaštićene lozinkom ne otvaraju se: prikazuju se kao „oštećeno ili s lozinkom”."
+    ]
+   ],
+   [
+    "Problematični nazivi",
+    [
+     "Pronalazi nazive koji stvaraju probleme, posebno na Windowsu i s drugim programima: predugačka putanja (260 znakova ili više), naziv koji završava točkom ili razmakom, znak koji nije dopušten na Windowsu, rezervirani naziv sustava Windows, prazna datoteka (0 bajtova, uz <strong>i prazne datoteke (0 bajtova)</strong>), poveznica koja ne pokazuje ni na što.",
+     "Pritisnite <strong>Traži</strong>, zatim <strong>Popravi označene</strong>:",
+     [
+      "nedopušteni znakovi postaju „_”, točke i razmaci na kraju se uklanjaju, rezervirani naziv postaje „_NAZIV”;",
+      "prazne datoteke idu u koš za smeće: njihovi retci isprva nisu označeni, označite ih sami;",
+      "predugačke putanje i neispravne poveznice samo se prijavljuju."
+     ],
+     "Ako je novi naziv već zauzet, postaje „naziv (2)”, nikad preko druge datoteke. Preimenovanja se mogu poništiti iz Dnevnika, prazne datoteke mogu se vratiti iz koša za smeće."
+    ]
+   ],
+   [
+    "Usporedba",
+    [
+     "Uspoređuje <strong>Mapa A</strong> i <strong>Mapa B</strong> datoteku po datoteku, prema položaju: ista putanja unutar dviju mapa. Svaka razlika je jedan redak: „samo u A”, „samo u B” ili „različito”. Na dnu vidite koliko dvije mape imaju zajedničkog.",
+     "Dvije datoteke smatraju se jednakima ako imaju istu veličinu i isti početak; uz <strong>temeljito (čita sve, sporo)</strong> uspoređuje se cijeli sadržaj. <strong>samo ekstenzije</strong> ograničava usporedbu.",
+     "Retci počinju neoznačeni. Zatim možete odabrati:",
+     [
+      "<strong>Kopiraj označene u drugu mapu</strong>: datoteke „samo u A” idu u B, a datoteke „samo u B” idu u A. Datoteke „različito” se zanemaruju, datoteka koja već postoji ne prepisuje se, ništa se ne briše;",
+      "<strong>Zrcalo: napravi B jednakim A (označeno)</strong>: kopira u B ono što nedostaje; kod datoteka „različito” verzija iz A zamjenjuje onu iz B, a stara iz B ide u koš za smeće; datoteke „samo u B” idu u koš za smeće. A se ne dira. Sve što napusti B može se vratiti iz Dnevnika."
+     ],
+     "Ako usporedba nije bila potpuna (zaustavljena, ili mape koje se ne mogu pročitati), zrcalo ne uklanja datoteke „samo u B” i to javlja. Na Windowsu i na FAT diskovima „Foto.jpg” i „foto.jpg” su ista datoteka."
+    ]
+   ],
+   [
+    "Prostor",
+    [
+     "Pokazuje kamo odlazi prostor. <strong>Izmjeri</strong> računa veličinu svake podmape (pojedinačne datoteke u samoj mapi su stavka „(datoteke ovdje)”) i crta kartu blokova, s većim blokovima za teže mape. Dvostruki klik na blok ulazi u tu podmapu, <strong>Nadređena mapa</strong> vraća razinu više.",
+     "Ispod tablice mapa nalazi se 100 najvećih datoteka. Samo se one mogu označiti (isprva nijedna nije označena), da ih pošaljete u koš za smeće gumbom <strong>U Koš označene datoteke</strong> (mogu se vratiti iz Dnevnika) ili uklonite gumbom <strong>Izbriši označene zauvijek</strong>. Na Windowsu vrlo duga putanja (259 znakova ili više) ne može ići u koš za smeće."
+    ]
+   ],
+   [
+    "Analiza",
+    [
+     "Pokazuje što zauzima prostor u mapi: za svaku ekstenziju koliko ima datoteka i koliko teže, od najteže, a zatim 50 najvećih datoteka. Pritisnite <strong>Analiziraj</strong>. Služi samo za čitanje: ne dira nijednu datoteku.",
+     "<strong>Izvezi CSV</strong> sprema rezultat u CSV datoteku (predloženi naziv analysis_YYYYMMDD.csv), koja se otvara u programu za proračunske tablice."
+    ]
+   ],
+   [
+    "Prati",
+    [
+     "Pazi na mapu (na primjer Preuzimanja) i razvrstava nove datoteke koje stignu. Odaberite <strong>Mapa za praćenje</strong>, mapu <strong>Razvrstaj u</strong> i <strong>Kako</strong>: po ekstenziji, od A do Z, sve u jednu mapu, po datumu snimanja. <strong>samo ekstenzije</strong> ograničava vrste datoteka.",
+     "Dva načina rada:",
+     [
+      "<strong>obavijesti me i čekaj moj ok</strong>: nove datoteke skupljaju se u tablici, a premještate ih sami gumbom <strong>Premjesti označene</strong>;",
+      "<strong>premješta samo (poništava se iz Dnevnika)</strong>: svaka nova datoteka premješta se bez pitanja. Pri pokretanju program traži potvrdu."
+     ],
+     "<strong>Pokreni / Zaustavi</strong> uključuje i isključuje praćenje. <strong>provjeravaj svakih (s)</strong> je broj sekundi između dva pogleda na mapu (prema zadanim postavkama 10). <strong>datoteka nepromijenjena od (s)</strong> je broj sekundi koliko datoteka mora ostati nepromijenjena da bi se smatrala gotovom (prema zadanim postavkama 10); na Windowsu je osim toga ne smije držati otvorenom za pisanje neki drugi program.",
+     "Što se izostavlja: datoteke koje su već bile tamo kad uključite praćenje, podmape, preuzimanja u tijeku (.part, .crdownload, .tmp i slično), datoteke koje počinju s „~$” ili točkom, poveznice i, na Windowsu, skrivene ili sistemske datoteke. Najviše 50 datoteka po krugu. Ako je naziv već zauzet, datoteka stiže kao „naziv (2)”.",
+     "Praćenje radi samo dok je Master Organizer otvoren (čak i ako koristite drugi odjeljak). Kad je program zatvoren, ništa se ne događa: za provjere dok je program zatvoren postoji Planiraj."
+    ]
+   ],
+   [
+    "Planiraj",
+    [
+     "Izvodi provjeru svaki dan u određeno vrijeme, čak i kad je program zatvoren. Odaberite <strong>Provjera</strong> (duplikati prema sadržaju, slične fotografije, oštećene datoteke (brza provjera), veličina mapa, analiza po ekstenziji), <strong>Mapa</strong> i vrijeme u <strong>svaki dan u</strong> (24-satni format HH:MM, prema zadanim postavkama 03:00), zatim <strong>Dodaj</strong>.",
+     "Planirani zadatak samo izrađuje pregled: nikad ništa ne briše niti premješta. <strong>Pogledaj zadnji rezultat</strong> pokazuje što je pronašao zadnji put; za radnju otvorite odgovarajući odjeljak i sami potvrdite. <strong>Izvrši sada</strong> odmah pokreće provjeru, <strong>Ukloni</strong> je briše.",
+     "Gdje se planirani zadatak upisuje:",
+     [
+      "Windows: Planer zadataka, u mapi Organizer;",
+      "Linux: korisnički systemd timer (ako je računalo bilo isključeno u planirano vrijeme, provjera počinje čim bude moguće). Bez systemd-a program to javlja i predlaže korištenje crona;",
+      "macOS: korisnički launchd agent."
+     ]
+    ]
+   ],
+   [
+    "Mediji",
+    [
+     "Sređuje zbirke filmova i serija, glazbe, audioknjiga, knjiga, stripova i mange, fotografija. Odaberite <strong>Što</strong>, <strong>radnja</strong> i <strong>Mapa</strong>, pritisnite <strong>Pregled</strong>, zatim <strong>Izvrši označene</strong>.",
+     "<strong>posloži u mape</strong> premješta datoteke u strukturu koju koriste medijski poslužitelji (Jellyfin, Emby, Plex, Audiobookshelf, Komga), unutar mape <strong>Posloži u (prazno = ovdje)</strong>, koja mora biti na istom disku. Naslov, godina i epizoda čitaju se iz naziva datoteke i iz datoteke .nfo pokraj nje, ne s interneta. Primjeri:",
+     [
+      "filmovi: Naslov (Godina)/Naslov (Godina).mkv;",
+      "serije: Naslov (Godina)/Season 01/Naslov - S01E02.mkv;",
+      "glazba: Izvođač/Album (Godina)/01 - Naslov.mp3 (trebaju oznake izvođača i albuma);",
+      "audioknjige: Autor/Naslov; knjige: Autor/Naslov/Naslov - Autor.epub;",
+      "stripovi: Serija/Serija #001.cbz; fotografije: godina i datum."
+     ],
+     "Titlovi, datoteke .nfo i slike istog naziva kao videozapis premještaju se zajedno s njim. Retci s neprepoznatim naslovom ili već zauzetim odredištem ostaju zaključani. Premještanje se može poništiti iz Dnevnika.",
+     "<strong>podaci i naslovnice s interneta</strong> traži podatke na internetu i pokraj datoteka zapisuje datoteke s informacijama i naslovnice koje čitaju medijski poslužitelji. Postojeće datoteke se ne diraju i ništa se ne prepisuje. Redak se automatski označava samo kad je pronađeni naslov identičan (za filmove i godina); ostali kažu „za provjeru” ili „nije pronađeno”, a <strong>Promijeni povezivanje</strong> omogućuje izbor među rezultatima.",
+     [
+      "filmovi i serije: TMDB. Potreban je besplatni ključ, koji se traži na themoviedb.org i upisuje u polje <strong>TMDB ključ</strong>; <strong>jezik</strong> bira između it-IT i en-US. Zapisuje datoteke .nfo, poster i pozadinu;",
+      "glazba: MusicBrainz i Cover Art Archive (album.nfo i cover.jpg, samo ako mapa već nema naslovnicu);",
+      "knjige i audioknjige: Open Library (datoteka s informacijama .opf i naslovnica);",
+      "stripovi i manga: AniList. Podaci idu u datoteku ComicInfo.xml unutar .cbz: stvara se nova provjerena arhiva, a original ide u koš za smeće;",
+      "fotografije: nema podataka s interneta."
+     ],
+     "Internetske usluge primaju samo traženi naslov (i autora ili godinu gdje je potrebno) i vašu IP adresu.",
+     "<strong>provjera zbirke</strong> navodi što nedostaje, preskočene brojeve i duplikate; <strong>tehničke informacije</strong> pokazuje trajanje, format, razlučivost, stranice. Nijedno ništa ne mijenja. <strong>Spremi popis kao CSV</strong> sprema tablicu."
+    ]
+   ],
+   [
+    "Oznake",
+    [
+     "Zapisuje oznake mnogih datoteka odjednom: audiodatoteke mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, te metapodatke datoteka PDF i EPUB. Ništa ne traži na internetu.",
+     "Pritisnite <strong>Pročitaj mapu</strong> da vidite trenutačne oznake. <strong>Učitaj odabrano u polja</strong> kopira oznake odabranog retka u polja. <strong>Radnja</strong> je jedna od ovih:",
+     [
+      "<strong>upiši polja iznad</strong>: Naslov, Izvođač, Album, Izvođač albuma, Godina, Pjesma, Disk, Žanr, Skladatelj, Komentar. Prazno polje ništa ne mijenja; za brisanje oznake upišite &lt;vuoto&gt;. U PDF-ovima vrijede naslov, izvođač (autor), komentar (tema) i žanr (ključne riječi); u EPUB-ovima i godina;",
+      "<strong>iz imena datoteke</strong>: uzima oznake iz naziva prema <strong>predložak</strong>, prema zadanim postavkama {artist} - {title};",
+      "<strong>numeriraj pjesme</strong>: numerira datoteke u svakoj mapi redoslijedom naziva, od <strong>prvi broj</strong>, uz <strong>s ukupnim brojem (3/12)</strong> ako želite i ukupan broj."
+     ],
+     "<strong>Naslovnica</strong> s gumbom <strong>Odaberi sliku...</strong> stavlja sliku JPG ili PNG (najviše 10 MB) u datoteke mp3, flac, ogg, opus, m4a i m4b.",
+     "Pritisnite <strong>Pregled</strong> da vidite svaku promjenu (staru i novu vrijednost), zatim <strong>Izvrši označene</strong>. Ako nakon pregleda promijenite polja, pregled treba ponoviti. Svaka audiodatoteka uređuje se na kopiji, provjerava se i zatim zamjenjuje original; ako nešto nije u redu, original ostaje kakav je bio. Za PDF i EPUB potpuna kopija čuva se u podacima programa. Sve se može poništiti iz Dnevnika, ako se datoteka u međuvremenu nije promijenila."
+    ]
+   ],
+   [
+    "Slike",
+    [
+     "Mijenja format i veličinu slika i uklanja skrivene podatke. Čita JPG, PNG, WebP, BMP, TIFF i GIF; zapisuje JPG, PNG i WebP. Datoteke HEIC zasad se ne mogu čitati.",
+     [
+      "<strong>format</strong>: isti format, JPG, PNG, WebP. Prozirnost u JPG-u postaje bijela pozadina;",
+      "<strong>najveća dulja strana (pikseli, prazno = ne smanjuj)</strong>: smanjuje, nikad ne povećava;",
+      "<strong>kvaliteta</strong>: od 30 do 100, prema zadanim postavkama 90;",
+      "podaci fotografije: <strong>zadrži podatke o fotografiji</strong>, <strong>ukloni lokaciju (GPS)</strong> ili <strong>ukloni sve skrivene podatke</strong> (EXIF, XMP, IPTC i komentari; orijentacija ostaje). Uklanjanje podataka iz JPG-a ne sažima ga ponovno: slika ostaje identična;",
+      "<strong>rezultat</strong>: <strong>nova datoteka pokraj originala</strong> ili <strong>zamijeni (original u Koš za smeće)</strong>."
+     ],
+     "Pritisnite <strong>Pregled</strong>, zatim <strong>Izvrši na označenima</strong>. Nova datoteka nikad ne preuzima naziv postojeće datoteke (postaje „naziv (2)”). Uz „zamijeni” original ide u koš za smeće tek nakon što je nova datoteka zapisana i provjerena. Animirane slike, 16-bitne slike, datoteke s više slika unutra i slike koje su već onakve kakve se traže preskaču se, s razlogom."
+    ]
+   ],
+   [
+    "Pretvori videozapise",
+    [
+     "Pretvara videozapise pomoću FFmpeg-a. Na vrhu odjeljka je stanje FFmpeg-a: ako nedostaje, <strong>Instaliraj FFmpeg</strong> ga preuzima i instalira za Master Organizer (vidi Vanjski programi). Odaberite mapu, pritisnite <strong>Traži videozapise</strong>, označite datoteke, zatim <strong>Pretvori označene</strong>. <strong>Pregled</strong> prikazuje jedan kadar, <strong>Otvori</strong> otvara videozapis u playeru sustava, <strong>Info</strong> prikazuje zapise, kodeke, brzinu prijenosa i jezike, spremno za kopiranje.",
+     "<strong>Format</strong>:",
+     [
+      "MP4 (H.264): otvara se svugdje;",
+      "MP4 (H.265/HEVC): upola manje prostora, sporije;",
+      "MP4 (AV1): najmanji, za novije playere;",
+      "WebM (VP9 + Opus): za web;",
+      "MKV (H.264), koji zadržava sve titlove;",
+      "MKV bez ponovnog kodiranja (brzo, ista kvaliteta): kopira video, zvuk i titlove kakvi jesu. Ako je instaliran MKVToolNix, kopiju izrađuje mkvmerge, koji zadržava poglavlja, jezike i titlove;",
+      "MP3 i M4A (AAC): samo zvuk;",
+      "animirani GIF, bez zvuka;",
+      "Blu-ray (mapa BDMV ili ISO slika) i DVD-Video (mapa VIDEO_TS ili ISO slika)."
+     ],
+     "U MP4 zvuk postaje AAC, a titlovi se uklanjaju; WebM nema titlova.",
+     "<strong>Kvaliteta</strong>: Visoka, Srednja, Niska (mala datoteka). <strong>Maksimalna razlučivost</strong>: Originalna, 2160p (4K), 1080p, 720p, 480p; videozapis se smanjuje, nikad ne povećava.",
+     "<strong>Koristi grafičku karticu (brže, nešto veće datoteke)</strong> prepušta kodiranje grafičkoj kartici, za H.264, H.265 i AV1: NVIDIA, Intel ili AMD na Windowsu i Linuxu, Apple na Macu. AV1 s grafičkom karticom radi samo s NVIDIA i Intel. Prije početka program testira karticu; ako nema odgovarajuće ili ako datoteka nije prihvaćena, taj se posao obavlja procesorom i sažetak to navodi.",
+     "<strong>Automatska kvaliteta (VMAF, s ab-av1: sporije)</strong> za svaki videozapis traži najjače sažimanje koje ostaje bez vidljivog gubitka, mjereno s VMAF: ciljna ocjena je 95 uz Visoku kvalitetu, 93 uz Srednju, 90 uz Nisku. Treba ab-av1 (<strong>Instaliraj ab-av1</strong>) i radi s procesorom te s H.264, H.265, AV1 i WebM. Ako ne pronađe vrijednost, koristi odabranu kvalitetu.",
+     "<strong>Najveća veličina</strong> ograničava veličinu svake pretvorene datoteke, za H.264, H.265 i AV1:",
+     [
+      "birate postotak originala (70%, 50%, 40%, 30%, 25%, 20%) ili „odabrana veličina, u GB” i broj u polju <strong>GB po datoteci</strong> (na primjer 3 ili 2.5). Vrijednost u GB pretvara se, datoteku po datoteku, u odgovarajući postotak; ako je veća od datoteke, ne povećava je;",
+      "najprije, ako je ab-av1 prisutan, program traži najjače sažimanje bez vidljivog gubitka koje ostaje malo ispod granice;",
+      "ako ga nema, program računa brzinu prijenosa iz trajanja datoteke kako bi ostao unutar granice, a kvaliteta može pasti. Zvuk zadržava svoju brzinu prijenosa; ako za video ostane premalo, zvuk se spušta na 96 kbit/s po zapisu, a ako ni to nije dovoljno, program traži veći postotak;",
+      "uz granicu se posao uvijek obavlja procesorom, čak i ako je označena mogućnost grafičke kartice. Sažetak kaže koje su datoteke dovedene do granice, a koje su ostale malo iznad nje."
+     ],
+     "<strong>Ujednačena glasnoća (EBU R128)</strong> dovodi glasnoću prvog audiozapisa na stalnu razinu. <strong>NTSC (Amerika, Japan) umjesto PAL</strong> vrijedi za DVD-ove.",
+     "Diskovi: DVD-ovi (VIDEO_TS) i Blu-ray diskovi (BDMV) čitaju se samo bez zaštite od kopiranja; Master Organizer ne uklanja CSS ni AACS. Za izradu Blu-raya treba tsMuxer (a na Linuxu, za ISO sliku, i xorriso); za DVD-Video treba dvdauthor, na Linuxu i Macu. U okviru „CD i snimanje” nalazi se <strong>Snimi</strong> za zapisivanje slike .iso.",
+     "Gdje datoteke završavaju: u <strong>Odredišna mapa (prazno = pored originala)</strong>. Datoteka se zapisuje pod privremenim nazivom i pravi naziv dobiva tek kad posao uspije; ako je naziv već zauzet, postaje „naziv (2)”. Originali ostaju gdje jesu; uz <strong>Izbriši originale nakon pretvorbe (idu u Koš za smeće)</strong> idu u koš za smeće na kraju izvođenja, samo oni ispravno pretvoreni. <strong>Zaustavi</strong> odbacuje datoteku u izradi; gotove ostaju. Zaustavljena pretvorba ne nastavlja se odande gdje je stala."
+    ]
+   ],
+   [
+    "Pretvori audio",
+    [
+     "Pretvara glazbu i druge audiodatoteke pomoću FFmpeg-a. Radi kao Pretvori videozapise: mapa, <strong>Traži audio</strong>, <strong>Pretvori označene</strong>. Uz <strong>i zvuk videozapisa</strong> uzima se i zvuk videodatoteka; videodatoteke ostaju gdje jesu.",
+     "<strong>Format</strong>:",
+     [
+      "MP3: otvara se svugdje;",
+      "M4A (AAC): mobiteli i Apple;",
+      "Opus: najmanji uz istu kvalitetu;",
+      "OGG (Vorbis);",
+      "FLAC: bez gubitaka, komprimiran;",
+      "WAV: bez gubitaka, nekomprimiran (16-bitni)."
+     ],
+     "<strong>Kvaliteta</strong> (Visoka, Srednja, Niska) ne koristi se za FLAC i WAV. Sve se oznake kopiraju. Naslovnica ostaje u MP3, M4A i FLAC kad je original audiodatoteka. Pretvara se prvi audiozapis svake datoteke.",
+     "<strong>Najveća veličina</strong> vrijedi i ovdje (MP3, M4A, Opus, OGG): brzina prijenosa računa se iz trajanja svake datoteke kako bi ostala unutar granice, između 32 i 320 kbit/s. <strong>Ujednačena glasnoća (EBU R128)</strong> dovodi sve pjesme na istu glasnoću.",
+     "U okviru „CD i snimanje”: <strong>Uvezi audio CD</strong> čita pjesme s CD-a iz <strong>Pogon</strong> (s cyanrip, na Windowsu i Linuxu; na Macu je dovoljno pretvoriti AIFF datoteke CD-a), s nazivima pjesama iz MusicBrainza i provjerom AccurateRip ako označite internetsku mogućnost; <strong>Pripremi audio CD</strong> priprema datoteke za audio CD (do 80 minuta); <strong>Snimi</strong> zapisuje odabranu sliku ili mapu.",
+     "Nazivi, odredišna mapa, originali i koš za smeće slijede ista pravila kao u Pretvori videozapise."
+    ]
+   ],
+   [
+    "PDF i stripovi",
+    [
+     "Dva posla, birana u <strong>Način</strong>:",
+     [
+      "<strong>komprimiraj PDF</strong>: smanjuje veličinu PDF-ova pomoću Ghostscripta. <strong>kvaliteta</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Rezultat se zadržava samo ako je manji, otvara se i ima isti broj stranica; inače original ostaje kakav je. <strong>rezultat</strong>: <strong>uz x_compressed.pdf</strong> (nova datoteka pokraj, nikad preko druge) ili <strong>zamijeni (original u Koš za smeće)</strong>. Datoteke koje u nazivu već imaju „_compressed” preskaču se;",
+      "<strong>mape u stripove .cbz</strong>: svaka podmapa postaje datoteka .cbz pokraj nje, sa slikama stavljenima unutra bez ponovnog sažimanja. Arhiva se provjerava prije nego što se zadrži. Uz <strong>mapa u Koš za smeće nakon provjerene arhive</strong> mapa ide u koš za smeće."
+     ],
+     "Ako Ghostscript nedostaje, odjeljak to javlja i nudi <strong>Instaliraj Ghostscript</strong> (winget na Windowsu, Homebrew na Macu, apt ili pacman na Linuxu)."
+    ]
+   ],
+   [
+    "Programi",
+    [
+     "Instalira programe koje koristite u jednom potezu, na primjer na tek postavljenom računalu. Popis napišete jednom: <strong>Otvori popis</strong> otvara datoteku popisa (i stvara je ako nedostaje), <strong>Učitaj ponovo</strong> ponovno je čita. Isprva je popis prazan.",
+     [
+      "Windows: koristi se winget. Popis se nalazi pokraj programa i svaka stavka treba winget id, koji pronalazite naredbom winget search i zatim naziv. Windows samo jednom traži administratorska prava. Ako winget nedostaje, program ga pokušava instalirati od Microsofta. Već instalirani programi se preskaču;",
+      "Linux: apt (Ubuntu, Debian i izvedenice) ili pacman (Arch i izvedenice). Lozinka se traži pomoću pkexec, koji mora biti instaliran;",
+      "macOS: Homebrew, koji mora biti instaliran (brew.sh). Ne traži lozinku."
+     ],
+     "<strong>Proba (ne instalira)</strong> pokazuje što bi učinio, bez instaliranja. <strong>Instaliraj označene</strong> instalira. <strong>Traži ažuriranja</strong> i <strong>Ažuriraj označene</strong> ažuriraju programe s popisa. Na Archu ažuriranje uvijek obuhvaća cijeli sustav odjednom, i program na to upozorava."
+    ]
+   ],
+   [
+    "Instalirani programi",
+    [
+     "Prikazuje programe instalirane na računalu s trenutačnom i dostupnom verzijom: s wingetom na Windowsu, aptom ili pacmanom na Linuxu (s aptom samo ručno instalirani paketi), Homebrewom na Macu. Provjera se pokreće sama kad prvi put otvorite odjeljak; <strong>Traži ažuriranja</strong> je ponovno pokreće.",
+     "<strong>Traži</strong> filtrira po nazivu ili id-u, <strong>Samo s ažuriranjima</strong> skriva ostale. <strong>Ažuriraj označene</strong> ažurira odabrane; <strong>Ažuriraj sve</strong> ažurira sve što ima novu verziju. Na Windowsu se ažuriranje otvara u zasebnom prozoru. Na kraju se popis ponovno čita.",
+     "Redak s novom verzijom, ali nesigurnim id-om (winget ga ponekad skraćuje) ne može se označiti: ažurira se samo gumbom <strong>Ažuriraj sve</strong>."
+    ]
+   ],
+   [
+    "Dnevnik",
+    [
+     "Ovdje je popis onoga što je Master Organizer napravio s vašim datotekama, od najnovijeg: preimenovanja, premještanja, oznake, datoteke poslane u koš za smeće. Kopiranja, trajna brisanja, stvorene ili raspakirane arhive i pretvorene datoteke nisu uključeni: oni se ne mogu poništiti odavde.",
+     [
+      "<strong>Poništi odabrano</strong> vraća datoteke iz retka kakve su bile: preimenovanja i premještanja se poništavaju, uključujući zamjene i lance naziva, bez ikakvog zapisivanja preko datoteke. Ako je datoteka nestala ili joj je mjesto zauzeto, preskače se i možete pokušati ponovno kasnije; redak postaje „poništeno” tek kad je sve vraćeno na mjesto;",
+      "<strong>Datoteke izvođenja u Koš za smeće...</strong> otvara popis datoteka koje je neki posao poslao u koš za smeće; <strong>Vrati odabrane tamo gdje su bile</strong> vraća ih na mjesto, i samo neke od njih, nikad preko postojeće datoteke;",
+      "<strong>Osvježi</strong> ponovno čita popis, <strong>Otvori mapu dnevnika</strong> otvara mapu u kojoj je spremljen."
+     ]
+    ]
+   ],
+   [
+    "Postavke",
+    [
+     [
+      "<strong>Jezik</strong>: automatski (jezik sustava) ili jedan od 27 jezika. Vrijedi od sljedećeg pokretanja;",
+      "<strong>Izgled</strong>: Tekuće staklo (zadano), Klasično, Ocean, Zalazak sunca, Šuma, Lavanda, Visoki kontrast. Visoki kontrast koristi čistu crnu i bijelu i jake rubove, za osobe sa slabim vidom. Svijetla ili tamna tema mijenja se gumbom dolje desno; isprva se slijedi tema sustava;",
+      "<strong>Veličina</strong>: veći ili manji tekst i gumbi, od 80% do 175%;",
+      "<strong>Pri pokretanju</strong>: <strong>pamti posljednje vrijednosti svakog odjeljka</strong> (prema zadanim postavkama uključeno) vraća polja kakva su bila kad ste zatvorili program; <strong>Zaboravi zapamćene vrijednosti</strong> ih briše, a predlošci postavki i profili ostaju;",
+      "<strong>Obavijesti</strong>: <strong>obavijesti kad završi dugi posao (kad je prozor u pozadini)</strong>, prema zadanim postavkama isključeno;",
+      "<strong>Oblak</strong>: <strong>ne čitaj datoteke koje su samo u oblaku (OneDrive, iCloud...): čitanje ih preuzima</strong>, prema zadanim postavkama uključeno (vidi niže);",
+      "<strong>Verzija</strong>: <strong>obavijesti kad izađe nova verzija</strong> i <strong>Provjeri sada</strong>;",
+      "<strong>Upravitelj datoteka</strong>, samo Windows: stavka „Otvori s Master Organizerom” u izborniku mape (desni klik);",
+      "<strong>Profili</strong>: <strong>Spremi sve odjeljke kao profil...</strong> pamti polja svih odjeljaka zajedno pod jednim nazivom; <strong>Učitaj</strong> ih vraća, <strong>Izbriši</strong> briše odabrani profil."
+     ],
+     "Datoteke samo u oblaku: s uslugama OneDrive (Datoteke na zahtjev), iCloud Drive i sličnima na disku je samo naziv datoteke, a čitanje njezina sadržaja je preuzima, ponekad gigabajte. Kad je mogućnost uključena, odjeljci koji čitaju sadržaj (otisci, cjelovitost, duplikati, oznake, slike, arhive, pregledi) preskaču te datoteke i kažu koliko su ih preskočili. Preimenuj, Premjesti, Čišćenje, Prostor i Analiza ne čitaju sadržaj i s njima postupaju kao s ostalima. Prepoznavanje radi na Windowsu i na Macu; na Linuxu ne postoji zajednički način da ih se prepozna."
+    ]
+   ],
+   [
+    "Sigurnost i podaci",
+    [
+     "Pravila koja vrijede u svakom odjeljku:",
+     [
+      "najprije pregled: ništa se ne dira dok ne pritisnete gumb za izvršavanje i ne potvrdite;",
+      "nikad prepisivanje: ako je naziv već zauzet, datoteka postaje „naziv (2)”;",
+      "uklonjene datoteke obično idu u koš za smeće sustava (na Macu Smeće u Finderu, na Linuxu Smeće radne površine), iz kojeg se datoteka može vratiti i preko Dnevnika. Gdje postoji gumb <strong>Izbriši označene zauvijek</strong>, datoteka ne prolazi kroz koš za smeće i ne može se vratiti, ni iz Dnevnika;",
+      "preimenovanja, premještanja i oznake mogu se poništiti iz Dnevnika."
+     ],
+     "Gdje se čuvaju podaci programa (postavke, predlošci postavki, profili, TMDB ključ u datoteci settings.json; Dnevnik u mapi history; rezultati planiranih zadataka):",
+     [
+      "Windows: %LOCALAPPDATA%\\organizer;",
+      "prijenosna verzija za Windows: mapa data pokraj .exe datoteke;",
+      "macOS: ~/Library/Application Support/organizer;",
+      "Linux: ~/.local/share/organizer (ili mapa postavljena u XDG_DATA_HOME)."
+     ],
+     "Privatnost: bez računa i bez telemetrije. Program se spaja na internet samo kad to zatražite: winget, apt, pacman ili Homebrew za instalaciju, preuzimanja FFmpeg-a i ab-av1 s GitHuba, i usluge odjeljka Mediji (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), koje primaju traženi naslov i vašu IP adresu. Sam od sebe, najviše jednom dnevno, čita broj najnovije verzije s web-stranice Master Organizera: stranica prima vašu IP adresu i verziju koju koristite. To se može isključiti u Postavkama.",
+     "Kad izađe nova verzija, u donjoj traci pojavljuje se gumb „Dostupna je verzija …”. Prikazuje SHA-256 otisak datoteke i otvara stranicu za preuzimanje: Master Organizer ništa ne preuzima niti instalira sam.",
+     "Master Organizer je slobodan softver (GPL-3.0-or-later), pruža se kakav jest i bez jamstva. Čuvajte sigurnosnu kopiju važnih datoteka, provjerite pregled i koristite ga samo na datotekama kojima imate pravo upravljati."
+    ]
+   ],
+   [
+    "Naredbeni redak i prečaci",
+    [
+     "Tipkovnički prečaci:",
+     [
+      "<kbd>Ctrl</kbd>+<kbd>K</kbd> (na Macu <kbd>Cmd</kbd>+<kbd>K</kbd>): traženje odjeljka; <kbd>Enter</kbd> otvara prvi pronađeni, <kbd>Esc</kbd> zatvara;",
+      "u izborniku lijevo strelice gore i dolje prelaze na sljedeću stavku, <kbd>Enter</kbd> ili <kbd>Space</kbd> je otvara; <kbd>Tab</kbd> prelazi s jedne kontrole na sljedeću."
+     ],
+     "Pokrenut s argumentima, Master Organizer radi bez prozora, s istim mogućnostima. Bez --applica samo prikazuje pregled i ništa ne dira; ono što se uklanja uvijek ide u koš za smeće; <kbd>Ctrl</kbd>+<kbd>C</kbd> zaustavlja posao i zadržava djelomični rezultat. --help navodi naredbe, --version prikazuje verziju, --json daje izlaz u JSON-u. Izlazni kodovi: 0 sve u redu, 1 pogreške tijekom posla, 2 pogrešna naredba.",
+     "Naredbe: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Svaka naredba ima vlastiti --help. Naredba apri iza koje slijedi mapa umjesto toga otvara prozor, već na toj mapi.",
+     "Na Windowsu program piše u terminal iz kojeg ste ga pokrenuli."
+    ]
+   ],
+   [
+    "Vanjski programi",
+    [
+     "Neki poslovi koriste programe drugih autora. Nisu uključeni u Master Organizer: pronalazi ih ako su već na računalu ili ih instalira kad to zatražite, gumbom u odjeljku koji ih koristi. Prije instalacije program pokazuje što će učiniti i traži potvrdu. Gumbi <strong>Ukloni</strong> uklanjaju samo kopije koje je instalirao Master Organizer.",
+     [
+      "FFmpeg (LGPL-2.1+ / GPL-2.0+): pretvara video i zvuk. Na Windowsu i Linuxu <strong>Instaliraj FFmpeg</strong> preuzima GPL izdanje BtbN/FFmpeg-Builds s GitHuba, provjerava njegov SHA-256 otisak i stavlja ga u podatke programa; na Macu koristi Homebrew. Radi i FFmpeg koji je već na sustavu. <strong>Sam provjeravaj ažuriranja jednom dnevno</strong> vrijedi za onaj koji je instalirao Master Organizer;",
+      "ab-av1 (MIT): automatska kvaliteta s VMAF i traženje najveće veličine. Na Windowsu i Linuxu (64-bitni Intel/AMD) preuzima se s GitHuba uz SHA-256 provjeru; na Macu i na ARM računalima instalira se pomoću Homebrewa;",
+      "MKVToolNix (GPL-2.0): mkvmerge za „MKV bez ponovnog kodiranja”. winget na Windowsu, Homebrew na Macu, apt ili pacman na Linuxu. Gumb se pojavljuje uz taj format;",
+      "7-Zip (LGPL-2.1 + unRAR): otvara 7z i rar u odjeljku Arhive. winget, Homebrew, apt (p7zip-full) ili pacman (p7zip);",
+      "WinRAR / UnRAR (vlasnički): otvara datoteke rar kad 7-Zip nedostaje. winget na Windowsu, Homebrew na Macu; ne na Linuxu;",
+      "Ghostscript (AGPL-3.0): komprimira PDF-ove. winget, Homebrew, apt ili pacman;",
+      "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): koriste se za diskove i audio CD-ove."
+     ],
+     "Na macOS-u Homebrew je obavezan: ako nedostaje, program to javlja (instalira se s brew.sh). Na Linuxu instalacija traži lozinku pomoću pkexec. Popis s licencama nalazi se i u <strong>Informacije i licenca</strong>, pod <strong>Programi trećih strana i licence</strong>."
+    ]
+   ],
+   [
+    "Česti problemi",
+    [
+     [
+      "Odjeljak kaže da je preskočio neke datoteke koje su samo u oblaku: to su datoteke iz OneDrivea, iClouda ili sličnih usluga koje još nisu preuzete. Najprije ih preuzmite ili isključite mogućnost u Postavkama, znajući da ih čitanje preuzima.",
+      "Jezik se ne mijenja: promjena vrijedi od sljedećeg pokretanja programa.",
+      "Arhiva se prikazuje kao „oštećeno ili s lozinkom”: arhive zaštićene lozinkom ne otvaraju se. 7z i rar trebaju 7-Zip (ili WinRAR za rar).",
+      "Pretvori videozapise zaustavlja se s pogreškom kod AV1: FFmpeg koji se koristi nema koder SVT-AV1. Instalirajte FFmpeg gumbom u odjeljku.",
+      "„Najveća veličina premala je za ovu datoteku”: odaberite veći postotak ili više GB. Za najveću veličinu FFmpeg također mora moći pročitati trajanje datoteke.",
+      "Datoteka na Windowsu ne ide u koš za smeće jer je putanja predugačka: skratite nazive mapa (odjeljak Problematični nazivi ih pronalazi).",
+      "Slike HEIC ne pojavljuju se u odjeljku Slike: ovaj se format zasad ne može čitati.",
+      "Na Linuxu Programi javlja da nedostaje pkexec: instalirajte paket polkit (pkexec). Na Linuxu bez systemd-a Planiraj ne može upisati provjeru: koristite cron s naredbom koju predlaže.",
+      "Na Macu gumb za instalaciju kaže „Potreban je Homebrew”: instalirajte Homebrew s brew.sh i pokušajte ponovno.",
+      "Odjeljak umjesto svog sadržaja prikazuje „pogreška”: ponovno ga odaberite iz izbornika da pokušate opet, a ako problem ostane, prijavite ga."
+     ]
+    ]
+   ],
+   [
+    "Prijavite problem",
+    [
+     "U <strong>Informacije i licenca</strong> (dolje desno) nalaze se <strong>Kopiraj podatke za prijavu</strong> i poveznica <strong>Prijavi problem</strong>, koja otvara stranicu s prijavama problema projekta na GitHubu. Program sam ništa ne šalje: vi kopirate tekst i lijepite ga u prijavu.",
+     "Kopirani tekst sadrži:",
+     [
+      "verziju Master Organizera, sustav i arhitekturu;",
+      "jezik, izgled i temu;",
+      "je li to prijenosna ili instalirana verzija;",
+      "jesu li pronađeni FFmpeg, Ghostscript i 7-Zip (na Macu i Homebrew);",
+      "pogreške odjeljaka u ovoj sesiji."
+     ],
+     "Ne sadrži osobne putanje: osobna mapa postaje ~, a vaše korisničko ime postaje &lt;user&gt;. Ipak ga pročitajte prije lijepljenja."
     ]
    ]
   ]

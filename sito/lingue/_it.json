@@ -89,7 +89,7 @@
    ],
    [
     "Immagini",
-    "Cambia formato (JPG, PNG, WebP, legge HEIC), riduce le dimensioni, toglie la posizione GPS o tutti i dati nascosti. Togliere i dati da un JPG non lo ricomprime."
+    "Cambia formato (JPG, PNG, WebP), riduce le dimensioni, toglie la posizione GPS o tutti i dati nascosti. Togliere i dati da un JPG non lo ricomprime."
    ],
    [
     "Analisi",
@@ -112,8 +112,8 @@
     "Vedi ogni file, il nome nuovo e dove andrà, prima di toccare qualcosa."
    ],
    [
-    "Solo nel Cestino",
-    "Niente viene cancellato per sempre: quello che togli lo ritrovi nel Cestino del sistema."
+    "Prima il Cestino",
+    "Quello che togli va nel Cestino del sistema. La cancellazione definitiva c'è solo dove la scegli tu, con una domanda in più."
    ],
    [
     "Mai sovrascrivere",
@@ -384,6 +384,462 @@
     [
      "Il sito è pensato per l'uso da tastiera, con contrasti conformi al livello AA e animazioni disattivate se il sistema chiede movimento ridotto; segnalaci i problemi.",
      "Non rispondiamo dei contenuti dei siti esterni collegati. Si applica la legge italiana; per i consumatori resta competente il giudice del luogo di residenza o domicilio."
+    ]
+   ]
+  ]
+ },
+ "doc": {
+  "titolo": "Documentazione",
+  "intro": "Come si usa Master Organizer, sezione per sezione, su Windows, macOS e Linux. Ogni sezione mostra prima cosa farà, e tocca solo quello che lasci spuntato.",
+  "indice": "In questa pagina",
+  "sezioni": [
+   [
+    "Installazione e primo avvio",
+    [
+     "Master Organizer è un solo programma per Windows, macOS e Linux. Le funzioni sono le stesse sui tre sistemi; dove cambia qualcosa, questa pagina lo dice.",
+     [
+      "Windows 10 (versione 1809 o successiva) o Windows 11, a 64 bit. Ci sono due forme: la portatile, un solo file .exe da aprire anche da una chiavetta USB, e l'installatore, che aggiunge il programma al menu Start, si toglie dalle app di Windows e non chiede permessi da amministratore.",
+      "Linux a 64 bit: AppImage (un solo file, parte su quasi ogni distribuzione con glibc 2.28 o successiva), pacchetto .deb per Ubuntu, Debian e Mint, pacchetto per Arch, Manjaro ed EndeavourOS, oppure il programma da solo. I pacchetti chiedono glibc 2.35 e aggiungono Master Organizer al menu delle applicazioni.",
+      "macOS 12 Monterey o successivo, per Mac con chip Apple o con processore Intel: apri il file .dmg e trascina Master Organizer nella cartella Applicazioni."
+     ],
+     "Al primo avvio Windows potrebbe dire «Windows ha protetto il PC»: succede con i programmi nuovi senza firma digitale. Controlla che l'impronta SHA-256 del file scaricato sia quella pubblicata nella pagina dei download, poi scegli «Ulteriori informazioni» e «Esegui comunque».",
+     "Sul Mac, al primo avvio, macOS potrebbe dire che non può verificare lo sviluppatore: succede con le app senza firma di Apple. Controlla l'impronta SHA-256 (nel Terminale: shasum -a 256 seguito dal nome del file), poi apri Impostazioni di Sistema, Privacy e sicurezza, e scegli «Apri comunque».",
+     "La versione portatile per Windows tiene impostazioni e storico nella cartella data accanto al file .exe. Se quella cartella non si può scrivere (per esempio su un disco di sola lettura), usa la cartella dell'utente come la versione installata."
+    ]
+   ],
+   [
+    "La finestra e il modo di lavorare",
+    [
+     "A sinistra c'è il menu, diviso in gruppi: Panoramica, Strumenti file, Controllo, Automatico, Media e Sistema. A destra c'è la sezione scelta, col suo titolo e una riga di aiuto. In basso c'è la barra di stato con l'avanzamento, il pulsante <strong>Ferma</strong>, i messaggi, il pulsante <strong>Tema chiaro</strong> o <strong>Tema scuro</strong> e <strong>Informazioni e licenza</strong>.",
+     "All'apertura si parte da <strong>Inizio</strong>: una tessera per ogni sezione, con due righe che dicono a cosa serve. Un clic sulla tessera apre la sezione.",
+     "Per arrivare subito a una sezione premi <kbd>Ctrl</kbd>+<kbd>K</kbd> (sul Mac <kbd>Cmd</kbd>+<kbd>K</kbd>) e scrivi una parte del nome o di quello che vuoi fare. <kbd>Invio</kbd> apre la prima sezione trovata, <kbd>Esc</kbd> chiude la ricerca.",
+     "Quasi ogni sezione lavora su una cartella. Puoi sceglierla in tre modi:",
+     [
+      "scrivere il percorso nel campo <strong>Cartella</strong> o sceglierlo col pulsante accanto;",
+      "trascinare una cartella sulla finestra (un file vale per la sua cartella). Dentro una sezione la cartella va in quella sezione; da Inizio va in tutte le sezioni e si apre la prima, Rinomina;",
+      "su Windows, col tasto destro su una cartella in Esplora risorse, voce «Apri con Master Organizer», se l'hai accesa nelle Impostazioni: la finestra si apre già su quella cartella."
+     ],
+     "Il lavoro segue sempre lo stesso schema: prima l'anteprima, poi l'esecuzione. Il pulsante di anteprima (<strong>Anteprima</strong>, <strong>Cerca</strong>, <strong>Controlla</strong> a seconda della sezione) mostra in una tabella cosa succederebbe a ogni file, senza toccare niente. Si esegue solo quello che resta spuntato. Le righe con un problema (nome già preso, file illeggibile) restano bloccate e la colonna delle note dice perché. Prima di agire il programma chiede conferma.",
+     "I lavori girano in sottofondo: la finestra resta usabile e la barra in basso mostra l'avanzamento. <strong>Ferma</strong> interrompe il lavoro in corso. Quello che è già stato fatto resta fatto e finisce nel Registro, il resto non si tocca.",
+     "Se un lavoro dura almeno 20 secondi e nel frattempo la finestra non è in primo piano, il programma può mandare un avviso del sistema quando finisce. L'avviso si accende nelle Impostazioni (di fabbrica è spento).",
+     "In alto a destra di ogni sezione con campi c'è <strong>Preimpostazioni</strong>: <strong>Salva...</strong> ricorda i valori della sezione con un nome, scegliere un nome dal menu li rimette, <strong>Togli</strong> cancella quello scelto."
+    ]
+   ],
+   [
+    "Rinomina",
+    [
+     "Cambia il nome di molti file insieme. Scegli la cartella e le regole, premi <strong>Anteprima</strong> e controlla la colonna del nome nuovo, poi <strong>Rinomina gli spuntati</strong>.",
+     "Quali file:",
+     [
+      "<strong>anche sottocartelle</strong> include i file delle sottocartelle;",
+      "<strong>solo estensioni</strong> limita ai tipi indicati;",
+      "<strong>ordine</strong> (nome, data, dimensione) decide l'ordine dei file cartella per cartella, utile per la numerazione. «nome» segue l'ordine naturale (file 2 prima di file 10)."
+     ],
+     "Le regole si applicano sempre in quest'ordine: modello, trova e sostituisci, pulizia, maiuscole, prefisso e suffisso, numerazione, estensione.",
+     [
+      "<strong>Modello</strong>: il nome nuovo, di partenza {nome}. Si possono usare {nome}, {n} (il numero), {cartella}, {ext}, {data:%Y-%m-%d} (data di scatto della foto, se manca la data di modifica), {mdata:%Y-%m-%d} (data di modifica), i tag delle canzoni {artista}, {titolo}, {album}, {traccia:2}, {anno}, e {autore} e {titolo} di epub e PDF.",
+      "<strong>Trova</strong> e <strong>sostituisci con</strong>: sostituisce un testo. <strong>regex</strong> lo tratta come espressione regolare; senza <strong>distingui maiuscole</strong> la ricerca ignora maiuscole e minuscole.",
+      "<strong>Pulisci</strong>: <strong>togli accenti</strong>, <strong>spazi doppi</strong> (riduce gli spazi doppi e toglie quelli ai bordi), trattini bassi lasciati come sono, trasformati in spazi o spazi trasformati in trattini bassi, <strong>togli caratteri</strong> per eliminare caratteri scelti, e <strong>maiuscole</strong>: invariate, minuscole, maiuscole, iniziali, frase.",
+      "<strong>Aggiungi</strong>: <strong>prefisso</strong>, <strong>suffisso</strong> ed <strong>estensione</strong> (invariata, minuscola, oppure una scritta da te).",
+      "<strong>Numera</strong>: no, prefisso o suffisso; <strong>da</strong>, <strong>passo</strong>, <strong>cifre</strong> (con gli zeri davanti) e <strong>separatore</strong>. <strong>ricomincia in ogni cartella</strong> riparte da capo in ogni sottocartella."
+     ],
+     "Una riga resta bloccata se il nome nuovo è uguale a un altro file, se esiste già un file con quel nome (anche solo con maiuscole diverse), se contiene caratteri non ammessi, finisce con spazio o punto, è un nome riservato di Windows (CON, NUL, COM1 e simili) o supera 240 caratteri. Questi controlli valgono su tutti i sistemi, così i file restano usabili anche su Windows.",
+     "La rinomina passa da nomi provvisori, quindi funzionano anche scambi di nome e cambi solo di maiuscole. Nessun file finisce sopra un altro. Se ti fermi o c'è un errore, i nomi tornano com'erano. Tutto si annulla dalla sezione Registro."
+    ]
+   ],
+   [
+    "Duplicati",
+    [
+     "Trova i file doppi e ti lascia una copia sola. Scegli il <strong>Modo</strong>, premi <strong>Cerca</strong>: in ogni gruppo il file in verde è quello che resta, gli altri sono spuntati.",
+     [
+      "<strong>contenuto identico (sicuro)</strong>: file uguali byte per byte, anche con nomi diversi. I file vuoti (0 byte) non si considerano.",
+      "<strong>nome simile: x (1), x_compressed</strong>: copie come «x (1).pdf» o «x_compressed.pdf» accanto a «x.pdf». Le copie con contenuto diverso si segnalano e non si toccano.",
+      "<strong>cartelle uguali fra due percorsi</strong>: confronta le sottocartelle con lo stesso nome nella <strong>Cartella</strong> e nella <strong>Seconda cartella</strong>. Se hanno gli stessi file con lo stesso contenuto, la doppia della seconda va nel Cestino intera; quella del primo percorso resta sempre.",
+      "<strong>ebook: stesso titolo, formati diversi</strong>: lo stesso libro in più formati (titolo preso dal nome del file). Si tiene il formato preferito, nell'ordine scritto in <strong>formati, il preferito per primo</strong> (di partenza epub, azw3, mobi, azw, pdf, fb2), solo se il file è integro. <strong>anche fra cartelle diverse</strong> allarga la ricerca, <strong>controllo a fondo (lento)</strong> controlla i file per intero.",
+      "<strong>doppioni della seconda cartella già nella prima</strong>: propone di togliere dalla seconda cartella i file che esistono identici nella prima. La prima non si tocca mai; le due cartelle non possono essere la stessa né una dentro l'altra.",
+      "<strong>foto simili (stessa foto, risoluzione diversa)</strong>: trova la stessa foto salvata a misure o compressioni diverse e tiene quella con più pixel. <strong>somiglianza 0-12</strong>: più alto, gruppi più larghi e più rischio di errori (di partenza 6). <strong>Vedi le foto del gruppo</strong> mostra fino a 6 miniature affiancate."
+     ],
+     "Nei modi per contenuto e per nome simile la tendina <strong>tieni</strong> sceglie quale copia resta: il più vecchio, il più recente, percorso più corto, il più piccolo, il più grande. <strong>con x_compressed tieni</strong> sceglie fra l'originale e la versione compressa. Per cambiare a mano, seleziona una riga e premi <strong>Tieni il selezionato</strong>.",
+     "Alla fine scegli <strong>Cestina gli spuntati</strong> (si recuperano dal Registro) o <strong>Elimina per sempre gli spuntati</strong> (non si recuperano). Subito prima di togliere ogni file il programma ricontrolla che la copia da tenere ci sia ancora e che il contenuto non sia cambiato; altrimenti salta quel file."
+    ]
+   ],
+   [
+    "Sposta e smista",
+    [
+     "Mette i file nelle cartelle giuste. Scegli la cartella <strong>Da</strong>, la cartella <strong>A</strong> e il <strong>Modo</strong>:",
+     [
+      "<strong>raccogli in una cartella</strong>: tutti i file trovati finiscono nella stessa cartella;",
+      "<strong>smista A-Z (#)</strong>: una cartella per lettera iniziale; cifre, simboli e altri alfabeti vanno in «#»;",
+      "<strong>smista per estensione</strong>: cartelle come PDF o EPUB; i file senza estensione vanno in SENZA_ESTENSIONE;",
+      "<strong>smista per data di scatto (Anno/Mese)</strong>: cartelle come 2026/2026-12, con la data di scatto delle foto o, se manca, la data di modifica."
+     ],
+     "<strong>anche sottocartelle</strong> e <strong>solo estensioni (es. pdf, epub)</strong> scelgono i file. <strong>copia invece di spostare</strong> lascia gli originali dove sono.",
+     "Premi <strong>Anteprima</strong> per vedere dove va ogni file, poi <strong>Esegui gli spuntati</strong>. Se nella destinazione c'è già un file con lo stesso nome, la riga è rossa e il file arriverà come «nome (2)»: niente viene sovrascritto. Fra dischi diversi il file prima si copia, si controlla, e solo dopo si toglie l'originale.",
+     "Gli spostamenti si annullano dal Registro; le copie no (gli originali sono rimasti al loro posto).",
+     "<strong>togli cartelle rimaste vuote</strong> vale solo spostando: alla fine toglie tutte le sottocartelle vuote dentro la cartella <strong>Da</strong>, anche quelle che erano vuote già prima. Le cartelle vuote si tolgono direttamente, non passano dal Cestino."
+    ]
+   ],
+   [
+    "Pulizia",
+    [
+     "Trova file e cartelle da togliere. Tre modi:",
+     [
+      "<strong>tieni solo queste estensioni</strong>: propone tutti i file che NON hanno le estensioni scritte nel campo <strong>estensioni</strong> (di partenza pdf, epub). Il campo non può essere vuoto;",
+      "<strong>file modificati fra due date</strong>: i file modificati fra <strong>dal</strong> e <strong>al</strong> (giorno/mese/anno, estremi compresi);",
+      "<strong>cartelle vuote</strong>: le cartelle vuote, comprese quelle che contengono solo altre cartelle vuote."
+     ],
+     "Premi <strong>Anteprima</strong>: le righe arrivano tutte spuntate, togli la spunta a quello che vuoi tenere. Poi <strong>Cestina gli spuntati</strong> (si recupera dal Registro) o <strong>Elimina per sempre gli spuntati</strong> (non si recupera). Una cartella che nel frattempo non è più vuota viene saltata."
+    ]
+   ],
+   [
+    "Integrità",
+    [
+     "Controlla che i file non siano rovinati o troncati: PDF, EPUB, CBZ e ZIP, MOBI, AZW e AZW3, immagini JPG, PNG, GIF e BMP. <strong>solo estensioni</strong> restringe il controllo a quei tipi.",
+     "Il controllo normale guarda inizio e fine del file e l'indice degli archivi. <strong>a fondo (legge tutto, lento)</strong> legge tutto: verifica il contenuto degli archivi e decodifica le immagini.",
+     "Premi <strong>Controlla</strong>: i file con un problema compaiono in rosso, con il motivo. Nessuno è spuntato: decidi tu cosa togliere con <strong>Cestina gli spuntati</strong> o <strong>Elimina per sempre gli spuntati</strong>. Un file che il programma non sa controllare (formato sconosciuto, PDF cifrato, file bloccato da un altro programma) non viene mai segnato come rotto."
+    ]
+   ],
+   [
+    "Impronte",
+    [
+     "Salva l'impronta SHA-256 di ogni file di una cartella e più avanti scopre i file che il disco ha rovinato senza che nessuno li toccasse. Non cancella e non sposta niente.",
+     [
+      "<strong>Crea o aggiorna le impronte</strong> scrive il file .organizer_impronte.json dentro la cartella, così le impronte viaggiano col disco. Un file con la stessa dimensione e la stessa data tiene l'impronta di prima senza essere riletto: in questo modo un file rovinato nel frattempo non prende un'impronta nuova. Se ti fermi a metà, il file delle impronte precedente resta intatto.",
+      "<strong>Verifica</strong> rilegge i file e li confronta con le impronte salvate (con la scelta sulle sottocartelle fatta quando le hai create)."
+     ],
+     "Cosa può dire la verifica:",
+     [
+      "«ROVINATO: contenuto cambiato da solo»: stessa dimensione e stessa data, ma contenuto diverso. È il segno di un danno al disco;",
+      "«modificato da qualcuno»: data o dimensione cambiate, quindi una modifica normale;",
+      "«manca», «non si legge», «nuovo, senza impronta»."
+     ]
+    ]
+   ],
+   [
+    "Archivi",
+    [
+     "Lavora su molti archivi insieme. Il <strong>Modo</strong> è uno di questi:",
+     [
+      "<strong>estrai ogni archivio in una cartella col suo nome</strong>: «foto.tar.gz» diventa la cartella «foto», accanto all'archivio. Se quel nome è già preso, la cartella diventa «foto (2)»;",
+      "<strong>chiudi ogni sottocartella in uno zip</strong>: ogni sottocartella diretta diventa «nome.zip» accanto a sé. Lo zip appena scritto viene riletto per controllo."
+     ],
+     "Formati: zip, cbz e tar (anche .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) si aprono sempre. Per 7z, rar e cbr serve 7-Zip; se 7-Zip manca, i rar si aprono anche con UnRAR o Rar di WinRAR. Si crea solo zip.",
+     "La riga sopra la tabella dice se 7-Zip è stato trovato. I pulsanti <strong>Installa 7-Zip</strong> o <strong>Aggiorna 7-Zip</strong> e <strong>Installa WinRAR</strong> o <strong>Aggiorna WinRAR</strong> mostrano il comando e chiedono conferma prima di eseguirlo: winget su Windows, Homebrew sul Mac, apt o pacman su Linux. Su Linux non c'è WinRAR: il 7-Zip delle distribuzioni apre già i rar.",
+     "<strong>Anteprima</strong> legge ogni archivio per intero e ne controlla il contenuto; le righe con problemi restano bloccate. <strong>Esegui sugli spuntati</strong> estrae o comprime. Con <strong>originale nel Cestino, solo se riuscito</strong> gli archivi estratti bene (o le cartelle compresse bene) vanno nel Cestino e si recuperano dal Registro; le cartelle e gli zip creati invece non si annullano dal Registro.",
+     "Regole di sicurezza: si estrae in una cartella provvisoria che prende il nome vero solo alla fine; niente viene scritto sopra file esistenti; i percorsi che uscirebbero dalla cartella di destinazione e i collegamenti si rifiutano o si saltano; se il contenuto dichiarato, più 200 MB di margine, non entra nello spazio libero del disco l'archivio non si estrae. Gli archivi con password non si aprono: risultano «rovinato o con password»."
+    ]
+   ],
+   [
+    "Nomi problematici",
+    [
+     "Trova i nomi che danno problemi, soprattutto su Windows e con altri programmi: percorso troppo lungo (260 caratteri o più), nome che finisce con punto o spazio, carattere non ammesso su Windows, nome riservato di Windows, file vuoto (0 byte, con <strong>anche i file vuoti (0 byte)</strong>), collegamento che non porta a niente.",
+     "Premi <strong>Cerca</strong>, poi <strong>Sistema gli spuntati</strong>:",
+     [
+      "i caratteri vietati diventano «_», i punti e gli spazi finali si tolgono, un nome riservato diventa «_NOME»;",
+      "i file vuoti vanno nel Cestino: le loro righe non sono spuntate all'inizio, le spunti tu;",
+      "i percorsi troppo lunghi e i collegamenti rotti si segnalano soltanto."
+     ],
+     "Se il nome nuovo è già preso diventa «nome (2)», mai sopra un altro file. Le rinomine si annullano dal Registro, i file vuoti si recuperano dal Cestino."
+    ]
+   ],
+   [
+    "Confronto",
+    [
+     "Mette a confronto la <strong>Cartella A</strong> e la <strong>Cartella B</strong> file per file, per posizione: lo stesso percorso dentro le due cartelle. Ogni differenza è una riga: «solo in A», «solo in B» o «diverso». In fondo compare quanto le due cartelle hanno in comune.",
+     "Due file si considerano uguali se hanno la stessa dimensione e lo stesso inizio; con <strong>a fondo (legge tutto, lento)</strong> si confronta tutto il contenuto. <strong>solo estensioni</strong> limita il confronto.",
+     "Le righe partono non spuntate. Poi puoi scegliere:",
+     [
+      "<strong>Copia gli spuntati nell'altra cartella</strong>: i «solo in A» vanno in B e i «solo in B» vanno in A. I «diverso» si ignorano, un file già presente non si sovrascrive, niente si cancella;",
+      "<strong>Specchio: rendi B uguale ad A (spuntati)</strong>: copia in B quello che manca; per i «diverso» la versione di A prende il posto di quella di B, e la vecchia di B va nel Cestino; i «solo in B» vanno nel Cestino. A non viene toccata. Tutto ciò che esce da B si recupera dal Registro."
+     ],
+     "Se il confronto non è stato completo (fermato, o cartelle che non si leggono), lo specchio non toglie i «solo in B» e lo dice. Su Windows e sui dischi FAT «Foto.jpg» e «foto.jpg» sono lo stesso file."
+    ]
+   ],
+   [
+    "Spazio",
+    [
+     "Mostra dove va lo spazio. <strong>Misura</strong> calcola il peso di ogni sottocartella (i file sciolti nella cartella stessa sono la voce «(file qui)») e disegna una mappa a blocchi, più grandi per le cartelle più pesanti. Un doppio clic su un blocco entra in quella sottocartella, <strong>Cartella superiore</strong> risale.",
+     "Sotto la tabella delle cartelle ci sono i 100 file più grandi. Solo questi si possono spuntare (all'inizio non lo è nessuno), per mandarli al Cestino con <strong>Cestina i file spuntati</strong> (si recuperano dal Registro) o toglierli con <strong>Elimina per sempre gli spuntati</strong>. Su Windows un percorso molto lungo (259 caratteri o più) non può andare nel Cestino."
+    ]
+   ],
+   [
+    "Analisi",
+    [
+     "Mostra cosa occupa spazio in una cartella: per ogni estensione quanti file ci sono e quanto pesano, dalla più pesante, e poi i 50 file più grandi. Premi <strong>Analizza</strong>. È solo lettura: non tocca nessun file.",
+     "<strong>Esporta CSV</strong> salva il risultato in un file CSV (nome proposto analysis_AAAAMMGG.csv), da aprire con un foglio di calcolo."
+    ]
+   ],
+   [
+    "Osserva",
+    [
+     "Tiene d'occhio una cartella (per esempio Download) e smista i file nuovi che arrivano. Scegli la <strong>Cartella da osservare</strong>, la cartella <strong>Smista in</strong> e <strong>Come</strong>: per estensione, dalla A alla Z, tutti in una cartella, per data di scatto. <strong>solo estensioni</strong> limita i tipi di file.",
+     "Due modi di lavorare:",
+     [
+      "<strong>avvisami e aspetto il mio ok</strong>: i file nuovi si accumulano nella tabella e li sposti tu con <strong>Sposta gli spuntati</strong>;",
+      "<strong>sposta da solo (si annulla dal Registro)</strong>: ogni file nuovo viene spostato senza chiedere. All'avvio il programma chiede conferma."
+     ],
+     "<strong>Avvia / Ferma</strong> accende e spegne l'osservazione. <strong>controlla ogni (s)</strong> è ogni quanti secondi si guarda la cartella (di partenza 10). <strong>file fermo da (s)</strong> è da quanti secondi un file deve restare uguale prima di essere considerato finito (di partenza 10); su Windows deve anche non essere aperto in scrittura da un altro programma.",
+     "Cosa resta fuori: i file presenti quando accendi l'osservazione, le sottocartelle, i download in corso (.part, .crdownload, .tmp e simili), i file che iniziano con «~$» o con un punto, i collegamenti e, su Windows, i file nascosti o di sistema. Al massimo 50 file per giro. Se il nome è già preso il file arriva come «nome (2)».",
+     "L'osservazione funziona solo con Master Organizer aperto (anche se stai usando un'altra sezione). A programma chiuso non succede niente: per i controlli a programma chiuso c'è Pianifica."
+    ]
+   ],
+   [
+    "Pianifica",
+    [
+     "Fa un controllo ogni giorno a un'ora fissa, anche a programma chiuso. Scegli il <strong>Controllo</strong> (doppioni per contenuto, foto simili, file rotti (controllo veloce), peso delle cartelle, analisi per estensione), la <strong>Cartella</strong> e l'ora in <strong>ogni giorno alle</strong> (formato HH:MM a 24 ore, di partenza 03:00), poi <strong>Aggiungi</strong>.",
+     "Una pianificazione produce solo un'anteprima: non cancella e non sposta mai niente. <strong>Vedi l'ultimo risultato</strong> mostra cosa ha trovato l'ultima volta; per agire apri la sezione corrispondente e conferma tu. <strong>Esegui ora</strong> lancia subito il controllo, <strong>Togli</strong> lo cancella.",
+     "Dove viene registrata la pianificazione:",
+     [
+      "Windows: Utilità di pianificazione, nella cartella Organizer;",
+      "Linux: un timer systemd dell'utente (se il computer era spento all'ora prevista, il controllo parte appena possibile). Senza systemd il programma lo dice e suggerisce di usare cron;",
+      "macOS: un agente di launchd dell'utente."
+     ]
+    ]
+   ],
+   [
+    "Media",
+    [
+     "Mette in ordine raccolte di film e serie, musica, audiolibri, libri, fumetti e manga, foto. Scegli <strong>Cosa</strong>, l'<strong>azione</strong> e la <strong>Cartella</strong>, premi <strong>Anteprima</strong>, poi <strong>Esegui gli spuntati</strong>.",
+     "<strong>riordina in cartelle</strong> sposta i file nella struttura usata dai server multimediali (Jellyfin, Emby, Plex, Audiobookshelf, Komga), dentro la cartella <strong>Riordina in (vuoto = qui)</strong>, che deve stare sullo stesso disco. Titolo, anno ed episodio si leggono dal nome del file e dal file .nfo accanto, non da internet. Esempi:",
+     [
+      "film: Titolo (Anno)/Titolo (Anno).mkv;",
+      "serie: Titolo (Anno)/Season 01/Titolo - S01E02.mkv;",
+      "musica: Artista/Album (Anno)/01 - Titolo.mp3 (servono i tag artista e album);",
+      "audiolibri: Autore/Titolo; libri: Autore/Titolo/Titolo - Autore.epub;",
+      "fumetti: Serie/Serie #001.cbz; foto: anno e data."
+     ],
+     "Sottotitoli, .nfo e immagini con lo stesso nome del video si spostano insieme. Le righe con titolo non riconosciuto o destinazione già occupata restano bloccate. Lo spostamento si annulla dal Registro.",
+     "<strong>dati e copertine da internet</strong> cerca i dati in rete e scrive accanto ai file schede e copertine che i server multimediali leggono. I file esistenti non si toccano e niente si sovrascrive. Una riga si spunta da sola solo quando il titolo trovato è identico (per i film anche l'anno); le altre dicono «da controllare» o «non trovato», e <strong>Cambia abbinamento</strong> ti fa scegliere fra i risultati.",
+     [
+      "film e serie: TMDB. Serve una chiave gratuita, da chiedere su themoviedb.org e scrivere nel campo <strong>chiave TMDB</strong>; <strong>lingua</strong> sceglie fra it-IT ed en-US. Scrive file .nfo, locandina e sfondo;",
+      "musica: MusicBrainz e Cover Art Archive (album.nfo e cover.jpg, solo se nella cartella non c'è già una copertina);",
+      "libri e audiolibri: Open Library (scheda .opf e copertina);",
+      "fumetti e manga: AniList. I dati vanno nel file ComicInfo.xml dentro il .cbz: si crea un archivio nuovo controllato e l'originale va nel Cestino;",
+      "foto: niente dati da internet."
+     ],
+     "Ai servizi in rete arrivano solo il titolo cercato (e autore o anno dove servono) e il tuo indirizzo IP.",
+     "<strong>controllo raccolta</strong> elenca cosa manca, numeri saltati e doppioni; <strong>info tecniche</strong> mostra durata, formato, risoluzione, pagine. Entrambe non cambiano niente. <strong>Salva elenco CSV</strong> salva la tabella."
+    ]
+   ],
+   [
+    "Tag",
+    [
+     "Scrive i tag di molti file insieme: file audio mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, e i dati di PDF ed EPUB. Non cerca niente in rete.",
+     "Premi <strong>Leggi la cartella</strong> per vedere i tag attuali. <strong>Carica il selezionato nei campi</strong> copia nei campi i tag della riga scelta. L'<strong>Operazione</strong> è una di queste:",
+     [
+      "<strong>scrivi i campi qui sopra</strong>: Titolo, Artista, Album, Artista album, Anno, Traccia, Disco, Genere, Compositore, Commento. Un campo vuoto non cambia niente; per cancellare un tag scrivi &lt;vuoto&gt;. Nei PDF valgono titolo, artista (autore), commento (oggetto) e genere (parole chiave); negli EPUB anche l'anno;",
+      "<strong>dal nome del file</strong>: ricava i tag dal nome secondo il <strong>modello</strong>, di partenza {artist} - {title};",
+      "<strong>numera le tracce</strong>: numera i file di ogni cartella in ordine di nome, dal <strong>primo numero</strong>, con <strong>con totale (3/12)</strong> se vuoi anche il totale."
+     ],
+     "<strong>Copertina</strong> con <strong>Scegli immagine...</strong> mette un'immagine JPG o PNG (massimo 10 MB) nei file mp3, flac, ogg, opus, m4a e m4b.",
+     "Premi <strong>Anteprima</strong> per vedere ogni cambiamento (valore vecchio e nuovo), poi <strong>Esegui gli spuntati</strong>. Se cambi i campi dopo l'anteprima, va rifatta. Ogni file audio si modifica su una copia, si controlla e poi prende il posto dell'originale; se qualcosa non torna l'originale resta com'era. Di PDF ed EPUB si tiene una copia intera fra i dati del programma. Tutto si annulla dal Registro, se nel frattempo il file non è cambiato."
+    ]
+   ],
+   [
+    "Immagini",
+    [
+     "Cambia formato e misura alle immagini e toglie i dati nascosti. Legge JPG, PNG, WebP, BMP, TIFF e GIF; scrive JPG, PNG e WebP. I file HEIC per ora non si leggono.",
+     [
+      "<strong>formato</strong>: stesso formato, JPG, PNG, WebP. La trasparenza diventa sfondo bianco nel JPG;",
+      "<strong>lato lungo massimo (pixel, vuoto = non ridurre)</strong>: riduce, non ingrandisce mai;",
+      "<strong>qualita'</strong>: da 30 a 100, di partenza 90;",
+      "dati della foto: <strong>tieni i dati della foto</strong>, <strong>togli la posizione (GPS)</strong> oppure <strong>togli tutti i dati nascosti</strong> (EXIF, XMP, IPTC e commenti; l'orientamento resta). Togliere i dati da un JPG non lo ricomprime: l'immagine resta identica;",
+      "<strong>risultato</strong>: <strong>file nuovo accanto all'originale</strong> oppure <strong>sostituisci (originale nel Cestino)</strong>."
+     ],
+     "Premi <strong>Anteprima</strong>, poi <strong>Esegui sugli spuntati</strong>. Il file nuovo non prende mai il nome di un file esistente (diventa «nome (2)»). Con «sostituisci» l'originale va nel Cestino solo dopo che il file nuovo è stato scritto e controllato. Si saltano, col motivo, le immagini animate, quelle a 16 bit, i file con più immagini dentro e quelle già a posto."
+    ]
+   ],
+   [
+    "Converti video",
+    [
+     "Converte video con FFmpeg. In cima alla sezione c'è lo stato di FFmpeg: se manca, <strong>Installa FFmpeg</strong> lo scarica e lo installa per Master Organizer (vedi Programmi esterni). Scegli la cartella, premi <strong>Cerca video</strong>, spunta i file, poi <strong>Converti gli spuntati</strong>. <strong>Anteprima</strong> mostra un fotogramma, <strong>Apri</strong> apre il video col lettore del sistema, <strong>Info</strong> mostra tracce, codec, bitrate e lingue, da copiare.",
+     "<strong>Formato</strong>:",
+     [
+      "MP4 (H.264): si apre ovunque;",
+      "MP4 (H.265/HEVC): metà spazio, più lento;",
+      "MP4 (AV1): il più piccolo, per lettori recenti;",
+      "WebM (VP9 + Opus): per il web;",
+      "MKV (H.264), che tiene tutti i sottotitoli;",
+      "MKV senza ricodificare (veloce, stessa qualità): copia video, audio e sottotitoli così come sono. Se è installato MKVToolNix la copia la fa mkvmerge, che tiene capitoli, lingue e sottotitoli;",
+      "MP3 e M4A (AAC): solo l'audio;",
+      "GIF animata, senza audio;",
+      "Blu-ray (cartella BDMV o immagine ISO) e DVD-Video (cartella VIDEO_TS o immagine ISO)."
+     ],
+     "Negli MP4 l'audio diventa AAC e i sottotitoli si tolgono; nel WebM i sottotitoli non ci sono.",
+     "<strong>Qualità</strong>: Alta, Media, Bassa (file piccolo). <strong>Risoluzione massima</strong>: Originale, 2160p (4K), 1080p, 720p, 480p; il video si riduce, non si ingrandisce mai.",
+     "<strong>Usa la scheda video (più veloce, file un po' più grandi)</strong> fa codificare alla scheda grafica, per H.264, H.265 e AV1: NVIDIA, Intel o AMD su Windows e Linux, Apple sul Mac. AV1 con la scheda video funziona solo con NVIDIA e Intel. Prima di cominciare il programma prova la scheda; se non ce n'è una adatta, o se un file non viene accettato, quel lavoro si fa col processore e il riepilogo lo dice.",
+     "<strong>Qualità automatica (VMAF, con ab-av1: più lento)</strong> cerca per ogni video la compressione più forte che resta senza perdita visibile, misurata con VMAF: il punteggio da raggiungere è 95 con qualità Alta, 93 con Media, 90 con Bassa. Serve ab-av1 (<strong>Installa ab-av1</strong>), funziona col processore e con H.264, H.265, AV1 e WebM. Se non trova un valore, usa la qualità scelta.",
+     "<strong>Dimensione massima</strong> limita il peso di ogni file convertito, per H.264, H.265 e AV1:",
+     [
+      "si sceglie una percentuale dell'originale (70%, 50%, 40%, 30%, 25%, 20%) oppure «dimensione scelta, in GB» e un numero nel campo <strong>GB per file</strong> (per esempio 3 o 2,5). Un valore in GB si trasforma, file per file, nella percentuale corrispondente; se è più grande del file non lo fa crescere;",
+      "prima, se c'è ab-av1, si cerca la compressione più forte senza perdita visibile che stia un po' sotto il limite;",
+      "se non c'è, il programma calcola il bitrate dalla durata del file per stare nel limite, e la qualità può calare. L'audio tiene il suo bitrate; se al video resta troppo poco l'audio scende a 96 kbit/s per traccia, e se non basta ancora il programma chiede una percentuale più alta;",
+      "con un limite si lavora sempre col processore, anche se è spuntata la scheda video. Il riepilogo dice quali file sono stati portati al limite e quali sono rimasti un po' sopra."
+     ],
+     "<strong>Volume uniforme (EBU R128)</strong> porta il volume della prima traccia audio a un livello costante. <strong>NTSC (America, Giappone) invece di PAL</strong> vale per i DVD.",
+     "Dischi: si leggono DVD (VIDEO_TS) e Blu-ray (BDMV) solo senza protezione; Master Organizer non toglie CSS né AACS. Per creare un Blu-ray serve tsMuxer (e su Linux, per l'immagine ISO, xorriso); per un DVD-Video serve dvdauthor, su Linux e Mac. Nel riquadro «CD e masterizzazione» c'è <strong>Masterizza</strong> per scrivere un'immagine .iso.",
+     "Dove finiscono i file: nella <strong>Cartella di arrivo (vuota = accanto agli originali)</strong>. Il file si scrive con un nome provvisorio e prende il nome vero solo a lavoro riuscito; se il nome è già preso diventa «nome (2)». Gli originali restano dove sono; con <strong>Elimina gli originali dopo la conversione (vanno nel Cestino)</strong> vanno nel Cestino a fine giro, solo quelli convertiti bene. <strong>Ferma</strong> scarta il file in corso; quelli finiti restano. Una conversione fermata non riprende da dove era rimasta."
+    ]
+   ],
+   [
+    "Converti audio",
+    [
+     "Converte musica e altri file audio con FFmpeg. Funziona come Converti video: cartella, <strong>Cerca audio</strong>, <strong>Converti gli spuntati</strong>. Con <strong>anche l'audio dei video</strong> si prende anche l'audio dei file video, che restano al loro posto.",
+     "<strong>Formato</strong>:",
+     [
+      "MP3: si apre ovunque;",
+      "M4A (AAC): telefoni e Apple;",
+      "Opus: il più piccolo a parità di qualità;",
+      "OGG (Vorbis);",
+      "FLAC: senza perdita, compresso;",
+      "WAV: senza perdita, non compresso (16 bit)."
+     ],
+     "<strong>Qualità</strong> (Alta, Media, Bassa) non serve per FLAC e WAV. I tag si copiano tutti. La copertina resta in MP3, M4A e FLAC quando l'originale è un file audio. Si converte la prima traccia audio di ogni file.",
+     "<strong>Dimensione massima</strong> vale anche qui (MP3, M4A, Opus, OGG): il bitrate si calcola dalla durata di ogni file per stare nel limite, fra 32 e 320 kbit/s. <strong>Volume uniforme (EBU R128)</strong> porta tutti i brani allo stesso volume.",
+     "Nel riquadro «CD e masterizzazione»: <strong>Importa CD audio</strong> legge le tracce di un CD dal <strong>Lettore</strong> (con cyanrip, su Windows e Linux; sul Mac basta convertire i file AIFF del CD), con i nomi delle tracce da MusicBrainz e il controllo AccurateRip se spunti l'opzione in rete; <strong>Prepara CD audio</strong> prepara i file per un CD audio (fino a 80 minuti); <strong>Masterizza</strong> scrive l'immagine o la cartella indicata.",
+     "Nomi, cartella di arrivo, originali e Cestino seguono le stesse regole di Converti video."
+    ]
+   ],
+   [
+    "PDF e fumetti",
+    [
+     "Due lavori, scelti nel <strong>Modo</strong>:",
+     [
+      "<strong>comprimi PDF</strong>: riduce il peso dei PDF con Ghostscript. <strong>qualita'</strong>: schermo (72 dpi), ebook (150 dpi), stampa (300 dpi), prestampa. Il risultato si tiene solo se pesa meno, si apre e ha lo stesso numero di pagine; altrimenti l'originale resta com'è. <strong>risultato</strong>: <strong>affianca x_compressed.pdf</strong> (file nuovo accanto, mai sopra un altro) oppure <strong>sostituisci (originale al Cestino)</strong>. I file che hanno già «_compressed» nel nome si saltano;",
+      "<strong>cartelle in fumetti .cbz</strong>: ogni sottocartella diventa un file .cbz accanto, con le immagini messe dentro senza ricomprimerle. L'archivio si controlla prima di tenerlo. Con <strong>cartella al Cestino dopo l'archivio verificato</strong> la cartella va nel Cestino."
+     ],
+     "Se Ghostscript manca, la sezione lo dice e offre <strong>Installa Ghostscript</strong> (winget su Windows, Homebrew sul Mac, apt o pacman su Linux)."
+    ]
+   ],
+   [
+    "Programmi",
+    [
+     "Installa in un colpo i programmi che usi, per esempio su un computer appena preparato. L'elenco lo scrivi tu una volta: <strong>Apri elenco</strong> apre il file dell'elenco (e lo crea se manca), <strong>Ricarica</strong> lo rilegge. All'inizio l'elenco è vuoto.",
+     [
+      "Windows: si usa winget. L'elenco sta accanto al programma e per ogni voce serve l'id winget, che si trova con il comando winget search seguito dal nome. Windows chiede i permessi di amministratore una volta sola. Se winget manca, il programma prova a installarlo da Microsoft. I programmi già installati si saltano;",
+      "Linux: apt (Ubuntu, Debian e derivate) o pacman (Arch e derivate). La password si chiede con pkexec, che deve essere installato;",
+      "macOS: Homebrew, che deve essere installato (brew.sh). Non chiede la password."
+     ],
+     "<strong>Prova (non installa)</strong> mostra cosa farebbe senza installare niente. <strong>Installa gli spuntati</strong> installa. <strong>Cerca aggiornamenti</strong> e <strong>Aggiorna gli spuntati</strong> aggiornano i programmi dell'elenco. Su Arch l'aggiornamento riguarda sempre tutto il sistema insieme, e il programma lo avvisa."
+    ]
+   ],
+   [
+    "Programmi installati",
+    [
+     "Mostra i programmi installati sul computer con la versione attuale e quella disponibile: con winget su Windows, apt o pacman su Linux (su apt solo i pacchetti installati a mano), Homebrew sul Mac. Il controllo parte da solo la prima volta che apri la sezione; <strong>Controlla aggiornamenti</strong> lo rifà.",
+     "<strong>Cerca</strong> filtra per nome o id, <strong>Solo con aggiornamenti</strong> nasconde gli altri. <strong>Aggiorna gli spuntati</strong> aggiorna quelli scelti; <strong>Aggiorna tutto</strong> aggiorna tutto quello che ha una versione nuova. Su Windows l'aggiornamento si apre in una finestra a parte. Alla fine l'elenco si rilegge.",
+     "Una riga con una versione nuova ma un id incerto (winget a volte lo accorcia) non si può spuntare: si aggiorna solo con <strong>Aggiorna tutto</strong>."
+    ]
+   ],
+   [
+    "Registro",
+    [
+     "Qui c'è l'elenco di quello che Master Organizer ha fatto sui tuoi file, dal più recente: rinomine, spostamenti, tag, file mandati nel Cestino. Non ci sono le copie, le eliminazioni definitive, gli archivi creati o estratti e i file convertiti: quelle cose non si annullano da qui.",
+     [
+      "<strong>Annulla il selezionato</strong> riporta com'erano i file di una riga: rinomine e spostamenti tornano indietro, anche scambi e catene di nomi, senza mai scrivere sopra un file. Se un file è sparito o il suo posto è occupato, si salta e lo puoi riprovare più tardi; la riga diventa «annullato» solo quando tutto è tornato a posto;",
+      "<strong>File del giro nel Cestino...</strong> apre l'elenco dei file che un lavoro ha mandato nel Cestino; <strong>Rimetti i selezionati dov'erano</strong> li riporta al loro posto, anche solo alcuni, mai sopra un file esistente;",
+      "<strong>Aggiorna</strong> rilegge l'elenco, <strong>Apri cartella registro</strong> apre la cartella dove sono salvati."
+     ]
+    ]
+   ],
+   [
+    "Impostazioni",
+    [
+     [
+      "<strong>Lingua</strong>: automatica (lingua del sistema) oppure una delle 27 lingue. Vale dal prossimo avvio;",
+      "<strong>Aspetto</strong>: Vetro liquido (quello di partenza), Classico, Oceano, Tramonto, Bosco, Lavanda, Contrasto alto. Contrasto alto usa bianco e nero pieni e bordi marcati, per chi vede poco. Chiaro o scuro si cambia col pulsante in basso a destra; all'inizio si segue il tema del sistema;",
+      "<strong>Dimensione</strong>: testo e pulsanti più grandi o più piccoli, da 80% a 175%;",
+      "<strong>All'avvio</strong>: <strong>ricorda gli ultimi valori di ogni sezione</strong> (acceso di fabbrica) rimette i campi com'erano alla chiusura; <strong>Dimentica i valori ricordati</strong> li cancella, lasciando preimpostazioni e profili;",
+      "<strong>Avvisi</strong>: <strong>avvisa quando finisce un lavoro lungo (con la finestra in secondo piano)</strong>, spento di fabbrica;",
+      "<strong>Cloud</strong>: <strong>non leggere i file solo cloud (OneDrive, iCloud...): leggerli li scarica</strong>, acceso di fabbrica (vedi sotto);",
+      "<strong>Versione</strong>: <strong>avvisa quando esce una versione nuova</strong> e <strong>Controlla adesso</strong>;",
+      "<strong>Esplora risorse</strong>, solo su Windows: la voce «Apri con Master Organizer» nel menu delle cartelle (tasto destro);",
+      "<strong>Profili</strong>: <strong>Salva tutte le sezioni come profilo...</strong> ricorda i campi di tutte le sezioni insieme con un nome; <strong>Carica</strong> li rimette, <strong>Elimina</strong> cancella il profilo scelto."
+     ],
+     "File solo cloud: con OneDrive (file su richiesta), iCloud Drive e simili, sul disco c'è solo il nome del file, e leggerne il contenuto lo scarica, a volte gigabyte. Con l'opzione accesa, le sezioni che leggono il contenuto (impronte, integrità, duplicati, tag, immagini, archivi, anteprime) saltano questi file e dicono quanti ne hanno saltati. Rinomina, Sposta, Pulizia, Spazio e Analisi non leggono il contenuto e li trattano come gli altri. Il riconoscimento funziona su Windows e sul Mac; su Linux non c'è un modo comune per riconoscerli."
+    ]
+   ],
+   [
+    "Sicurezza e dati",
+    [
+     "Regole che valgono in ogni sezione:",
+     [
+      "prima l'anteprima: niente si tocca finché non premi il pulsante che esegue e confermi;",
+      "mai sovrascrivere: se un nome è già preso il file diventa «nome (2)»;",
+      "di solito si toglie nel Cestino del sistema (sul Mac quello del Finder, su Linux il Cestino della scrivania), da cui il file si recupera anche dal Registro. Dove c'è il pulsante <strong>Elimina per sempre gli spuntati</strong> il file non passa dal Cestino e non si recupera, nemmeno dal Registro;",
+      "rinomine, spostamenti e tag si annullano dal Registro."
+     ],
+     "Dove stanno i dati del programma (impostazioni, preimpostazioni, profili, chiave TMDB nel file settings.json; il Registro nella cartella history; i risultati delle pianificazioni):",
+     [
+      "Windows: %LOCALAPPDATA%\\organizer;",
+      "versione portatile per Windows: la cartella data accanto al file .exe;",
+      "macOS: ~/Library/Application Support/organizer;",
+      "Linux: ~/.local/share/organizer (o la cartella indicata da XDG_DATA_HOME)."
+     ],
+     "Privacy: niente account e niente telemetria. Il programma va in rete solo quando lo chiedi: winget, apt, pacman o Homebrew per installare, i download di FFmpeg e ab-av1 da GitHub, e i servizi di Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), che ricevono il titolo cercato e il tuo indirizzo IP. Da solo, al massimo una volta al giorno, legge dal sito di Master Organizer il numero dell'ultima versione: il sito riceve il tuo indirizzo IP e la versione che usi. Si spegne nelle Impostazioni.",
+     "Quando esce una versione nuova compare il pulsante «Versione … disponibile» nella barra in basso. Mostra l'impronta SHA-256 del file e apre la pagina per scaricarla: Master Organizer non scarica e non installa niente da solo.",
+     "Master Organizer è software libero (GPL-3.0-or-later), fornito così com'è e senza garanzia. Fai una copia dei file importanti, controlla l'anteprima e usalo solo su file che hai diritto di gestire."
+    ]
+   ],
+   [
+    "Riga di comando e scorciatoie",
+    [
+     "Scorciatoie da tastiera:",
+     [
+      "<kbd>Ctrl</kbd>+<kbd>K</kbd> (sul Mac <kbd>Cmd</kbd>+<kbd>K</kbd>): cerca una sezione; <kbd>Invio</kbd> apre la prima trovata, <kbd>Esc</kbd> chiude;",
+      "nel menu a sinistra le frecce su e giù passano alla voce vicina, <kbd>Invio</kbd> o <kbd>Spazio</kbd> la apre; <kbd>Tab</kbd> passa da un comando all'altro."
+     ],
+     "Lanciato con degli argomenti, Master Organizer lavora senza finestra, con le stesse funzioni. Senza --applica mostra solo l'anteprima e non tocca niente; quello che si toglie va sempre nel Cestino; <kbd>Ctrl</kbd>+<kbd>C</kbd> ferma il lavoro e lascia il risultato parziale. --help elenca i comandi, --version mostra la versione, --json dà l'uscita in JSON. Codici di uscita: 0 tutto bene, 1 errori durante il lavoro, 2 comando sbagliato.",
+     "Comandi: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Ogni comando ha il suo --help. Il comando apri seguito da una cartella apre invece la finestra già su quella cartella.",
+     "Su Windows il programma scrive nel terminale da cui lo hai lanciato."
+    ]
+   ],
+   [
+    "Programmi esterni",
+    [
+     "Alcuni lavori usano programmi di altri autori. Non sono inclusi in Master Organizer: li trova se sono già sul computer, oppure li installa quando lo chiedi, dal pulsante nella sezione che li usa. Prima di installare il programma mostra cosa farà e chiede conferma. I pulsanti <strong>Togli</strong> tolgono solo le copie installate da Master Organizer.",
+     [
+      "FFmpeg (LGPL-2.1+ / GPL-2.0+): converte video e audio. Su Windows e Linux <strong>Installa FFmpeg</strong> scarica la build GPL di BtbN/FFmpeg-Builds da GitHub, ne controlla l'impronta SHA-256 e la mette fra i dati del programma; sul Mac usa Homebrew. Va bene anche un FFmpeg già presente nel sistema. <strong>Controlla gli aggiornamenti da solo una volta al giorno</strong> vale per quello installato da Master Organizer;",
+      "ab-av1 (MIT): la qualità automatica con VMAF e la ricerca della dimensione massima. Su Windows e Linux (64 bit Intel/AMD) si scarica da GitHub con controllo SHA-256; sul Mac e sui computer ARM si installa con Homebrew;",
+      "MKVToolNix (GPL-2.0): mkvmerge per «MKV senza ricodificare». winget su Windows, Homebrew sul Mac, apt o pacman su Linux. Il pulsante compare con quel formato;",
+      "7-Zip (LGPL-2.1 + unRAR): apre 7z e rar in Archivi. winget, Homebrew, apt (p7zip-full) o pacman (p7zip);",
+      "WinRAR / UnRAR (proprietario): apre i rar quando manca 7-Zip. winget su Windows, Homebrew sul Mac; non su Linux;",
+      "Ghostscript (AGPL-3.0): comprime i PDF. winget, Homebrew, apt o pacman;",
+      "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): servono per dischi e CD audio."
+     ],
+     "Su macOS serve Homebrew: se manca, il programma lo dice (si installa da brew.sh). Su Linux l'installazione chiede la password con pkexec. L'elenco con le licenze è anche in <strong>Informazioni e licenza</strong>, alla voce <strong>Programmi di terzi e licenze</strong>."
+    ]
+   ],
+   [
+    "Problemi frequenti",
+    [
+     [
+      "Una sezione dice che ha saltato dei file solo cloud: sono file di OneDrive, iCloud o simili non ancora scaricati. Scaricali prima, oppure spegni l'opzione nelle Impostazioni, sapendo che leggerli li scarica.",
+      "La lingua non cambia: vale dal prossimo avvio del programma.",
+      "Un archivio risulta «rovinato o con password»: gli archivi con password non si aprono. Per 7z e rar serve 7-Zip (o WinRAR per i rar).",
+      "Converti video si ferma con un errore su AV1: il FFmpeg in uso non ha l'encoder SVT-AV1. Installa FFmpeg dal pulsante della sezione.",
+      "«Dimensione massima troppo piccola per questo file»: scegli una percentuale più alta o più GB. Per la dimensione massima serve anche che FFmpeg sappia leggere la durata del file.",
+      "Un file non va nel Cestino su Windows perché il percorso è troppo lungo: accorcia i nomi delle cartelle (la sezione Nomi problematici li trova).",
+      "Le immagini HEIC non compaiono in Immagini: questo formato per ora non si legge.",
+      "Su Linux Programmi dice che manca pkexec: installa il pacchetto polkit (pkexec). Su Linux senza systemd Pianifica non può registrare il controllo: usa cron col comando che ti suggerisce.",
+      "Sul Mac un pulsante di installazione dice «Serve Homebrew»: installa Homebrew da brew.sh e riprova.",
+      "Una sezione mostra «errore» al posto del contenuto: sceglila di nuovo dal menu per riprovare, e se il problema resta segnalalo."
+     ]
+    ]
+   ],
+   [
+    "Segnala un problema",
+    [
+     "In <strong>Informazioni e licenza</strong> (in basso a destra) ci sono <strong>Copia informazioni per la segnalazione</strong> e il collegamento <strong>Segnala un problema</strong>, che apre la pagina delle segnalazioni del progetto su GitHub. Il programma non manda niente da solo: copi il testo e lo incolli tu nella segnalazione.",
+     "Il testo copiato contiene:",
+     [
+      "versione di Master Organizer, sistema e architettura;",
+      "lingua, aspetto e tema;",
+      "se è la versione portatile o quella installata;",
+      "se FFmpeg, Ghostscript e 7-Zip sono stati trovati (sul Mac anche Homebrew);",
+      "gli errori delle sezioni in questa sessione."
+     ],
+     "Non contiene percorsi personali: la cartella di casa diventa ~ e il tuo nome utente diventa &lt;user&gt;. Leggilo comunque prima di incollarlo."
     ]
    ]
   ]

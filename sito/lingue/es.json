@@ -86,7 +86,7 @@
    ],
    [
     "Imágenes",
-    "Cambia el formato (JPG, PNG, WebP, lee HEIC), reduce el tamaño, quita la ubicación GPS o todos los datos ocultos. Quitar datos de un JPG no lo vuelve a comprimir."
+    "Cambia el formato (JPG, PNG, WebP), reduce el tamaño, quita la ubicación GPS o todos los datos ocultos. Quitar datos de un JPG no lo vuelve a comprimir."
    ],
    [
     "Análisis",
@@ -109,8 +109,8 @@
     "Mira cada archivo, su nombre nuevo y adónde irá, antes de tocar nada."
    ],
    [
-    "Solo la Papelera",
-    "Nada se borra para siempre: lo que quitas espera en la Papelera del sistema."
+    "Primero la Papelera",
+    "Lo que quitas va a la Papelera de reciclaje del sistema (en el Mac, la Papelera). Borrar para siempre solo ocurre donde tú lo eliges, tras una pregunta más."
    ],
    [
     "Nunca sobrescribir",
@@ -384,6 +384,462 @@
     [
      "El sitio funciona con el teclado, cumple el contraste AA y detiene las animaciones cuando el sistema pide reducir el movimiento; avísanos de cualquier problema.",
      "No somos responsables de los sitios externos a los que enlazamos. Se aplica la ley italiana; los consumidores conservan los tribunales de su lugar de residencia."
+    ]
+   ]
+  ]
+ },
+ "doc": {
+  "titolo": "Documentación",
+  "intro": "Cómo usar Master Organizer, sección por sección, en Windows, macOS y Linux. Cada sección muestra primero lo que va a hacer, y solo toca lo que dejas marcado.",
+  "indice": "En esta página",
+  "sezioni": [
+   [
+    "Instalación y primer inicio",
+    [
+     "Master Organizer es un único programa para Windows, macOS y Linux. Las funciones son las mismas en los tres sistemas; donde algo cambia, esta página lo dice.",
+     [
+      "Windows 10 (versión 1809 o posterior) o Windows 11, de 64 bits. Hay dos formas: la portátil, un único archivo .exe que puedes abrir incluso desde una memoria USB, y el instalador, que añade el programa al menú Inicio, se puede quitar desde las aplicaciones de Windows y no pide permisos de administrador.",
+      "Linux de 64 bits: AppImage (un único archivo, funciona en casi cualquier distribución con glibc 2.28 o posterior), un paquete .deb para Ubuntu, Debian y Mint, un paquete para Arch, Manjaro y EndeavourOS, o el programa suelto. Los paquetes necesitan glibc 2.35 y añaden Master Organizer al menú de aplicaciones.",
+      "macOS 12 Monterey o posterior, para Mac con chip de Apple o procesador Intel: abre el archivo .dmg y arrastra Master Organizer a la carpeta Aplicaciones."
+     ],
+     "En el primer inicio Windows puede decir «Windows protegió su equipo»: ocurre con los programas nuevos sin firma digital. Comprueba que la suma de verificación SHA-256 del archivo descargado coincide con la publicada en la página de descarga, y luego elige «Más información» y «Ejecutar de todas formas».",
+     "En el Mac, en el primer inicio, macOS puede decir que no puede verificar al desarrollador: ocurre con las apps no firmadas por Apple. Comprueba la suma de verificación SHA-256 (en Terminal: shasum -a 256 seguido del nombre del archivo), luego abre Ajustes del Sistema, Privacidad y seguridad, y elige «Abrir igualmente».",
+     "La versión portátil para Windows guarda los ajustes y el historial en la carpeta data junto al archivo .exe. Si en esa carpeta no se puede escribir (por ejemplo en una unidad de solo lectura), usa la carpeta del usuario como la versión instalada."
+    ]
+   ],
+   [
+    "La ventana y cómo trabajar",
+    [
+     "A la izquierda está el menú, dividido en grupos: Resumen, Herramientas de archivos, Comprobación, Automático, Medios y Sistema. A la derecha está la sección elegida, con su título y una línea de ayuda. Abajo está la barra de estado con el progreso, el botón <strong>Detener</strong>, los mensajes, el botón <strong>Tema claro</strong> o <strong>Tema oscuro</strong> e <strong>Información y licencia</strong>.",
+     "Al abrir el programa empiezas desde <strong>Inicio</strong>: una ficha por cada sección, con dos líneas que dicen para qué sirve. Al hacer clic en una ficha se abre la sección.",
+     "Para ir directamente a una sección pulsa <kbd>Ctrl</kbd>+<kbd>K</kbd> (en el Mac <kbd>Cmd</kbd>+<kbd>K</kbd>) y escribe parte de su nombre o de lo que quieres hacer. <kbd>Enter</kbd> abre la primera sección encontrada, <kbd>Esc</kbd> cierra la búsqueda.",
+     "Casi todas las secciones trabajan sobre una carpeta. Puedes elegirla de tres maneras:",
+     [
+      "escribe la ruta en el campo <strong>Carpeta</strong> o elígela con el botón de al lado;",
+      "arrastra una carpeta a la ventana (un archivo cuenta como su carpeta). Dentro de una sección la carpeta va a esa sección; desde Inicio va a todas las secciones y se abre la primera, Renombrar;",
+      "en Windows, haz clic derecho en una carpeta en el Explorador de archivos y elige «Abrir con Master Organizer», si lo activaste en Ajustes: la ventana se abre ya en esa carpeta."
+     ],
+     "El trabajo sigue siempre el mismo esquema: primero la vista previa, después la ejecución. El botón de vista previa (<strong>Vista previa</strong>, <strong>Buscar</strong>, <strong>Comprobar</strong> según la sección) muestra en una tabla lo que pasaría con cada archivo, sin tocar nada. Solo se ejecuta lo que queda marcado. Las filas con un problema (nombre ya ocupado, archivo ilegible) quedan bloqueadas y la columna de notas dice por qué. Antes de actuar el programa pide confirmación.",
+     "Los trabajos se ejecutan en segundo plano: la ventana sigue siendo usable y la barra de abajo muestra el progreso. <strong>Detener</strong> interrumpe el trabajo en curso. Lo ya hecho queda hecho y pasa al Registro; el resto no se toca.",
+     "Si un trabajo dura al menos 20 segundos y mientras tanto la ventana no está en primer plano, el programa puede enviar una notificación del sistema al terminar. La notificación se activa en Ajustes (viene desactivada).",
+     "Arriba a la derecha de cada sección con campos está <strong>Preajustes</strong>: <strong>Guardar...</strong> recuerda los valores de la sección con un nombre, elegir un nombre del menú los vuelve a poner, <strong>Quitar</strong> borra el elegido."
+    ]
+   ],
+   [
+    "Renombrar",
+    [
+     "Cambia el nombre de muchos archivos a la vez. Elige la carpeta y las reglas, pulsa <strong>Vista previa</strong> y revisa la columna del nombre nuevo, luego <strong>Renombrar los marcados</strong>.",
+     "Qué archivos:",
+     [
+      "<strong>también subcarpetas</strong> incluye los archivos de las subcarpetas;",
+      "<strong>solo extensiones</strong> se limita a los tipos indicados;",
+      "<strong>orden</strong> (nombre, fecha, tamaño) fija el orden de los archivos carpeta por carpeta, útil para numerar. «nombre» sigue el orden natural (archivo 2 antes que archivo 10)."
+     ],
+     "Las reglas se aplican siempre en este orden: plantilla, buscar y sustituir, limpieza, mayúsculas, prefijo y sufijo, numeración, extensión.",
+     [
+      "<strong>Plantilla</strong>: el nombre nuevo, {nome} por defecto. Puedes usar {nome} (el nombre), {n} (el número), {cartella} (la carpeta), {ext}, {data:%Y-%m-%d} (fecha en que se tomó la foto, o la fecha de modificación si falta), {mdata:%Y-%m-%d} (fecha de modificación), las etiquetas de las canciones {artista}, {titolo}, {album}, {traccia:2}, {anno}, y {autore} y {titolo} de los archivos epub y PDF.",
+      "<strong>Encontrar</strong> y <strong>sustituir por</strong>: sustituye un trozo de texto. <strong>regex</strong> lo trata como una expresión regular; sin <strong>distinguir mayúsculas</strong> la búsqueda no distingue entre mayúsculas y minúsculas.",
+      "<strong>Limpiar</strong>: <strong>quitar acentos</strong>, <strong>espacios dobles</strong> (reduce los espacios dobles y quita los de los extremos), guiones bajos dejados como están, convertidos en espacios o espacios convertidos en guiones bajos, <strong>quitar caracteres</strong> para borrar los caracteres elegidos, y <strong>mayúsculas</strong>: sin cambios, minúsculas, mayúsculas, iniciales, frase.",
+      "<strong>Añadir</strong>: <strong>prefijo</strong>, <strong>sufijo</strong> y <strong>extensión</strong> (sin cambios, en minúsculas o una que escribas tú).",
+      "<strong>Numerar</strong>: no, prefijo o sufijo; <strong>del</strong>, <strong>paso</strong>, <strong>cifras</strong> (con ceros delante) y <strong>separador</strong>. <strong>vuelve a empezar en cada carpeta</strong> empieza de nuevo en cada subcarpeta."
+     ],
+     "Una fila queda bloqueada si el nombre nuevo es igual al de otro archivo, si ya existe un archivo con ese nombre (aunque solo cambien las mayúsculas), si contiene caracteres no permitidos, termina en espacio o en punto, es un nombre reservado de Windows (CON, NUL, COM1 y parecidos) o tiene más de 240 caracteres. Estos controles valen en todos los sistemas, para que los archivos sigan siendo usables también en Windows.",
+     "El renombrado pasa por nombres temporales, así que también funcionan los intercambios de nombres y los cambios solo de mayúsculas. Ningún archivo acaba encima de otro. Si detienes o hay un error, los nombres vuelven a como estaban. Todo se puede deshacer desde la sección Registro."
+    ]
+   ],
+   [
+    "Duplicados",
+    [
+     "Encuentra archivos duplicados y te deja una sola copia. Elige el <strong>Modo</strong> y pulsa <strong>Buscar</strong>: en cada grupo el archivo en verde es el que se queda, los demás están marcados.",
+     [
+      "<strong>contenido idéntico (seguro)</strong>: archivos iguales byte a byte, aunque tengan nombres distintos. No se tienen en cuenta los archivos vacíos (0 bytes).",
+      "<strong>nombre parecido: x (1), x_compressed</strong>: copias como «x (1).pdf» o «x_compressed.pdf» junto a «x.pdf». Las copias con contenido distinto se señalan y no se tocan.",
+      "<strong>carpetas iguales entre dos rutas</strong>: compara las subcarpetas con el mismo nombre en la <strong>Carpeta</strong> y en la <strong>Segunda carpeta</strong>. Si tienen los mismos archivos con el mismo contenido, la duplicada de la segunda ruta va entera a la Papelera de reciclaje; la de la primera ruta se queda siempre.",
+      "<strong>ebooks: mismo título, formatos distintos</strong>: el mismo libro en varios formatos (título tomado del nombre del archivo). Se conserva el formato preferido, en el orden escrito en <strong>formatos, el preferido primero</strong> (por defecto epub, azw3, mobi, azw, pdf, fb2), solo si el archivo está intacto. <strong>también entre carpetas distintas</strong> amplía la búsqueda, <strong>comprobación a fondo (lenta)</strong> comprueba los archivos enteros.",
+      "<strong>duplicados de la segunda carpeta que ya están en la primera</strong>: propone quitar de la segunda carpeta los archivos que existen idénticos en la primera. La primera nunca se toca; las dos carpetas no pueden ser la misma ni estar una dentro de la otra.",
+      "<strong>fotos similares (misma foto, resolución distinta)</strong>: encuentra la misma foto guardada en tamaños o compresiones distintos y conserva la que tiene más píxeles. <strong>similitud 0-12</strong>: más alto significa grupos más amplios y más riesgo de errores (6 por defecto). <strong>Ver las fotos del grupo</strong> muestra hasta 6 miniaturas una junto a otra."
+     ],
+     "En los modos de contenido y de nombre parecido el desplegable <strong>conservar</strong> elige qué copia se queda: la más antigua, la más reciente, la ruta más corta, la más pequeña, la más grande. <strong>con x_compressed conserva</strong> elige entre el original y la versión comprimida. Para cambiarlo a mano, selecciona una fila y pulsa <strong>Conservar el seleccionado</strong>.",
+     "Al final elige <strong>Enviar los marcados a la Papelera</strong> (se pueden recuperar desde el Registro) o <strong>Eliminar para siempre los marcados</strong> (no se pueden recuperar). Justo antes de quitar cada archivo el programa comprueba de nuevo que la copia que se conserva sigue ahí y que su contenido no ha cambiado; si no, se salta ese archivo."
+    ]
+   ],
+   [
+    "Mover y clasificar",
+    [
+     "Pone los archivos en las carpetas adecuadas. Elige la carpeta <strong>De</strong>, la carpeta <strong>A</strong> y el <strong>Modo</strong>:",
+     [
+      "<strong>reunir en una carpeta</strong>: todos los archivos encontrados acaban en la misma carpeta;",
+      "<strong>clasificar A-Z (#)</strong>: una carpeta por primera letra; cifras, símbolos y otros alfabetos van a «#»;",
+      "<strong>clasificar por extensión</strong>: carpetas como PDF o EPUB; los archivos sin extensión van a SENZA_ESTENSIONE;",
+      "<strong>clasificar por fecha de toma (Año/Mes)</strong>: carpetas como 2026/2026-12, usando la fecha en que se tomó la foto o, si falta, la fecha de modificación."
+     ],
+     "<strong>también subcarpetas</strong> y <strong>solo extensiones (p. ej. pdf, epub)</strong> eligen los archivos. <strong>copia en lugar de mover</strong> deja los originales donde están.",
+     "Pulsa <strong>Vista previa</strong> para ver adónde va cada archivo, luego <strong>Ejecutar los marcados</strong>. Si en el destino ya hay un archivo con el mismo nombre, la fila sale en rojo y el archivo llegará como «nombre (2)»: no se sobrescribe nada. Entre unidades distintas el archivo primero se copia, se comprueba y solo entonces se quita el original.",
+     "Los movimientos se pueden deshacer desde el Registro; las copias no (los originales se quedaron donde estaban).",
+     "<strong>quitar carpetas que queden vacías</strong> solo vale al mover: al final quita todas las subcarpetas vacías dentro de la carpeta <strong>De</strong>, también las que ya estaban vacías antes. Las carpetas vacías se quitan directamente, no pasan por la Papelera de reciclaje."
+    ]
+   ],
+   [
+    "Limpieza",
+    [
+     "Encuentra archivos y carpetas que quitar. Tres modos:",
+     [
+      "<strong>conservar solo estas extensiones</strong>: propone todos los archivos que NO tienen las extensiones escritas en el campo <strong>extensiones</strong> (pdf, epub por defecto). El campo no puede estar vacío;",
+      "<strong>archivos modificados entre dos fechas</strong>: archivos modificados entre <strong>de</strong> y <strong>al</strong> (día/mes/año, ambos extremos incluidos);",
+      "<strong>carpetas vacías</strong>: carpetas vacías, también las que solo contienen otras carpetas vacías."
+     ],
+     "Pulsa <strong>Vista previa</strong>: las filas llegan todas marcadas; desmarca lo que quieras conservar. Luego <strong>Enviar los marcados a la Papelera</strong> (se puede recuperar desde el Registro) o <strong>Eliminar para siempre los marcados</strong> (no se puede recuperar). Una carpeta que mientras tanto ya no está vacía se salta."
+    ]
+   ],
+   [
+    "Integridad",
+    [
+     "Comprueba que los archivos no estén dañados o truncados: PDF, EPUB, CBZ y ZIP, MOBI, AZW y AZW3, imágenes JPG, PNG, GIF y BMP. <strong>solo extensiones</strong> limita la comprobación a esos tipos.",
+     "La comprobación normal mira el principio y el final del archivo y el índice de los archivos comprimidos. <strong>a fondo (lee todo, lento)</strong> lo lee todo: verifica el contenido de los archivos comprimidos y decodifica las imágenes.",
+     "Pulsa <strong>Comprobar</strong>: los archivos con un problema salen en rojo, con el motivo. Ninguno está marcado: tú decides qué quitar con <strong>Enviar los marcados a la Papelera</strong> o <strong>Eliminar para siempre los marcados</strong>. Un archivo que el programa no puede comprobar (formato desconocido, PDF cifrado, archivo bloqueado por otro programa) nunca se marca como dañado."
+    ]
+   ],
+   [
+    "Huellas",
+    [
+     "Guarda la huella SHA-256 de cada archivo de una carpeta y más adelante encuentra los archivos que el disco ha dañado sin que nadie los toque. No borra ni mueve nada.",
+     [
+      "<strong>Crear o actualizar las huellas</strong> escribe el archivo .organizer_impronte.json dentro de la carpeta, así las huellas viajan con la unidad. Un archivo con el mismo tamaño y la misma fecha conserva su huella anterior sin volver a leerse: así un archivo dañado mientras tanto no recibe una huella nueva. Si detienes a mitad, el archivo de huellas anterior queda intacto.",
+      "<strong>Verificar</strong> vuelve a leer los archivos y los compara con las huellas guardadas (con la elección de subcarpetas hecha al crearlas)."
+     ],
+     "Qué puede señalar la verificación:",
+     [
+      "«DAÑADO: contenido cambiado por sí solo»: mismo tamaño y misma fecha, pero contenido distinto. Es la señal de un daño en el disco;",
+      "«modificado por alguien»: cambió la fecha o el tamaño, o sea una modificación normal;",
+      "«falta», «no se lee», «nuevo, sin huella»."
+     ]
+    ]
+   ],
+   [
+    "Archivos comprimidos",
+    [
+     "Trabaja sobre muchos archivos comprimidos a la vez. El <strong>Modo</strong> es uno de estos:",
+     [
+      "<strong>extrae cada archivo comprimido en una carpeta con su nombre</strong>: «foto.tar.gz» se convierte en la carpeta «foto», junto al archivo comprimido. Si ese nombre ya está ocupado, la carpeta pasa a ser «foto (2)»;",
+      "<strong>comprime cada subcarpeta en un zip</strong>: cada subcarpeta directa se convierte en «nombre.zip» a su lado. El zip recién escrito se vuelve a leer para comprobarlo."
+     ],
+     "Formatos: zip, cbz y tar (también .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) se abren siempre. 7z, rar y cbr necesitan 7-Zip; si falta 7-Zip, los rar también se abren con UnRAR o con el Rar de WinRAR. Solo se crean zip.",
+     "La línea sobre la tabla dice si se encontró 7-Zip. Los botones <strong>Instalar 7-Zip</strong> o <strong>Actualizar 7-Zip</strong> e <strong>Instalar WinRAR</strong> o <strong>Actualizar WinRAR</strong> muestran el comando y piden confirmación antes de ejecutarlo: winget en Windows, Homebrew en el Mac, apt o pacman en Linux. En Linux no hay WinRAR: el 7-Zip de las distribuciones ya abre los rar.",
+     "<strong>Vista previa</strong> lee entero cada archivo comprimido y comprueba su contenido; las filas con problemas quedan bloqueadas. <strong>Ejecutar sobre los marcados</strong> extrae o comprime. Con <strong>original a la Papelera de reciclaje, solo si ha salido bien</strong> los archivos comprimidos extraídos correctamente (o las carpetas comprimidas correctamente) van a la Papelera de reciclaje y se pueden recuperar desde el Registro; las carpetas y los zip creados, en cambio, no se pueden deshacer desde el Registro.",
+     "Reglas de seguridad: la extracción va a una carpeta temporal que toma su nombre real solo al final; no se escribe nada encima de archivos existentes; las rutas que saldrían de la carpeta de destino y los enlaces se rechazan o se saltan; si el contenido declarado, más un margen de 200 MB, no cabe en el espacio libre del disco, el archivo comprimido no se extrae. Los archivos comprimidos con contraseña no se abren: aparecen como «dañado o con contraseña»."
+    ]
+   ],
+   [
+    "Nombres problemáticos",
+    [
+     "Encuentra los nombres que dan problemas, sobre todo en Windows y con otros programas: ruta demasiado larga (260 caracteres o más), nombre que termina en punto o en espacio, carácter no permitido en Windows, nombre reservado de Windows, archivo vacío (0 bytes, con <strong>también los archivos vacíos (0 bytes)</strong>), enlace que no apunta a nada.",
+     "Pulsa <strong>Buscar</strong>, luego <strong>Arreglar los marcados</strong>:",
+     [
+      "los caracteres prohibidos pasan a ser «_», los puntos y espacios finales se quitan, un nombre reservado pasa a ser «_NOMBRE»;",
+      "los archivos vacíos van a la Papelera de reciclaje: sus filas no están marcadas al principio, las marcas tú;",
+      "las rutas demasiado largas y los enlaces rotos solo se señalan."
+     ],
+     "Si el nombre nuevo ya está ocupado pasa a ser «nombre (2)», nunca encima de otro archivo. Los renombrados se pueden deshacer desde el Registro, los archivos vacíos se pueden recuperar de la Papelera de reciclaje."
+    ]
+   ],
+   [
+    "Comparación",
+    [
+     "Compara la <strong>Carpeta A</strong> y la <strong>Carpeta B</strong> archivo por archivo, por posición: la misma ruta dentro de las dos carpetas. Cada diferencia es una fila: «solo en A», «solo en B» o «distinto». Abajo ves cuánto tienen en común las dos carpetas.",
+     "Dos archivos cuentan como iguales si tienen el mismo tamaño y el mismo principio; con <strong>a fondo (lee todo, lento)</strong> se compara todo el contenido. <strong>solo extensiones</strong> limita la comparación.",
+     "Las filas empiezan sin marcar. Luego puedes elegir:",
+     [
+      "<strong>Copiar los marcados a la otra carpeta</strong>: los archivos «solo en A» van a B y los «solo en B» van a A. Los archivos «distinto» se ignoran, un archivo que ya está no se sobrescribe, no se borra nada;",
+      "<strong>Espejo: dejar B igual que A (marcados)</strong>: copia a B lo que falta; para los archivos «distinto» la versión de A sustituye a la de B, y la antigua de B va a la Papelera de reciclaje; los archivos «solo en B» van a la Papelera de reciclaje. A no se toca. Todo lo que sale de B se puede recuperar desde el Registro."
+     ],
+     "Si la comparación no fue completa (detenida, o carpetas que no se pueden leer), el espejo no quita los archivos «solo en B» y lo dice. En Windows y en las unidades FAT «Foto.jpg» y «foto.jpg» son el mismo archivo."
+    ]
+   ],
+   [
+    "Espacio",
+    [
+     "Muestra adónde va el espacio. <strong>Medir</strong> calcula el tamaño de cada subcarpeta (los archivos sueltos de la propia carpeta son la entrada «(archivos aquí)») y dibuja un mapa de bloques, con bloques más grandes para las carpetas más pesadas. Un doble clic en un bloque entra en esa subcarpeta, <strong>Carpeta superior</strong> vuelve arriba.",
+     "Debajo de la tabla de carpetas están los 100 archivos más grandes. Solo estos se pueden marcar (al principio ninguno está marcado), para enviarlos a la Papelera de reciclaje con <strong>Enviar los archivos marcados a la Papelera de reciclaje</strong> (se pueden recuperar desde el Registro) o quitarlos con <strong>Eliminar para siempre los marcados</strong>. En Windows una ruta muy larga (259 caracteres o más) no puede ir a la Papelera de reciclaje."
+    ]
+   ],
+   [
+    "Análisis",
+    [
+     "Muestra qué ocupa espacio en una carpeta: para cada extensión cuántos archivos hay y cuánto pesan, del más pesado al más ligero, y luego los 50 archivos más grandes. Pulsa <strong>Analizar</strong>. Es solo de lectura: no toca ningún archivo.",
+     "<strong>Exportar CSV</strong> guarda el resultado en un archivo CSV (nombre sugerido analysis_AAAAMMDD.csv), para abrirlo con una hoja de cálculo."
+    ]
+   ],
+   [
+    "Vigilar",
+    [
+     "Vigila una carpeta (por ejemplo Descargas) y clasifica los archivos nuevos que llegan. Elige la <strong>Carpeta que vigilar</strong>, la carpeta <strong>Clasificar en</strong> y <strong>Cómo</strong>: por extensión, de la A a la Z, todo en una carpeta, por fecha de toma. <strong>solo extensiones</strong> limita los tipos de archivo.",
+     "Dos maneras de trabajar:",
+     [
+      "<strong>avísame y espero mi visto bueno</strong>: los archivos nuevos se acumulan en la tabla y los mueves tú con <strong>Mover los marcados</strong>;",
+      "<strong>mueve por sí solo (se deshace desde el Registro)</strong>: cada archivo nuevo se mueve sin preguntar. Al iniciar, el programa pide confirmación."
+     ],
+     "<strong>Iniciar / Detener</strong> activa y desactiva la vigilancia. <strong>comprobar cada (s)</strong> es cuántos segundos pasan entre una mirada a la carpeta y la siguiente (10 por defecto). <strong>archivo quieto desde hace (s)</strong> es cuántos segundos debe quedar un archivo sin cambios antes de darlo por terminado (10 por defecto); en Windows además no debe estar abierto para escritura por otro programa.",
+     "Lo que queda fuera: los archivos que ya estaban al activar la vigilancia, las subcarpetas, las descargas en curso (.part, .crdownload, .tmp y parecidos), los archivos que empiezan por «~$» o por un punto, los enlaces y, en Windows, los archivos ocultos o de sistema. Como máximo 50 archivos por pasada. Si el nombre ya está ocupado el archivo llega como «nombre (2)».",
+     "La vigilancia solo funciona mientras Master Organizer está abierto (aunque estés usando otra sección). Con el programa cerrado no pasa nada: para comprobaciones con el programa cerrado está Programar."
+    ]
+   ],
+   [
+    "Programar",
+    [
+     "Ejecuta una comprobación cada día a una hora fija, incluso con el programa cerrado. Elige la <strong>Comprobación</strong> (duplicados por contenido, fotos similares, archivos dañados (comprobación rápida), tamaño de las carpetas, análisis por extensión), la <strong>Carpeta</strong> y la hora en <strong>cada día a las</strong> (formato de 24 horas HH:MM, 03:00 por defecto), luego <strong>Añadir</strong>.",
+     "Una programación solo produce una vista previa: nunca borra ni mueve nada. <strong>Ver el último resultado</strong> muestra lo que encontró la última vez; para actuar, abre la sección correspondiente y confirma tú. <strong>Ejecutar ahora</strong> lanza la comprobación enseguida, <strong>Quitar</strong> la borra.",
+     "Dónde se registra la programación:",
+     [
+      "Windows: Programador de tareas, en la carpeta Organizer;",
+      "Linux: un temporizador systemd del usuario (si el ordenador estaba apagado a la hora prevista, la comprobación arranca en cuanto se puede). Sin systemd el programa lo dice y sugiere usar cron;",
+      "macOS: un agente launchd del usuario."
+     ]
+    ]
+   ],
+   [
+    "Medios",
+    [
+     "Ordena colecciones de películas y series, música, audiolibros, libros, cómics y manga, fotos. Elige <strong>Qué</strong>, la <strong>acción</strong> y la <strong>Carpeta</strong>, pulsa <strong>Vista previa</strong>, luego <strong>Ejecutar los marcados</strong>.",
+     "<strong>ordenar en carpetas</strong> mueve los archivos a la estructura que usan los servidores multimedia (Jellyfin, Emby, Plex, Audiobookshelf, Komga), dentro de la carpeta <strong>Ordenar en (vacío = aquí)</strong>, que debe estar en la misma unidad. Título, año y episodio se leen del nombre del archivo y del archivo .nfo de al lado, no de internet. Ejemplos:",
+     [
+      "películas: Título (Año)/Título (Año).mkv;",
+      "series: Título (Año)/Season 01/Título - S01E02.mkv;",
+      "música: Artista/Álbum (Año)/01 - Título.mp3 (necesita las etiquetas de artista y álbum);",
+      "audiolibros: Autor/Título; libros: Autor/Título/Título - Autor.epub;",
+      "cómics: Serie/Serie #001.cbz; fotos: año y fecha."
+     ],
+     "Los subtítulos, los archivos .nfo y las imágenes con el mismo nombre que el vídeo se mueven juntos. Las filas con un título no reconocido o un destino ya ocupado quedan bloqueadas. El movimiento se puede deshacer desde el Registro.",
+     "<strong>datos y portadas de internet</strong> busca datos en línea y escribe junto a los archivos los archivos de información y las portadas que leen los servidores multimedia. Los archivos existentes no se tocan y no se sobrescribe nada. Una fila se marca sola solo cuando el título encontrado es idéntico (para las películas, también el año); las demás dicen «por comprobar» o «no encontrado», y <strong>Cambiar coincidencia</strong> te deja elegir entre los resultados.",
+     [
+      "películas y series: TMDB. Necesitas una clave gratuita, que se pide en themoviedb.org y se escribe en el campo <strong>clave de TMDB</strong>; <strong>idioma</strong> elige entre it-IT y en-US. Escribe archivos .nfo, póster y fondo;",
+      "música: MusicBrainz y Cover Art Archive (album.nfo y cover.jpg, solo si la carpeta no tiene ya una portada);",
+      "libros y audiolibros: Open Library (archivo de información .opf y portada);",
+      "cómics y manga: AniList. Los datos van al archivo ComicInfo.xml dentro del .cbz: se crea un archivo comprimido nuevo comprobado y el original va a la Papelera de reciclaje;",
+      "fotos: ningún dato de internet."
+     ],
+     "Los servicios en línea solo reciben el título buscado (y el autor o el año cuando hace falta) y tu dirección IP.",
+     "<strong>comprobación de la colección</strong> enumera lo que falta, los números saltados y los duplicados; <strong>info técnica</strong> muestra duración, formato, resolución, páginas. Ninguna de las dos cambia nada. <strong>Guardar lista CSV</strong> guarda la tabla."
+    ]
+   ],
+   [
+    "Etiquetas",
+    [
+     "Escribe las etiquetas de muchos archivos a la vez: archivos de audio mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, y los metadatos de los archivos PDF y EPUB. No busca nada en línea.",
+     "Pulsa <strong>Leer la carpeta</strong> para ver las etiquetas actuales. <strong>Cargar el seleccionado en los campos</strong> copia en los campos las etiquetas de la fila elegida. La <strong>Operación</strong> es una de estas:",
+     [
+      "<strong>escribe los campos de arriba</strong>: Título, Artista, Álbum, Artista del álbum, Año, Pista, Disco, Género, Compositor, Comentario. Un campo vacío no cambia nada; para vaciar una etiqueta escribe &lt;vuoto&gt;. En los PDF valen título, artista (autor), comentario (asunto) y género (palabras clave); en los EPUB también el año;",
+      "<strong>del nombre del archivo</strong>: saca las etiquetas del nombre siguiendo la <strong>plantilla</strong>, {artist} - {title} por defecto;",
+      "<strong>numera las pistas</strong>: numera los archivos de cada carpeta por orden de nombre, desde el <strong>primer número</strong>, con <strong>con total (3/12)</strong> si quieres también el total."
+     ],
+     "<strong>Portada</strong> con <strong>Elegir imagen...</strong> pone una imagen JPG o PNG (10 MB como máximo) en los archivos mp3, flac, ogg, opus, m4a y m4b.",
+     "Pulsa <strong>Vista previa</strong> para ver cada cambio (valor antiguo y nuevo), luego <strong>Ejecutar los marcados</strong>. Si cambias los campos después de la vista previa, hay que hacerla de nuevo. Cada archivo de audio se modifica sobre una copia, se comprueba y luego sustituye al original; si algo no cuadra el original queda como estaba. Para PDF y EPUB se guarda una copia completa en los datos del programa. Todo se puede deshacer desde el Registro, si el archivo no ha cambiado mientras tanto."
+    ]
+   ],
+   [
+    "Imágenes",
+    [
+     "Cambia el formato y el tamaño de las imágenes y quita los datos ocultos. Lee JPG, PNG, WebP, BMP, TIFF y GIF; escribe JPG, PNG y WebP. Los archivos HEIC no se pueden leer por ahora.",
+     [
+      "<strong>formato</strong>: mismo formato, JPG, PNG, WebP. La transparencia se convierte en fondo blanco en JPG;",
+      "<strong>lado largo máximo (píxeles, vacío = no reducir)</strong>: reduce, nunca amplía;",
+      "<strong>calidad</strong>: de 30 a 100, 90 por defecto;",
+      "datos de la foto: <strong>conservar los datos de la foto</strong>, <strong>quitar la posición (GPS)</strong> o <strong>quitar todos los datos ocultos</strong> (EXIF, XMP, IPTC y comentarios; la orientación se queda). Quitar datos de un JPG no lo vuelve a comprimir: la imagen queda idéntica;",
+      "<strong>resultado</strong>: <strong>archivo nuevo al lado del original</strong> o <strong>sustituir (original en la Papelera de reciclaje)</strong>."
+     ],
+     "Pulsa <strong>Vista previa</strong>, luego <strong>Ejecutar sobre los marcados</strong>. El archivo nuevo nunca toma el nombre de un archivo existente (pasa a ser «nombre (2)»). Con «sustituir» el original va a la Papelera de reciclaje solo después de que el archivo nuevo se haya escrito y comprobado. Las imágenes animadas, las de 16 bits, los archivos con varias imágenes dentro y las imágenes que ya están como se pide se saltan, con el motivo."
+    ]
+   ],
+   [
+    "Convertir vídeos",
+    [
+     "Convierte vídeos con FFmpeg. Arriba de la sección está el estado de FFmpeg: si falta, <strong>Instalar FFmpeg</strong> lo descarga y lo instala para Master Organizer (ver Programas externos). Elige la carpeta, pulsa <strong>Buscar vídeos</strong>, marca los archivos, luego <strong>Convertir los marcados</strong>. <strong>Vista previa</strong> muestra un fotograma, <strong>Abrir</strong> abre el vídeo en el reproductor del sistema, <strong>Info</strong> muestra pistas, códecs, tasa de bits e idiomas, listos para copiar.",
+     "<strong>Formato</strong>:",
+     [
+      "MP4 (H.264): se abre en todas partes;",
+      "MP4 (H.265/HEVC): la mitad de espacio, más lento;",
+      "MP4 (AV1): el más pequeño, para reproductores recientes;",
+      "WebM (VP9 + Opus): para la web;",
+      "MKV (H.264), que conserva todos los subtítulos;",
+      "MKV sin recodificar (rápido, misma calidad): copia vídeo, audio y subtítulos tal cual. Si MKVToolNix está instalado la copia la hace mkvmerge, que conserva capítulos, idiomas y subtítulos;",
+      "MP3 y M4A (AAC): solo audio;",
+      "GIF animado, sin audio;",
+      "Blu-ray (carpeta BDMV o imagen ISO) y DVD-Video (carpeta VIDEO_TS o imagen ISO)."
+     ],
+     "En MP4 el audio pasa a AAC y los subtítulos se quitan; WebM no tiene subtítulos.",
+     "<strong>Calidad</strong>: Alta, Media, Baja (archivo pequeño). <strong>Resolución máxima</strong>: Original, 2160p (4K), 1080p, 720p, 480p; el vídeo se reduce, nunca se amplía.",
+     "<strong>Usar la tarjeta gráfica (más rápido, archivos algo más grandes)</strong> hace que la codificación la haga la tarjeta gráfica, para H.264, H.265 y AV1: NVIDIA, Intel o AMD en Windows y Linux, Apple en el Mac. AV1 con la tarjeta gráfica solo funciona con NVIDIA e Intel. Antes de empezar el programa prueba la tarjeta; si no hay una adecuada, o si un archivo no se acepta, ese trabajo se hace con el procesador y el resumen lo dice.",
+     "<strong>Calidad automática (VMAF, con ab-av1: más lento)</strong> busca para cada vídeo la compresión más fuerte que siga sin pérdida visible, medida con VMAF: la puntuación objetivo es 95 con calidad Alta, 93 con Media, 90 con Baja. Necesita ab-av1 (<strong>Instalar ab-av1</strong>) y funciona con el procesador y con H.264, H.265, AV1 y WebM. Si no encuentra un valor, usa la calidad elegida.",
+     "<strong>Tamaño máximo</strong> limita el tamaño de cada archivo convertido, para H.264, H.265 y AV1:",
+     [
+      "eliges un porcentaje del original (70%, 50%, 40%, 30%, 25%, 20%) o «tamaño elegido, en GB» y un número en el campo <strong>GB por archivo</strong> (por ejemplo 3 o 2.5). Un valor en GB se convierte, archivo por archivo, en el porcentaje correspondiente; si es mayor que el archivo no lo hace crecer;",
+      "primero, si está ab-av1, el programa busca la compresión más fuerte sin pérdida visible que quede un poco por debajo del límite;",
+      "si no está, el programa calcula la tasa de bits a partir de la duración del archivo para quedarse dentro del límite, y la calidad puede bajar. El audio conserva su tasa de bits; si queda demasiado poco para el vídeo el audio baja a 96 kbit/s por pista, y si aun así no basta el programa pide un porcentaje más alto;",
+      "con un límite el trabajo se hace siempre con el procesador, aunque esté marcada la opción de la tarjeta gráfica. El resumen dice qué archivos se llevaron al límite y cuáles quedaron un poco por encima."
+     ],
+     "<strong>Volumen uniforme (EBU R128)</strong> lleva el volumen de la primera pista de audio a un nivel constante. <strong>NTSC (América, Japón) en lugar de PAL</strong> vale para los DVD.",
+     "Discos: los DVD (VIDEO_TS) y los Blu-ray (BDMV) solo se leen sin protección anticopia; Master Organizer no quita CSS ni AACS. Para crear un Blu-ray necesitas tsMuxer (y en Linux, para la imagen ISO, xorriso); para un DVD-Video necesitas dvdauthor, en Linux y Mac. En el recuadro «CD y grabación» está <strong>Grabar</strong> para escribir una imagen .iso.",
+     "Dónde acaban los archivos: en la <strong>Carpeta de destino (vacía = junto a los originales)</strong>. El archivo se escribe con un nombre temporal y toma su nombre real solo cuando el trabajo sale bien; si el nombre ya está ocupado pasa a ser «nombre (2)». Los originales se quedan donde están; con <strong>Eliminar los originales tras la conversión (van a la Papelera de reciclaje)</strong> van a la Papelera de reciclaje al final de la pasada, solo los convertidos correctamente. <strong>Detener</strong> descarta el archivo en curso; los terminados se quedan. Una conversión detenida no se reanuda desde donde se quedó."
+    ]
+   ],
+   [
+    "Convertir audio",
+    [
+     "Convierte música y otros archivos de audio con FFmpeg. Funciona como Convertir vídeos: carpeta, <strong>Buscar audio</strong>, <strong>Convertir los marcados</strong>. Con <strong>también el audio de los vídeos</strong> se toma también el audio de los archivos de vídeo; los archivos de vídeo se quedan donde están.",
+     "<strong>Formato</strong>:",
+     [
+      "MP3: se abre en todas partes;",
+      "M4A (AAC): teléfonos y Apple;",
+      "Opus: el más pequeño a igual calidad;",
+      "OGG (Vorbis);",
+      "FLAC: sin pérdida, comprimido;",
+      "WAV: sin pérdida, sin comprimir (16 bits)."
+     ],
+     "<strong>Calidad</strong> (Alta, Media, Baja) no se usa para FLAC y WAV. Se copian todas las etiquetas. La portada se queda en MP3, M4A y FLAC cuando el original es un archivo de audio. Se convierte la primera pista de audio de cada archivo.",
+     "<strong>Tamaño máximo</strong> también vale aquí (MP3, M4A, Opus, OGG): la tasa de bits se calcula a partir de la duración de cada archivo para quedarse dentro del límite, entre 32 y 320 kbit/s. <strong>Volumen uniforme (EBU R128)</strong> lleva todas las pistas al mismo volumen.",
+     "En el recuadro «CD y grabación»: <strong>Importar CD de audio</strong> lee las pistas de un CD desde la <strong>Unidad</strong> (con cyanrip, en Windows y Linux; en el Mac basta con convertir los archivos AIFF del CD), con los nombres de las pistas de MusicBrainz y la comprobación AccurateRip si marcas la opción en línea; <strong>Preparar CD de audio</strong> prepara los archivos para un CD de audio (hasta 80 minutos); <strong>Grabar</strong> escribe la imagen o la carpeta elegida.",
+     "Nombres, carpeta de destino, originales y Papelera de reciclaje siguen las mismas reglas que Convertir vídeos."
+    ]
+   ],
+   [
+    "PDF y cómics",
+    [
+     "Dos trabajos, que se eligen en <strong>Modo</strong>:",
+     [
+      "<strong>comprimir PDF</strong>: reduce el tamaño de los PDF con Ghostscript. <strong>calidad</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. El resultado se conserva solo si es más pequeño, se abre y tiene el mismo número de páginas; si no, el original queda como está. <strong>resultado</strong>: <strong>pone x_compressed.pdf al lado</strong> (archivo nuevo al lado, nunca encima de otro) o <strong>sustituir (original a la Papelera de reciclaje)</strong>. Los archivos que ya tienen «_compressed» en el nombre se saltan;",
+      "<strong>carpetas en cómics .cbz</strong>: cada subcarpeta se convierte en un archivo .cbz a su lado, con las imágenes metidas dentro sin volver a comprimirlas. El archivo comprimido se comprueba antes de conservarlo. Con <strong>carpeta a la Papelera de reciclaje tras verificar el archivo comprimido</strong> la carpeta va a la Papelera de reciclaje."
+     ],
+     "Si falta Ghostscript, la sección lo dice y ofrece <strong>Instalar Ghostscript</strong> (winget en Windows, Homebrew en el Mac, apt o pacman en Linux)."
+    ]
+   ],
+   [
+    "Programas",
+    [
+     "Instala de una vez los programas que usas, por ejemplo en un ordenador recién preparado. La lista la escribes una sola vez: <strong>Abrir lista</strong> abre el archivo de la lista (y lo crea si falta), <strong>Recargar</strong> lo vuelve a leer. Al principio la lista está vacía.",
+     [
+      "Windows: se usa winget. La lista está junto al programa y cada entrada necesita el id de winget, que encuentras con el comando winget search seguido del nombre. Windows pide permisos de administrador una sola vez. Si falta winget, el programa intenta instalarlo desde Microsoft. Los programas ya instalados se saltan;",
+      "Linux: apt (Ubuntu, Debian y derivadas) o pacman (Arch y derivadas). La contraseña se pide con pkexec, que debe estar instalado;",
+      "macOS: Homebrew, que debe estar instalado (brew.sh). No pide la contraseña."
+     ],
+     "<strong>Prueba (no instala)</strong> muestra lo que haría sin instalar nada. <strong>Instalar los marcados</strong> instala. <strong>Comprobar actualizaciones</strong> y <strong>Actualizar los marcados</strong> actualizan los programas de la lista. En Arch la actualización cubre siempre todo el sistema a la vez, y el programa avisa de ello."
+    ]
+   ],
+   [
+    "Programas instalados",
+    [
+     "Muestra los programas instalados en el ordenador con la versión actual y la disponible: con winget en Windows, apt o pacman en Linux (con apt solo los paquetes instalados a mano), Homebrew en el Mac. La comprobación arranca sola la primera vez que abres la sección; <strong>Comprobar actualizaciones</strong> la vuelve a ejecutar.",
+     "<strong>Buscar</strong> filtra por nombre o id, <strong>Solo con actualizaciones</strong> oculta los demás. <strong>Actualizar los marcados</strong> actualiza los elegidos; <strong>Actualizar todo</strong> actualiza todo lo que tiene una versión nueva. En Windows la actualización se abre en una ventana aparte. Al final la lista se vuelve a leer.",
+     "Una fila con una versión nueva pero un id dudoso (winget a veces lo acorta) no se puede marcar: solo se actualiza con <strong>Actualizar todo</strong>."
+    ]
+   ],
+   [
+    "Registro",
+    [
+     "Aquí está la lista de lo que Master Organizer ha hecho con tus archivos, de lo más reciente a lo más antiguo: renombrados, movimientos, etiquetas, archivos enviados a la Papelera de reciclaje. No se incluyen las copias, los borrados para siempre, los archivos comprimidos creados o extraídos ni los archivos convertidos: esos no se pueden deshacer desde aquí.",
+     [
+      "<strong>Deshacer el seleccionado</strong> devuelve los archivos de una fila a como estaban: los renombrados y movimientos se invierten, también los intercambios y las cadenas de nombres, sin escribir nunca encima de un archivo. Si un archivo ha desaparecido o su sitio está ocupado, se salta y puedes volver a intentarlo más tarde; la fila pasa a «deshecho» solo cuando todo ha vuelto a su sitio;",
+      "<strong>Archivos de la pasada en la Papelera de reciclaje...</strong> abre la lista de los archivos que un trabajo envió a la Papelera de reciclaje; <strong>Devolver los seleccionados a donde estaban</strong> los devuelve a su sitio, aunque sea solo algunos, nunca encima de un archivo existente;",
+      "<strong>Actualizar</strong> vuelve a leer la lista, <strong>Abrir carpeta del registro</strong> abre la carpeta donde se guarda."
+     ]
+    ]
+   ],
+   [
+    "Ajustes",
+    [
+     [
+      "<strong>Idioma</strong>: automático (idioma del sistema) o uno de los 27 idiomas. Se aplica desde el siguiente inicio;",
+      "<strong>Aspecto</strong>: Cristal líquido (el predeterminado), Clásico, Océano, Atardecer, Bosque, Lavanda, Contraste alto. Contraste alto usa negro y blanco puros y bordes marcados, para personas con baja visión. Claro u oscuro se cambia con el botón de abajo a la derecha; al principio se sigue el tema del sistema;",
+      "<strong>Tamaño</strong>: texto y botones más grandes o más pequeños, del 80% al 175%;",
+      "<strong>Al iniciar</strong>: <strong>recuerda los últimos valores de cada sección</strong> (activado por defecto) vuelve a poner los campos como estaban al cerrar; <strong>Olvidar los valores recordados</strong> los borra, conservando preajustes y perfiles;",
+      "<strong>Avisos</strong>: <strong>avisar cuando termine un trabajo largo (con la ventana en segundo plano)</strong>, desactivado por defecto;",
+      "<strong>Nube</strong>: <strong>no leer los archivos solo en la nube (OneDrive, iCloud...): leerlos los descarga</strong>, activado por defecto (ver más abajo);",
+      "<strong>Versión</strong>: <strong>avisa cuando sale una versión nueva</strong> y <strong>Comprobar ahora</strong>;",
+      "<strong>Explorador de archivos</strong>, solo Windows: la entrada «Abrir con Master Organizer» en el menú de las carpetas (clic derecho);",
+      "<strong>Perfiles</strong>: <strong>Guardar todas las secciones como perfil...</strong> recuerda juntos los campos de todas las secciones con un nombre; <strong>Cargar</strong> los vuelve a poner, <strong>Eliminar</strong> borra el perfil elegido."
+     ],
+     "Archivos solo en la nube: con OneDrive (Archivos a petición), iCloud Drive y servicios parecidos, en el disco solo está el nombre del archivo, y leer su contenido lo descarga, a veces gigabytes. Con la opción activada, las secciones que leen el contenido (huellas, integridad, duplicados, etiquetas, imágenes, archivos comprimidos, vistas previas) se saltan estos archivos y dicen cuántos se saltaron. Renombrar, Mover, Limpieza, Espacio y Análisis no leen el contenido y los tratan como los demás. La detección funciona en Windows y en el Mac; en Linux no hay una forma común de detectarlos."
+    ]
+   ],
+   [
+    "Seguridad y datos",
+    [
+     "Reglas que valen en todas las secciones:",
+     [
+      "primero la vista previa: no se toca nada hasta que pulsas el botón que ejecuta y confirmas;",
+      "nunca sobrescribir: si un nombre ya está ocupado el archivo pasa a ser «nombre (2)»;",
+      "los archivos quitados van normalmente a la Papelera de reciclaje del sistema (en el Mac la Papelera del Finder, en Linux la Papelera del escritorio), desde la que un archivo también se puede recuperar a través del Registro. Donde está el botón <strong>Eliminar para siempre los marcados</strong> el archivo no pasa por la Papelera de reciclaje y no se puede recuperar, ni siquiera desde el Registro;",
+      "los renombrados, los movimientos y las etiquetas se pueden deshacer desde el Registro."
+     ],
+     "Dónde se guardan los datos del programa (ajustes, preajustes, perfiles, clave de TMDB en el archivo settings.json; el Registro en la carpeta history; los resultados de las programaciones):",
+     [
+      "Windows: %LOCALAPPDATA%\\organizer;",
+      "versión portátil para Windows: la carpeta data junto al archivo .exe;",
+      "macOS: ~/Library/Application Support/organizer;",
+      "Linux: ~/.local/share/organizer (o la carpeta indicada por XDG_DATA_HOME)."
+     ],
+     "Privacidad: sin cuenta y sin telemetría. El programa se conecta a internet solo cuando se lo pides: winget, apt, pacman o Homebrew para instalar, las descargas de FFmpeg y ab-av1 desde GitHub, y los servicios de Medios (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), que reciben el título buscado y tu dirección IP. Por sí solo, como máximo una vez al día, lee el número de la última versión en el sitio web de Master Organizer: el sitio recibe tu dirección IP y la versión que usas. Esto se puede desactivar en Ajustes.",
+     "Cuando sale una versión nueva, aparece en la barra de abajo un botón «Versión … disponible». Muestra la suma de verificación SHA-256 del archivo y abre la página de descarga: Master Organizer no descarga ni instala nada por sí solo.",
+     "Master Organizer es software libre (GPL-3.0-or-later), se ofrece tal cual y sin garantía. Ten una copia de seguridad de los archivos importantes, revisa la vista previa y úsalo solo con archivos que tengas derecho a gestionar."
+    ]
+   ],
+   [
+    "Línea de comandos y atajos",
+    [
+     "Atajos de teclado:",
+     [
+      "<kbd>Ctrl</kbd>+<kbd>K</kbd> (en el Mac <kbd>Cmd</kbd>+<kbd>K</kbd>): buscar una sección; <kbd>Enter</kbd> abre la primera encontrada, <kbd>Esc</kbd> cierra;",
+      "en el menú de la izquierda las flechas arriba y abajo pasan a la entrada siguiente, <kbd>Enter</kbd> o <kbd>Space</kbd> la abre; <kbd>Tab</kbd> pasa de un control al siguiente."
+     ],
+     "Iniciado con argumentos, Master Organizer trabaja sin ventana, con las mismas funciones. Sin --applica solo muestra la vista previa y no toca nada; lo que se quita va siempre a la Papelera de reciclaje; <kbd>Ctrl</kbd>+<kbd>C</kbd> detiene el trabajo y conserva el resultado parcial. --help enumera los comandos, --version muestra la versión, --json da la salida en JSON. Códigos de salida: 0 todo bien, 1 errores durante el trabajo, 2 comando incorrecto.",
+     "Comandos: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Cada comando tiene su propio --help. El comando apri seguido de una carpeta abre en cambio la ventana, ya en esa carpeta.",
+     "En Windows el programa escribe en el terminal desde el que lo iniciaste."
+    ]
+   ],
+   [
+    "Programas externos",
+    [
+     "Algunos trabajos usan programas de otros autores. No están incluidos en Master Organizer: los encuentra si ya están en el ordenador, o los instala cuando lo pides, desde el botón de la sección que los usa. Antes de instalar, el programa muestra lo que va a hacer y pide confirmación. Los botones <strong>Quitar</strong> solo quitan las copias instaladas por Master Organizer.",
+     [
+      "FFmpeg (LGPL-2.1+ / GPL-2.0+): convierte vídeo y audio. En Windows y Linux <strong>Instalar FFmpeg</strong> descarga la compilación GPL de BtbN/FFmpeg-Builds desde GitHub, comprueba su suma de verificación SHA-256 y la pone en los datos del programa; en el Mac usa Homebrew. También sirve un FFmpeg que ya esté en el sistema. <strong>Buscar actualizaciones automáticamente una vez al día</strong> vale para el instalado por Master Organizer;",
+      "ab-av1 (MIT): calidad automática con VMAF y búsqueda del tamaño máximo. En Windows y Linux (64 bits Intel/AMD) se descarga desde GitHub con comprobación SHA-256; en el Mac y en los ordenadores ARM se instala con Homebrew;",
+      "MKVToolNix (GPL-2.0): mkvmerge para «MKV sin recodificar». winget en Windows, Homebrew en el Mac, apt o pacman en Linux. El botón aparece con ese formato;",
+      "7-Zip (LGPL-2.1 + unRAR): abre 7z y rar en Archivos comprimidos. winget, Homebrew, apt (p7zip-full) o pacman (p7zip);",
+      "WinRAR / UnRAR (propietario): abre los rar cuando falta 7-Zip. winget en Windows, Homebrew en el Mac; no en Linux;",
+      "Ghostscript (AGPL-3.0): comprime los PDF. winget, Homebrew, apt o pacman;",
+      "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): se usan para los discos y los CD de audio."
+     ],
+     "En macOS hace falta Homebrew: si falta, el programa lo dice (se instala desde brew.sh). En Linux la instalación pide la contraseña con pkexec. La lista con las licencias también está en <strong>Información y licencia</strong>, en <strong>Programas de terceros y licencias</strong>."
+    ]
+   ],
+   [
+    "Problemas frecuentes",
+    [
+     [
+      "Una sección dice que se saltó algunos archivos solo en la nube: son archivos de OneDrive, iCloud o parecidos que aún no se han descargado. Descárgalos antes, o desactiva la opción en Ajustes, sabiendo que leerlos los descarga.",
+      "El idioma no cambia: se aplica desde el siguiente inicio del programa.",
+      "Un archivo comprimido aparece como «dañado o con contraseña»: los archivos comprimidos con contraseña no se abren. 7z y rar necesitan 7-Zip (o WinRAR para los rar).",
+      "Convertir vídeos se detiene con un error en AV1: el FFmpeg en uso no tiene el codificador SVT-AV1. Instala FFmpeg desde el botón de la sección.",
+      "«Tamaño máximo demasiado pequeño para este archivo»: elige un porcentaje más alto o más GB. El tamaño máximo además necesita que FFmpeg pueda leer la duración del archivo.",
+      "Un archivo no va a la Papelera de reciclaje en Windows porque la ruta es demasiado larga: acorta los nombres de las carpetas (la sección Nombres problemáticos los encuentra).",
+      "Las imágenes HEIC no aparecen en Imágenes: este formato no se puede leer por ahora.",
+      "En Linux, Programas dice que falta pkexec: instala el paquete polkit (pkexec). En Linux sin systemd, Programar no puede registrar la comprobación: usa cron con el comando que sugiere.",
+      "En el Mac un botón de instalación dice «Se necesita Homebrew»: instala Homebrew desde brew.sh y vuelve a intentarlo.",
+      "Una sección muestra «error» en lugar de su contenido: vuelve a elegirla en el menú para reintentarlo, y si el problema sigue, infórmalo."
+     ]
+    ]
+   ],
+   [
+    "Informar de un problema",
+    [
+     "En <strong>Información y licencia</strong> (abajo a la derecha) están <strong>Copiar información para el informe</strong> y el enlace <strong>Informar de un problema</strong>, que abre la página de incidencias del proyecto en GitHub. El programa no envía nada por sí solo: copias el texto y lo pegas en el informe.",
+     "El texto copiado contiene:",
+     [
+      "versión de Master Organizer, sistema y arquitectura;",
+      "idioma, aspecto y tema;",
+      "si es la versión portátil o la instalada;",
+      "si se encontraron FFmpeg, Ghostscript y 7-Zip (en el Mac, también Homebrew);",
+      "los errores de las secciones en esta sesión."
+     ],
+     "No contiene rutas personales: la carpeta de inicio pasa a ser ~ y tu nombre de usuario pasa a ser &lt;user&gt;. Léelo de todos modos antes de pegarlo."
     ]
    ]
   ]

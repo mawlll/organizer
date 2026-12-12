@@ -86,7 +86,7 @@
    ],
    [
     "Képek",
-    "Formátumváltás (JPG, PNG, WebP, olvassa a HEIC-et), méretcsökkentés, a GPS-helyadat vagy az összes rejtett adat eltávolítása. Az adatok eltávolítása a JPG-ből nem tömöríti újra."
+    "Formátumváltás (JPG, PNG, WebP), méretcsökkentés, a GPS-helyadat vagy az összes rejtett adat eltávolítása. Az adatok eltávolítása a JPG-ből nem tömöríti újra."
    ],
    [
     "Elemzés",
@@ -109,8 +109,8 @@
     "Minden fájlt látsz, az új nevével és a céljával együtt, mielőtt bármihez hozzányúlnánk."
    ],
    [
-    "Csak a Lomtárba",
-    "Semmi sem törlődik véglegesen: amit eltávolítasz, a rendszer lomtárában vár (Macen a Kukában)."
+    "Előbb a Lomtár",
+    "Amit eltávolítasz, a rendszer Lomtárába kerül (Macen a Kukába). Végleges törlés csak ott történik, ahol te választod, egy további kérdés után."
    ],
    [
     "Soha nem ír felül",
@@ -384,6 +384,462 @@
     [
      "Az oldal billentyűzettel használható, megfelel az AA kontrasztnak, és leállítja az animációkat, ha a rendszer csökkentett mozgást kér; jelezd, ha problémát találsz.",
      "Nem vállalunk felelősséget a hivatkozott külső oldalakért. Az olasz jog az irányadó; a fogyasztók megtartják lakóhelyük szerinti bíróságokat."
+    ]
+   ]
+  ]
+ },
+ "doc": {
+  "titolo": "Dokumentáció",
+  "intro": "Hogyan használd a Master Organizert, szakaszról szakaszra, Windowson, macOS-en és Linuxon. Minden szakasz előbb megmutatja, mit fog tenni, és csak ahhoz nyúl, amit bejelölve hagysz.",
+  "indice": "Ezen az oldalon",
+  "sezioni": [
+   [
+    "Telepítés és első indítás",
+    [
+     "A Master Organizer egyetlen program Windowsra, macOS-re és Linuxra. A funkciók mindhárom rendszeren ugyanazok; ahol valami eltér, ez az oldal megmondja.",
+     [
+      "Windows 10 (1809-es vagy újabb verzió) vagy Windows 11, 64 bites. Két formában létezik: a hordozható, egyetlen .exe fájl, amely akár pendrive-ról is megnyitható, és a telepítős, amely felveszi a programot a Start menübe, eltávolítható a Windows alkalmazásai közül, és nem kér rendszergazdai jogot.",
+      "64 bites Linux: AppImage (egyetlen fájl, szinte bármely 2.28-as vagy újabb glibc-vel rendelkező disztribúción fut), .deb csomag Ubuntuhoz, Debianhoz és Minthez, csomag Archhoz, Manjaróhoz és EndeavourOS-hez, vagy maga a program önmagában. A csomagokhoz glibc 2.35 kell, és felveszik a Master Organizert az alkalmazások menüjébe.",
+      "macOS 12 Monterey vagy újabb, Apple chipes vagy Intel processzoros Macekhez: nyisd meg a .dmg fájlt, és húzd a Master Organizert az Alkalmazások mappába."
+     ],
+     "Első indításkor a Windows kiírhatja: „A Windows megvédte a számítógépet”. Ez digitális aláírás nélküli új programoknál fordul elő. Ellenőrizd, hogy a letöltött fájl SHA-256 ellenőrző összege megegyezik-e a letöltési oldalon közzétettel, majd válaszd a „További információ”, aztán a „Futtatás mindenképp” lehetőséget.",
+     "Macen első indításkor a macOS jelezheti, hogy nem tudja ellenőrizni a fejlesztőt: ez az Apple által nem aláírt alkalmazásoknál fordul elő. Ellenőrizd az SHA-256 ellenőrző összeget (a Terminálban: shasum -a 256, utána a fájl neve), majd nyisd meg a Rendszerbeállításokat, az Adatvédelem és biztonság részt, és válaszd a „Megnyitás mindenképp” lehetőséget.",
+     "A hordozható windowsos verzió a beállításokat és az előzményeket az .exe fájl melletti data mappában tárolja. Ha ez a mappa nem írható (például csak olvasható meghajtón), a felhasználói mappát használja, mint a telepített verzió."
+    ]
+   ],
+   [
+    "Az ablak és a munka menete",
+    [
+     "Bal oldalon a menü van, csoportokra osztva: Áttekintés, Fájleszközök, Ellenőrzés, Automatikus, Média és Javítás. Jobb oldalon a kiválasztott szakasz látszik, a címével és egy sor súgóval. Alul az állapotsor van a haladással, a <strong>Leállítás</strong> gombbal, az üzenetekkel, a <strong>Világos téma</strong> vagy <strong>Sötét téma</strong> gombbal és a <strong>Névjegy és licenc</strong> elemmel.",
+     "A program megnyitásakor a <strong>Kezdőlap</strong> fogad: minden szakasznak egy csempe, két sorral arról, mire való. Egy csempére kattintva megnyílik a szakasz.",
+     "Ha közvetlenül egy szakaszra akarsz ugrani, nyomd meg a <kbd>Ctrl</kbd>+<kbd>K</kbd> billentyűket (Macen <kbd>Cmd</kbd>+<kbd>K</kbd>), és írd be a nevének egy részét vagy azt, amit csinálni szeretnél. Az <kbd>Enter</kbd> megnyitja az első talált szakaszt, az <kbd>Esc</kbd> bezárja a keresést.",
+     "Szinte minden szakasz egy mappán dolgozik. Háromféleképpen választhatod ki:",
+     [
+      "írd be az elérési utat a <strong>Mappa</strong> mezőbe, vagy válaszd ki a mellette lévő gombbal;",
+      "húzz egy mappát az ablakra (egy fájl a saját mappájaként számít). Egy szakaszon belül a mappa abba a szakaszba kerül; a Kezdőlapról minden szakaszba, és megnyílik az első, az Átnevezés;",
+      "Windowson kattints jobb gombbal egy mappára a Fájlkezelőben, és válaszd a „Megnyitás az Master Organizerrel” lehetőséget, ha bekapcsoltad a Beállításokban: az ablak már azon a mappán nyílik meg."
+     ],
+     "A munka mindig ugyanígy megy: előbb előnézet, aztán végrehajtás. Az előnézet gombja (szakasztól függően <strong>Előnézet</strong>, <strong>Keresés</strong>, <strong>Ellenőrzés</strong>) táblázatban mutatja, mi történne az egyes fájlokkal, anélkül hogy bármihez hozzányúlna. Csak az hajtódik végre, ami bejelölve marad. A problémás sorok (már foglalt név, olvashatatlan fájl) zárolva maradnak, és a megjegyzések oszlopa megmondja, miért. Mielőtt cselekszik, a program megerősítést kér.",
+     "A feladatok a háttérben futnak: az ablak használható marad, alul a sáv mutatja a haladást. A <strong>Leállítás</strong> megszakítja a folyamatban lévő feladatot. Ami már elkészült, az kész marad, és bekerül a Naplóba; a többihez nem nyúl.",
+     "Ha egy feladat legalább 20 másodpercig tart, és közben az ablak nincs előtérben, a program a végén rendszerértesítést küldhet. Az értesítés a Beállításokban kapcsolható be (alapból ki van kapcsolva).",
+     "Minden mezőkkel rendelkező szakasz jobb felső sarkában ott vannak az <strong>Előbeállítások</strong>: a <strong>Mentés...</strong> egy név alatt megjegyzi a szakasz értékeit, ha a menüből kiválasztasz egy nevet, visszaállnak, az <strong>Eltávolítás</strong> törli a kiválasztottat."
+    ]
+   ],
+   [
+    "Átnevezés",
+    [
+     "Egyszerre sok fájl nevét változtatja meg. Válaszd ki a mappát és a szabályokat, nyomd meg az <strong>Előnézet</strong> gombot, nézd át az új név oszlopát, majd jöhet a <strong>Bejelöltek átnevezése</strong>.",
+     "Mely fájlok:",
+     [
+      "az <strong>almappák is</strong> bevonja az almappákban lévő fájlokat;",
+      "a <strong>csak kiterjesztések</strong> a felsorolt típusokra szűkít;",
+      "a <strong>sorrend</strong> (név, dátum, méret) mappánként megadja a fájlok sorrendjét, ami a számozásnál hasznos. A „név” a természetes sorrendet követi (a file 2 a file 10 előtt)."
+     ],
+     "A szabályok mindig ebben a sorrendben érvényesülnek: minta, keresés és csere, tisztítás, kis- és nagybetűk, előtag és utótag, számozás, kiterjesztés.",
+     [
+      "<strong>Minta</strong>: az új név, alapból {nome}. Használhatod: {nome} (a név), {n} (a szám), {cartella} (a mappa), {ext}, {data:%Y-%m-%d} (a fotó készítésének dátuma, vagy ha nincs, a módosítás dátuma), {mdata:%Y-%m-%d} (módosítás dátuma), a zeneszámok címkéi: {artista}, {titolo}, {album}, {traccia:2}, {anno}, valamint az epub és PDF fájlok {autore} és {titolo} adata.",
+      "<strong>Keresés</strong> és <strong>csere erre</strong>: lecserél egy szövegrészt. A <strong>regex</strong> reguláris kifejezésként kezeli; <strong>kis- és nagybetűk megkülönböztetése</strong> nélkül a keresés nem tesz különbséget kis- és nagybetű között.",
+      "<strong>Tisztítás</strong>: <strong>ékezetek eltávolítása</strong>, <strong>dupla szóközök</strong> (összevonja a dupla szóközöket, és eltávolítja a széleken lévőket), aláhúzásjelek változatlanul hagyva, szóközzé alakítva vagy a szóközök aláhúzásjellé alakítva, <strong>karakterek eltávolítása</strong> a kiválasztott karakterek törléséhez, és <strong>nagybetűk</strong>: változatlan, kisbetűs, nagybetűs, kezdőbetűk, mondat.",
+      "<strong>Hozzáadás</strong>: <strong>előtag</strong>, <strong>utótag</strong> és <strong>kiterjesztés</strong> (változatlan, kisbetűs, vagy egy általad beírt).",
+      "<strong>Számozás</strong>: nincs, előtag vagy utótag; <strong>ettől</strong>, <strong>lépés</strong>, <strong>számjegyek</strong> (vezető nullákkal) és <strong>elválasztó</strong>. A <strong>minden mappában újrakezdi</strong> minden almappában elölről kezdi."
+     ],
+     "Egy sor zárolva marad, ha az új név megegyezik egy másik fájléval, ha már létezik ilyen nevű fájl (akár csak kis- és nagybetűben eltérve), ha nem megengedett karaktereket tartalmaz, szóközre vagy pontra végződik, fenntartott Windows-név (CON, NUL, COM1 és hasonlók), vagy hosszabb 240 karakternél. Ezek az ellenőrzések minden rendszeren érvényesek, így a fájlok Windowson is használhatók maradnak.",
+     "Az átnevezés ideiglenes neveken keresztül történik, így a nevek felcserélése és a csak kis- és nagybetűt érintő változtatások is működnek. Egyetlen fájl sem kerül egy másikra. Ha leállítod, vagy hiba történik, a nevek visszaállnak az eredetire. Minden visszavonható a Napló szakaszból."
+    ]
+   ],
+   [
+    "Duplikátumok",
+    [
+     "Megkeresi az ismétlődő fájlokat, és egyetlen példányt hagy meg. Válaszd ki a <strong>Mód</strong> értékét, és nyomd meg a <strong>Keresés</strong> gombot: minden csoportban a zöld fájl marad meg, a többi be van jelölve.",
+     [
+      "<strong>azonos tartalom (biztos)</strong>: bájtra pontosan egyező fájlok, akár eltérő névvel is. Az üres fájlokat (0 bájt) nem veszi figyelembe.",
+      "<strong>hasonló név: x (1), x_compressed</strong>: olyan másolatok, mint az „x (1).pdf” vagy az „x_compressed.pdf” az „x.pdf” mellett. Az eltérő tartalmú másolatokat jelzi, de nem nyúl hozzájuk.",
+      "<strong>azonos mappák két útvonal között</strong>: összehasonlítja az azonos nevű almappákat a <strong>Mappa</strong> és a <strong>Második mappa</strong> alatt. Ha ugyanazokat a fájlokat tartalmazzák ugyanazzal a tartalommal, a második útvonalban lévő duplikátum egészében a Lomtárba kerül; az első útvonalban lévő mindig megmarad.",
+      "<strong>e-könyvek: ugyanaz a cím, különböző formátumok</strong>: ugyanaz a könyv több formátumban (a cím a fájlnévből származik). A kedvelt formátum marad meg, a <strong>formátumok, a kedvenc elöl</strong> mezőben írt sorrend szerint (alapból epub, azw3, mobi, azw, pdf, fb2), de csak ha a fájl ép. A <strong>különböző mappák között is</strong> kiszélesíti a keresést, az <strong>alapos ellenőrzés (lassú)</strong> a fájlokat teljes egészükben ellenőrzi.",
+      "<strong>a második mappa duplikátumai, amelyek már az elsőben vannak</strong>: azt javasolja, hogy a második mappából távolítsd el azokat a fájlokat, amelyek azonos formában megvannak az elsőben. Az elsőhöz soha nem nyúl; a két mappa nem lehet ugyanaz, és nem lehet egyik a másikon belül.",
+      "<strong>hasonló fotók (ugyanaz a fotó, eltérő felbontás)</strong>: megtalálja ugyanazt a fotót különböző méretben vagy tömörítéssel mentve, és a legtöbb pixelből állót tartja meg. <strong>hasonlóság 0-12</strong>: a nagyobb érték tágabb csoportokat és nagyobb tévedési kockázatot jelent (alapból 6). <strong>A csoport fotóinak megtekintése</strong> legfeljebb 6 bélyegképet mutat egymás mellett."
+     ],
+     "Tartalom és hasonló név szerinti módban a <strong>marad</strong> legördülő lista dönti el, melyik példány marad meg: a legrégebbi, a legújabb, rövidebb útvonal, a legkisebb, a legnagyobb. Az <strong>x_compressed esetén tartsd meg</strong> az eredeti és a tömörített változat között választ. Kézi módosításhoz jelölj ki egy sort, és nyomd meg a <strong>Kijelölt megtartása</strong> gombot.",
+     "A végén válaszd a <strong>Bejelöltek a Lomtárba</strong> (a Naplóból visszaállíthatók) vagy a <strong>Bejelöltek végleges törlése</strong> (nem állíthatók vissza) lehetőséget. Közvetlenül minden fájl eltávolítása előtt a program újra ellenőrzi, hogy a megtartandó példány még megvan-e, és nem változott-e a tartalma; ha igen, azt a fájlt kihagyja."
+    ]
+   ],
+   [
+    "Áthelyezés és rendezés",
+    [
+     "A fájlokat a megfelelő mappákba teszi. Válaszd ki az <strong>Ettől</strong> mappát, az <strong>Ide</strong> mappát és a <strong>Mód</strong> értékét:",
+     [
+      "<strong>összegyűjtés egy mappába</strong>: minden talált fájl ugyanabba a mappába kerül;",
+      "<strong>rendezés A-Z (#)</strong>: kezdőbetűnként egy mappa; a számjegyek, szimbólumok és más ábécék a „#” mappába kerülnek;",
+      "<strong>rendezés kiterjesztés szerint</strong>: olyan mappák, mint a PDF vagy az EPUB; a kiterjesztés nélküli fájlok a SENZA_ESTENSIONE mappába kerülnek;",
+      "<strong>rendezés készítési dátum szerint (Év/Hónap)</strong>: olyan mappák, mint a 2026/2026-12, a fotó készítésének dátuma, vagy ha az nincs, a módosítás dátuma alapján."
+     ],
+     "Az <strong>almappák is</strong> és a <strong>csak kiterjesztések (pl. pdf, epub)</strong> választja ki a fájlokat. A <strong>másolás áthelyezés helyett</strong> az eredetiket a helyükön hagyja.",
+     "Nyomd meg az <strong>Előnézet</strong> gombot, hogy lásd, hová kerül az egyes fájl, majd a <strong>Bejelöltek végrehajtása</strong> gombot. Ha a célhelyen már van azonos nevű fájl, a sor piros, és a fájl „név (2)” néven érkezik: semmi sem íródik felül. Különböző meghajtók között a fájlt előbb átmásolja, ellenőrzi, és csak azután távolítja el az eredetit.",
+     "Az áthelyezések visszavonhatók a Naplóból, a másolások nem (az eredetik a helyükön maradtak).",
+     "A <strong>megmaradt üres mappák törlése</strong> csak áthelyezéskor érvényes: a végén eltávolítja az <strong>Ettől</strong> mappán belüli összes üres almappát, azokat is, amelyek már korábban is üresek voltak. Az üres mappák közvetlenül törlődnek, nem mennek át a Lomtáron."
+    ]
+   ],
+   [
+    "Takarítás",
+    [
+     "Eltávolítandó fájlokat és mappákat keres. Három mód van:",
+     [
+      "<strong>csak ezeket a kiterjesztéseket tartsd meg</strong>: minden olyan fájlt felajánl, amelynek NEM a <strong>kiterjesztések</strong> mezőben megadott kiterjesztése van (alapból pdf, epub). A mező nem lehet üres;",
+      "<strong>két dátum között módosított fájlok</strong>: az <strong>ettől</strong> és <strong>eddig</strong> között módosított fájlok (nap/hónap/év, mindkét végpont beleértve);",
+      "<strong>üres mappák</strong>: üres mappák, azok is, amelyek csak más üres mappákat tartalmaznak."
+     ],
+     "Nyomd meg az <strong>Előnézet</strong> gombot: a sorok mind bejelölve érkeznek; vedd ki a jelölést abból, amit meg akarsz tartani. Ezután <strong>Bejelöltek a Lomtárba</strong> (a Naplóból visszaállítható) vagy <strong>Bejelöltek végleges törlése</strong> (nem állítható vissza). Az a mappa, amely közben már nem üres, kimarad."
+    ]
+   ],
+   [
+    "Épség",
+    [
+     "Ellenőrzi, hogy a fájlok nem sérültek vagy csonkák-e: PDF, EPUB, CBZ és ZIP, MOBI, AZW és AZW3, JPG, PNG, GIF és BMP képek. A <strong>csak kiterjesztések</strong> ezekre a típusokra szűkíti az ellenőrzést.",
+     "A normál ellenőrzés a fájl elejét és végét, valamint az archívumok tartalomjegyzékét nézi. Az <strong>alaposan (mindent olvas, lassú)</strong> mindent beolvas: ellenőrzi az archívumok tartalmát, és dekódolja a képeket.",
+     "Nyomd meg az <strong>Ellenőrzés</strong> gombot: a problémás fájlok pirosan jelennek meg, az okkal együtt. Egyik sincs bejelölve: te döntöd el, mit távolítasz el a <strong>Bejelöltek a Lomtárba</strong> vagy a <strong>Bejelöltek végleges törlése</strong> gombbal. Azt a fájlt, amelyet a program nem tud ellenőrizni (ismeretlen formátum, titkosított PDF, másik program által zárolt fájl), soha nem jelöli sérültnek."
+    ]
+   ],
+   [
+    "Ellenőrző összegek",
+    [
+     "Elmenti egy mappa minden fájljának SHA-256 ellenőrző összegét, és később megtalálja azokat a fájlokat, amelyeket a lemez megrongált anélkül, hogy bárki hozzájuk nyúlt volna. Semmit sem töröl és semmit sem helyez át.",
+     [
+      "Az <strong>Ellenőrző összegek létrehozása vagy frissítése</strong> a mappán belül megírja az .organizer_impronte.json fájlt, így az ellenőrző összegek a meghajtóval együtt utaznak. Az azonos méretű és azonos dátumú fájl megtartja korábbi ellenőrző összegét, és nem olvassa be újra: így egy közben megsérült fájl nem kap új ellenőrző összeget. Ha félúton leállítod, a korábbi ellenőrzőösszeg-fájl épen marad.",
+      "Az <strong>Ellenőrzés</strong> újra beolvassa a fájlokat, és összeveti őket a mentett ellenőrző összegekkel (a létrehozáskor megadott almappa-beállítással)."
+     ],
+     "Mit jelezhet az ellenőrzés:",
+     [
+      "„SÉRÜLT: a tartalom magától megváltozott”: azonos méret és azonos dátum, de eltérő tartalom. Ez a lemez sérülésének jele;",
+      "„valaki módosította”: megváltozott a dátum vagy a méret, vagyis szokásos szerkesztés;",
+      "„hiányzik”, „nem olvasható”, „új, ellenőrző összeg nélkül”."
+     ]
+    ]
+   ],
+   [
+    "Archívumok",
+    [
+     "Egyszerre sok archívumon dolgozik. A <strong>Mód</strong> ezek egyike:",
+     [
+      "<strong>minden archívum kicsomagolása a saját nevű mappába</strong>: a „foto.tar.gz” a „foto” mappa lesz, az archívum mellett. Ha ez a név már foglalt, a mappa neve „foto (2)” lesz;",
+      "<strong>minden almappa becsomagolása egy zipbe</strong>: minden közvetlen almappából „név.zip” lesz mellette. Az újonnan megírt zipet ellenőrzésképpen újra beolvassa."
+     ],
+     "Formátumok: a zip, a cbz és a tar (a .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz is) mindig megnyílik. A 7z, a rar és a cbr 7-Zipet igényel; ha a 7-Zip hiányzik, a rar fájlok az UnRAR-ral vagy a WinRAR Rar programjával is megnyílnak. Csak zip hozható létre.",
+     "A táblázat feletti sor megmondja, hogy megvan-e a 7-Zip. A <strong>7-Zip telepítése</strong> vagy <strong>7-Zip frissítése</strong> és a <strong>WinRAR telepítése</strong> vagy <strong>WinRAR frissítése</strong> gomb megmutatja a parancsot, és futtatás előtt megerősítést kér: Windowson winget, Macen Homebrew, Linuxon apt vagy pacman. Linuxon nincs WinRAR: a disztribúciók 7-Zipje már megnyitja a rar fájlokat.",
+     "Az <strong>Előnézet</strong> minden archívumot teljesen beolvas, és ellenőrzi a tartalmát; a problémás sorok zárolva maradnak. A <strong>Végrehajtás a bejelölteken</strong> kicsomagol vagy tömörít. <strong>az eredeti a Lomtárba, csak ha sikerült</strong> beállítással a hibátlanul kicsomagolt archívumok (vagy a hibátlanul tömörített mappák) a Lomtárba kerülnek, és a Naplóból visszaállíthatók; a létrehozott mappák és zipek viszont nem vonhatók vissza a Naplóból.",
+     "Biztonsági szabályok: a kicsomagolás egy ideiglenes mappába történik, amely csak a végén kapja meg valódi nevét; semmi sem íródik meglévő fájlokra; a célmappából kivezető útvonalakat és a hivatkozásokat elutasítja vagy kihagyja; ha a bejelentett tartalom 200 MB ráhagyással együtt nem fér el a lemez szabad helyén, az archívumot nem csomagolja ki. A jelszóval védett archívumok nem nyílnak meg: „sérült vagy jelszavas” jelzéssel jelennek meg."
+    ]
+   ],
+   [
+    "Problémás nevek",
+    [
+     "Megtalálja azokat a neveket, amelyek gondot okoznak, főleg Windowson és más programokkal: túl hosszú útvonal (260 karakter vagy több), pontra vagy szóközre végződő név, Windowson nem megengedett karakter, fenntartott Windows-név, üres fájl (0 bájt, az <strong>az üres fájlok is (0 bájt)</strong> beállítással), semmire sem mutató hivatkozás.",
+     "Nyomd meg a <strong>Keresés</strong>, majd a <strong>Bejelöltek javítása</strong> gombot:",
+     [
+      "a tiltott karakterekből „_” lesz, a záró pontokat és szóközöket eltávolítja, a fenntartott névből „_NÉV” lesz;",
+      "az üres fájlok a Lomtárba kerülnek: soraik kezdetben nincsenek bejelölve, magad jelölöd be őket;",
+      "a túl hosszú útvonalakat és a hibás hivatkozásokat csak jelzi."
+     ],
+     "Ha az új név már foglalt, „név (2)” lesz belőle, soha nem kerül egy másik fájlra. Az átnevezések visszavonhatók a Naplóból, az üres fájlok visszaállíthatók a Lomtárból."
+    ]
+   ],
+   [
+    "Összehasonlítás",
+    [
+     "Fájlonként, hely szerint hasonlítja össze az <strong>A mappa</strong> és a <strong>B mappa</strong> tartalmát: ugyanazt az útvonalat a két mappán belül. Minden eltérés egy sor: „csak A-ban”, „csak B-ben” vagy „eltérő”. Alul látod, mennyi a közös a két mappában.",
+     "Két fájl akkor számít egyezőnek, ha azonos a méretük és azonos az elejük; az <strong>alaposan (mindent olvas, lassú)</strong> beállítással a teljes tartalmat összeveti. A <strong>csak kiterjesztések</strong> szűkíti az összehasonlítást.",
+     "A sorok bejelöletlenül indulnak. Ezután választhatsz:",
+     [
+      "<strong>Bejelöltek másolása a másik mappába</strong>: a „csak A-ban” fájlok B-be kerülnek, a „csak B-ben” fájlok A-ba. Az „eltérő” fájlokat figyelmen kívül hagyja, a már ott lévő fájlt nem írja felül, semmit sem töröl;",
+      "<strong>Tükör: a B-t az A-val azonossá tenni (bejelöltek)</strong>: B-be másolja, ami hiányzik; az „eltérő” fájloknál az A változata lép a B-beli helyére, a régi B-beli pedig a Lomtárba kerül; a „csak B-ben” fájlok a Lomtárba kerülnek. A-hoz nem nyúl. Minden, ami B-ből távozik, visszaállítható a Naplóból."
+     ],
+     "Ha az összehasonlítás nem volt teljes (leállítva, vagy nem olvasható mappák), a tükör nem távolítja el a „csak B-ben” fájlokat, és ezt jelzi is. Windowson és FAT meghajtókon a „Foto.jpg” és a „foto.jpg” ugyanaz a fájl."
+    ]
+   ],
+   [
+    "Hely",
+    [
+     "Megmutatja, mire megy el a hely. A <strong>Mérés</strong> kiszámítja minden almappa méretét (a mappában közvetlenül lévő fájlok a „(fájlok itt)” bejegyzésben vannak), és blokktérképet rajzol, a nehezebb mappáknak nagyobb blokkokkal. Egy blokkra duplán kattintva belépsz abba az almappába, a <strong>Felsőbb mappa</strong> visszalép.",
+     "A mappatáblázat alatt a 100 legnagyobb fájl látható. Csak ezek jelölhetők be (kezdetben egyik sincs bejelölve), hogy a <strong>Bejelölt fájlok a Lomtárba</strong> gombbal a Lomtárba küldd őket (a Naplóból visszaállíthatók), vagy a <strong>Bejelöltek végleges törlése</strong> gombbal eltávolítsd. Windowson egy nagyon hosszú útvonal (259 karakter vagy több) nem kerülhet a Lomtárba."
+    ]
+   ],
+   [
+    "Elemzés",
+    [
+     "Megmutatja, mi foglalja a helyet egy mappában: kiterjesztésenként hány fájl van és mennyit nyomnak, a legnehezebbtől kezdve, majd az 50 legnagyobb fájlt. Nyomd meg az <strong>Elemzés</strong> gombot. Csak olvas: egyetlen fájlhoz sem nyúl.",
+     "A <strong>CSV exportálása</strong> CSV fájlba menti az eredményt (javasolt név: analisi_ÉÉÉÉHHNN.csv), amely táblázatkezelővel nyitható meg."
+    ]
+   ],
+   [
+    "Figyelés",
+    [
+     "Szemmel tart egy mappát (például a Letöltéseket), és rendezi az oda érkező új fájlokat. Válaszd ki a <strong>Figyelt mappa</strong>, a <strong>Rendezés ide</strong> mappát és a <strong>Hogyan</strong> értékét: kiterjesztés szerint, A-tól Z-ig, mind egy mappába, készítési dátum szerint. A <strong>csak kiterjesztések</strong> szűkíti a fájltípusokat.",
+     "Kétféle működés:",
+     [
+      "<strong>értesítsen, és várja meg a jóváhagyásomat</strong>: az új fájlok gyűlnek a táblázatban, és te helyezed át őket a <strong>Bejelöltek áthelyezése</strong> gombbal;",
+      "<strong>magától áthelyez (visszavonható a Naplóból)</strong>: minden új fájlt kérdés nélkül áthelyez. Indításkor a program megerősítést kér."
+     ],
+     "Az <strong>Indítás / Leállítás</strong> be- és kikapcsolja a figyelést. Az <strong>ellenőrzés ennyi másodpercenként</strong> azt adja meg, hány másodperc telik el a mappa két megtekintése között (alapból 10). Az <strong>ennyi másodperce nem változó fájl</strong> azt adja meg, hány másodpercig kell egy fájlnak változatlannak maradnia, hogy késznek számítson (alapból 10); Windowson ráadásul más program sem tarthatja nyitva írásra.",
+     "Mi marad ki: a figyelés bekapcsolásakor már ott lévő fájlok, az almappák, a folyamatban lévő letöltések (.part, .crdownload, .tmp és hasonlók), a „~$” jellel vagy ponttal kezdődő fájlok, a hivatkozások és Windowson a rejtett vagy rendszerfájlok. Körönként legfeljebb 50 fájl. Ha a név már foglalt, a fájl „név (2)” néven érkezik.",
+     "A figyelés csak akkor működik, amíg a Master Organizer nyitva van (akkor is, ha egy másik szakaszt használsz). Bezárt programmal semmi sem történik: a bezárt programmal végzett ellenőrzésekre ott az Ütemezés."
+    ]
+   ],
+   [
+    "Ütemezés",
+    [
+     "Minden nap adott időpontban lefuttat egy ellenőrzést, akár bezárt programmal is. Válaszd ki az <strong>Ellenőrzés</strong> értékét (duplikátumok tartalom szerint, hasonló fotók, sérült fájlok (gyors ellenőrzés), a mappák mérete, elemzés kiterjesztés szerint), a <strong>Mappa</strong> értékét és az időpontot a <strong>minden nap ekkor:</strong> mezőben (24 órás ÓÓ:PP formátum, alapból 03:00), majd nyomd meg a <strong>Hozzáadás</strong> gombot.",
+     "Egy ütemezés csak előnézetet készít: soha nem töröl és nem helyez át semmit. Az <strong>Utolsó eredmény megtekintése</strong> megmutatja, mit talált legutóbb; a cselekvéshez nyisd meg a megfelelő szakaszt, és erősítsd meg magad. A <strong>Végrehajtás most</strong> azonnal elindítja az ellenőrzést, az <strong>Eltávolítás</strong> törli.",
+     "Hol van bejegyezve az ütemezés:",
+     [
+      "Windows: Feladatütemező, az Organizer mappában;",
+      "Linux: felhasználói systemd időzítő (ha a számítógép ki volt kapcsolva az ütemezett időpontban, az ellenőrzés a lehető leghamarabb elindul). systemd nélkül a program ezt jelzi, és a cron használatát javasolja;",
+      "macOS: felhasználói launchd ügynök."
+     ]
+    ]
+   ],
+   [
+    "Média",
+    [
+     "Rendbe teszi a film- és sorozat-, zene-, hangoskönyv-, könyv-, képregény- és manga-, valamint fotógyűjteményeket. Válaszd ki a <strong>Mit</strong>, a <strong>művelet</strong> és a <strong>Mappa</strong> értékét, nyomd meg az <strong>Előnézet</strong> gombot, majd a <strong>Bejelöltek végrehajtása</strong> gombot.",
+     "A <strong>rendezés mappákba</strong> a médiaszerverek (Jellyfin, Emby, Plex, Audiobookshelf, Komga) által használt szerkezetbe helyezi a fájlokat, a <strong>Rendezés ide (üres = ide)</strong> mappán belül, amelynek ugyanazon a meghajtón kell lennie. A címet, az évet és az epizódot a fájlnévből és a mellette lévő .nfo fájlból olvassa ki, nem az internetről. Példák:",
+     [
+      "filmek: Cím (Év)/Cím (Év).mkv;",
+      "sorozatok: Cím (Év)/Season 01/Cím - S01E02.mkv;",
+      "zene: Előadó/Album (Év)/01 - Cím.mp3 (kellenek hozzá az előadó és album címkék);",
+      "hangoskönyvek: Szerző/Cím; könyvek: Szerző/Cím/Cím - Szerző.epub;",
+      "képregények: Sorozat/Sorozat #001.cbz; fotók: év és dátum."
+     ],
+     "A videóval azonos nevű feliratokat, .nfo fájlokat és képeket vele együtt helyezi át. A fel nem ismert című vagy foglalt célhelyű sorok zárolva maradnak. Az áthelyezés visszavonható a Naplóból.",
+     "Az <strong>adatok és borítók az internetről</strong> online keres adatokat, és a fájlok mellé megírja azokat az információs fájlokat és borítókat, amelyeket a médiaszerverek beolvasnak. A meglévő fájlokhoz nem nyúl, és semmit sem ír felül. Egy sor csak akkor jelölődik be automatikusan, ha a talált cím azonos (filmeknél az év is); a többinél „ellenőrizendő” vagy „nem található” áll, a <strong>Párosítás módosítása</strong> pedig lehetővé teszi, hogy a találatok közül válassz.",
+     [
+      "filmek és sorozatok: TMDB. Ingyenes kulcs kell hozzá, amelyet a themoviedb.org oldalon kérhetsz, és a <strong>TMDB-kulcs</strong> mezőbe kell beírni; a <strong>nyelv</strong> az it-IT és az en-US között választ. .nfo fájlokat, posztert és hátteret ír;",
+      "zene: MusicBrainz és Cover Art Archive (album.nfo és cover.jpg, csak ha a mappában még nincs borító);",
+      "könyvek és hangoskönyvek: Open Library (.opf információs fájl és borító);",
+      "képregények és manga: AniList. Az adatok a .cbz-n belüli ComicInfo.xml fájlba kerülnek: új, ellenőrzött archívum jön létre, az eredeti pedig a Lomtárba kerül;",
+      "fotók: nincsenek adatok az internetről."
+     ],
+     "Az online szolgáltatások csak a keresett címet (és ahol kell, a szerzőt vagy az évet), valamint az IP-címedet kapják meg.",
+     "A <strong>gyűjtemény ellenőrzése</strong> felsorolja, mi hiányzik, a kihagyott számokat és a duplikátumokat; a <strong>műszaki adatok</strong> az időtartamot, a formátumot, a felbontást és az oldalszámot mutatja. Egyik sem módosít semmit. A <strong>CSV lista mentése</strong> elmenti a táblázatot."
+    ]
+   ],
+   [
+    "Címke",
+    [
+     "Egyszerre sok fájl címkéit írja: az mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc hangfájlokét, valamint a PDF és EPUB fájlok metaadatait. Semmit sem keres online.",
+     "Nyomd meg a <strong>Mappa beolvasása</strong> gombot az aktuális címkék megtekintéséhez. A <strong>Kijelölt betöltése a mezőkbe</strong> a kiválasztott sor címkéit a mezőkbe másolja. A <strong>Művelet</strong> ezek egyike:",
+     [
+      "<strong>töltsd ki a fenti mezőket</strong>: Cím, Előadó, Album, Album előadója, Év, Szám, Lemez, Műfaj, Zeneszerző, Megjegyzés. Az üres mező nem változtat semmit; egy címke törléséhez írd be: &lt;vuoto&gt;. PDF-eknél a cím, az előadó (szerző), a megjegyzés (tárgy) és a műfaj (kulcsszavak) érvényes; EPUB-oknál az év is;",
+      "<strong>a fájlnévből</strong>: a címkéket a névből veszi a <strong>minta</strong> szerint, alapból {artist} - {title};",
+      "<strong>számozza a számokat</strong>: minden mappában név szerinti sorrendben számozza a fájlokat, az <strong>első szám</strong> értékétől, az <strong>összesítéssel (3/12)</strong> beállítással, ha az összes számot is szeretnéd."
+     ],
+     "A <strong>Borító</strong> a <strong>Kép kiválasztása...</strong> gombbal egy JPG vagy PNG képet (legfeljebb 10 MB) tesz az mp3, flac, ogg, opus, m4a és m4b fájlokba.",
+     "Nyomd meg az <strong>Előnézet</strong> gombot minden változtatás megtekintéséhez (régi és új érték), majd a <strong>Bejelöltek végrehajtása</strong> gombot. Ha az előnézet után módosítod a mezőket, újra el kell végezni. Minden hangfájlt egy másolaton szerkeszt, ellenőriz, majd ez lép az eredeti helyére; ha valami nem stimmel, az eredeti változatlan marad. PDF-nél és EPUB-nál egy teljes másolat marad a program adatai között. Minden visszavonható a Naplóból, ha a fájl közben nem változott."
+    ]
+   ],
+   [
+    "Képek",
+    [
+     "Megváltoztatja a képek formátumát és méretét, és eltávolítja a rejtett adatokat. Beolvassa a JPG, PNG, WebP, BMP, TIFF és GIF formátumot; JPG, PNG és WebP formátumba ír. A HEIC fájlok egyelőre nem olvashatók.",
+     [
+      "<strong>formátum</strong>: ugyanaz a formátum, JPG, PNG, WebP. JPG-ben az átlátszóságból fehér háttér lesz;",
+      "<strong>legnagyobb hosszabb oldal (pixel, üres = ne kicsinyítsen)</strong>: kicsinyít, soha nem nagyít;",
+      "<strong>minőség</strong>: 30 és 100 között, alapból 90;",
+      "fotóadatok: <strong>a fotó adatainak megtartása</strong>, <strong>helyadat (GPS) eltávolítása</strong> vagy <strong>minden rejtett adat eltávolítása</strong> (EXIF, XMP, IPTC és megjegyzések; a tájolás megmarad). Az adatok eltávolítása a JPG-ből nem tömöríti újra: a kép változatlan marad;",
+      "<strong>eredmény</strong>: <strong>új fájl az eredeti mellett</strong> vagy <strong>csere (az eredeti a Lomtárban)</strong>."
+     ],
+     "Nyomd meg az <strong>Előnézet</strong>, majd a <strong>Végrehajtás a bejelölteken</strong> gombot. Az új fájl soha nem kapja meg egy meglévő fájl nevét („név (2)” lesz). „Csere” esetén az eredeti csak azután kerül a Lomtárba, hogy az új fájl elkészült és ellenőrizve lett. Az animált képeket, a 16 bites képeket, a több képet tartalmazó fájlokat és a már kívánt állapotú képeket kihagyja, az okkal együtt."
+    ]
+   ],
+   [
+    "Videók átalakítása",
+    [
+     "Videókat alakít át az FFmpeg-gel. A szakasz tetején az FFmpeg állapota látható: ha hiányzik, az <strong>FFmpeg telepítése</strong> letölti és telepíti a Master Organizer számára (lásd Külső programok). Válaszd ki a mappát, nyomd meg a <strong>Videók keresése</strong> gombot, jelöld be a fájlokat, majd jöhet a <strong>Bejelöltek átalakítása</strong>. Az <strong>Előnézet</strong> egy képkockát mutat, a <strong>Megnyitás</strong> a rendszer lejátszójában nyitja meg a videót, az <strong>Infó</strong> a sávokat, kodekeket, bitsebességet és nyelveket mutatja, másolásra készen.",
+     "<strong>Formátum</strong>:",
+     [
+      "MP4 (H.264): mindenhol megnyílik;",
+      "MP4 (H.265/HEVC): fele akkora hely, lassabb;",
+      "MP4 (AV1): a legkisebb, újabb lejátszókhoz;",
+      "WebM (VP9 + Opus): a webhez;",
+      "MKV (H.264), amely minden feliratot megtart;",
+      "MKV újrakódolás nélkül (gyors, azonos minőség): a videót, a hangot és a feliratokat úgy másolja, ahogy vannak. Ha telepítve van a MKVToolNix, a másolást az mkvmerge végzi, amely megtartja a fejezeteket, a nyelveket és a feliratokat;",
+      "MP3 és M4A (AAC): csak hang;",
+      "animált GIF, hang nélkül;",
+      "Blu-ray (BDMV mappa vagy ISO-képfájl) és DVD-Video (VIDEO_TS mappa vagy ISO-képfájl)."
+     ],
+     "MP4-ben a hang AAC lesz, a feliratokat eltávolítja; a WebM-ben nincsenek feliratok.",
+     "<strong>Minőség</strong>: Magas, Közepes, Alacsony (kis fájl). <strong>Maximális felbontás</strong>: Eredeti, 2160p (4K), 1080p, 720p, 480p; a videót kicsinyíti, soha nem nagyítja.",
+     "A <strong>Videókártya használata (gyorsabb, kicsit nagyobb fájlok)</strong> a videókártyára bízza a kódolást, H.264, H.265 és AV1 esetén: Windowson és Linuxon NVIDIA, Intel vagy AMD, Macen Apple. Az AV1 videókártyával csak NVIDIA és Intel kártyán működik. Indítás előtt a program kipróbálja a kártyát; ha nincs megfelelő, vagy ha egy fájlt nem fogad el, azt a feladatot a processzor végzi, és az összesítő ezt jelzi.",
+     "Az <strong>Automatikus minőség (VMAF, ab-av1-gyel: lassabb)</strong> minden videóhoz megkeresi a legerősebb tömörítést, amely még látható veszteség nélküli marad, VMAF-fel mérve: a célpontszám Magas minőségnél 95, Közepesnél 93, Alacsonynál 90. Az ab-av1 kell hozzá (<strong>ab-av1 telepítése</strong>), a processzorral működik, és H.264, H.265, AV1 és WebM formátummal. Ha nem talál értéket, a választott minőséget használja.",
+     "A <strong>Legnagyobb méret</strong> korlátozza minden átalakított fájl méretét, H.264, H.265 és AV1 esetén:",
+     [
+      "választhatsz egy százalékot az eredetihez képest (70%, 50%, 40%, 30%, 25%, 20%), vagy a „választott méret, GB-ban” lehetőséget és egy számot a <strong>GB fájlonként</strong> mezőben (például 3 vagy 2.5). A GB-ban megadott értéket fájlonként a megfelelő százalékra számítja át; ha nagyobb a fájlnál, nem növeli meg;",
+      "ha van ab-av1, a program előbb a látható veszteség nélküli legerősebb tömörítést keresi, amely kicsivel a korlát alatt marad;",
+      "ha nincs, a program a fájl időtartamából számítja ki a bitsebességet, hogy a korlát alatt maradjon, és a minőség romolhat. A hang megtartja a bitsebességét; ha a videónak túl kevés marad, a hang sávonként 96 kbit/s-ra csökken, és ha ez sem elég, a program nagyobb százalékot kér;",
+      "korláttal a munkát mindig a processzor végzi, akkor is, ha a videókártya beállítás be van jelölve. Az összesítő megmondja, mely fájlok kerültek a korlátra, és melyek maradtak kicsivel felette."
+     ],
+     "Az <strong>Egyenletes hangerő (EBU R128)</strong> az első hangsáv hangerejét állandó szintre hozza. Az <strong>NTSC (Amerika, Japán) PAL helyett</strong> a DVD-kre vonatkozik.",
+     "Lemezek: a DVD-ket (VIDEO_TS) és a Blu-rayeket (BDMV) csak másolásvédelem nélkül olvassa; a Master Organizer nem távolítja el a CSS-t vagy az AACS-t. Blu-ray készítéséhez tsMuxer kell (Linuxon az ISO-képfájlhoz xorriso is); DVD-Videóhoz dvdauthor kell, Linuxon és Macen. A „CD és írás” mezőben az <strong>Írás</strong> egy .iso képfájl lemezre írására szolgál.",
+     "Hová kerülnek a fájlok: a <strong>Célmappa (üres = az eredetik mellett)</strong> mappába. A fájl ideiglenes néven íródik, és csak a feladat sikeres befejezésekor kapja meg valódi nevét; ha a név már foglalt, „név (2)” lesz. Az eredetik a helyükön maradnak; az <strong>Eredetik törlése az átalakítás után (a Lomtárba kerülnek)</strong> beállítással a futás végén a Lomtárba kerülnek, de csak a hibátlanul átalakítottak. A <strong>Leállítás</strong> elveti a folyamatban lévő fájlt; a kész fájlok megmaradnak. A leállított átalakítás nem onnan folytatódik, ahol abbamaradt."
+    ]
+   ],
+   [
+    "Hang átalakítása",
+    [
+     "Zenét és más hangfájlokat alakít át az FFmpeg-gel. Úgy működik, mint a Videók átalakítása: mappa, <strong>Hangfájlok keresése</strong>, <strong>Bejelöltek átalakítása</strong>. <strong>a videók hangja is</strong> beállítással a videófájlok hangját is felveszi; a videófájlok a helyükön maradnak.",
+     "<strong>Formátum</strong>:",
+     [
+      "MP3: mindenhol megnyílik;",
+      "M4A (AAC): telefonokhoz és Apple-hez;",
+      "Opus: a legkisebb azonos minőségnél;",
+      "OGG (Vorbis);",
+      "FLAC: veszteségmentes, tömörített;",
+      "WAV: veszteségmentes, tömörítetlen (16 bites)."
+     ],
+     "A <strong>Minőség</strong> (Magas, Közepes, Alacsony) FLAC-nél és WAV-nál nem számít. Minden címkét átmásol. A borító MP3-ban, M4A-ban és FLAC-ben megmarad, ha az eredeti hangfájl. Minden fájlnak az első hangsávját alakítja át.",
+     "A <strong>Legnagyobb méret</strong> itt is érvényes (MP3, M4A, Opus, OGG): a bitsebességet minden fájl időtartamából számítja ki, hogy a korlát alatt maradjon, 32 és 320 kbit/s között. Az <strong>Egyenletes hangerő (EBU R128)</strong> minden számot azonos hangerőre hoz.",
+     "A „CD és írás” mezőben: az <strong>Audio CD importálása</strong> beolvassa egy CD számait a <strong>Meghajtó</strong> eszközből (cyanrip-pel, Windowson és Linuxon; Macen elég a CD AIFF fájljait átalakítani), a számok neveivel a MusicBrainzből és AccurateRip-ellenőrzéssel, ha bejelölöd az online lehetőséget; az <strong>Audio CD előkészítése</strong> előkészíti a fájlokat egy audio CD-hez (legfeljebb 80 perc); az <strong>Írás</strong> lemezre írja a kiválasztott képfájlt vagy mappát.",
+     "A nevekre, a célmappára, az eredetikre és a Lomtárra ugyanazok a szabályok vonatkoznak, mint a Videók átalakításánál."
+    ]
+   ],
+   [
+    "PDF és képregények",
+    [
+     "Két feladat, a <strong>Mód</strong> mezőben választható:",
+     [
+      "<strong>PDF tömörítése</strong>: a Ghostscripttel csökkenti a PDF-ek méretét. <strong>minőség</strong>: képernyő (72 dpi), e-könyv (150 dpi), nyomtatás (300 dpi), prepress. Az eredményt csak akkor tartja meg, ha kisebb, megnyílik, és ugyanannyi oldala van; különben az eredeti változatlan marad. <strong>eredmény</strong>: <strong>az x_compressed.pdf mellé</strong> (új fájl mellette, soha nem egy másikra) vagy <strong>csere (az eredeti a Lomtárba)</strong>. A nevükben már „_compressed” részt tartalmazó fájlokat kihagyja;",
+      "<strong>mappák .cbz képregényekké</strong>: minden almappából mellette egy .cbz fájl lesz, a képeket újratömörítés nélkül teszi bele. Az archívumot megtartás előtt ellenőrzi. <strong>a mappa a Lomtárba az ellenőrzött archívum után</strong> beállítással a mappa a Lomtárba kerül."
+     ],
+     "Ha a Ghostscript hiányzik, a szakasz ezt jelzi, és felajánlja a <strong>Ghostscript telepítése</strong> gombot (Windowson winget, Macen Homebrew, Linuxon apt vagy pacman)."
+    ]
+   ],
+   [
+    "Programok",
+    [
+     "Egy menetben telepíti a használt programokat, például egy frissen beállított számítógépen. A listát egyszer írod meg: a <strong>Lista megnyitása</strong> megnyitja a listafájlt (és létrehozza, ha hiányzik), az <strong>Újratöltés</strong> újra beolvassa. Kezdetben a lista üres.",
+     [
+      "Windows: a winget dolgozik. A lista a program mellett van, és minden bejegyzéshez a winget-azonosító kell, amelyet a winget search paranccsal és utána a névvel találsz meg. A Windows csak egyszer kér rendszergazdai jogot. Ha a winget hiányzik, a program megpróbálja telepíteni a Microsofttól. A már telepített programokat kihagyja;",
+      "Linux: apt (Ubuntu, Debian és származékaik) vagy pacman (Arch és származékai). A jelszót a pkexec kéri, amelynek telepítve kell lennie;",
+      "macOS: Homebrew, amelynek telepítve kell lennie (brew.sh). Nem kér jelszót."
+     ],
+     "A <strong>Próba (nem telepít)</strong> megmutatja, mit tenne, anélkül hogy bármit telepítene. A <strong>Bejelöltek telepítése</strong> telepít. A <strong>Frissítések keresése</strong> és a <strong>Bejelöltek frissítése</strong> frissíti a lista programjait. Archon a frissítés mindig az egész rendszerre egyszerre vonatkozik, és a program erre figyelmeztet."
+    ]
+   ],
+   [
+    "Telepített programok",
+    [
+     "Megmutatja a számítógépre telepített programokat az aktuális és az elérhető verzióval: Windowson wingettel, Linuxon apt-tal vagy pacmannal (apt esetén csak a kézzel telepített csomagokat), Macen Homebrew-val. Az ellenőrzés magától elindul, amikor először megnyitod a szakaszt; a <strong>Frissítések keresése</strong> újra lefuttatja.",
+     "A <strong>Keresés</strong> név vagy azonosító szerint szűr, a <strong>Csak frissítéssel</strong> elrejti a többit. A <strong>Bejelöltek frissítése</strong> a kiválasztottakat frissíti; az <strong>Összes frissítése</strong> mindent frissít, aminek van új verziója. Windowson a frissítés külön ablakban nyílik meg. A végén a lista újra beolvasódik.",
+     "Az új verzióval rendelkező, de bizonytalan azonosítójú sor (a winget néha lerövidíti) nem jelölhető be: csak az <strong>Összes frissítése</strong> frissíti."
+    ]
+   ],
+   [
+    "Napló",
+    [
+     "Itt látható a lista arról, mit csinált a Master Organizer a fájljaiddal, a legújabbal kezdve: átnevezések, áthelyezések, címkék, a Lomtárba küldött fájlok. A másolások, a végleges törlések, a létrehozott vagy kicsomagolt archívumok és az átalakított fájlok nem szerepelnek benne: ezek innen nem vonhatók vissza.",
+     [
+      "A <strong>Kijelölt visszavonása</strong> egy sor fájljait visszaállítja az eredeti állapotba: az átnevezéseket és áthelyezéseket visszafordítja, a cseréket és névláncokat is, anélkül hogy valaha egy fájlra írna. Ha egy fájl eltűnt, vagy a helye foglalt, kihagyja, és később újra megpróbálhatod; a sor csak akkor lesz „visszavonva”, ha minden visszakerült a helyére;",
+      "A <strong>A futás fájljai a Lomtárban...</strong> megnyitja azoknak a fájloknak a listáját, amelyeket egy feladat a Lomtárba küldött; a <strong>Kijelöltek visszaállítása az eredeti helyre</strong> visszateszi őket a helyükre, akár csak néhányat, soha nem egy meglévő fájlra;",
+      "A <strong>Frissítés</strong> újra beolvassa a listát, a <strong>Naplómappa megnyitása</strong> megnyitja azt a mappát, ahová mentve van."
+     ]
+    ]
+   ],
+   [
+    "Beállítások",
+    [
+     [
+      "<strong>Nyelv</strong>: automatikus (a rendszer nyelve) vagy a 27 nyelv egyike. A következő indítástól érvényes;",
+      "<strong>Megjelenés</strong>: Folyékony üveg (az alapértelmezett), Klasszikus, Óceán, Naplemente, Erdő, Levendula, Magas kontraszt. A Magas kontraszt tömör feketét és fehéret, valamint erős kereteket használ, gyengénlátóknak. A világos vagy sötét módot a jobb alsó gombbal váltod; kezdetben a rendszer témáját követi;",
+      "<strong>Méret</strong>: nagyobb vagy kisebb szöveg és gombok, 80%-tól 175%-ig;",
+      "<strong>Indításkor</strong>: a <strong>megjegyzi minden szakasz utolsó értékeit</strong> (alapból bekapcsolva) úgy állítja vissza a mezőket, ahogy bezáráskor voltak; a <strong>Megjegyzett értékek elfelejtése</strong> törli őket, az előbeállításokat és a profilokat megtartva;",
+      "<strong>Értesítések</strong>: <strong>értesítés, ha egy hosszú feladat befejeződik (háttérben lévő ablaknál)</strong>, alapból kikapcsolva;",
+      "<strong>Felhő</strong>: <strong>ne olvassa a csak felhőben lévő fájlokat (OneDrive, iCloud...): az olvasás letölti őket</strong>, alapból bekapcsolva (lásd lent);",
+      "<strong>Verzió</strong>: <strong>értesít, ha új verzió jelenik meg</strong> és <strong>Ellenőrzés most</strong>;",
+      "<strong>Fájlkezelő</strong>, csak Windowson: a „Megnyitás az Master Organizerrel” bejegyzés a mappák menüjében (jobb gomb);",
+      "<strong>Profilok</strong>: a <strong>Minden szakasz mentése profilként...</strong> egy név alatt együtt megjegyzi minden szakasz mezőit; a <strong>Betöltés</strong> visszaállítja őket, a <strong>Törlés</strong> törli a kiválasztott profilt."
+     ],
+     "Csak felhőben lévő fájlok: a OneDrive (Igény szerinti fájlok), az iCloud Drive és hasonló szolgáltatások esetén a lemezen csak a fájl neve van meg, és a tartalmának olvasása letölti, néha gigabájtokat. Bekapcsolt beállítással a tartalmat olvasó szakaszok (ellenőrző összegek, épség, duplikátumok, címkék, képek, archívumok, előnézetek) kihagyják ezeket a fájlokat, és megmondják, hányat hagytak ki. Az Átnevezés, az Áthelyezés, a Takarítás, a Hely és az Elemzés nem olvas tartalmat, és ezeket is úgy kezeli, mint a többit. A felismerés Windowson és Macen működik; Linuxon nincs közös módszer a felismerésükre."
+    ]
+   ],
+   [
+    "Biztonság és adatok",
+    [
+     "Minden szakaszban érvényes szabályok:",
+     [
+      "előbb előnézet: semmihez sem nyúl, amíg meg nem nyomod a végrehajtó gombot és meg nem erősíted;",
+      "soha nincs felülírás: ha egy név már foglalt, a fájl „név (2)” lesz;",
+      "az eltávolított fájlok általában a rendszer Lomtárába kerülnek (Macen a Finder Kukájába, Linuxon az asztali környezet Kukájába), ahonnan egy fájl a Naplón keresztül is visszaállítható. Ahol a <strong>Bejelöltek végleges törlése</strong> gomb van, ott a fájl nem megy át a Lomtáron, és nem állítható vissza, a Naplóból sem;",
+      "az átnevezések, az áthelyezések és a címkék visszavonhatók a Naplóból."
+     ],
+     "Hol tárolja a program az adatait (beállítások, előbeállítások, profilok, TMDB-kulcs a settings.json fájlban; a Napló a history mappában; az ütemezések eredményei):",
+     [
+      "Windows: %LOCALAPPDATA%\\organizer;",
+      "hordozható windowsos verzió: az .exe fájl melletti data mappa;",
+      "macOS: ~/Library/Application Support/organizer;",
+      "Linux: ~/.local/share/organizer (vagy az XDG_DATA_HOME által megadott mappa)."
+     ],
+     "Adatvédelem: nincs fiók és nincs telemetria. A program csak akkor kapcsolódik az internetre, ha kéred: a winget, az apt, a pacman vagy a Homebrew a telepítéshez, az FFmpeg és az ab-av1 letöltése a GitHubról, valamint a Média szolgáltatásai (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), amelyek megkapják a keresett címet és az IP-címedet. Magától legfeljebb naponta egyszer beolvassa a legújabb verziószámot a Master Organizer webhelyéről: a webhely megkapja az IP-címedet és az általad használt verziót. Ez kikapcsolható a Beállításokban.",
+     "Amikor új verzió jelenik meg, az alsó sávban egy „Elérhető a(z) … verzió” gomb jelenik meg. Megmutatja a fájl SHA-256 ellenőrző összegét, és megnyitja a letöltési oldalt: a Master Organizer magától semmit sem tölt le és nem telepít.",
+     "A Master Organizer szabad szoftver (GPL-3.0-or-later), úgy, ahogy van, garancia nélkül. Tarts biztonsági másolatot a fontos fájlokról, nézd át az előnézetet, és csak olyan fájlokon használd, amelyek kezelésére jogod van."
+    ]
+   ],
+   [
+    "Parancssor és billentyűparancsok",
+    [
+     "Billentyűparancsok:",
+     [
+      "<kbd>Ctrl</kbd>+<kbd>K</kbd> (Macen <kbd>Cmd</kbd>+<kbd>K</kbd>): szakasz keresése; az <kbd>Enter</kbd> megnyitja az első találatot, az <kbd>Esc</kbd> bezár;",
+      "a bal oldali menüben a fel és le nyíl a következő bejegyzésre lép, az <kbd>Enter</kbd> vagy a <kbd>Szóköz</kbd> megnyitja; a <kbd>Tab</kbd> az egyik vezérlőről a következőre lép."
+     ],
+     "Argumentumokkal indítva a Master Organizer ablak nélkül dolgozik, ugyanazokkal a funkciókkal. --applica nélkül csak az előnézetet mutatja, és semmihez sem nyúl; amit eltávolít, az mindig a Lomtárba kerül; a <kbd>Ctrl</kbd>+<kbd>C</kbd> leállítja a feladatot, és megtartja a részeredményt. A --help felsorolja a parancsokat, a --version kiírja a verziót, a --json JSON-ban adja a kimenetet. Kilépési kódok: 0 minden rendben, 1 hibák a feladat során, 2 hibás parancs.",
+     "Parancsok: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Minden parancsnak saját --help kapcsolója van. Az apri parancs és utána egy mappa ehelyett az ablakot nyitja meg, már azon a mappán.",
+     "Windowson a program abba a terminálba ír, amelyből elindítottad."
+    ]
+   ],
+   [
+    "Külső programok",
+    [
+     "Egyes feladatok más szerzők programjait használják. Ezek nincsenek benne a Master Organizerben: megtalálja őket, ha már a számítógépen vannak, vagy telepíti őket, ha kéred, az őket használó szakasz gombjával. Telepítés előtt a program megmutatja, mit fog tenni, és megerősítést kér. Az <strong>Eltávolítás</strong> gombok csak a Master Organizer által telepített példányokat távolítják el.",
+     [
+      "FFmpeg (LGPL-2.1+ / GPL-2.0+): videót és hangot alakít át. Windowson és Linuxon az <strong>FFmpeg telepítése</strong> letölti a BtbN/FFmpeg-Builds GPL-változatát a GitHubról, ellenőrzi az SHA-256 ellenőrző összegét, és a program adatai közé teszi; Macen a Homebrew-t használja. A rendszerben már meglévő FFmpeg is működik. A <strong>Frissítések keresése magától naponta egyszer</strong> a Master Organizer által telepítettre vonatkozik;",
+      "ab-av1 (MIT): automatikus minőség VMAF-fel és a legnagyobb méret keresése. Windowson és Linuxon (64 bites Intel/AMD) a GitHubról töltődik le SHA-256-ellenőrzéssel; Macen és ARM-es számítógépeken Homebrew-val települ;",
+      "MKVToolNix (GPL-2.0): mkvmerge az „MKV újrakódolás nélkül” formátumhoz. Windowson winget, Macen Homebrew, Linuxon apt vagy pacman. A gomb ennél a formátumnál jelenik meg;",
+      "7-Zip (LGPL-2.1 + unRAR): megnyitja a 7z és a rar fájlokat az Archívumokban. winget, Homebrew, apt (p7zip-full) vagy pacman (p7zip);",
+      "WinRAR / UnRAR (zárt forráskódú): megnyitja a rar fájlokat, ha a 7-Zip hiányzik. Windowson winget, Macen Homebrew; Linuxon nincs;",
+      "Ghostscript (AGPL-3.0): PDF-eket tömörít. winget, Homebrew, apt vagy pacman;",
+      "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): lemezekhez és audio CD-khez használatosak."
+     ],
+     "macOS-en a Homebrew szükséges: ha hiányzik, a program ezt jelzi (a brew.sh oldalról telepíthető). Linuxon a telepítés a pkexec-kel kéri a jelszót. A licencek listája a <strong>Névjegy és licenc</strong> alatt is megtalálható, a <strong>Harmadik féltől származó programok és licencek</strong> részben."
+    ]
+   ],
+   [
+    "Gyakori problémák",
+    [
+     [
+      "Egy szakasz azt írja, hogy kihagyott néhány csak felhőben lévő fájlt: ezek még le nem töltött OneDrive-, iCloud- vagy hasonló fájlok. Előbb töltsd le őket, vagy kapcsold ki a beállítást a Beállításokban, tudva, hogy az olvasás letölti őket.",
+      "A nyelv nem változik: a program következő indításától érvényes.",
+      "Egy archívum „sérült vagy jelszavas” jelzést mutat: a jelszóval védett archívumok nem nyílnak meg. A 7z és a rar 7-Zipet igényel (a rar WinRAR-t is).",
+      "A Videók átalakítása AV1-nél hibával leáll: a használt FFmpeg-ben nincs SVT-AV1 kódoló. Telepítsd az FFmpeg-et a szakasz gombjával.",
+      "„A legnagyobb méret túl kicsi ehhez a fájlhoz”: válassz nagyobb százalékot vagy több GB-ot. A legnagyobb mérethez az is kell, hogy az FFmpeg ki tudja olvasni a fájl időtartamát.",
+      "Egy fájl Windowson nem kerül a Lomtárba, mert túl hosszú az útvonal: rövidítsd le a mappaneveket (a Problémás nevek szakasz megtalálja őket).",
+      "A HEIC képek nem jelennek meg a Képekben: ez a formátum egyelőre nem olvasható.",
+      "Linuxon a Programok azt írja, hogy hiányzik a pkexec: telepítsd a polkit csomagot (pkexec). systemd nélküli Linuxon az Ütemezés nem tudja bejegyezni az ellenőrzést: használd a cront az általa javasolt paranccsal.",
+      "Macen egy telepítő gomb azt írja: „Homebrew szükséges”: telepítsd a Homebrew-t a brew.sh oldalról, és próbáld újra.",
+      "Egy szakasz a tartalma helyett „hiba” üzenetet mutat: válaszd ki újra a menüből az újrapróbáláshoz, és ha a probléma megmarad, jelentsd."
+     ]
+    ]
+   ],
+   [
+    "Hiba jelentése",
+    [
+     "A <strong>Névjegy és licenc</strong> alatt (jobbra lent) található az <strong>Információk másolása a hibajelentéshez</strong> és a <strong>Hiba jelentése</strong> hivatkozás, amely megnyitja a projekt hibabejelentő oldalát a GitHubon. A program magától semmit sem küld: te másolod ki a szöveget, és illeszted be a jelentésbe.",
+     "A kimásolt szöveg tartalmazza:",
+     [
+      "a Master Organizer verzióját, a rendszert és az architektúrát;",
+      "a nyelvet, a megjelenést és a témát;",
+      "hogy hordozható vagy telepített verzióról van-e szó;",
+      "hogy megvan-e az FFmpeg, a Ghostscript és a 7-Zip (Macen a Homebrew is);",
+      "az ebben a munkamenetben előfordult szakaszhibákat."
+     ],
+     "Nem tartalmaz személyes elérési utakat: a saját mappa helyett ~ áll, a felhasználóneved helyett &lt;user&gt;. Beillesztés előtt azért olvasd el."
     ]
    ]
   ]

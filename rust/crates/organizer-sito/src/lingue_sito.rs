@@ -95,11 +95,21 @@ fn corsa(s: &str, i: usize, classe: impl Fn(u8) -> bool) -> usize {
     s.as_bytes().get(i..).map_or(0, |b| b.iter().take_while(|&&c| classe(c)).count())
 }
 
-/// `\{[a-z]\}|\[\[[A-Z]+\]\]`
+/// `\{[a-z_]+(:[^{}<>]*)?\}|\[\[[A-Z]+\]\]`: anche gli esempi della documentazione («{nome}»,
+/// «{data:%Y-%m-%d}»), che come gli altri segnaposto devono restare uguali al riferimento.
 fn segnaposto_in(s: &str, i: usize) -> Option<usize> {
     let b = s.as_bytes();
-    if b.get(i) == Some(&b'{') && b.get(i + 1).is_some_and(u8::is_ascii_lowercase) && b.get(i + 2) == Some(&b'}') {
-        return Some(3);
+    if b.get(i) == Some(&b'{') {
+        let n = corsa(s, i + 1, |c| c.is_ascii_lowercase() || c == b'_');
+        if n > 0 {
+            let mut j = i + 1 + n;
+            if b.get(j) == Some(&b':') {
+                j += 1 + corsa(s, j + 1, |c| !matches!(c, b'{' | b'}' | b'<' | b'>'));
+            }
+            if b.get(j) == Some(&b'}') {
+                return Some(j + 1 - i);
+            }
+        }
     }
     if b.get(i) == Some(&b'[') && b.get(i + 1) == Some(&b'[') {
         let n = corsa(s, i + 2, |c| c.is_ascii_uppercase());

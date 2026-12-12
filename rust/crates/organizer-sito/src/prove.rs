@@ -147,6 +147,16 @@ fn test_pagine_di_ogni_lingua() {
         for resto in ["{v}", "{p}", "{f}", "[[", "None"] {
             assert!(!pg.contains(resto), "{codice}: {resto}");
         }
+        // la documentazione: dalla pagina principale e dal piede; il menu porta alla stessa pagina
+        assert_eq!(pg.matches(&format!("href=\"{}docs.html\"", l.casa)).count(), 2, "{codice}");
+        let pd = sito.pagina_doc(l).unwrap();
+        assert!(pd.contains(&format!("<html lang=\"{attr}\">")), "{codice}");
+        assert_eq!(pd.matches("<li><a href=\"/").count(), 27);
+        assert!(pd.contains("/docs.html\" hreflang="), "{codice}");
+        let voci = l.doc.sezioni.len();
+        assert!(voci >= 5, "{codice}");
+        assert_eq!(pd.matches("<li><a href=\"#s").count(), voci, "{codice}");
+        assert!(pd.contains(&format!("<h2 id=\"s{voci}\">")), "{codice}");
         for quale in QUALI {
             let pl = sito.pagina_legale(l, quale).unwrap();
             assert!(!pl.contains("[["));
@@ -184,7 +194,7 @@ fn sito_generato_con_tutti_i_sistemi() {
     let uscita = p.t.join("pubblico");
     let mut scritti = Vec::new();
     let fatti = sito.genera(&uscita, &mut |f| scritti.push(f.to_path_buf())).unwrap();
-    assert_eq!(fatti.len(), 1 + 27 * 3);
+    assert_eq!(fatti.len(), 1 + 27 * 4);
     assert_eq!(scritti, fatti);
     for (codice, _) in LINGUE {
         let dir = if *codice == "it" { uscita.clone() } else { uscita.join(codice) };
